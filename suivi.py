@@ -5,7 +5,7 @@ calcule réussite et bénéfice en %, produit un tableau de bord HTML et un réc
 Usage :
   - depuis le moteur : `import suivi; suivi.enregistrer_paris(day, all_res, cfg)`
   - chaque jour (après le moteur) : `python suivi.py` → règle les paris en attente,
-    écrit suivi/historique.json + suivi/tableau_de_bord.html, envoie le récap Telegram.
+    écrit suivi/historique.json + suivi/paris_pour_le_goat.html, envoie le récap Telegram.
 
 Bénéfice en % : mise fixe de 1 par pari. Cote = cote saisie dans suivi/cotes.csv si elle
 existe, sinon cote estimée = 1 / (proba réaliste × (1 + marge bookmaker)).
@@ -30,7 +30,7 @@ DIR = HERE / "suivi"
 PARIS = DIR / "paris"
 HIST = DIR / "historique.json"
 COTES = DIR / "cotes.csv"
-BOARD = DIR / "tableau_de_bord.html"
+BOARD = DIR / "paris_pour_le_goat.html"
 
 CFG_SUIVI = {
     "min_real": 0.65,       # seuls les paris à proba réaliste >= 65 % sont suivis
@@ -591,7 +591,7 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 5) -> str | N
             for lg, b in sorted(by([r for r in played if r["sport"] == sp], lambda r: r["league"]).items(), key=lambda kv: -kv[1]["n"]):
                 L.append(f"   {lg} : {b['w']} ✅ · {b['l']} ❌")
     L.append("")
-    L.append("👉 Fichier joint Noir & Or : paris du jour avec une fiche par match, bilan, historique jour par jour.")
+    L.append("👉 Fichier joint « Paris pour le goat » : paris du jour avec une fiche par match, bilan, historique jour par jour.")
     return "\n".join(L)[:4000]
 
 
@@ -620,11 +620,11 @@ def main():
     today = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
     hist = regler(today, cfg)
     DIR.mkdir(parents=True, exist_ok=True)
-    try:  # rapport « Noir & Or » (rapport_or.py) ; en cas de pépin, l'ancien tableau de bord part à la place
+    try:  # rapport « Paris pour le goat » (rapport_or.py) ; en cas de pépin, l'ancien tableau de bord part à la place
         import rapport_or
         page = rapport_or.rendre(hist, load_today(today), today)
     except Exception as ex:  # noqa: BLE001
-        print(f"Rapport Noir & Or indisponible ({ex!r}) : ancien tableau de bord envoyé.")
+        print(f"Rapport Paris pour le goat indisponible ({ex!r}) : ancien tableau de bord envoyé.")
         page = render_board(hist, today, c)
     BOARD.write_text(page, encoding="utf-8")
     a = agg(hist)

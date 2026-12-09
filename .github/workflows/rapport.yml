@@ -84,5 +84,5 @@ jobs:
           name: rapport
           path: |
             reports/
-            suivi/tableau_de_bord.html
+            suivi/paris_pour_le_goat.html
           retention-days: 30

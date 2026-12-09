@@ -1,7 +1,7 @@
-name: Aperçu du rapport Noir & Or (test, sans enregistrement)
+name: Aperçu du rapport Paris pour le goat (test, sans enregistrement)
 
 # Lancement manuel : refait l'analyse du jour dans la machine de GitHub, construit le rapport
-# Noir & Or et l'envoie sur Telegram. Rien n'est sauvegardé dans le dépôt : le suivi des paris
+# Paris pour le goat et l'envoie sur Telegram. Rien n'est sauvegardé dans le dépôt : le suivi des paris
 # (CRM) ne compte rien en double et le rapport de midi n'est pas touché.
 on:
   workflow_dispatch: {}
@@ -29,7 +29,7 @@ jobs:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           SUIVI_TELEGRAM: "1"   # le moteur n'envoie rien lui-même
         run: python series_hockey.py
-      - name: Rapport Noir & Or envoyé sur Telegram
+      - name: Rapport Paris pour le goat envoyé sur Telegram
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -37,6 +37,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: apercu-noir-et-or
+          name: apercu-rapport
           path: reports/
           retention-days: 7
