@@ -1272,7 +1272,7 @@
    "team": "NJD",
    "player_id": 8481559,
    "detail": "J. Hughes (NJD) fait au moins 1 point",
-   "real": 0.7054,
+   "real": 0.7055,
    "serie": "9/10 (10 derniers à domicile)",
    "check": {
     "type": "player",
@@ -1499,7 +1499,7 @@
    "team": "DAL",
    "player_id": 8478420,
    "detail": "M. Rantanen (DAL) fait au moins 1 point",
-   "real": 0.6737,
+   "real": 0.6738,
    "serie": "5/5 (5 derniers matchs)",
    "check": {
     "type": "player",
@@ -1582,7 +1582,7 @@
    "team": "DAL",
    "player_id": 8482740,
    "detail": "W. Johnston (DAL) fait au moins 1 point",
-   "real": 0.669,
+   "real": 0.6691,
    "serie": "9/10 (10 derniers matchs)",
    "check": {
     "type": "player",
