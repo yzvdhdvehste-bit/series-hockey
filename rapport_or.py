@@ -1,4 +1,4 @@
-"""Rapport quotidien « Noir & Or » : un seul fichier HTML, envoyé sur Telegram à midi.
+"""Rapport quotidien « Paris pour le goat » : un seul fichier HTML, envoyé sur Telegram à midi.
 
 - Aujourd'hui : bilan, pari vedette, les paris du jour par sport ; chaque match ouvre sa fiche
   (proba du modèle face à la cote, forme, domicile/extérieur, face-à-face, gardiens, joueurs clés,
@@ -169,9 +169,9 @@ def puces(p: dict) -> str:
 
 
 def tete(jour: str) -> str:
-    return (f'<header class="tete rev"><div class="logo"><div class="mono"><svg viewBox="0 0 24 24"><path d="M6 18V6l12 12V6" '
+    return (f'<header class="tete rev"><div class="logo"><div class="mono"><svg viewBox="0 0 24 24"><path d="M18.5 8.2A7.5 7.5 0 1 0 19.5 13H13" '
             f'fill="none" stroke="url(#gOr)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
-            f'<div class="marque or">Noir &amp; Or</div></div><div class="date"><b>Rapport du</b>{e(d_long(jour))}</div></header>')
+            f'<div class="marque or">Paris pour le goat</div></div><div class="date"><b>Rapport du</b>{e(d_court(jour))}</div></header>')
 
 
 ICONES_NAV = {
@@ -529,7 +529,7 @@ def rendre(hist: list, paris: list, today: dt.date, genere: dt.datetime | None =
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#050505">
 <meta name="format-detection" content="telephone=no">
-<title>Noir &amp; Or · paris du {e(d_court(jour))}</title>
+<title>Paris pour le goat · paris du {e(d_court(jour))}</title>
 <style>{css}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -538,7 +538,7 @@ def rendre(hist: list, paris: list, today: dt.date, genere: dt.datetime | None =
 <linearGradient id="gAir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(212,175,55,.32)"/><stop offset="1" stop-color="rgba(212,175,55,0)"/></linearGradient>
 </defs></svg>
 <div id="fond"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>{grains}</div>
-<div id="intro"><div><svg class="m" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="rgba(212,175,55,.25)"/><path d="M18 46V18l28 28V18" fill="none" stroke="url(#gOr)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="t or">Noir &amp; Or</div></div></div>
+<div id="intro"><div><svg class="m" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="rgba(212,175,55,.25)"/><path d="M49 22.5A19 19 0 1 0 51 35H35" fill="none" stroke="url(#gOr)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="t or">Paris pour le goat</div></div></div>
 <main id="app">
 {chr(10).join(sections)}
 </main>
@@ -548,14 +548,14 @@ def rendre(hist: list, paris: list, today: dt.date, genere: dt.datetime | None =
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
-    ap.add_argument("--sortie", default=str(HERE / "reports" / "noir_et_or.html"))
+    ap.add_argument("--sortie", default=str(HERE / "reports" / "paris_pour_le_goat.html"))
     ap.add_argument("--telegram", action="store_true", help="envoie le fichier sur Telegram (test, ne touche pas au suivi)")
     args = ap.parse_args()
     today = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(TZ).date()
     out = Path(args.sortie)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(rendre(charger_hist(), charger_paris(today), today), encoding="utf-8")
-    print(f"Rapport Noir & Or : {out} ({out.stat().st_size // 1024} Ko)")
+    print(f"Rapport Paris pour le goat : {out} ({out.stat().st_size // 1024} Ko)")
     if args.telegram:
         tok = (os.environ.get("TELEGRAM_TOKEN") or "").strip()
         chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
@@ -563,7 +563,7 @@ def main():
             raise SystemExit("TELEGRAM_TOKEN / TELEGRAM_CHAT_ID manquants")
         from suivi import telegram_send
         n = len(charger_paris(today))
-        telegram_send(tok, chat, f"🖤✨ Aperçu du nouveau rapport Noir & Or ({n} paris du {today.strftime('%d/%m')}).\n"
+        telegram_send(tok, chat, f"🖤✨ Aperçu du rapport Paris pour le goat ({n} paris du {today.strftime('%d/%m')}).\n"
                                  "Ouvre le fichier : accueil, fiche par match, bilan et historique. "
                                  "Envoi de test : rien n'est compté en double dans le suivi.", out)
         print("Aperçu envoyé sur Telegram.")
