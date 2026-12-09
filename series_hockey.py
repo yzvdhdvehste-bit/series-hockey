@@ -72,6 +72,43 @@ def get_json(url: str, cache_file: Path | None = None, retries: int = 3):
 
 
 # --------------------------------------------------------------------------- #
+# Fenêtre du rapport : le rapport de midi du jour J couvre les matchs qui
+# commencent entre J 12:00 et J+1 12:00, heure de Paris (donc toute la nuit
+# NHL/NBA jusqu'à 5 h et au-delà), pour pouvoir parier la veille au soir.
+# --------------------------------------------------------------------------- #
+def _paris_tz():
+    try:
+        from zoneinfo import ZoneInfo
+        return ZoneInfo("Europe/Paris")
+    except Exception:
+        return dt.timezone(dt.timedelta(hours=1))
+
+
+def report_window(day: dt.date):
+    tz = _paris_tz()
+    start = dt.datetime(day.year, day.month, day.day, 12, 0, tzinfo=tz)
+    return start, start + dt.timedelta(days=1)
+
+
+def in_report_window(iso: str, day: dt.date) -> bool:
+    if not iso:
+        return False
+    try:
+        t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=dt.timezone.utc)
+    start, end = report_window(day)
+    return start <= t < end
+
+
+def candidate_dates(day: dt.date) -> set:
+    return {day.isoformat(), (day + dt.timedelta(days=1)).isoformat()}
+
+
+
+# --------------------------------------------------------------------------- #
 # Format commun
 #   game = {"id", "date", "home", "away", "hs", "as", "players": [
 #              {"id", "name", "team", "g", "a"} ...]}   (patineurs uniquement)
@@ -92,12 +129,12 @@ class NHLAdapter:
         data = get_json(f"{self.base}/schedule/{day.isoformat()}")
         out = []
         for wk in data.get("gameWeek", []):
-            if wk.get("date") != day.isoformat():
+            if wk.get("date") not in candidate_dates(day):
                 continue
             for g in wk.get("games", []):
-                if g.get("gameType") != 2:
+                if g.get("gameType") != 2 or not in_report_window(g.get("startTimeUTC", ""), day):
                     continue
-                out.append({"id": g["id"], "date": day.isoformat(), "time_utc": g.get("startTimeUTC", ""),
+                out.append({"id": g["id"], "date": wk["date"], "time_utc": g.get("startTimeUTC", ""),
                             "home": g["homeTeam"]["abbrev"], "away": g["awayTeam"]["abbrev"],
                             "home_name": g["homeTeam"].get("commonName", {}).get("default", g["homeTeam"]["abbrev"]),
                             "away_name": g["awayTeam"].get("commonName", {}).get("default", g["awayTeam"]["abbrev"])})
@@ -152,10 +189,10 @@ class LiigaAdapter:
     def fixtures(self, day: dt.date) -> list:
         out = []
         for g in self.all_games(day):
-            if g.get("started") or (g.get("start") or "")[:10] != day.isoformat():
+            if g.get("started") or not in_report_window(g.get("start") or "", day):
                 continue
             h, a = g["homeTeam"]["teamName"], g["awayTeam"]["teamName"]
-            out.append({"id": g["id"], "date": day.isoformat(), "time_utc": g["start"], "home": h, "away": a})
+            out.append({"id": g["id"], "date": g["start"][:10], "time_utc": g["start"], "home": h, "away": a})
         return out
 
     def history(self, day: dt.date) -> list:
@@ -207,9 +244,10 @@ class AHLAdapter:
         return self._sched
 
     def fixtures(self, day: dt.date) -> list:
-        return [{"id": g["game_id"], "date": day.isoformat(), "time_utc": g.get("GameDateISO8601", ""),
+        return [{"id": g["game_id"], "date": g["date_played"], "time_utc": g.get("GameDateISO8601", ""),
                  "home": g["home_team_name"], "away": g["visiting_team_name"]}
-                for g in self.schedule() if g.get("date_played") == day.isoformat() and g.get("final") != "1"]
+                for g in self.schedule() if g.get("date_played") in candidate_dates(day) and g.get("final") != "1"
+                and in_report_window(g.get("GameDateISO8601", ""), day)]
 
     def history(self, day: dt.date) -> list:
         games = []
@@ -376,7 +414,8 @@ class DELAdapter:
 
     def fixtures(self, day: dt.date) -> list:
         return [{k: r[k] for k in ("id", "date", "time_utc", "home", "away")}
-                for r in self.rows() if r["date"] == day.isoformat() and not r["link"]]
+                for r in self.rows() if r["date"] in candidate_dates(day) and not r["link"]
+                and in_report_window(r["time_utc"], day)]
 
     def history(self, day: dt.date) -> list:
         games = []
