@@ -1,0 +1,26 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          while read -r name url; do
+            code=$(curl -s -m 20 -A "$UA" -o /tmp/o -w '%{http_code}' "$url"); size=$(wc -c </tmp/o)
+            echo "PROBE $name $code $size $(head -c 160 /tmp/o | tr '\n' ' ')"
+          done <<'LIST'
+          espn_epl https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261206
+          espn_ucl https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20261209
+          espn_uecl https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard?dates=20261211
+          espn_nba https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261207
+          nba_cdn https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json
+          liiga https://liiga.fi/api/v2/games?tournament=runkosarja&season=2027
+          ahl_ht https://lscluster.hockeytech.com/feed/?feed=modulekit&view=seasons&key=50c2cd9b5e18e390&client_code=ahl&fmt=json
+          sofa_www https://www.sofascore.com/api/v1/sport/ice-hockey/scheduled-events/2026-12-09
+          sofa_api https://api.sofascore.com/api/v1/sport/ice-hockey/scheduled-events/2026-12-09
+          sihf https://data.sihf.ch/Statistic/api/cms/cache300?alias=results&searchQuery=1,8,10,11//1,8,9,20,47,48,50,90,81&filterQuery=2027/1&language=de
+          del https://www.penny-del.org/api/v2/schedule
+          khl https://www.khl.ru/
+          flash https://www.flashscore.com/
+          LIST
