@@ -14,7 +14,7 @@ Marchés
 
 Pour les marchés à seuil (plus/moins), on garde pour chaque équipe la ligne la
 plus exigeante qui atteint encore la série ≥ seuil. Les lignes « évidentes »
-(réussies par au moins 85 % de toute la ligue) sont ignorées : elles n'apprennent rien.
+(réussies par au moins 80 % de toute la ligue) sont ignorées : elles n'apprennent rien.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ from collections import defaultdict
 from series_hockey import CACHE, get_json, realistic, scan_series
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
-TRIVIAL = 0.85  # une ligne que 85 % des équipes de la ligue passent n'est pas une info
+TRIVIAL = 0.80  # une ligne que 80 % de la ligue passe n'est pas une info
 
 
 def _months(start: dt.date, end: dt.date):

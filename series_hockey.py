@@ -378,6 +378,9 @@ def main():
     else:
         print(f"Telegram non configuré : TELEGRAM_TOKEN {'présent' if tok else 'ABSENT'}, "
               f"TELEGRAM_CHAT_ID {'présent' if chat else 'ABSENT'}")
+    for k, v in stats.items():
+        print(f"  [{k}] matchs du jour {v['games']}, historique {v.get('history', 0)}, testées {v['patterns_tested']}, "
+              f"retenues {v.get('found', 0)}" + (f", ERREUR {v['error']}" if v.get("error") else ""))
     for f in all_res[:40]:
         print(f"  {f['league']} | {f['fixture']['home']}-{f['fixture']['away']} | {f['market']:9} | {f['detail']} | "
               f"{f['k']}/{f['n']} {f['window']} | saison {f['season']*100:.0f}% | réaliste {f['real']*100:.0f}%")
