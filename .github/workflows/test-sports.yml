@@ -17,6 +17,6 @@ jobs:
           restore-keys: test-sports-
       - name: Rapport sans Telegram (aucun secret passé)
         run: time python series_hockey.py --date 2026-12-09
-      - run: python tools/probe.py
+      - run: PYTHONPATH=. python tools/probe.py
       - name: Aperçu Telegram
         run: python -c "import series_hockey as s,sports_espn" && ls -la reports
