@@ -19,6 +19,7 @@ plus exigeante qui atteint encore la série ≥ seuil. Les lignes « évidentes 
 from __future__ import annotations
 
 import datetime as dt
+import json
 from collections import defaultdict
 
 from series_hockey import CACHE, get_json, realistic, scan_series
@@ -108,16 +109,19 @@ class SeriesBuilder:
         self.label, self.fx, self.cfg = label, fx, cfg
         self.findings, self.tested = [], 0
 
-    def binary(self, subject, market, detail, outcomes, venues, opps, venue, opp, base, team=None, player_id=None):
+    def binary(self, subject, market, detail, outcomes, venues, opps, venue, opp, base, team=None, player_id=None,
+               check=None):
         self.tested += len(self.cfg["windows"]) + 4
         for s in scan_series(outcomes, venues, opps, venue, opp, self.cfg, base):
             f = {"league": self.label, "fixture": self.fx, "subject": subject, "team": team,
                  "market": market, "detail": detail, **s}
             if player_id is not None:
                 f["player_id"] = player_id
+            if check:
+                f["check"] = check  # forme machine du pari, pour le régler le lendemain (settle)
             self.findings.append(f)
 
-    def lines(self, subject, market, what, values, venues, opps, venue, opp, lines, league_vals, unit):
+    def lines(self, subject, market, what, values, venues, opps, venue, opp, lines, league_vals, unit, check=None):
         """values : liste chronologique de nombres. Teste plus de X.5 et moins de X.5."""
         n_league = max(1, len(league_vals))
         for direction in ("over", "under"):
@@ -135,7 +139,8 @@ class SeriesBuilder:
                     for s in ss:
                         self.findings.append({"league": self.label, "fixture": self.fx,
                                               "subject": subject, "market": f"{market} ({word})",
-                                              "detail": f"{what} : {word} {ln} {unit}", **s})
+                                              "detail": f"{what} : {word} {ln} {unit}", **s,
+                                              "check": {**(check or {}), "op": direction, "line": ln}})
                     break  # ligne la plus exigeante trouvée pour ce sens
 
 
@@ -236,12 +241,29 @@ class SoccerAdapter(EspnAdapter):
                                      "team_id": tid, "gk": pos == "G", "starter": bool(p.get("starter")),
                                      "g": int(_stat(p.get("stats"), "totalGoals") or 0),
                                      "a": int(_stat(p.get("stats"), "goalAssists") or 0)})
+        g["stats"] = {g["home"]: {"goals": g["hs"], "shots": g["shots"].get("h"), "sot": g["sot"].get("h")},
+                      g["away"]: {"goals": g["as"], "shots": g["shots"].get("a"), "sot": g["sot"].get("a")}}
         # Le vainqueur d'un match de coupe aux tirs au but n'est pas compté comme une victoire « 90 min »
         if g["hs"] != g["as"]:
             g["winner"] = "h" if g["hs"] > g["as"] else "a"
         else:
             g["winner"] = None
         return g
+
+    def history(self, day: dt.date) -> list:
+        return SoccerPool.games(day)
+
+    def result(self, event_id) -> dict | None:
+        """Match terminé au format de l'historique (None s'il n'est pas fini)."""
+        s = get_json(f"{ESPN}/soccer/{self.slug}/summary?event={event_id}")
+        comp = (s.get("header") or {}).get("competitions", [{}])[0]
+        if not (comp.get("status") or {}).get("type", {}).get("completed"):
+            return None
+        cache_file = self.cache.parent / "summary" / f"{event_id}.json"
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(json.dumps(s), encoding="utf-8")
+        ev = {"id": str(event_id), "date": comp.get("date", ""), "competitions": [comp]}
+        return self.parse(ev)
 
     def analyse(self, day: dt.date, cfg: dict):
         fixtures = self.fixtures(day)
@@ -274,24 +296,27 @@ class SoccerAdapter(EspnAdapter):
                 ven = [x["venue"] for x in tv]
                 ops = [x["opp"] for x in tv]
                 sb.binary(tab, "Vainqueur", f"{tab} gagne (90 min)",
-                          [1 if x["g"]["winner"] == x["side"] else 0 for x in tv], ven, ops, venue, opp, base["win"])
+                          [1 if x["g"]["winner"] == x["side"] else 0 for x in tv], ven, ops, venue, opp, base["win"],
+                          check={"type": "team_win", "team": tab})
                 sb.binary(tab, "Vainqueur ou nul", f"{tab} ne perd pas (90 min)",
                           [0 if x["g"]["winner"] not in (None, x["side"]) else 1 for x in tv], ven, ops, venue, opp,
-                          base["nolose"])
+                          base["nolose"], check={"type": "team_not_lose", "team": tab})
                 btts = [1 if x["for"] > 0 and x["against"] > 0 else 0 for x in tv]
                 sb.binary(f"LDEM {tab}", "Les deux équipes marquent", f"Les deux équipes marquent (matchs de {tab})",
-                          btts, ven, ops, venue, opp, base["btts"])
+                          btts, ven, ops, venue, opp, base["btts"], check={"type": "btts"})
                 sb.binary(f"LDEM non {tab}", "Les deux équipes marquent : non",
                           f"Au moins une équipe ne marque pas (matchs de {tab})",
-                          [1 - b for b in btts], ven, ops, venue, opp, 1 - base["btts"])
+                          [1 - b for b in btts], ven, ops, venue, opp, 1 - base["btts"],
+                          check={"type": "btts_no"})
                 sb.lines(f"Buts {tab}", "Buts du match", f"Matchs de {tab}", [x["for"] + x["against"] for x in tv],
-                         ven, ops, venue, opp, GOAL_LINES, totals, "buts")
+                         ven, ops, venue, opp, GOAL_LINES, totals, "buts", check={"type": "total", "stat": "goals"})
                 for key, lines, mk, unit, lv in (("shots", SHOT_LINES, "Tirs de l'équipe", "tirs", shots),
                                                  ("sot", SOT_LINES, "Tirs cadrés de l'équipe", "tirs cadrés", sots)):
                     tvk = [x for x in tv if x["g"][key].get(x["side"]) is not None]
                     if len(tvk) >= cfg["min_n"]:
                         sb.lines(f"{mk} {tab}", mk, tab, [x["g"][key][x["side"]] for x in tvk],
-                                 [x["venue"] for x in tvk], [x["opp"] for x in tvk], venue, opp, lines, lv, unit)
+                                 [x["venue"] for x in tvk], [x["opp"] for x in tvk], venue, opp, lines, lv, unit,
+                                 check={"type": "team_stat", "team": tab, "stat": key})
                 # joueurs : ceux qui ont joué le dernier match de l'équipe (proxy de l'alignement, non confirmé)
                 last = tv[-1]["g"]
                 roster = {p["id"]: p["name"] for p in last["players"] if p["team_id"] == tid and not p["gk"]}
@@ -305,9 +330,11 @@ class SoccerAdapter(EspnAdapter):
                         continue
                     vf, op = [s[2] for s in seq], [s[3] for s in seq]
                     sb.binary(pname, "Buteur", f"{pname} ({tab}) marque",
-                              [1 if s[0] >= 1 else 0 for s in seq], vf, op, venue, opp, base["buteur"], team=tab, player_id=pid)
+                              [1 if s[0] >= 1 else 0 for s in seq], vf, op, venue, opp, base["buteur"], team=tab, player_id=pid,
+                              check={"type": "player", "player_id": pid, "stats": ["g"], "min": 1})
                     sb.binary(pname, "Joueur décisif", f"{pname} ({tab}) marque ou fait une passe décisive",
-                              [1 if s[0] + s[1] >= 1 else 0 for s in seq], vf, op, venue, opp, base["decisif"], team=tab, player_id=pid)
+                              [1 if s[0] + s[1] >= 1 else 0 for s in seq], vf, op, venue, opp, base["decisif"], team=tab, player_id=pid,
+                              check={"type": "player", "player_id": pid, "stats": ["g", "a"], "min": 1})
         res = best_per_key([f for b in builders for f in b.findings], cfg)
         return res, {"games": len(fixtures), "patterns_tested": sum(b.tested for b in builders),
                      "history": len(own) if own else len(hist)}
@@ -341,7 +368,25 @@ class NBAAdapter(EspnAdapter):
                           "home_id": h["team"]["id"], "away_id": a["team"]["id"],
                           "hs": int(_num(h.get("score"), 0)), "as": int(_num(a.get("score"), 0)),
                           "q1": {"h": q1(h), "a": q1(a)}})
+            g = games[-1]
+            g["stats"] = {g["home"]: {"points": g["hs"], "q1": g["q1"]["h"]},
+                          g["away"]: {"points": g["as"], "q1": g["q1"]["a"]}}
         return games
+
+    def result(self, event_id) -> dict | None:
+        s = get_json(f"{ESPN}/basketball/nba/summary?event={event_id}")
+        comp = (s.get("header") or {}).get("competitions", [{}])[0]
+        if not (comp.get("status") or {}).get("type", {}).get("completed"):
+            return None
+        c = comp["competitors"]
+        h = next(x for x in c if x["homeAway"] == "home")
+        a = next(x for x in c if x["homeAway"] == "away")
+        q1 = lambda t: _num(((t.get("linescores") or [{}])[0]).get("displayValue",
+                             ((t.get("linescores") or [{}])[0]).get("value")), None)
+        g = {"id": str(event_id), "home": h["team"]["abbreviation"], "away": a["team"]["abbreviation"],
+             "hs": int(_num(h.get("score"), 0)), "as": int(_num(a.get("score"), 0)), "q1": {"h": q1(h), "a": q1(a)}}
+        g["stats"] = {g["home"]: {"points": g["hs"], "q1": g["q1"]["h"]}, g["away"]: {"points": g["as"], "q1": g["q1"]["a"]}}
+        return g
 
     def analyse(self, day: dt.date, cfg: dict):
         fixtures = self.fixtures(day)
@@ -363,19 +408,69 @@ class NBAAdapter(EspnAdapter):
                     continue
                 ven, ops = [x["venue"] for x in tv], [x["opp"] for x in tv]
                 sb.binary(tab, "Vainqueur", f"{tab} gagne (prolongation incluse)",
-                          [1 if x["for"] > x["against"] else 0 for x in tv], ven, ops, venue, opp, 0.5)
+                          [1 if x["for"] > x["against"] else 0 for x in tv], ven, ops, venue, opp, 0.5,
+                          check={"type": "team_win", "team": tab})
                 tq = [x for x in tv if None not in x["g"]["q1"].values()]
                 if len(tq) >= cfg["min_n"]:
                     other = lambda s: "a" if s == "h" else "h"
                     sb.binary(f"Q1 {tab}", "Vainqueur 1er quart-temps", f"{tab} gagne le 1er quart-temps",
                               [1 if x["g"]["q1"][x["side"]] > x["g"]["q1"][other(x["side"])] else 0 for x in tq],
-                              [x["venue"] for x in tq], [x["opp"] for x in tq], venue, opp, q1_win)
+                              [x["venue"] for x in tq], [x["opp"] for x in tq], venue, opp, q1_win,
+                              check={"type": "team_win_q1", "team": tab})
                 sb.lines(f"Pts {tab}", "Points de l'équipe", tab, [x["for"] for x in tv], ven, ops, venue, opp,
-                         TEAM_PTS_LINES, team_pts, "points")
+                         TEAM_PTS_LINES, team_pts, "points",
+                         check={"type": "team_stat", "team": tab, "stat": "points"})
                 sb.lines(f"Total {tab}", "Total de points du match", f"Matchs de {tab}",
-                         [x["for"] + x["against"] for x in tv], ven, ops, venue, opp, TOTAL_PTS_LINES, totals, "points")
+                         [x["for"] + x["against"] for x in tv], ven, ops, venue, opp, TOTAL_PTS_LINES, totals, "points",
+                         check={"type": "total", "stat": "points"})
         res = best_per_key([f for b in builders for f in b.findings], cfg)
         return res, {"games": len(fixtures), "patterns_tested": sum(b.tested for b in builders), "history": len(hist)}
+
+
+def settle_check(check: dict, g: dict):
+    """True / False selon le résultat du match g (format history/result), None si impossible à dire."""
+    if not check or not g:
+        return None
+    t = check.get("type")
+    teams = (g["home"], g["away"])
+    if t in ("team_win", "team_not_lose", "team_win_q1"):
+        team = check["team"]
+        if team not in teams:
+            return None
+        other = teams[1] if team == teams[0] else teams[0]
+        key = "q1" if t == "team_win_q1" else ("goals" if "goals" in g["stats"][team] else "points")
+        mine, theirs = g["stats"][team].get(key), g["stats"][other].get(key)
+        if mine is None or theirs is None:
+            return None
+        return mine >= theirs if t == "team_not_lose" else mine > theirs
+    if t in ("btts", "btts_no"):
+        both = g["hs"] > 0 and g["as"] > 0
+        return both if t == "btts" else not both
+    if t in ("total", "team_stat"):
+        if t == "total":
+            v = g["hs"] + g["as"]
+        else:
+            v = (g["stats"].get(check["team"]) or {}).get(check["stat"])
+        if v is None:
+            return None
+        return v > check["line"] if check["op"] == "over" else v < check["line"]
+    if t == "player":
+        p = next((p for p in g.get("players", []) if str(p["id"]) == str(check["player_id"])), None)
+        if p is None:
+            return None  # n'a pas joué : pari annulé chez la plupart des bookmakers
+        return sum(p.get(k, 0) for k in check["stats"]) >= check["min"]
+    return None
+
+
+def _settle(self, pick: dict, game: dict | None = None):
+    """Règle un pari du rapport : True (gagné), False (perdu), None (pas fini / inconnu)."""
+    check = pick.get("check")
+    if game is None or (check and check.get("type") == "player" and not game.get("players")):
+        game = self.result(pick["fixture"]["id"])
+    return settle_check(check, game)
+
+
+EspnAdapter.settle = _settle
 
 
 def sport_adapters():

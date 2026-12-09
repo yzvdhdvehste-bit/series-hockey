@@ -580,7 +580,8 @@ def telegram_summary(all_res: list, stats: dict, day: dt.date, cfg: dict, per_le
             fx = f["fixture"]
             lines.append(f"• {f['detail']}\n  {fx['home']}–{fx['away']} {fmt_time(fx['time_utc'], cfg['tz_offset_hours'])} | "
                          f"série {f['k']}/{f['n']} ({f['window']}) | saison {f['season']*100:.0f} % | "
-                         f"réaliste {f['real']*100:.0f} %")
+                         f"réaliste {f['real']*100:.0f} %"
+                         + (f" | cote {f['cote']:.2f}".replace(".", ",") if f.get("cote") else ""))
         if len(fs) > per_league:
             lines.append(f"  … et {len(fs) - per_league} autres dans le rapport joint.")
     cov = ", ".join(f"{k} {v['games']} matchs" + (" (erreur)" if v.get("error") else "")
