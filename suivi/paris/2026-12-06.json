@@ -1,0 +1,184 @@
+{
+ "date": "2026-12-06",
+ "min_real": 0.65,
+ "paris": [
+  {
+   "uid": "2026-12-06|NHL|2026020479|Point|8478402",
+   "date": "2026-12-06",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020479,
+   "fixture_date": "2026-12-06",
+   "time_utc": "2026-12-07T00:00:00Z",
+   "home": "CHI",
+   "away": "EDM",
+   "market": "Point",
+   "subject": "C. McDavid",
+   "team": "EDM",
+   "player_id": 8478402,
+   "detail": "C. McDavid (EDM) fait au moins 1 point",
+   "real": 0.8682,
+   "serie": "29/30 (saison)",
+   "check": {
+    "type": "player",
+    "player_id": 8478402,
+    "name": "C. McDavid",
+    "team": "EDM",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-06|NHL|2026020479|Point|8480803",
+   "date": "2026-12-06",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020479,
+   "fixture_date": "2026-12-06",
+   "time_utc": "2026-12-07T00:00:00Z",
+   "home": "CHI",
+   "away": "EDM",
+   "market": "Point",
+   "subject": "E. Bouchard",
+   "team": "EDM",
+   "player_id": 8480803,
+   "detail": "E. Bouchard (EDM) fait au moins 1 point",
+   "real": 0.7774,
+   "serie": "14/15 (saison à l'extérieur)",
+   "check": {
+    "type": "player",
+    "player_id": 8480803,
+    "name": "E. Bouchard",
+    "team": "EDM",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-06|NHL|2026020479|Passeur|8478402",
+   "date": "2026-12-06",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020479,
+   "fixture_date": "2026-12-06",
+   "time_utc": "2026-12-07T00:00:00Z",
+   "home": "CHI",
+   "away": "EDM",
+   "market": "Passeur",
+   "subject": "C. McDavid",
+   "team": "EDM",
+   "player_id": 8478402,
+   "detail": "C. McDavid (EDM) fait au moins 1 passe",
+   "real": 0.7533,
+   "serie": "14/15 (saison à l'extérieur)",
+   "check": {
+    "type": "player",
+    "player_id": 8478402,
+    "name": "C. McDavid",
+    "team": "EDM",
+    "stats": [
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-06|NHL|2026020479|Point|8477934",
+   "date": "2026-12-06",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020479,
+   "fixture_date": "2026-12-06",
+   "time_utc": "2026-12-07T00:00:00Z",
+   "home": "CHI",
+   "away": "EDM",
+   "market": "Point",
+   "subject": "L. Draisaitl",
+   "team": "EDM",
+   "player_id": 8477934,
+   "detail": "L. Draisaitl (EDM) fait au moins 1 point",
+   "real": 0.7403,
+   "serie": "9/10 (10 derniers à l'extérieur)",
+   "check": {
+    "type": "player",
+    "player_id": 8477934,
+    "name": "L. Draisaitl",
+    "team": "EDM",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-06|NHL|2026020479|Passeur|8480803",
+   "date": "2026-12-06",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020479,
+   "fixture_date": "2026-12-06",
+   "time_utc": "2026-12-07T00:00:00Z",
+   "home": "CHI",
+   "away": "EDM",
+   "market": "Passeur",
+   "subject": "E. Bouchard",
+   "team": "EDM",
+   "player_id": 8480803,
+   "detail": "E. Bouchard (EDM) fait au moins 1 passe",
+   "real": 0.6989,
+   "serie": "9/10 (10 derniers matchs)",
+   "check": {
+    "type": "player",
+    "player_id": 8480803,
+    "name": "E. Bouchard",
+    "team": "EDM",
+    "stats": [
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-06|NHL|2026020476|Point|8484801",
+   "date": "2026-12-06",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020476,
+   "fixture_date": "2026-12-06",
+   "time_utc": "2026-12-06T20:00:00Z",
+   "home": "PIT",
+   "away": "SJS",
+   "market": "Point",
+   "subject": "M. Celebrini",
+   "team": "SJS",
+   "player_id": 8484801,
+   "detail": "M. Celebrini (SJS) fait au moins 1 point",
+   "real": 0.6737,
+   "serie": "9/10 (10 derniers à l'extérieur)",
+   "check": {
+    "type": "player",
+    "player_id": 8484801,
+    "name": "M. Celebrini",
+    "team": "SJS",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  }
+ ]
+}
