@@ -289,6 +289,7 @@ class _DELBox(HTMLParser):
         self._href = None
         self._in_score = False
         self._table_idx = -1
+        self._section = ""
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -321,9 +322,13 @@ class _DELBox(HTMLParser):
             self._row.append(" ".join(self._buf.split()))
         elif tag == "tr" and self._row is not None:
             row, self._row = self._row, None
+            if len(row) == 1:
+                self._section = row[0]  # "Stürmer", "Verteidiger", "Torhüter"
+                return
             if self._in_score and row and row[-1].isdigit():
                 self.score_rows.append(row)
-            elif self._href and ("forward" in self._tbody or "defen" in self._tbody) and len(row) >= 5:
+            elif (self._href and ("forward" in self._tbody or "defen" in self._tbody) and len(row) >= 5
+                  and not self._section.lower().startswith("torh")):
                 m = re.search(r"-(\d+)/details", self._href)
                 try:
                     g, a = int(row[3]), int(row[4])
