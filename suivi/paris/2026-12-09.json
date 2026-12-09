@@ -128,7 +128,10 @@
      "away": null
     }
    },
-   "mise": 2.0
+   "mise": 2.0,
+   "cote_cloture": 1.6,
+   "clv": 0.0,
+   "cloture_releve": "2026-12-09T19:45Z"
   },
   {
    "uid": "2026-12-09|Ligue des champions|401915368|Vainqueur ou nul|DOR",
@@ -256,7 +259,10 @@
      "away": null
     }
    },
-   "mise": 2.0
+   "mise": 2.0,
+   "cote_cloture": 1.54,
+   "clv": 0.0,
+   "cloture_releve": "2026-12-09T19:45Z"
   },
   {
    "uid": "2026-12-09|Ligue des champions|401915365|Total buts (moins de)|Total VFB-LILL",
@@ -384,7 +390,10 @@
      "away": null
     }
    },
-   "mise": 2.0
+   "mise": 2.0,
+   "cote_cloture": 1.62,
+   "clv": 0.0,
+   "cloture_releve": "2026-12-09T19:45Z"
   },
   {
    "uid": "2026-12-09|Ligue des champions|401915283|Total buts (plus de)|Total BET-COMO",
@@ -636,7 +645,10 @@
      "away": null
     }
    },
-   "mise": 0.5
+   "mise": 0.5,
+   "cote_cloture": 1.5,
+   "clv": 0.0333,
+   "cloture_releve": "2026-12-09T19:45Z"
   },
   {
    "uid": "2026-12-09|Liiga|2701521|Total buts (moins de)|Total KalPa-TPS",
@@ -914,7 +926,10 @@
      "away": null
     }
    },
-   "mise": 0.5
+   "mise": 0.5,
+   "cote_cloture": 1.38,
+   "clv": 0.0,
+   "cloture_releve": "2026-12-09T19:45Z"
   },
   {
    "uid": "2026-12-09|NHL|2026020496|Point|8480002",
@@ -1068,7 +1083,10 @@
      "away": "Daniil Tarasov"
     }
    },
-   "mise": 0.5
+   "mise": 0.5,
+   "cote_cloture": 1.49,
+   "clv": 0.0,
+   "cloture_releve": "2026-12-09T19:45Z"
   },
   {
    "uid": "2026-12-09|NHL|2026020497|Point|8482740",
@@ -1217,7 +1235,10 @@
      "away": "Sergei Bobrovsky"
     }
    },
-   "mise": 0.5
+   "mise": 0.5,
+   "cote_cloture": 1.41,
+   "clv": 0.0,
+   "cloture_releve": "2026-12-09T19:45Z"
   },
   {
    "uid": "2026-12-09|NHL|2026020498|Passeur|8478550",
@@ -1371,7 +1392,10 @@
      "away": "Yaroslav Askarov"
     }
    },
-   "mise": 0.5
+   "mise": 0.5,
+   "cote_cloture": 1.75,
+   "clv": 0.0,
+   "cloture_releve": "2026-12-09T19:45Z"
   }
  ]
 }
