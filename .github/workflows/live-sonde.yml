@@ -1,0 +1,14 @@
+name: Sonde live (temporaire)
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["live_sonde/**", ".github/workflows/live-sonde.yml"]
+permissions:
+  contents: read
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 live_sonde/sonde.py
