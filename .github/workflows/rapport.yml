@@ -1,0 +1,38 @@
+name: Rapport series hockey
+
+on:
+  schedule:
+    # 10:45 UTC = 11:45 Paris en hiver (GitHub lance souvent avec 5 à 15 min de retard)
+    - cron: "45 10 * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: rapport
+  cancel-in-progress: false
+
+jobs:
+  rapport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache des boxscores
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: hockey-cache-${{ github.run_id }}
+          restore-keys: hockey-cache-
+      - name: Analyse du jour + envoi Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python series_hockey.py
+      - name: Rapport en pièce jointe du run
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport
+          path: reports/
+          retention-days: 30
