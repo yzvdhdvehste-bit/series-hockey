@@ -2,8 +2,12 @@ name: Rapport series hockey
 
 on:
   schedule:
-    # 10:45 UTC = 11:45 Paris en hiver (GitHub lance souvent avec 5 à 15 min de retard)
-    - cron: "45 10 * * *"
+    # GitHub retarde (ou saute) parfois les tâches planifiées : 3 essais entre 10 h 30 et
+    # 11 h 30 (Paris, hiver). Le premier qui envoie le rapport laisse une trace dans
+    # suivi/envois/ ; les suivants voient la trace et s'arrêtent (pas de double envoi).
+    - cron: "30 9 * * *"
+    - cron: "0 10 * * *"
+    - cron: "30 10 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -19,16 +23,30 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Rapport du jour déjà envoyé ?
+        id: garde
+        run: |
+          d=$(TZ=Europe/Paris date +%F)
+          # seuls les lancements planifiés se bloquent entre eux ; un lancement manuel envoie toujours
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "suivi/envois/$d.txt" ]; then
+            echo "Rapport du $d déjà envoyé : rien à faire."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
+        if: steps.garde.outputs.skip != 'true'
         with:
           python-version: "3.12"
       - name: Cache des boxscores
+        if: steps.garde.outputs.skip != 'true'
         uses: actions/cache@v4
         with:
           path: cache
           key: hockey-cache-${{ github.run_id }}
           restore-keys: hockey-cache-
       - name: Analyse du jour
+        if: steps.garde.outputs.skip != 'true'
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -36,13 +54,19 @@ jobs:
           SUIVI_TELEGRAM: "1"   # un seul message court + un seul fichier, envoyés par suivi.py
         run: python series_hockey.py
       - name: Message Telegram + fichier (paris du jour, résultats, CRM)
-        if: always()
+        id: envoi
+        if: always() && steps.garde.outputs.skip != 'true'
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python suivi.py
+      - name: Trace de l'envoi du jour (évite un second envoi par les essais suivants)
+        if: always() && github.event_name == 'schedule' && steps.garde.outputs.skip != 'true' && steps.envoi.outcome == 'success'
+        run: |
+          mkdir -p suivi/envois
+          date -u +%FT%TZ > "suivi/envois/$(TZ=Europe/Paris date +%F).txt"
       - name: Sauvegarde de l'historique dans le dépôt
-        if: always()
+        if: always() && steps.garde.outputs.skip != 'true'
         run: |
           git config user.name "rapport-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -51,6 +75,7 @@ jobs:
           git commit -m "Suivi des paris : $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
       - name: Rapport en pièce jointe du run
+        if: always() && steps.garde.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: rapport
