@@ -1,0 +1,142 @@
+{
+ "date": "2026-12-07",
+ "min_real": 0.65,
+ "paris": [
+  {
+   "uid": "2026-12-07|NHL|2026020484|Vainqueur|NJD",
+   "date": "2026-12-07",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020484,
+   "fixture_date": "2026-12-07",
+   "time_utc": "2026-12-08T00:00:00Z",
+   "home": "NYR",
+   "away": "NJD",
+   "market": "Vainqueur",
+   "subject": "NJD",
+   "team": null,
+   "player_id": null,
+   "detail": "NJD gagne",
+   "real": 0.712,
+   "serie": "5/5 (5 derniers matchs)",
+   "check": {
+    "type": "team_win",
+    "team": "NJD"
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-07|NHL|2026020483|Point|8478460",
+   "date": "2026-12-07",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020483,
+   "fixture_date": "2026-12-07",
+   "time_utc": "2026-12-08T00:00:00Z",
+   "home": "TBL",
+   "away": "CBJ",
+   "market": "Point",
+   "subject": "Z. Werenski",
+   "team": "CBJ",
+   "player_id": 8478460,
+   "detail": "Z. Werenski (CBJ) fait au moins 1 point",
+   "real": 0.6864,
+   "serie": "12/13 (saison à l'extérieur)",
+   "check": {
+    "type": "player",
+    "player_id": 8478460,
+    "name": "Z. Werenski",
+    "team": "CBJ",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-07|NHL|2026020484|Point|8481559",
+   "date": "2026-12-07",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020484,
+   "fixture_date": "2026-12-07",
+   "time_utc": "2026-12-08T00:00:00Z",
+   "home": "NYR",
+   "away": "NJD",
+   "market": "Point",
+   "subject": "J. Hughes",
+   "team": "NJD",
+   "player_id": 8481559,
+   "detail": "J. Hughes (NJD) fait au moins 1 point",
+   "real": 0.6804,
+   "serie": "5/5 (5 derniers matchs)",
+   "check": {
+    "type": "player",
+    "player_id": 8481559,
+    "name": "J. Hughes",
+    "team": "NJD",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-07|NHL|2026020485|Point|8484186",
+   "date": "2026-12-07",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020485,
+   "fixture_date": "2026-12-07",
+   "time_utc": "2026-12-08T02:00:00Z",
+   "home": "VAN",
+   "away": "WSH",
+   "market": "Point",
+   "subject": "R. Leonard",
+   "team": "WSH",
+   "player_id": 8484186,
+   "detail": "R. Leonard (WSH) fait au moins 1 point",
+   "real": 0.6692,
+   "serie": "9/10 (10 derniers matchs)",
+   "check": {
+    "type": "player",
+    "player_id": 8484186,
+    "name": "R. Leonard",
+    "team": "WSH",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-07|NHL|2026020482|Vainqueur|COL",
+   "date": "2026-12-07",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020482,
+   "fixture_date": "2026-12-07",
+   "time_utc": "2026-12-07T18:00:00Z",
+   "home": "NYI",
+   "away": "COL",
+   "market": "Vainqueur",
+   "subject": "COL",
+   "team": null,
+   "player_id": null,
+   "detail": "COL gagne",
+   "real": 0.6667,
+   "serie": "5/5 (5 derniers matchs)",
+   "check": {
+    "type": "team_win",
+    "team": "COL"
+   },
+   "cote_winamax": null
+  }
+ ]
+}

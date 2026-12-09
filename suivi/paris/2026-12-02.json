@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-02",
+ "min_real": 0.65,
+ "paris": [
+  {
+   "uid": "2026-12-02|NHL|2026020445|Point|8477404",
+   "date": "2026-12-02",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020445,
+   "fixture_date": "2026-12-02",
+   "time_utc": "2026-12-03T00:30:00Z",
+   "home": "MTL",
+   "away": "TBL",
+   "market": "Point",
+   "subject": "J. Guentzel",
+   "team": "TBL",
+   "player_id": 8477404,
+   "detail": "J. Guentzel (TBL) fait au moins 1 point",
+   "real": 0.6524,
+   "serie": "5/5 (5 derniers matchs)",
+   "check": {
+    "type": "player",
+    "player_id": 8477404,
+    "name": "J. Guentzel",
+    "team": "TBL",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  }
+ ]
+}

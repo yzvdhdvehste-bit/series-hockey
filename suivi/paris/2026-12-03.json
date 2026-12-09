@@ -1,0 +1,404 @@
+{
+ "date": "2026-12-03",
+ "min_real": 0.65,
+ "paris": [
+  {
+   "uid": "2026-12-03|NHL|2026020456|Point|8478402",
+   "date": "2026-12-03",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020456,
+   "fixture_date": "2026-12-03",
+   "time_utc": "2026-12-04T01:00:00Z",
+   "home": "EDM",
+   "away": "WSH",
+   "market": "Point",
+   "subject": "C. McDavid",
+   "team": "EDM",
+   "player_id": 8478402,
+   "detail": "C. McDavid (EDM) fait au moins 1 point",
+   "real": 0.8631,
+   "serie": "28/29 (saison)",
+   "check": {
+    "type": "player",
+    "player_id": 8478402,
+    "name": "C. McDavid",
+    "team": "EDM",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-03|NHL|2026020448|Point|8479314",
+   "date": "2026-12-03",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020448,
+   "fixture_date": "2026-12-03",
+   "time_utc": "2026-12-04T00:00:00Z",
+   "home": "TOR",
+   "away": "FLA",
+   "market": "Point",
+   "subject": "M. Tkachuk",
+   "team": "FLA",
+   "player_id": 8479314,
+   "detail": "M. Tkachuk (FLA) fait au moins 1 point",
+   "real": 0.7715,
+   "serie": "15/16 (saison à l'extérieur)",
+   "check": {
+    "type": "player",
+    "player_id": 8479314,
+    "name": "M. Tkachuk",
+    "team": "FLA",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-03|NHL|2026020453|Point|8482809",
+   "date": "2026-12-03",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020453,
+   "fixture_date": "2026-12-03",
+   "time_utc": "2026-12-04T00:00:00Z",
+   "home": "CAR",
+   "away": "CBJ",
+   "market": "Point",
+   "subject": "J. Blake",
+   "team": "CAR",
+   "player_id": 8482809,
+   "detail": "J. Blake (CAR) fait au moins 1 point",
+   "real": 0.7605,
+   "serie": "14/15 (15 derniers matchs)",
+   "check": {
+    "type": "player",
+    "player_id": 8482809,
+    "name": "J. Blake",
+    "team": "CAR",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-03|NHL|2026020453|Vainqueur|CAR",
+   "date": "2026-12-03",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020453,
+   "fixture_date": "2026-12-03",
+   "time_utc": "2026-12-04T00:00:00Z",
+   "home": "CAR",
+   "away": "CBJ",
+   "market": "Vainqueur",
+   "subject": "CAR",
+   "team": null,
+   "player_id": null,
+   "detail": "CAR gagne",
+   "real": 0.7493,
+   "serie": "9/10 (10 derniers matchs)",
+   "check": {
+    "type": "team_win",
+    "team": "CAR"
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-03|NHL|2026020456|Point|8480803",
+   "date": "2026-12-03",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020456,
+   "fixture_date": "2026-12-03",
+   "time_utc": "2026-12-04T01:00:00Z",
+   "home": "EDM",
+   "away": "WSH",
+   "market": "Point",
+   "subject": "E. Bouchard",
+   "team": "EDM",
+   "player_id": 8480803,
+   "detail": "E. Bouchard (EDM) fait au moins 1 point",
+   "real": 0.7356,
+   "serie": "9/10 (10 derniers matchs)",
+   "check": {
+    "type": "player",
+    "player_id": 8480803,
+    "name": "E. Bouchard",
+    "team": "EDM",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-03|NHL|2026020459|Point|8478864",
+   "date": "2026-12-03",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020459,
+   "fixture_date": "2026-12-03",
+   "time_utc": "2026-12-04T03:00:00Z",
+   "home": "LAK",
+   "away": "MIN",
+   "market": "Point",
+   "subject": "K. Kaprizov",
+   "team": "MIN",
+   "player_id": 8478864,
+   "detail": "K. Kaprizov (MIN) fait au moins 1 point",
+   "real": 0.7269,
+   "serie": "9/10 (10 derniers à l'extérieur)",
+   "check": {
+    "type": "player",
+    "player_id": 8478864,
+    "name": "K. Kaprizov",
+    "team": "MIN",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-03|NHL|2026020453|Point|8478427",
+   "date": "2026-12-03",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020453,
+   "fixture_date": "2026-12-03",
+   "time_utc": "2026-12-04T00:00:00Z",
+   "home": "CAR",
+   "away": "CBJ",
+   "market": "Point",
+   "subject": "S. Aho",
+   "team": "CAR",
+   "player_id": 8478427,
+   "detail": "S. Aho (CAR) fait au moins 1 point",
+   "real": 0.706,
+   "serie": "9/10 (10 derniers matchs)",
+   "check": {
+    "type": "player",
+    "player_id": 8478427,
+    "name": "S. Aho",
+    "team": "CAR",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-03|NHL|2026020458|Point|8478483",
+   "date": "2026-12-03",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020458,
+   "fixture_date": "2026-12-03",
+   "time_utc": "2026-12-04T03:00:00Z",
+   "home": "VGK",
+   "away": "UTA",
+   "market": "Point",
+   "subject": "M. Marner",
+   "team": "VGK",
+   "player_id": 8478483,
+   "detail": "M. Marner (VGK) fait au moins 1 point",
+   "real": 0.7046,
+   "serie": "5/5 (5 derniers matchs)",
+   "check": {
+    "type": "player",
+    "player_id": 8478483,
+    "name": "M. Marner",
+    "team": "VGK",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-03|NHL|2026020449|Vainqueur|NJD",
+   "date": "2026-12-03",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020449,
+   "fixture_date": "2026-12-03",
+   "time_utc": "2026-12-04T00:00:00Z",
+   "home": "OTT",
+   "away": "NJD",
+   "market": "Vainqueur",
+   "subject": "NJD",
+   "team": null,
+   "player_id": null,
+   "detail": "NJD gagne",
+   "real": 0.7,
+   "serie": "5/5 (5 derniers matchs)",
+   "check": {
+    "type": "team_win",
+    "team": "NJD"
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-03|NHL|2026020453|Point|8478460",
+   "date": "2026-12-03",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020453,
+   "fixture_date": "2026-12-03",
+   "time_utc": "2026-12-04T00:00:00Z",
+   "home": "CAR",
+   "away": "CBJ",
+   "market": "Point",
+   "subject": "Z. Werenski",
+   "team": "CBJ",
+   "player_id": 8478460,
+   "detail": "Z. Werenski (CBJ) fait au moins 1 point",
+   "real": 0.6992,
+   "serie": "11/11 (saison à l'extérieur)",
+   "check": {
+    "type": "player",
+    "player_id": 8478460,
+    "name": "Z. Werenski",
+    "team": "CBJ",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-03|NHL|2026020457|Point|8478420",
+   "date": "2026-12-03",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020457,
+   "fixture_date": "2026-12-03",
+   "time_utc": "2026-12-04T03:00:00Z",
+   "home": "SEA",
+   "away": "DAL",
+   "market": "Point",
+   "subject": "M. Rantanen",
+   "team": "DAL",
+   "player_id": 8478420,
+   "detail": "M. Rantanen (DAL) fait au moins 1 point",
+   "real": 0.6934,
+   "serie": "10/11 (saison à l'extérieur)",
+   "check": {
+    "type": "player",
+    "player_id": 8478420,
+    "name": "M. Rantanen",
+    "team": "DAL",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-03|NHL|2026020456|Passeur|8480803",
+   "date": "2026-12-03",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020456,
+   "fixture_date": "2026-12-03",
+   "time_utc": "2026-12-04T01:00:00Z",
+   "home": "EDM",
+   "away": "WSH",
+   "market": "Passeur",
+   "subject": "E. Bouchard",
+   "team": "EDM",
+   "player_id": 8480803,
+   "detail": "E. Bouchard (EDM) fait au moins 1 passe",
+   "real": 0.672,
+   "serie": "5/5 (5 derniers matchs)",
+   "check": {
+    "type": "player",
+    "player_id": 8480803,
+    "name": "E. Bouchard",
+    "team": "EDM",
+    "stats": [
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-03|NHL|2026020454|Point|8476887",
+   "date": "2026-12-03",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020454,
+   "fixture_date": "2026-12-03",
+   "time_utc": "2026-12-04T01:00:00Z",
+   "home": "NSH",
+   "away": "CHI",
+   "market": "Point",
+   "subject": "F. Forsberg",
+   "team": "NSH",
+   "player_id": 8476887,
+   "detail": "F. Forsberg (NSH) fait au moins 1 point",
+   "real": 0.669,
+   "serie": "9/10 (10 derniers à domicile)",
+   "check": {
+    "type": "player",
+    "player_id": 8476887,
+    "name": "F. Forsberg",
+    "team": "NSH",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
+   "uid": "2026-12-03|NHL|2026020450|Vainqueur|COL",
+   "date": "2026-12-03",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020450,
+   "fixture_date": "2026-12-03",
+   "time_utc": "2026-12-04T00:00:00Z",
+   "home": "DET",
+   "away": "COL",
+   "market": "Vainqueur",
+   "subject": "COL",
+   "team": null,
+   "player_id": null,
+   "detail": "COL gagne",
+   "real": 0.6522,
+   "serie": "5/5 (5 derniers matchs)",
+   "check": {
+    "type": "team_win",
+    "team": "COL"
+   },
+   "cote_winamax": null
+  }
+ ]
+}

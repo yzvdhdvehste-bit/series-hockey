@@ -1,0 +1,308 @@
+"""Cotes Winamax (winamax.fr) via l'API OddsPapi (formule gratuite : 250 requêtes / mois).
+
+ajouter_cotes(all_res) pose f["cote"] (float, ou None si introuvable) sur chaque série.
+Coût par jour : 1 requête par groupe de 5 compétitions qui ont des séries (3 au maximum),
+plus les listes d'équipes et de marchés, gardées en cache (cache/odds/) une semaine / un mois.
+Sans clé ODDSPAPI_KEY, ne fait rien.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+import datetime as dt
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CACHE = HERE / "cache" / "odds"
+BASE = "https://api.oddspapi.io/v4"
+BOOK = "winamax.fr"
+
+# compétition du rapport -> (sportId OddsPapi, tournamentId OddsPapi)
+TOURNAMENTS = {
+    "NHL": (15, 234), "AHL": (15, 844), "Liiga": (15, 134), "DEL": (15, 225), "KHL": (15, 268),
+    "NBA": (11, 132),
+    "Premier League": (10, 17), "Bundesliga": (10, 35), "Ligue 1": (10, 34), "Liga": (10, 8),
+    "Ligue des champions": (10, 7), "Ligue Europa": (10, 679), "Ligue Europa Conférence": (10, 34480),
+}
+# marchés joueurs hockey (prolongation incluse, comme le moteur), par ordre de préférence
+HOCKEY_PLAYER = {("g",): [("players-goals", "fulltime+overtime", 0.0, "1+"),
+                          ("players-anytimegoalscorer", "fulltime", 0.0, "Yes"),
+                          ("playertotals-goals", "result", 0.5, "Over")],
+                 ("a",): [("players-assists", "fulltime+overtime", 0.0, "1+"),
+                          ("playertotals-assists", "result", 0.5, "Over")],
+                 ("a", "g"): [("players-points", "fulltime+overtime", 0.0, "1+"),
+                              ("playertotals-points", "result", 0.5, "Over")]}
+
+_last_call = [0.0]
+STATS = {"requests": 0, "found": 0, "missing": 0}
+
+
+def _key() -> str:
+    return (os.environ.get("ODDSPAPI_KEY") or "").strip()
+
+
+def _get(path: str, **q):
+    wait = 1.2 - (time.time() - _last_call[0])
+    if wait > 0:
+        time.sleep(wait)
+    q["apiKey"] = _key()
+    url = f"{BASE}/{path}?{urllib.parse.urlencode(q)}"
+    for attempt in range(3):
+        _last_call[0] = time.time()
+        try:
+            STATS["requests"] += 1
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < 2:
+                time.sleep(2)
+                continue
+            raise
+
+
+def _cached(name: str, max_age_days: float, fetch):
+    CACHE.mkdir(parents=True, exist_ok=True)
+    f = CACHE / name
+    if f.exists() and time.time() - f.stat().st_mtime < max_age_days * 86400:
+        return json.loads(f.read_text(encoding="utf-8"))
+    data = fetch()
+    f.write_text(json.dumps(data), encoding="utf-8")
+    return data
+
+
+def norm(s: str) -> str:
+    s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9 ]+", " ", s).strip()
+
+
+def _tokens(s: str) -> set:
+    return {t for t in norm(s).split() if len(t) > 1 and t not in {"fc", "cf", "hc", "sc", "ac", "the", "de", "ehc"}}
+
+
+def team_score(ours: list, theirs: str) -> float:
+    """Ressemblance entre nos noms d'équipe (abréviation, nom court, nom complet) et le nom OddsPapi."""
+    tt, best = _tokens(theirs), 0.0
+    initials = "".join(w[0] for w in norm(theirs).split() if w)
+    for name in ours:
+        if not name:
+            continue
+        n = norm(name)
+        if n and n == norm(theirs):
+            return 3.0
+        ot = _tokens(name)
+        if ot and tt:
+            common = {a for a in ot for b in tt if a == b or (min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a)))}
+            best = max(best, len(common) / len(ot))
+        if n and len(n) >= 3 and " " not in n and (initials.startswith(n) or initials == n):
+            best = max(best, 0.6)
+        if n and len(n) >= 4 and (n in norm(theirs)):
+            best = max(best, 0.9)
+    return best
+
+
+def player_match(ours: str, theirs: str) -> bool:
+    """ours : « M. Celebrini », « Macklin Celebrini » ; theirs (OddsPapi) : « Celebrini, Macklin »."""
+    if not ours or not theirs:
+        return False
+    if "," in theirs:
+        last, first = [x.strip() for x in theirs.split(",", 1)]
+    else:
+        parts = theirs.split()
+        first, last = parts[0], " ".join(parts[1:])
+    o = ours.replace(".", ". ").split()
+    if not o:
+        return False
+    if o[0].endswith("."):
+        o_first, o_last = o[0][:-1], " ".join(o[1:])
+        return norm(o_last) == norm(last) and norm(first)[:1] == norm(o_first)[:1]
+    o_last = " ".join(o[1:]) if len(o) > 1 else o[0]
+    return norm(o_last) == norm(last) and (len(o) == 1 or norm(o[0])[:1] == norm(first)[:1])
+
+
+def _check(f: dict):
+    if f.get("check"):
+        return f["check"]
+    m = f.get("market")
+    if m == "Vainqueur":
+        return {"type": "team_win", "team": f["subject"]}
+    stats = {"Buteur": ["g"], "Passeur": ["a"], "Point": ["g", "a"]}.get(m)
+    if stats:
+        return {"type": "player", "name": f["subject"], "team": f.get("team"), "stats": stats}
+    return None
+
+
+def _want(sid: int, ck: dict, side: int):
+    """Spécification du marché voulu : liste de (marketType, period, handicap, outcomeName), par ordre de préférence."""
+    t = ck.get("type")
+    one_two = "1" if side == 1 else "2"
+    if t == "team_win":
+        return {15: [("moneyline", "result", 0.0, one_two)], 11: [("moneyline", "result", 0.0, one_two)],
+                10: [("1x2", "fulltime", 0.0, one_two)]}[sid]
+    if t == "team_not_lose" and sid == 10:
+        return [("doublechance", "fulltime", 0.0, "1X" if side == 1 else "2X")]
+    if t in ("btts", "btts_no") and sid == 10:
+        return [("bothteamsscore", "fulltime", 0.0, "Yes" if t == "btts" else "No")]
+    if t == "team_win_q1" and sid == 11:
+        return [("moneyline", "p1", 0.0, one_two)]
+    ou = "Over" if ck.get("op", "over") == "over" else "Under"
+    if t == "total":
+        return {10: [("totals", "fulltime", ck["line"], ou)], 11: [("totals", "result", ck["line"], ou)],
+                15: [("totals", "result", ck["line"], ou), ("totals", "fulltime", ck["line"], ou)]}.get(sid)
+    if t == "team_stat":
+        stat = ck.get("stat")
+        if stat in ("goals", "points", "score"):
+            per = "fulltime" if sid == 10 else "result"
+            return [(f"teamtotals-team{side}", per, ck["line"], ou)]
+        if stat == "shots" and sid == 10:
+            return [(f"teamtotals-shots-team{side}", "fulltime", ck["line"], ou)]
+    return None
+
+
+def _player_want(sid: int, ck: dict):
+    st = tuple(sorted(ck.get("stats") or []))
+    if sid == 15:
+        return HOCKEY_PLAYER.get(st)
+    if sid == 10 and st == ("g",) and ck.get("min", 1) == 1:
+        return [("players-anytimegoalscorer", "fulltime", 0.0, "Yes")]
+    return None
+
+
+DEBUG = bool(os.environ.get("ODDS_DEBUG"))
+_dumped = set()
+
+
+def _dump(tid, ofx, cat_by_id):
+    if not DEBUG or tid in _dumped:
+        return
+    _dumped.add(tid)
+    for mid, m in ((ofx.get("bookmakerOdds") or {}).get(BOOK, {}).get("markets") or {}).items():
+        c = cat_by_id.get(str(mid), {})
+        outs = m.get("outcomes") or {}
+        sample = [(o, list((v.get("players") or {}).values())[:1]) for o, v in list(outs.items())[:2]]
+        sample = [(o, (pl[0].get("playerName"), pl[0].get("price")) if pl else None) for o, pl in sample]
+        print("DUMP", tid, mid, c.get("marketName"), c.get("marketType"), c.get("period"), c.get("handicap"), sample)
+
+
+def _index_markets(cat: list) -> dict:
+    idx = {}
+    for m in cat:
+        k = (m.get("marketType"), m.get("period"), float(m.get("handicap") or 0))
+        for o in m.get("outcomes", []):
+            idx[(k, o.get("outcomeName"))] = (str(m["marketId"]), str(o["outcomeId"]))
+    return idx
+
+
+def _parse_t(s: str):
+    try:
+        return dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def ajouter_cotes(all_res: list) -> dict:
+    for f in all_res:
+        f.setdefault("cote", None)
+    if not _key() or not all_res:
+        return STATS
+    leagues = sorted({f["league"] for f in all_res if f["league"] in TOURNAMENTS})
+    if not leagues:
+        return STATS
+    try:
+        sids = sorted({TOURNAMENTS[l][0] for l in leagues})
+        parts = {sid: _cached(f"participants_{sid}.json", 7, lambda sid=sid: _get("participants", sportId=sid)) for sid in sids}
+        cats = {sid: _cached(f"markets_{sid}.json", 30, lambda sid=sid: _get("markets", sportId=sid)) for sid in sids}
+        mkts = {sid: _index_markets(cats[sid]) for sid in sids}
+        cat_by_id = {str(m["marketId"]): m for sid in sids for m in cats[sid]}
+        tids = [TOURNAMENTS[l][1] for l in leagues]
+        fixtures = []
+        for i in range(0, len(tids), 5):
+            fixtures += _get("odds-by-tournaments", bookmaker=BOOK, tournamentIds=",".join(map(str, tids[i:i + 5]))) or []
+    except Exception as ex:  # noqa: BLE001
+        print(f"Cotes Winamax indisponibles : {ex}")
+        return STATS
+    by_t = {}
+    for fx in fixtures:
+        by_t.setdefault(fx.get("tournamentId"), []).append(fx)
+    cache_fx = {}
+    for f in all_res:
+        if f["league"] not in TOURNAMENTS:
+            continue
+        sid, tid = TOURNAMENTS[f["league"]]
+        fx = f["fixture"]
+        key = (f["league"], fx["id"])
+        if key not in cache_fx:
+            cache_fx[key] = _match_fixture(fx, by_t.get(tid, []), parts[sid])
+        m = cache_fx[key]
+        if not m:
+            STATS["missing"] += 1
+            if DEBUG:
+                print("NOFIX", f["league"], fx.get("home"), fx.get("home_name"), fx.get("away"), fx.get("away_name"), fx.get("time_utc"),
+                      [(names_of(parts[sid], c)) for c in by_t.get(tid, [])][:12])
+            continue
+        ofx, home_side = m
+        _dump(tid, ofx, cat_by_id)
+        ck = _check(f) or {}
+        team = ck.get("team") or f.get("team")
+        side = None
+        if team is not None:
+            side = home_side if team == fx["home"] else (3 - home_side if team == fx["away"] else None)
+        books = (ofx.get("bookmakerOdds") or {}).get(BOOK) or {}
+        markets = books.get("markets") or {}
+        price = None
+        if ck.get("type") == "player":
+            for want in _player_want(sid, ck) or []:
+                ids = mkts[sid].get(((want[0], want[1], float(want[2])), want[3]))
+                if not ids or ids[0] not in markets:
+                    continue
+                for pid, p in ((markets[ids[0]].get("outcomes") or {}).get(ids[1], {}).get("players") or {}).items():
+                    if p.get("active", True) and player_match(ck.get("name") or f.get("subject"), p.get("playerName") or ""):
+                        price = p.get("price")
+                        break
+                if price:
+                    break
+        elif side or ck.get("type") in ("total", "btts", "btts_no"):
+            for want in _want(sid, ck, side or 1) or []:
+                ids = mkts[sid].get(((want[0], want[1], float(want[2])), want[3]))
+                if not ids or ids[0] not in markets:
+                    continue
+                p = ((markets[ids[0]].get("outcomes") or {}).get(ids[1], {}).get("players") or {}).get("0") or {}
+                if p.get("active", True) and p.get("price"):
+                    price = p["price"]
+                    break
+        if price and float(price) > 1:
+            f["cote"] = round(float(price), 2)
+            STATS["found"] += 1
+        else:
+            STATS["missing"] += 1
+            if DEBUG:
+                print("NOPRICE", f["league"], f["market"], f["detail"], json.dumps(ck), "side", side)
+    print(f"Cotes Winamax : {STATS['found']} trouvées, {STATS['missing']} manquantes, {STATS['requests']} requêtes OddsPapi")
+    return STATS
+
+
+def names_of(names, c):
+    return (names.get(str(c.get("participant1Id"))), names.get(str(c.get("participant2Id"))), c.get("startTime"))
+
+
+def _match_fixture(fx: dict, cands: list, names: dict):
+    """Retourne (fixture OddsPapi, côté de notre équipe à domicile : 1 ou 2) ou None."""
+    t0 = _parse_t(fx.get("time_utc", ""))
+    ours_h = [fx.get("home"), fx.get("home_name")]
+    ours_a = [fx.get("away"), fx.get("away_name")]
+    best, best_s = None, 0.0
+    for c in cands:
+        t1 = _parse_t(c.get("startTime", ""))
+        if t0 and t1 and abs((t1 - t0).total_seconds()) > 4 * 3600:
+            continue
+        n1, n2 = names.get(str(c.get("participant1Id")), ""), names.get(str(c.get("participant2Id")), "")
+        for side, (a, b) in ((1, (n1, n2)), (2, (n2, n1))):
+            sh, sa = team_score(ours_h, a), team_score(ours_a, b)
+            if sh > 0 and sa > 0 and sh + sa > best_s:
+                best, best_s = (c, side), sh + sa
+    return best if best_s >= 1.0 else None

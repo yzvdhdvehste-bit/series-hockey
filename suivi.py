@@ -1,0 +1,531 @@
+#!/usr/bin/env python3
+"""Suivi des paris : enregistre les paris du rapport, les règle le lendemain,
+calcule réussite et bénéfice en %, produit un tableau de bord HTML et un récap Telegram.
+
+Usage :
+  - depuis le moteur : `import suivi; suivi.enregistrer_paris(day, all_res, cfg)`
+  - chaque jour (après le moteur) : `python suivi.py` → règle les paris en attente,
+    écrit suivi/historique.json + suivi/tableau_de_bord.html, envoie le récap Telegram.
+
+Bénéfice en % : mise fixe de 1 par pari. Cote = cote saisie dans suivi/cotes.csv si elle
+existe, sinon cote estimée = 1 / (proba réaliste × (1 + marge bookmaker)).
+Rendement % = bénéfice total / total misé × 100 (les paris annulés sont remboursés).
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import html
+import json
+import os
+import urllib.parse
+import urllib.request
+import uuid
+from collections import defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DIR = HERE / "suivi"
+PARIS = DIR / "paris"
+HIST = DIR / "historique.json"
+COTES = DIR / "cotes.csv"
+BOARD = DIR / "tableau_de_bord.html"
+
+CFG_SUIVI = {
+    "min_real": 0.65,       # seuls les paris à proba réaliste >= 65 % sont suivis
+    "marge": 0.07,          # marge bookmaker supposée pour la cote estimée
+    "cote_mode": "estimee",  # "estimee" (par pari) ou "fixe"
+    "cote_fixe": 1.50,
+    "jours_max_attente": 3,  # au-delà, un pari sans résultat est classé "non réglé"
+}
+
+SPORT_OF = {"NHL": "Hockey", "AHL": "Hockey", "Liiga": "Hockey", "DEL": "Hockey", "KHL": "Hockey",
+            "National League": "Hockey", "NBA": "Basket"}
+HOCKEY_MARKETS = {"Buteur": ["g"], "Passeur": ["a"], "Point": ["g", "a"]}
+
+
+def sport_of(league: str) -> str:
+    return SPORT_OF.get(league, "Foot")
+
+
+def cfg_suivi(cfg: dict | None = None) -> dict:
+    c = dict(CFG_SUIVI)
+    for k in CFG_SUIVI:
+        if cfg and k in cfg:
+            c[k] = cfg[k]
+    return c
+
+
+# --------------------------------------------------------------------------- #
+# 1. Enregistrement des paris du jour
+# --------------------------------------------------------------------------- #
+def _check_for(f: dict):
+    if f.get("check"):
+        return f["check"]
+    m = f.get("market")
+    if m == "Vainqueur":
+        return {"type": "team_win", "team": f["subject"]}
+    if m in HOCKEY_MARKETS:
+        return {"type": "player", "player_id": f.get("player_id"), "name": f["subject"], "team": f.get("team"),
+                "stats": HOCKEY_MARKETS[m], "min": 1}
+    return None
+
+
+def enregistrer_paris(day: dt.date, all_res: list, cfg: dict | None = None) -> Path:
+    c = cfg_suivi(cfg)
+    picks = []
+    for f in all_res:
+        if f.get("real", 0) < c["min_real"]:
+            continue
+        fx = f["fixture"]
+        uid = f"{day.isoformat()}|{f['league']}|{fx['id']}|{f['market']}|{f.get('player_id') or f['subject']}"
+        picks.append({"uid": uid, "date": day.isoformat(), "league": f["league"], "sport": sport_of(f["league"]),
+                      "fixture_id": fx["id"], "fixture_date": fx.get("date", day.isoformat()),
+                      "time_utc": fx.get("time_utc", ""), "home": fx["home"], "away": fx["away"],
+                      "market": f["market"], "subject": f["subject"], "team": f.get("team"),
+                      "player_id": f.get("player_id"), "detail": f["detail"], "real": round(f["real"], 4),
+                      "serie": f"{f['k']}/{f['n']} ({f['window']})", "check": _check_for(f),
+                      "cote_winamax": f.get("cote")})
+    PARIS.mkdir(parents=True, exist_ok=True)
+    out = PARIS / f"{day.isoformat()}.json"
+    out.write_text(json.dumps({"date": day.isoformat(), "min_real": c["min_real"], "paris": picks},
+                              ensure_ascii=False, indent=1), encoding="utf-8")
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# 2. Règlement des paris de la veille
+# --------------------------------------------------------------------------- #
+def load_hist() -> list:
+    return json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else []
+
+
+def load_cotes() -> dict:
+    """suivi/cotes.csv : deux colonnes  uid;cote  (cote réelle jouée, optionnelle)."""
+    out = {}
+    if COTES.exists():
+        for row in csv.reader(COTES.read_text(encoding="utf-8").splitlines(), delimiter=";"):
+            if len(row) >= 2:
+                try:
+                    out[row[0].strip()] = float(row[1].replace(",", "."))
+                except ValueError:
+                    pass
+    return out
+
+
+def find_game(pick: dict, games: list):
+    for g in games:
+        if str(g.get("id")) == str(pick["fixture_id"]):
+            return g
+    try:
+        d0 = dt.date.fromisoformat(pick["fixture_date"][:10])
+    except ValueError:
+        d0 = None
+    for g in games:
+        if g.get("home") == pick["home"] and g.get("away") == pick["away"]:
+            try:
+                if d0 is None or abs((dt.date.fromisoformat(str(g["date"])[:10]) - d0).days) <= 1:
+                    return g
+            except (KeyError, ValueError):
+                pass
+    return None
+
+
+def _value(game: dict, team: str | None, stat: str):
+    """Cherche une statistique d'équipe (team) ou de match (team=None) dans le dict du moteur."""
+    side = None
+    if team is not None:
+        side = "home" if team == game.get("home") else ("away" if team == game.get("away") else None)
+        if side is None:
+            return None
+    for key in ("stats", "team_stats"):
+        blk = game.get(key)
+        if isinstance(blk, dict):
+            if team is not None and isinstance(blk.get(team), dict) and stat in blk[team]:
+                return blk[team][stat]
+            if side and isinstance(blk.get(side), dict) and stat in blk[side]:
+                return blk[side][stat]
+    if side:
+        for k in (f"{side}_{stat}", f"{stat}_{side}"):
+            if k in game:
+                return game[k]
+        if stat in ("score", "goals", "pts", "points"):
+            return game.get("hs" if side == "home" else "as")
+    else:
+        if stat in ("score", "goals", "pts", "points", "total") and "hs" in game:
+            return game["hs"] + game["as"]
+        if f"home_{stat}" in game and f"away_{stat}" in game:
+            return game[f"home_{stat}"] + game[f"away_{stat}"]
+    return None
+
+
+def evaluate(pick: dict, game: dict):
+    """True = gagné, False = perdu, "void" = annulé (joueur absent), None = impossible à dire."""
+    ck = pick.get("check") or {}
+    t = ck.get("type")
+    if t == "team_win":
+        if "hs" not in game:
+            return None
+        home = ck["team"] == game["home"]
+        if ck["team"] not in (game["home"], game["away"]):
+            return None
+        return (game["hs"] > game["as"]) if home else (game["as"] > game["hs"])
+    if t == "player":
+        pl = None
+        for p in game.get("players", []):
+            if ck.get("player_id") is not None and str(p.get("id")) == str(ck["player_id"]):
+                pl = p
+                break
+        if pl is None and not ck.get("player_id"):
+            pl = next((p for p in game.get("players", []) if p.get("name") == ck.get("name")
+                       and (not ck.get("team") or p.get("team") == ck["team"])), None)
+        if pl is None:
+            return "void"  # n'a pas joué : un bookmaker rembourse
+        return sum(pl.get(s, 0) or 0 for s in ck["stats"]) >= ck.get("min", 1)
+    if t in ("team_not_lose", "team_win_q1"):
+        if ck.get("team") not in (game.get("home"), game.get("away")):
+            return None
+        if t == "team_not_lose":
+            if "hs" not in game:
+                return None
+            mine, theirs = (game["hs"], game["as"]) if ck["team"] == game["home"] else (game["as"], game["hs"])
+            return mine >= theirs
+        opp = game["away"] if ck["team"] == game["home"] else game["home"]
+        a_, b_ = _value(game, ck["team"], "q1"), _value(game, opp, "q1")
+        return None if a_ is None or b_ is None else a_ > b_
+    if t == "btts_no":
+        return None if "hs" not in game else not (game["hs"] > 0 and game["as"] > 0)
+    if t == "btts":
+        if "hs" not in game:
+            return None
+        return game["hs"] > 0 and game["as"] > 0
+    if t in ("team_stat", "total"):
+        v = _value(game, ck.get("team") if t == "team_stat" else None, ck["stat"])
+        if v is None:
+            return None
+        return v > ck["line"] if ck.get("op", "over") == "over" else v < ck["line"]
+    return None
+
+
+def adapters_by_label() -> dict:
+    out = {}
+    try:
+        import series_hockey as S
+        for A in S.ADAPTERS:
+            a = A()
+            out[a.label] = a
+    except Exception as ex:  # noqa: BLE001
+        print(f"Suivi : moteur hockey indisponible ({ex})")
+    try:
+        import sports_espn as E
+        for a in E.sport_adapters():
+            out[a.label] = a
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
+def stake_odds(p: dict, c: dict, cotes: dict) -> tuple[float, str]:
+    if p["uid"] in cotes:
+        return cotes[p["uid"]], "saisie"
+    if p.get("cote_winamax"):
+        return float(p["cote_winamax"]), "Winamax"
+    if c["cote_mode"] == "fixe":
+        return c["cote_fixe"], "fixe"
+    return max(1.01, round(1 / (p["real"] * (1 + c["marge"])), 2)), "estimée"
+
+
+def regler(today: dt.date, cfg: dict | None = None) -> list:
+    """Règle tous les paris non réglés antérieurs à aujourd'hui. Retourne l'historique complet."""
+    c = cfg_suivi(cfg)
+    hist = load_hist()
+    done = {h["uid"] for h in hist}
+    pending = []
+    for f in sorted(PARIS.glob("*.json")) if PARIS.exists() else []:
+        if f.stem >= today.isoformat():
+            continue
+        for p in json.loads(f.read_text(encoding="utf-8")).get("paris", []):
+            if p["uid"] not in done:
+                pending.append(p)
+    if not pending:
+        return hist
+    ads, games_by = adapters_by_label(), {}
+    for p in pending:
+        lg = p["league"]
+        if lg not in games_by:
+            a = ads.get(lg)
+            try:
+                games_by[lg] = a.history(today) if a else []
+            except Exception as ex:  # noqa: BLE001
+                print(f"Suivi : résultats {lg} indisponibles ({ex})")
+                games_by[lg] = None
+        games = games_by[lg]
+        a = ads.get(lg)
+        g = find_game(p, games) if games else None
+        res = None
+        if a is not None and hasattr(a, "settle"):
+            pf = {**p, "fixture": {"id": p["fixture_id"], "date": p["fixture_date"], "home": p["home"], "away": p["away"]}}
+            try:
+                res = a.settle(pf, g)
+            except Exception:  # noqa: BLE001
+                res = None
+        if res is None and g is not None:
+            res = evaluate(p, g)
+        if g is not None and "hs" in g:
+            p["score"] = f"{g['hs']}-{g['as']}"
+        age = (today - dt.date.fromisoformat(p["date"])).days
+        if res is None and age <= c["jours_max_attente"]:
+            continue  # on réessaiera demain
+        status = {True: "gagné", False: "perdu", "void": "annulé", None: "non réglé"}[res]
+        cote, src = stake_odds(p, c, load_cotes())
+        profit = (cote - 1) if status == "gagné" else (-1.0 if status == "perdu" else 0.0)
+        hist.append({**p, "statut": status, "cote": cote, "cote_source": src, "profit": round(profit, 4),
+                     "regle_le": today.isoformat()})
+    hist.sort(key=lambda h: (h["date"], -h["real"]))
+    DIR.mkdir(parents=True, exist_ok=True)
+    HIST.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
+    return hist
+
+
+# --------------------------------------------------------------------------- #
+# 3. Statistiques
+# --------------------------------------------------------------------------- #
+def agg(rows: list) -> dict:
+    played = [r for r in rows if r["statut"] in ("gagné", "perdu")]
+    w = sum(r["statut"] == "gagné" for r in played)
+    n = len(played)
+    profit = sum(r["profit"] for r in played)
+    return {"n": n, "w": w, "l": n - w, "void": sum(r["statut"] in ("annulé", "non réglé") for r in rows),
+            "hit": w / n if n else None, "roi": profit / n if n else None, "profit": profit,
+            "exp": sum(r["real"] for r in played) / n if n else None}
+
+
+def pct(x, signed=False, nd=0):
+    if x is None:
+        return "–"
+    s = f"{x*100:+.{nd}f}" if signed else f"{x*100:.{nd}f}"
+    return s.replace(".", ",") + " %"
+
+
+def tranche(r):
+    p = r["real"]
+    return "80 % et +" if p >= 0.8 else ("70 à 79 %" if p >= 0.7 else "65 à 69 %")
+
+
+def by(rows, key):
+    g = defaultdict(list)
+    for r in rows:
+        g[key(r)].append(r)
+    return {k: agg(v) for k, v in g.items()}
+
+
+def daily(hist: list) -> list:
+    out, cum_p, cum_n = [], 0.0, 0
+    for d, a in sorted(by(hist, lambda r: r["date"]).items()):
+        cum_p += a["profit"]
+        cum_n += a["n"]
+        out.append({"date": d, **a, "cum_roi": cum_p / cum_n if cum_n else 0.0})
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# 4. CRM : tableau de bord HTML autonome (sport → ligue → type de pari)
+# --------------------------------------------------------------------------- #
+ICON = {"gagné": "✅", "perdu": "❌", "annulé": "↩️", "non réglé": "❔"}
+
+
+def fr_date(iso: str) -> str:
+    y, m, d = iso[:10].split("-")
+    return f"{d}/{m}"
+
+
+BOARD_CSS = """
+:root{--bg:#f4f4f5;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--line:#257de0;--pos:#006c10;--neg:#c42b2c;--chip:#eef4fd}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--line:#338ced;--pos:#3fc455;--neg:#eb6263;--chip:#1d2a3a}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:900px;margin:auto;padding:12px 12px 40px}h1{font-size:20px;margin:4px 0 0}h2{font-size:16px;margin:0 0 10px}
+.muted,.sub,small{color:var(--ink2)}section{background:var(--card);border-radius:14px;padding:14px;margin:12px 0}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;position:sticky;top:0;background:var(--bg);z-index:2}
+nav.tabs a{flex:none;padding:8px 14px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+nav.tabs a.on{background:var(--line);color:#fff}.crumb{font-size:13px;margin:8px 0 0}.crumb a{color:var(--line);text-decoration:none}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--card);border-radius:14px;padding:12px}.lbl{font-size:13px;color:var(--ink2)}.val{font-size:26px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}.sub{font-size:12px}
+.pos{color:var(--pos)}.neg{color:var(--neg)}table{border-collapse:collapse;width:100%}th,td{padding:9px 6px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--ink2);font-weight:600}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}
+tr.go{cursor:pointer}tr.go:hover td{background:var(--chip)}.chev{color:var(--ink2);font-weight:400}
+@media(max-width:560px){.wide{display:none}th,td{padding:9px 4px}}
+.more{width:100%;padding:10px;border:0;border-radius:10px;background:var(--chip);color:var(--ink);font:inherit;font-weight:600;margin-top:10px}
+.bar{height:6px;border-radius:3px;background:var(--grid);margin-top:5px;position:relative;min-width:60px}.bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+svg{width:100%;height:auto;display:block}.grid{stroke:var(--grid)}.zero{stroke:var(--ink2)}.tick{fill:var(--ink2);font-size:12px}
+.ln{fill:none;stroke:var(--line);stroke-width:2;stroke-linejoin:round}.endlab{fill:var(--ink);font-size:13px;font-weight:700}
+.hp rect{fill:transparent}.hp circle,.hp line{opacity:0}.hp circle{fill:var(--line);stroke:var(--card);stroke-width:2}.hp line{stroke:var(--ink2)}
+.hp:hover circle,.hp:hover line{opacity:1}#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:8px;font-size:12px;display:none;z-index:9}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--grid);background:var(--card);color:var(--ink)}
+.cards{display:grid;gap:10px}.bet{border:1px solid var(--grid);border-radius:12px;padding:10px 12px}.bt1,.bt2,.bt3{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.bt2{font-size:12px;color:var(--ink2);margin-top:2px}.bt3{margin-top:8px}.bt3 .bar{flex:1;margin:0}.big{font-size:20px;font-weight:700}
+.badge{font-size:11px;padding:1px 6px;border-radius:6px;background:var(--chip);color:var(--ink2);white-space:nowrap}"""
+
+BOARD_JS = r"""
+const D=window.DATA,M=window.META,$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(x,sg,nd=0)=>x==null?'–':((sg&&x>0?'+':'')+(x*100).toFixed(nd)).replace('.',',')+' %';
+const cls=x=>x>0?'pos':(x<0?'neg':'');
+const fd=s=>s.slice(8,10)+'/'+s.slice(5,7);
+const ICON={'gagné':'✅','perdu':'❌','annulé':'↩️','non réglé':'❔'};
+function agg(r){const p=r.filter(x=>x.statut==='gagné'||x.statut==='perdu'),w=p.filter(x=>x.statut==='gagné').length,n=p.length,
+ pr=p.reduce((a,x)=>a+x.profit,0);return{n,w,hit:n?w/n:null,roi:n?pr/n:null,exp:n?p.reduce((a,x)=>a+x.real,0)/n:null,
+ odds:n?p.reduce((a,x)=>a+x.cote,0)/n:null,wina:r.length?r.filter(x=>x.cote_source==='Winamax').length/r.length:null,all:r.length}}
+function group(r,k){const g={};r.forEach(x=>{const v=typeof k==='function'?k(x):x[k];(g[v]=g[v]||[]).push(x)});return g}
+const tr=x=>x.real>=.8?'80 % et +':(x.real>=.7?'70 à 79 %':'65 à 69 %');
+function route(){const h=decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);if(!h.length)return{today:1};if(h[0]==='tout')return{sport:null,league:null};return{sport:h[0]||null,league:h[1]||null}}
+function link(s,l){return '#'+[s,l].filter(Boolean).map(encodeURIComponent).join('/')}
+function tile(l,v,s,c=''){return `<div class="tile"><div class="lbl">${l}</div><div class="val ${c}">${v}</div><div class="sub">${s}</div></div>`}
+function curve(rows){const days=Object.entries(group(rows,'date')).sort();let cp=0,cn=0;const pts=[];
+ days.forEach(([d,r])=>{const a=agg(r);if(!a.n)return;cp+=a.roi*a.n;cn+=a.n;pts.push({d,y:cp/cn*100,a})});
+ if(pts.length<2)return '<p class="muted">La courbe apparaît après deux jours de résultats.</p>';
+ const W=420,H=230,L=46,R=12,T=14,B=26;let lo=Math.min(0,...pts.map(p=>p.y)),hi=Math.max(0,...pts.map(p=>p.y));
+ if(hi-lo<10){const m=(hi+lo)/2;lo=m-5;hi=m+5}const pd=(hi-lo)*.1;lo-=pd;hi+=pd;
+ const X=i=>L+(W-L-R)*i/(pts.length-1),Y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
+ const st=[1,2,5,10,20,25,50,100].find(s=>(hi-lo)/s<=5)||200;let g='';
+ for(let v=Math.ceil(lo/st)*st;v<hi;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" class="${v===0?'zero':'grid'}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" class="tick">${v>0?'+':''}${v} %</text>`;
+ const k=Math.max(1,Math.round(pts.length/5));pts.forEach((p,i)=>{if(i%k===0||i===pts.length-1)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" class="tick">${fd(p.d)}</text>`});
+ const cw=(W-L-R)/pts.length;let hp='';pts.forEach((p,i)=>{hp+=`<g class="hp" data-t="${fd(p.d)} · cumul ${pct(p.y/100,1,1)} · jour ${pct(p.a.roi,1,1)} (${p.a.w}/${p.a.n} gagnés)"><rect x="${X(i)-cw/2}" y="${T}" width="${cw}" height="${H-T-B}"/><line x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${H-B}"/><circle cx="${X(i)}" cy="${Y(p.y)}" r="5"/></g>`});
+ const ly=pts[pts.length-1].y;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bénéfice cumulé en % de la mise totale">${g}<path class="ln" d="M${pts.map((p,i)=>X(i)+','+Y(p.y)).join(' L')}"/><text class="endlab" x="${X(pts.length-1)-6}" y="${Y(ly)-10}" text-anchor="end">${pct(ly/100,1,1)}</text>${hp}</svg>`}
+function rank(title,g,hrefOf,first){const ks=Object.keys(g).map(k=>[k,agg(g[k])]).sort((a,b)=>(b[1].n?b[1].roi:-9)-(a[1].n?a[1].roi:-9));
+ if(!ks.length)return '';const mx=Math.max(.05,...ks.map(([,a])=>Math.abs(a.roi||0)));
+ return `<section><h2>${title}</h2><div class="scroll"><table><thead><tr><th>${first}</th><th class="num">Paris</th><th class="num">Réussite</th><th class="num wide">Attendu</th><th class="num wide">Cote moy.</th><th class="num">Bénéfice</th></tr></thead><tbody>${
+ ks.map(([k,a])=>{const w=Math.abs(a.roi||0)/mx*50,col=a.roi>=0?'var(--pos)':'var(--neg)',pos=a.roi>=0?`left:50%;width:${w}%`:`right:50%;width:${w}%`;
+ const h=hrefOf?hrefOf(k):null;return `<tr class="${h?'go':''}" ${h?`onclick="location.hash='${h}'"`:''}><td><b>${esc(k)}</b>${h?' <span class="chev">›</span>':''}<div class="bar"><i style="${pos};background:${col}"></i></div></td><td class="num">${a.n}</td><td class="num">${pct(a.hit)}</td><td class="num muted wide">${pct(a.exp)}</td><td class="num wide">${a.odds?a.odds.toFixed(2).replace('.',','):'–'}</td><td class="num ${cls(a.roi)}"><b>${pct(a.roi,1,1)}</b></td></tr>`}).join('')}</tbody></table></div></section>`}
+function bets(rows,title,id){if(!rows.length)return '';const s=rows.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.real-a.real);
+ return `<section><h2>${title}</h2>${id?`<div class="filters"><select id="${id}"><option value="">Tous</option><option>gagné</option><option>perdu</option><option>annulé</option></select></div>`:''}<div class="scroll"><table class="bt"><thead><tr><th></th><th>Pari</th><th class="num">Proba</th><th class="num">Cote</th><th class="num">Résultat</th></tr></thead><tbody>${
+ s.map((r,i)=>`<tr data-st="${r.statut}" ${id&&i>=40?'hidden':''}><td title="${r.statut}">${ICON[r.statut]}</td><td><b>${esc(r.detail)}</b><br><small>${fd(r.date)} · ${esc(r.league)} · ${esc(r.home)}–${esc(r.away)} ${esc(r.score||'')} · ${esc(r.market)}</small></td><td class="num">${pct(r.real)}</td><td class="num">${r.cote.toFixed(2).replace('.',',')}${r.cote_source==='Winamax'?'':' <span class="badge">'+esc(r.cote_source)+'</span>'}</td><td class="num ${cls(r.profit)}">${r.statut==='gagné'||r.statut==='perdu'?pct(r.profit,1):'–'}</td></tr>`).join('')}</tbody></table></div>${id&&s.length>40?`<button class="more" onclick="this.closest('section').querySelectorAll('tr[hidden]').forEach(t=>t.hidden=false);this.remove()">Voir les ${s.length-40} autres</button>`:''}</section>`}
+function today(){const T=(M.bets||[]).slice().sort((a,b)=>b.real-a.real);
+ if(!T.length)return '<section><p>Pas de pari à 65 % ou plus aujourd\'hui.</p></section>';
+ const g=group(T,'sport');let h='';Object.keys(g).sort().forEach(sp=>{h+=`<section><h2>${esc(sp)} · ${g[sp].length} paris</h2><div class="cards">`+g[sp].map(p=>{
+  const ev=p.cote?p.real*p.cote-1:null;return `<div class="bet"><div class="bt1"><b>${esc(p.detail)}</b><span class="num big">${p.cote?p.cote.toFixed(2).replace('.',','):'–'}</span></div>
+  <div class="bt2"><span>${esc(p.league)} · ${esc(p.home)}–${esc(p.away)} · ${esc(p.hour)}</span><span class="muted">${p.cote?'cote Winamax':'pas de cote'}</span></div>
+  <div class="bt3"><div class="bar"><i style="left:0;width:${p.real*100}%;background:var(--line)"></i></div><span class="num">${pct(p.real)}</span>${ev==null?'':`<span class="badge ${cls(ev)}">valeur ${pct(ev,1)}</span>`}</div></div>`}).join('')+'</div></section>'});
+ return `<p class="muted" style="margin:10px 2px 0">${T.length} paris du jour, du plus sûr au moins sûr. « Valeur » = proba × cote − 1 : positive, le pari est mieux payé que ce que le modèle estime.</p>`+h}
+function render(){const r=route(),{sport,league}=r;let rows=D;if(sport)rows=rows.filter(x=>x.sport===sport);if(league)rows=rows.filter(x=>x.league===league);
+ const sports=Object.keys(group(D,'sport')).sort();
+ $('#tabs').innerHTML=`<a href="#" class="${r.today?'on':''}">Aujourd'hui</a><a href="#tout" class="${!r.today&&!sport?'on':''}">Bilan</a>`+sports.map(s=>`<a href="${link(s)}" class="${sport===s?'on':''}">${esc(s)}</a>`).join('');
+ if(r.today){$('#crumb').innerHTML='';$('#view').innerHTML=today();window.scrollTo(0,0);return}
+ $('#crumb').innerHTML=!sport?'':`<a href="#tout">Bilan</a>`+(sport?` › <a href="${link(sport)}">${esc(sport)}</a>`:'')+(league?` › ${esc(league)}`:'');
+ const a=agg(rows),since=n=>{const d=new Date(M.today);d.setDate(d.getDate()-n);const iso=d.toISOString().slice(0,10);return agg(rows.filter(x=>x.date>=iso))},a7=since(7),a30=since(30);
+ const days=[...new Set(rows.map(x=>x.date))].sort(),ld=days[days.length-1],yr=rows.filter(x=>x.date===ld),ya=agg(yr);
+ let h=`<div class="tiles">${tile('Bénéfice',pct(a.roi,1,1),`de la mise totale · ${a.n} paris`,cls(a.roi))}${tile('Réussite',pct(a.hit),`${a.w} gagnés / ${a.n} · attendu ${pct(a.exp)}`)}${tile('7 derniers jours',pct(a7.roi,1,1),`réussite ${pct(a7.hit)} · ${a7.n} paris`,cls(a7.roi))}${tile('30 derniers jours',pct(a30.roi,1,1),`réussite ${pct(a30.hit)} · ${a30.n} paris`,cls(a30.roi))}</div>`;
+ if(!sport)h+=rank('Rentabilité par sport',group(rows,'sport'),k=>link(k),'Sport')+rank('Classement des ligues',group(rows,'league'),k=>link(rows.find(x=>x.league===k).sport,k),'Ligue');
+ else if(!league)h+=rank(`Ligues · ${esc(sport)}`,group(rows,'league'),k=>link(sport,k),'Ligue')+rank('Par type de pari',group(rows,'market'),null,'Type');
+ else h+=rank('Par type de pari',group(rows,'market'),null,'Type');
+ h+=`<section><h2>Bénéfice cumulé, en % de la mise totale</h2>${curve(rows)}</section>`;
+ h+=rank('Par niveau de confiance',group(rows,tr),null,'Proba réaliste');
+ if(ld)h+=bets(yr,`Derniers résultats (${fd(ld)}) : ${ya.w}/${ya.n} gagnés · <span class="${cls(ya.roi)}">${pct(ya.roi,1,1)}</span>`);
+ h+=bets(rows,`Historique (${rows.length} paris)`,'fs');
+ if(!D.length)h=`<section><p>Aucun pari réglé pour l'instant. Les premiers résultats arrivent demain à midi.</p></section>`;
+ $('#view').innerHTML=h;const fs=$('#fs');if(fs)fs.onchange=()=>{const sc=fs.closest('section');sc.querySelectorAll('tbody tr').forEach(t=>{t.hidden=false;t.style.display=!fs.value||t.dataset.st===fs.value?'':'none'});const b=sc.querySelector('.more');if(b)b.remove()};window.scrollTo(0,0)}
+addEventListener('hashchange',render);render();
+const tip=$('#tip');document.addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.hp');if(!g){tip.style.display='none';return}
+ tip.textContent=g.dataset.t;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-230)+'px';tip.style.top=(e.clientY-36)+'px'});"""
+
+
+def render_board(hist: list, today: dt.date, c: dict) -> str:
+    keep = ("date", "sport", "league", "market", "detail", "home", "away", "score", "real", "cote", "cote_source",
+            "statut", "profit")
+    data = json.dumps([{k: h.get(k) for k in keep} for h in hist], ensure_ascii=False).replace("</", "<\\/")
+    bets = [{"detail": p["detail"], "league": p["league"], "sport": p["sport"], "market": p["market"], "home": p["home"],
+             "away": p["away"], "real": p["real"], "cote": p.get("cote_winamax"), "hour": paris_hour(p)}
+            for p in load_today(today)]
+    meta = json.dumps({"today": today.isoformat(), "bets": bets}, ensure_ascii=False).replace("</", "<\\/")
+    marge = f"{1 + c['marge']:.2f}".replace(".", ",")
+    return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Suivi des paris – {today.strftime('%d/%m/%Y')}</title>
+<style>{BOARD_CSS}</style></head><body><main>
+<h1>Paris & suivi</h1><div class="muted">Mis à jour le {today.strftime('%d/%m/%Y')} à midi · paris à {c['min_real']*100:.0f} % de proba réaliste et plus</div>
+<nav class="tabs" id="tabs"></nav><div class="crumb" id="crumb"></div><div id="view"></div>
+<p class="muted"><small>Mise identique sur chaque pari, à la cote Winamax relevée le jour du rapport. Sans cote Winamax disponible,
+la cote est estimée (1 ÷ (proba réaliste × {marge})) et marquée « estimée ». « Bénéfice » = gain net ÷ total misé.
+« Attendu » = proba réaliste moyenne annoncée : une réussite au-dessus veut dire que le modèle est prudent.
+Un pari joueur dont le joueur n'a pas joué est annulé (remboursé). Aucun résultat passé ne garantit les suivants.</small></p>
+</main><div id="tip"></div><script>window.DATA={data};window.META={meta};</script><script>{BOARD_JS}</script></body></html>"""
+
+
+# --------------------------------------------------------------------------- #
+# 5. Récap Telegram
+# --------------------------------------------------------------------------- #
+def load_today(today: dt.date) -> list:
+    f = PARIS / f"{today.isoformat()}.json"
+    return json.loads(f.read_text(encoding="utf-8")).get("paris", []) if f.exists() else []
+
+
+def paris_hour(p: dict, tzh: int = 1) -> str:
+    try:
+        t = dt.datetime.fromisoformat(str(p.get("time_utc", "")).replace("Z", "+00:00"))
+        return t.astimezone(dt.timezone(dt.timedelta(hours=tzh))).strftime("%H:%M")
+    except ValueError:
+        return ""
+
+
+def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 5) -> str | None:
+    picks = sorted(load_today(today), key=lambda p: -p["real"])
+    if not hist and not picks:
+        return None
+    L = [f"📊 Paris du {today.strftime('%d/%m')} : {len(picks)} paris à {c['min_real']*100:.0f} % et plus"]
+    for p in picks[:top]:
+        cote = f"cote {p['cote_winamax']:.2f}".replace(".", ",") if p.get("cote_winamax") else "cote ?"
+        L.append(f"• {p['detail']} – {pct(p['real'])} · {cote} · {paris_hour(p)}")
+    if len(picks) > top:
+        L.append(f"… et {len(picks) - top} autres dans le fichier.")
+    if hist:
+        last_day = daily(hist)[-1]["date"]
+        ya, tot = agg([r for r in hist if r["date"] == last_day]), agg(hist)
+        L.append("")
+        L.append(f"{'✅' if (ya['roi'] or 0) >= 0 else '❌'} Résultats du {fr_date(last_day)} : {ya['w']}/{ya['n']} gagnés · "
+                 f"{pct(ya['roi'], True, 1)}")
+        L.append(f"📈 Depuis le début : {pct(tot['hit'])} de réussite · {pct(tot['roi'], True, 1)}")
+    L.append("")
+    L.append("👉 Ouvre le fichier joint : paris du jour, résultats, rentabilité par sport et ligue.")
+    return "\n".join(L)[:4000]
+
+
+def telegram_send(token: str, chat_id: str, text: str, file_path: Path | None = None):
+    base = f"https://api.telegram.org/bot{token}"
+    data = urllib.parse.urlencode({"chat_id": chat_id, "text": text, "disable_web_page_preview": "true"}).encode()
+    urllib.request.urlopen(urllib.request.Request(f"{base}/sendMessage", data=data), timeout=30).read()
+    if file_path:
+        boundary = uuid.uuid4().hex
+        body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"chat_id\"\r\n\r\n{chat_id}\r\n"
+                f"--{boundary}\r\nContent-Disposition: form-data; name=\"document\"; filename=\"{file_path.name}\"\r\n"
+                f"Content-Type: text/html\r\n\r\n").encode() + file_path.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
+        req = urllib.request.Request(f"{base}/sendDocument", data=body,
+                                     headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+        urllib.request.urlopen(req, timeout=60).read()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date")
+    ap.add_argument("--config", default=str(HERE / "series_config.json"))
+    ap.add_argument("--no-telegram", action="store_true")
+    args = ap.parse_args()
+    cfg = json.loads(Path(args.config).read_text(encoding="utf-8")) if Path(args.config).exists() else {}
+    c = cfg_suivi(cfg)
+    today = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
+    hist = regler(today, cfg)
+    DIR.mkdir(parents=True, exist_ok=True)
+    BOARD.write_text(render_board(hist, today, c), encoding="utf-8")
+    a = agg(hist)
+    print(f"Suivi : {len(hist)} paris réglés, réussite {pct(a['hit'])}, bénéfice {pct(a['roi'], True, 1)} → {BOARD}")
+    msg = telegram_recap(hist, today, c)
+    tok = (os.environ.get("TELEGRAM_TOKEN") or "").strip()
+    chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+    if msg and tok and chat and not args.no_telegram:
+        telegram_send(tok, chat, msg, BOARD)
+        print("Récap envoyé sur Telegram.")
+    elif msg:
+        print(msg)
+
+
+if __name__ == "__main__":
+    main()

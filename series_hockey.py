@@ -639,12 +639,24 @@ def main():
         all_res += res
         stats[ad.label] = st
     all_res.sort(key=lambda f: -f["real"])
+    try:  # cotes Winamax (OddsPapi) : f["cote"]
+        import cotes_winamax
+        cotes_winamax.ajouter_cotes(all_res)
+    except Exception as ex:
+        print(f"Cotes Winamax : erreur {ex}")
+    try:  # suivi des gains et pertes : sauvegarde des paris du jour (suivi/paris/)
+        import suivi
+        suivi.enregistrer_paris(day, all_res, cfg)
+    except Exception as ex:
+        print(f"Suivi : erreur à l'enregistrement {ex}")
     REPORTS.mkdir(parents=True, exist_ok=True)
     out = REPORTS / f"series_{day.isoformat()}.html"
     out.write_text(render(all_res, stats, day, cfg), encoding="utf-8")
     print(f"Rapport : {out}")
     tok = (os.environ.get("TELEGRAM_TOKEN") or "").strip()
     chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+    if os.environ.get("SUIVI_TELEGRAM"):  # le message court + le fichier unique sont envoyés par suivi.py
+        tok = chat = ""
     if tok and chat:
         telegram_send(tok, chat, telegram_summary(all_res, stats, day, cfg), out)
         print("Envoyé sur Telegram.")
