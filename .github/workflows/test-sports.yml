@@ -1,0 +1,15 @@
+name: Test sports (branche)
+on:
+  push:
+    branches: [claude/project-thread-2sde2c]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python tools/probe.py
+      - uses: actions/upload-artifact@v4
+        with: {name: probe, path: probe/, retention-days: 3}
