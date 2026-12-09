@@ -87,8 +87,9 @@ def enregistrer_paris(day: dt.date, all_res: list, cfg: dict | None = None) -> P
                       "time_utc": fx.get("time_utc", ""), "home": fx["home"], "away": fx["away"],
                       "market": f["market"], "subject": f["subject"], "team": f.get("team"),
                       "player_id": f.get("player_id"), "detail": f["detail"], "real": round(f["real"], 4),
-                      "serie": f"{f['k']}/{f['n']} ({f['window']})", "check": _check_for(f),
-                      "cote_winamax": f.get("cote")})
+                      "serie": f.get("serie") or f"{f['k']}/{f['n']} ({f['window']})", "check": _check_for(f),
+                      "cote_winamax": f.get("cote"), "pour": f.get("pour", []), "contre": f.get("contre", []),
+                      "value": f.get("value")})
     PARIS.mkdir(parents=True, exist_ok=True)
     out = PARIS / f"{day.isoformat()}.json"
     out.write_text(json.dumps({"date": day.isoformat(), "min_real": c["min_real"], "paris": picks},
@@ -369,7 +370,7 @@ svg{width:100%;height:auto;display:block}.grid{stroke:var(--grid)}.zero{stroke:v
 .hp:hover circle,.hp:hover line{opacity:1}#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:8px;font-size:12px;display:none;z-index:9}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--grid);background:var(--card);color:var(--ink)}
 .cards{display:grid;gap:10px}.bet{border:1px solid var(--grid);border-radius:12px;padding:10px 12px}.bt1,.bt2,.bt3{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.bt2{font-size:12px;color:var(--ink2);margin-top:2px}.bt3{margin-top:8px}.bt3 .bar{flex:1;margin:0}.big{font-size:20px;font-weight:700}
+.bt2{font-size:12px;color:var(--ink2);margin-top:2px}.bt3{margin-top:8px}.bt3 .bar{flex:1;margin:0}.why{font-size:12px;color:var(--ink2);margin-top:3px}.why.neg{color:var(--neg)}.big{font-size:20px;font-weight:700}
 .tree td{padding:9px 6px}.tree .lv0 td{font-weight:700;font-size:16px}.tree .lv1 td:first-child{font-weight:600}.tree .lv2 td:first-child{padding-left:26px;color:var(--ink2)}
 .day{border-bottom:1px solid var(--grid);padding:8px 0}.day summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}.day summary::-webkit-details-marker{display:none}
 .dsp{margin:8px 0 2px;font-weight:600;display:flex;justify-content:space-between}.dlg{padding-left:22px;color:var(--ink2);display:flex;justify-content:space-between;font-size:14px}
@@ -436,8 +437,8 @@ function today(){const T=(M.bets||[]).slice().sort((a,b)=>b.real-a.real);
  const g=group(T,'sport');let h='';Object.keys(g).sort().forEach(sp=>{h+=`<section><h2>${esc(sp)} · ${g[sp].length} paris</h2><div class="cards">`+g[sp].map(p=>{
   const ev=p.cote?p.real*p.cote-1:null;return `<div class="bet"><div class="bt1"><b>${esc(p.detail)}</b><span class="num big">${p.cote?p.cote.toFixed(2).replace('.',','):'–'}</span></div>
   <div class="bt2"><span>${esc(p.league)} · ${esc(p.home)}–${esc(p.away)} · ${esc(p.hour)}</span><span class="muted">${p.cote?'cote Winamax':'pas de cote'}</span></div>
-  <div class="bt3"><div class="bar"><i style="left:0;width:${p.real*100}%;background:var(--line)"></i></div><span class="num">${pct(p.real)}</span>${ev==null?'':`<span class="badge ${cls(ev)}">valeur ${pct(ev,1)}</span>`}</div></div>`}).join('')+'</div></section>'});
- return `<p class="muted" style="margin:10px 2px 0">${T.length} paris du jour, du plus sûr au moins sûr. « Valeur » = proba × cote − 1 : positive, le pari est mieux payé que ce que le modèle estime.</p>`+h}
+  <div class="bt3"><div class="bar"><i style="left:0;width:${p.real*100}%;background:var(--line)"></i></div><span class="num">${pct(p.real)}</span>${ev==null?'':`<span class="badge ${cls(ev)}">valeur ${pct(ev,1)}</span>`}</div>${(p.pour||[]).map(x=>`<div class="why">✅ ${esc(x)}</div>`).join('')}${(p.contre||[]).map(x=>`<div class="why neg">⚠️ ${esc(x)}</div>`).join('')}</div>`}).join('')+'</div></section>'});
+ return `<p class="muted" style="margin:10px 2px 0">${T.length} paris du jour, du plus sûr au moins sûr. « Valeur » = proba × cote − 1 (indicatif) : positive, le pari est mieux payé que ce que le modèle estime. ⚠️ = ce qui contredit le pari.</p>`+h}
 const SPI={'Hockey':'🏒','Foot':'⚽','Basket':'🏀'};
 function wl(a){return `<span class="num"><b class="pos"><span class="cu">${a.w}</span> ✅</b> · <b class="neg"><span class="cu">${a.n-a.w}</span> ❌</b></span>`}
 function tree(rows){const a=agg(rows);let h=`<section><h2>Bilan exact : gagnés et perdus</h2><table class="tree"><tbody><tr class="lv0"><td>Total</td><td class="num">${wl(a)}</td><td class="num">${pct(a.hit)}</td></tr>`;
@@ -514,7 +515,8 @@ def render_board(hist: list, today: dt.date, c: dict) -> str:
             "statut", "profit")
     data = json.dumps([{k: h.get(k) for k in keep} for h in hist], ensure_ascii=False).replace("</", "<\\/")
     bets = [{"detail": p["detail"], "league": p["league"], "sport": p["sport"], "market": p["market"], "home": p["home"],
-             "away": p["away"], "real": p["real"], "cote": p.get("cote_winamax"), "hour": paris_hour(p)}
+             "away": p["away"], "real": p["real"], "cote": p.get("cote_winamax"), "hour": paris_hour(p),
+             "pour": p.get("pour", [])[:4], "contre": p.get("contre", [])}
             for p in load_today(today)]
     meta = json.dumps({"today": today.isoformat(), "bets": bets}, ensure_ascii=False).replace("</", "<\\/")
     marge = f"{1 + c['marge']:.2f}".replace(".", ",")
@@ -547,17 +549,26 @@ def paris_hour(p: dict, tzh: int = 1) -> str:
         return ""
 
 
+def by_sport_picks(picks: list) -> dict:
+    out = {}
+    for p in picks:
+        out.setdefault(p.get("sport") or sport_of(p["league"]), []).append(p)
+    return out
+
+
 def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 5) -> str | None:
     picks = sorted(load_today(today), key=lambda p: -p["real"])
     if not hist and not picks:
         return None
     L = [f"📊 Paris du {today.strftime('%d/%m')} : {len(picks)} paris",
-         f"(proba ≥ {c['min_real']*100:.0f} %, cote ≥ {c['min_cote']:.2f}, value ≥ {c['min_value']:.2f})".replace(".", ",")]
-    for p in picks[:top]:
-        cote = f"cote {p['cote_winamax']:.2f}".replace(".", ",") if p.get("cote_winamax") else "cote ?"
-        L.append(f"• {p['detail']} – {pct(p['real'])} · {cote} · {paris_hour(p)}")
-    if len(picks) > top:
-        L.append(f"… et {len(picks) - top} autres dans le fichier.")
+         "(modèle de proba, cote 1,35 à 2,00, 3 à 5 par sport, un par match)"]
+    icons = {"Hockey": "🏒", "Foot": "⚽", "Basket": "🏀"}
+    for sp, ps in sorted(by_sport_picks(picks).items()):
+        L.append(f"{icons.get(sp, '•')} {sp}")
+        for p in ps[:top]:
+            cote = f"cote {p['cote_winamax']:.2f}".replace(".", ",") if p.get("cote_winamax") else "cote estimée"
+            warn = f" · ⚠️{len(p['contre'])}" if p.get("contre") else ""
+            L.append(f"• {p['detail']} – {pct(p['real'])} · {cote} · {paris_hour(p)}{warn}")
     if hist:
         last_day = daily(hist)[-1]["date"]
         ya, tot = agg([r for r in hist if r["date"] == last_day]), agg(hist)

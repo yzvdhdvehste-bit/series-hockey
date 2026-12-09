@@ -1,0 +1,36 @@
+name: Test modele (branche, temporaire)
+on:
+  push:
+    branches: [claude/project-thread-tpie3e]
+  workflow_dispatch: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache des boxscores
+        uses: actions/cache/restore@v4
+        with:
+          path: cache
+          key: hockey-cache-${{ github.run_id }}
+          restore-keys: hockey-cache-
+      - name: Sonde des sources
+        run: python outils/sonde.py
+      - name: Analyse du jour (sans Telegram)
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          SUIVI_TELEGRAM: "1"
+        run: python series_hockey.py
+      - name: Message (aperçu, sans envoi)
+        run: python suivi.py --no-telegram || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-modele
+          path: |
+            reports/
+            suivi/paris/
+            suivi/tableau_de_bord.html
