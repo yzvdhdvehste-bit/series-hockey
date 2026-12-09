@@ -37,7 +37,9 @@ CFG_SUIVI = {
     "marge": 0.07,          # marge bookmaker supposée pour la cote estimée
     "cote_mode": "estimee",  # "estimee" (par pari) ou "fixe"
     "cote_fixe": 1.50,
-    "jours_max_attente": 3,  # au-delà, un pari sans résultat est classé "non réglé"
+    "jours_max_attente": 3,
+    "min_cote": 1.35,
+    "min_value": 1.05,  # au-delà, un pari sans résultat est classé "non réglé"
 }
 
 SPORT_OF = {"NHL": "Hockey", "AHL": "Hockey", "Liiga": "Hockey", "DEL": "Hockey", "KHL": "Hockey",
@@ -430,7 +432,7 @@ function bets(rows,title,id){if(!rows.length)return '';const s=rows.slice().sort
  return `<section><h2>${title}</h2>${id?`<div class="filters"><select id="${id}"><option value="">Tous</option><option>gagné</option><option>perdu</option><option>annulé</option></select></div>`:''}<div class="scroll"><table class="bt"><thead><tr><th></th><th>Pari</th><th class="num">Proba</th><th class="num">Cote</th><th class="num">Résultat</th></tr></thead><tbody>${
  s.map((r,i)=>`<tr data-st="${r.statut}" ${id&&i>=40?'hidden':''}><td title="${r.statut}">${ICON[r.statut]}</td><td><b>${esc(r.detail)}</b><br><small>${fd(r.date)} · ${esc(r.league)} · ${esc(r.home)}–${esc(r.away)} ${esc(r.score||'')} · ${esc(r.market)}</small></td><td class="num">${pct(r.real)}</td><td class="num">${r.cote.toFixed(2).replace('.',',')}${r.cote_source==='Winamax'?'':' <span class="badge">'+esc(r.cote_source)+'</span>'}</td><td class="num ${cls(r.profit)}">${r.statut==='gagné'||r.statut==='perdu'?pct(r.profit,1):'–'}</td></tr>`).join('')}</tbody></table></div>${id&&s.length>40?`<button class="more" onclick="this.closest('section').querySelectorAll('tr[hidden]').forEach(t=>t.hidden=false);this.remove()">Voir les ${s.length-40} autres</button>`:''}</section>`}
 function today(){const T=(M.bets||[]).slice().sort((a,b)=>b.real-a.real);
- if(!T.length)return '<section><p>Pas de pari à 65 % ou plus aujourd\'hui.</p></section>';
+ if(!T.length)return '<section><p>Aucun pari assez sûr et assez bien payé aujourd\'hui.</p></section>';
  const g=group(T,'sport');let h='';Object.keys(g).sort().forEach(sp=>{h+=`<section><h2>${esc(sp)} · ${g[sp].length} paris</h2><div class="cards">`+g[sp].map(p=>{
   const ev=p.cote?p.real*p.cote-1:null;return `<div class="bet"><div class="bt1"><b>${esc(p.detail)}</b><span class="num big">${p.cote?p.cote.toFixed(2).replace('.',','):'–'}</span></div>
   <div class="bt2"><span>${esc(p.league)} · ${esc(p.home)}–${esc(p.away)} · ${esc(p.hour)}</span><span class="muted">${p.cote?'cote Winamax':'pas de cote'}</span></div>
@@ -520,7 +522,7 @@ def render_board(hist: list, today: dt.date, c: dict) -> str:
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Suivi des paris – {today.strftime('%d/%m/%Y')}</title>
 <style>{BOARD_CSS}</style></head><body><main>
-<h1>Paris & suivi</h1><div class="muted">Mis à jour le {today.strftime('%d/%m/%Y')} à midi · paris à {c['min_real']*100:.0f} % de proba réaliste et plus</div>
+<h1>Paris & suivi</h1><div class="muted">Mis à jour le {today.strftime('%d/%m/%Y')} à midi · paris à {c['min_real']*100:.0f} % de proba et plus, cote ≥ {str(c['min_cote']).replace('.', ',')}, value ≥ {str(c['min_value']).replace('.', ',')}</div>
 <div id="st">{static}</div><div id="app" hidden><nav class="tabs" id="tabs"></nav><div class="crumb" id="crumb"></div><div id="view"></div></div>
 <p class="muted"><small>Mise identique sur chaque pari, à la cote Winamax relevée le jour du rapport. Sans cote Winamax disponible,
 la cote est estimée (1 ÷ (proba réaliste × {marge})) et marquée « estimée ». « Bénéfice » = gain net ÷ total misé.
@@ -549,7 +551,8 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 5) -> str | N
     picks = sorted(load_today(today), key=lambda p: -p["real"])
     if not hist and not picks:
         return None
-    L = [f"📊 Paris du {today.strftime('%d/%m')} : {len(picks)} paris à {c['min_real']*100:.0f} % et plus"]
+    L = [f"📊 Paris du {today.strftime('%d/%m')} : {len(picks)} paris",
+         f"(proba ≥ {c['min_real']*100:.0f} %, cote ≥ {c['min_cote']:.2f}, value ≥ {c['min_value']:.2f})".replace(".", ",")]
     for p in picks[:top]:
         cote = f"cote {p['cote_winamax']:.2f}".replace(".", ",") if p.get("cote_winamax") else "cote ?"
         L.append(f"• {p['detail']} – {pct(p['real'])} · {cote} · {paris_hour(p)}")

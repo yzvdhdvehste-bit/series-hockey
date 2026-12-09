@@ -47,6 +47,8 @@ CFG = {
     "windows": [5, 10, 15, 20],
     "prior_games": 20,      # force de la régression vers la moyenne de saison
     "min_real": 0.65,       # n'affiche que les paris dont la proba réaliste atteint ce seuil
+    "min_cote": 1.35,       # cote Winamax minimale (cote estimée si la réelle manque)
+    "min_value": 1.05,      # proba réaliste x cote Winamax minimale (value), quand la cote réelle est connue
     "tz_offset_hours": 1,   # heure de Paris (hiver)
 }
 
@@ -651,6 +653,23 @@ def telegram_send(token: str, chat_id: str, texts: list, file_path: Path):
     urllib.request.urlopen(req, timeout=60).read()
 
 
+def filtre_cote_value(all_res: list, cfg: dict):
+    """Garde les paris assez payés : cote (réelle, sinon estimée) >= min_cote,
+    et proba réaliste x cote réelle >= min_value. La cote estimée ne sert qu'au seuil de cote :
+    elle est déduite de la proba (1 / (proba x 1,07)), sa value vaut toujours ~0,93."""
+    min_cote, min_value = cfg.get("min_cote", 0), cfg.get("min_value", 0)
+    keep = []
+    for f in all_res:
+        cote = f.get("cote")
+        if cote:
+            ok = cote >= min_cote and f["real"] * cote >= min_value
+        else:
+            ok = 1 / (f["real"] * 1.07) >= min_cote
+        if ok:
+            keep.append(f)
+    return keep, len(all_res) - len(keep)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
@@ -683,6 +702,8 @@ def main():
         cotes_winamax.ajouter_cotes(all_res)
     except Exception as ex:
         print(f"Cotes Winamax : erreur {ex}")
+    all_res, ecartes = filtre_cote_value(all_res, cfg)
+    print(f"Filtre cote >= {cfg.get('min_cote')} et value >= {cfg.get('min_value')} : {len(all_res)} paris gardés, {ecartes} écartés")
     try:  # suivi des gains et pertes : sauvegarde des paris du jour (suivi/paris/)
         import suivi
         suivi.enregistrer_paris(day, all_res, cfg)
