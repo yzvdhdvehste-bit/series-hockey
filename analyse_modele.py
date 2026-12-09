@@ -22,7 +22,7 @@ from collections import defaultdict
 
 import modele
 
-SEL = {"cote_min": 1.35, "cote_max": 2.00, "par_sport": 5, "min_sport": 3, "proba_min": 0.50,
+SEL = {"cote_min": 1.35, "cote_max": 2.00, "par_sport": 5, "min_sport": 3, "proba_min": 0.50, "par_marche": 2,
        "penalite_contre": 0.03, "marge_estimee": 0.07}
 SPORT_OF = {"NHL": "Hockey", "AHL": "Hockey", "Liiga": "Hockey", "DEL": "Hockey", "KHL": "Hockey", "NBA": "Basket"}
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
@@ -420,7 +420,11 @@ def selection(cands: list, sel: dict | None = None) -> list:
         for real_only in (True, False):
             for f in sorted((f for f in fs if ok(f, real_only)), key=lambda f: -f["score"]):
                 key = (f["league"], f["fixture"]["id"])
+                fam = f["market"].split(" (")[0]
                 if key in used or len(chosen) >= s["par_sport"]:
+                    continue
+                # pas plus de 2 paris du même type par sport (ex. 5 « moins de 6,5 buts ») : on varie les sources d'avantage
+                if sum(1 for c in chosen if c["market"].split(" (")[0] == fam) >= s["par_marche"]:
                     continue
                 if not real_only and len(chosen) >= s["min_sport"]:
                     break
