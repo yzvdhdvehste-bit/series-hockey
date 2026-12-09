@@ -574,40 +574,31 @@ def fmt_time(iso: str, tzh: int) -> str:
 
 
 def render(all_res: list, stats: dict, day: dt.date, cfg: dict) -> str:
+    """Rapport détaillé (pièce jointe du run) : chaque pari retenu avec ses arguments pour et contre."""
     e = html.escape
-    rows = ""
+    cards = ""
     for f in all_res:
         fx = f["fixture"]
-        cls = "hi" if f["real"] >= 0.8 else ("mid" if f["real"] >= 0.6 else "lo")
-        rows += (f"<tr><td>{e(f['league'])}</td><td>{fmt_time(fx['time_utc'], cfg['tz_offset_hours'])}</td>"
-                 f"<td>{e(fx['home'])} – {e(fx['away'])}</td><td>{e(f['market'])}</td><td><b>{e(f['detail'])}</b></td>"
-                 f"<td>{f['k']}/{f['n']} ({e(f['window'])})</td><td>{f['rate']*100:.0f} %</td>"
-                 f"<td>{f['season']*100:.0f} %</td><td class='{cls}'>{f['real']*100:.0f} %</td>"
-                 f"<td>{(str(round(f['cote'], 2)).replace('.', ',')) if f.get('cote') else '—'}</td>"
-                 f"<td>{f['streak']}</td><td><small>{e(' · '.join(dict.fromkeys(f['all'])))}</small></td></tr>")
-    if not rows:
-        rows = "<tr><td colspan='12'>Aucune série au-dessus du seuil aujourd'hui.</td></tr>"
-    st = "".join(f"<li>{e(k)} : {v['games']} matchs aujourd'hui, {v.get('history', 0)} matchs de saison analysés, "
-                 f"{v['patterns_tested']} séries testées, {v.get('found', 0)} retenues"
+        cote = f.get("cote") or f.get("cote_est")
+        cards += (f"<div class='c'><div class='t'><b>{e(f['detail'])}</b><span>{str(cote).replace('.', ',')}"
+                  f"{'' if f.get('cote') else ' <i>estimée</i>'}</span></div>"
+                  f"<div class='m'>{e(f['league'])} · {e(fx['home'])}–{e(fx['away'])} · {fmt_time(fx['time_utc'], cfg['tz_offset_hours'])}"
+                  f" · proba {f['real']*100:.0f} % · value {f['value']:.2f}".replace(".", ",") + "</div>"
+                  + "".join(f"<div class='p'>✅ {e(x)}</div>" for x in f.get("pour", []))
+                  + "".join(f"<div class='n'>⚠️ {e(x)}</div>" for x in f.get("contre", [])) + "</div>")
+    if not cards:
+        cards = "<p>Aucun pari entre les cotes demandées aujourd'hui.</p>"
+    st = "".join(f"<li>{e(k)} : {v['games']} matchs, {v.get('history', 0)} matchs d'historique, {v.get('found', 0)} paris étudiés"
                  + (f" — erreur : {e(v['error'])}" if v.get("error") else "") + "</li>" for k, v in stats.items())
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Séries sport – {day}</title>
-<style>body{{font-family:system-ui,sans-serif;margin:24px;background:#fafafa;color:#1d1d1f}}
-table{{border-collapse:collapse;width:100%;background:#fff}}th,td{{border-bottom:1px solid #e5e5e5;padding:6px 8px;
-text-align:left;font-size:14px;vertical-align:top}}th{{background:#f0f0f3}}.hi{{color:#0a7d32;font-weight:700}}
-.mid{{color:#b26b00;font-weight:700}}.lo{{color:#b00020;font-weight:700}}small{{color:#666}}
-.box{{background:#fff3cd;padding:10px 14px;border-radius:6px;font-size:14px}}</style></head><body>
-<h1>Séries ≥ {cfg['threshold']*100:.0f} % – {day.strftime('%d.%m.%Y')}</h1>
-<p>Seuls les paris avec une proba réaliste d'au moins {cfg.get('min_real', 0)*100:.0f} % sont affichés.</p>
-<p class="box"><b>Comment lire :</b> « Série » = ce qui s'est passé (ex. 9/10). « Saison » = taux sur toute la saison.
-« Proba réaliste » = la série ramenée vers la moyenne de saison (prior de {cfg['prior_games']} matchs) : c'est
-l'estimation la plus honnête pour le match du jour (elle tient compte de la saison du joueur ou de l'équipe, elle-même ramenée vers la moyenne de la ligue). Plus on teste de séries, plus certaines atteignent 90 % par pur hasard :
-une série courte (5/5) pèse peu.</p>
-<table><tr><th>Ligue</th><th>Heure</th><th>Match</th><th>Marché</th><th>Prédiction</th><th>Série</th><th>Taux</th>
-<th>Saison</th><th>Proba réaliste</th><th>Cote Winamax</th><th>Série en cours</th><th>Autres fenêtres ≥ seuil</th></tr>{rows}</table>
-<h3>Couverture</h3><ul>{st}</ul>
-<p><small>Données : API publique NHL (hockey), API publique ESPN non officielle (football, NBA). Alignements non confirmés : un joueur blessé ou laissé de côté peut apparaître.
-Vérifie avant de jouer. Aucune série passée ne garantit le résultat.</small></p></body></html>"""
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Paris du {day}</title>
+<style>body{{font-family:system-ui,sans-serif;margin:16px;background:#fafafa;color:#1d1d1f}}.c{{background:#fff;border-radius:10px;
+padding:10px 12px;margin:10px 0;box-shadow:0 1px 3px #0002}}.t{{display:flex;justify-content:space-between;gap:8px}}.t span{{font-weight:700}}
+.m{{color:#666;font-size:13px;margin:4px 0}}.p,.n{{font-size:13px}}.n{{color:#b00020}}i{{font-weight:400;color:#888}}</style></head><body>
+<h1>Paris du {day.strftime('%d.%m.%Y')}</h1>
+<p>Modèle de proba (forme, adversaire, domicile/extérieur, fatigue, joueurs, blessures). 3 à 5 paris par sport,
+cote entre 1,35 et 2,00, un seul pari par match. « Value » = proba × cote (indicatif).</p>{cards}
+<h3>Couverture</h3><ul>{st}</ul></body></html>"""
 
 
 # --------------------------------------------------------------------------- #
@@ -693,26 +684,29 @@ def main():
         adapters += sport_adapters()
     except Exception as ex:
         stats["Football/NBA"] = {"games": 0, "patterns_tested": 0, "error": f"module : {ex}"}
+    import analyse_modele as AM
+    cands = []
     for ad in adapters:
         try:
-            # un adaptateur peut fournir son propre moteur (marchés propres à son sport)
-            res, st = ad.analyse(day, cfg) if hasattr(ad, "analyse") else analyse(ad, day, cfg)
+            res, st = AM.candidats(ad, day)
             st["found"] = len(res)
         except Exception as ex:
             res, st = [], {"games": 0, "patterns_tested": 0, "error": str(ex)}
-        all_res += res
+        cands += res
         stats[ad.label] = st
-    all_res.sort(key=lambda f: -f["real"])
-    try:  # cotes Winamax (OddsPapi) : f["cote"]
+    try:  # cotes Winamax (OddsPapi) : f["cote"]. Une requête par groupe de 5 compétitions, quel que soit le nombre de paris
         import cotes_winamax
-        cotes_winamax.ajouter_cotes(all_res)
+        cotes_winamax.ajouter_cotes(cands)
     except Exception as ex:
         print(f"Cotes Winamax : erreur {ex}")
-    all_res, ecartes = filtre_cote_value(all_res, cfg)
-    print(f"Filtre cote >= {cfg.get('min_cote')} et value >= {cfg.get('min_value')} : {len(all_res)} paris gardés, {ecartes} écartés")
+        for f in cands:
+            f.setdefault("cote", None)
+    all_res = AM.selection(cands)
+    print(f"Sélection : {len(all_res)} paris retenus sur {len(cands)} candidats "
+          f"(cote {AM.SEL['cote_min']} à {AM.SEL['cote_max']}, {AM.SEL['par_sport']} max par sport, un par match)")
     try:  # suivi des gains et pertes : sauvegarde des paris du jour (suivi/paris/)
         import suivi
-        suivi.enregistrer_paris(day, all_res, cfg)
+        suivi.enregistrer_paris(day, all_res, {**cfg, "min_real": 0})
     except Exception as ex:
         print(f"Suivi : erreur à l'enregistrement {ex}")
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -732,9 +726,10 @@ def main():
     for k, v in stats.items():
         print(f"  [{k}] matchs du jour {v['games']}, historique {v.get('history', 0)}, testées {v['patterns_tested']}, "
               f"retenues {v.get('found', 0)}" + (f", ERREUR {v['error']}" if v.get("error") else ""))
-    for f in all_res[:40]:
-        print(f"  {f['league']} | {f['fixture']['home']}-{f['fixture']['away']} | {f['market']:9} | {f['detail']} | "
-              f"{f['k']}/{f['n']} {f['window']} | saison {f['season']*100:.0f}% | réaliste {f['real']*100:.0f}%")
+    for f in all_res:
+        print(f"  {f['league']} | {f['fixture']['home']}-{f['fixture']['away']} | {f['market']} | {f['detail']} | "
+              f"proba {f['real']*100:.0f}% | cote {f.get('cote') or f.get('cote_est')} ({f['cote_source']}) | "
+              f"value {f['value']} | contre : {' / '.join(f['contre']) or '-'}")
     return out
 
 
