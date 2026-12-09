@@ -240,13 +240,17 @@ def regler(today: dt.date, cfg: dict | None = None) -> list:
     """Règle tous les paris non réglés antérieurs à aujourd'hui. Retourne l'historique complet."""
     c = cfg_suivi(cfg)
     hist = load_hist()
+    # un même match peut apparaître dans deux rapports (fenêtre midi → 5 h) : un seul pari compté
+    key = lambda p: (p["league"], str(p["fixture_id"]), p["market"], str(p.get("player_id") or p["subject"]))
     done = {h["uid"] for h in hist}
+    seen = {key(h) for h in hist}
     pending = []
     for f in sorted(PARIS.glob("*.json")) if PARIS.exists() else []:
         if f.stem >= today.isoformat():
             continue
         for p in json.loads(f.read_text(encoding="utf-8")).get("paris", []):
-            if p["uid"] not in done:
+            if p["uid"] not in done and key(p) not in seen:
+                seen.add(key(p))
                 pending.append(p)
     if not pending:
         return hist
