@@ -655,6 +655,8 @@ def main():
     print(f"Rapport : {out}")
     tok = (os.environ.get("TELEGRAM_TOKEN") or "").strip()
     chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+    if os.environ.get("SUIVI_TELEGRAM"):  # le message court + le fichier unique sont envoyés par suivi.py
+        tok = chat = ""
     if tok and chat:
         telegram_send(tok, chat, telegram_summary(all_res, stats, day, cfg), out)
         print("Envoyé sur Telegram.")
