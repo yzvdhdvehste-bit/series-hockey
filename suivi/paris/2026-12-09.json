@@ -25,7 +25,7 @@
     "op": "under",
     "line": 4.5
    },
-   "cote_winamax": 1.21
+   "cote_winamax": 1.15
   },
   {
    "uid": "2026-12-09|Liga|401882849|Buts du match (moins de)|Buts ATH",
@@ -255,7 +255,7 @@
     "type": "team_not_lose",
     "team": "ARS"
    },
-   "cote_winamax": 1.37
+   "cote_winamax": 1.39
   },
   {
    "uid": "2026-12-09|Ligue des champions|401915365|Tirs de l'équipe (moins de)|Tirs de l'équipe LILL",
@@ -540,7 +540,7 @@
     "op": "over",
     "line": 2.5
    },
-   "cote_winamax": 1.5
+   "cote_winamax": 1.66
   },
   {
    "uid": "2026-12-09|Ligue des champions|401915369|Tirs de l'équipe (plus de)|Tirs de l'équipe LIV",
@@ -719,7 +719,7 @@
     "type": "team_not_lose",
     "team": "RMA"
    },
-   "cote_winamax": 1.68
+   "cote_winamax": 1.6
   },
   {
    "uid": "2026-12-09|Ligue des champions|401915368|Vainqueur ou nul|DOR",
@@ -742,7 +742,7 @@
     "type": "team_not_lose",
     "team": "DOR"
    },
-   "cote_winamax": 1.48
+   "cote_winamax": 1.54
   },
   {
    "uid": "2026-12-09|Ligue des champions|401915282|Tirs de l'équipe (moins de)|Tirs de l'équipe SLB",
@@ -819,7 +819,7 @@
     "op": "under",
     "line": 4.5
    },
-   "cote_winamax": 1.24
+   "cote_winamax": 1.22
   },
   {
    "uid": "2026-12-09|Liga|401882849|Buts du match (moins de)|Buts RAY",
@@ -951,36 +951,6 @@
    "cote_winamax": null
   },
   {
-   "uid": "2026-12-09|AHL|1029465|Point|7149",
-   "date": "2026-12-09",
-   "league": "AHL",
-   "sport": "Hockey",
-   "fixture_id": "1029465",
-   "fixture_date": "2026-12-09",
-   "time_utc": "2026-12-09T19:00:00-06:00",
-   "home": "Chicago Wolves",
-   "away": "Manitoba Moose",
-   "market": "Point",
-   "subject": "N. Gregor",
-   "team": "Manitoba Moose",
-   "player_id": 7149,
-   "detail": "N. Gregor (Manitoba Moose) fait au moins 1 point",
-   "real": 0.7536,
-   "serie": "10/10 (10 derniers matchs)",
-   "check": {
-    "type": "player",
-    "player_id": 7149,
-    "name": "N. Gregor",
-    "team": "Manitoba Moose",
-    "stats": [
-     "g",
-     "a"
-    ],
-    "min": 1
-   },
-   "cote_winamax": null
-  },
-  {
    "uid": "2026-12-09|Ligue des champions|401915282|Buts du match (moins de)|Buts SHK",
    "date": "2026-12-09",
    "league": "Ligue des champions",
@@ -1003,7 +973,7 @@
     "op": "under",
     "line": 4.5
    },
-   "cote_winamax": 1.18
+   "cote_winamax": 1.16
   },
   {
    "uid": "2026-12-09|Ligue des champions|401915365|Tirs cadrés de l'équipe (moins de)|Tirs cadrés de l'équipe VFB",
@@ -1258,6 +1228,36 @@
    "cote_winamax": 1.62
   },
   {
+   "uid": "2026-12-09|AHL|1029465|Point|7149",
+   "date": "2026-12-09",
+   "league": "AHL",
+   "sport": "Hockey",
+   "fixture_id": "1029465",
+   "fixture_date": "2026-12-09",
+   "time_utc": "2026-12-09T19:00:00-06:00",
+   "home": "Chicago Wolves",
+   "away": "Manitoba Moose",
+   "market": "Point",
+   "subject": "N. Gregor",
+   "team": "Manitoba Moose",
+   "player_id": 7149,
+   "detail": "N. Gregor (Manitoba Moose) fait au moins 1 point",
+   "real": 0.7109,
+   "serie": "9/10 (10 derniers matchs)",
+   "check": {
+    "type": "player",
+    "player_id": 7149,
+    "name": "N. Gregor",
+    "team": "Manitoba Moose",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null
+  },
+  {
    "uid": "2026-12-09|NHL|2026020496|Point|8481559",
    "date": "2026-12-09",
    "league": "NHL",
@@ -1272,7 +1272,7 @@
    "team": "NJD",
    "player_id": 8481559,
    "detail": "J. Hughes (NJD) fait au moins 1 point",
-   "real": 0.7056,
+   "real": 0.7058,
    "serie": "9/10 (10 derniers à domicile)",
    "check": {
     "type": "player",
@@ -1285,7 +1285,7 @@
     ],
     "min": 1
    },
-   "cote_winamax": null
+   "cote_winamax": 1.26
   },
   {
    "uid": "2026-12-09|Liga|401882849|Tirs de l'équipe (plus de)|Tirs de l'équipe RAY",
@@ -1336,7 +1336,7 @@
     "op": "under",
     "line": 3.5
    },
-   "cote_winamax": 1.66
+   "cote_winamax": 1.62
   },
   {
    "uid": "2026-12-09|Liiga|2701346|Point|60972169",
@@ -1429,6 +1429,36 @@
    "cote_winamax": null
   },
   {
+   "uid": "2026-12-09|NHL|2026020498|Point|8484801",
+   "date": "2026-12-09",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020498,
+   "fixture_date": "2026-12-09",
+   "time_utc": "2026-12-10T02:30:00Z",
+   "home": "LAK",
+   "away": "SJS",
+   "market": "Point",
+   "subject": "M. Celebrini",
+   "team": "SJS",
+   "player_id": 8484801,
+   "detail": "M. Celebrini (SJS) fait au moins 1 point",
+   "real": 0.6852,
+   "serie": "9/10 (10 derniers matchs)",
+   "check": {
+    "type": "player",
+    "player_id": 8484801,
+    "name": "M. Celebrini",
+    "team": "SJS",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": 1.36
+  },
+  {
    "uid": "2026-12-09|Liga|401882849|Tirs de l'équipe (plus de)|Tirs de l'équipe ATH",
    "date": "2026-12-09",
    "league": "Liga",
@@ -1455,36 +1485,6 @@
    "cote_winamax": null
   },
   {
-   "uid": "2026-12-09|NHL|2026020498|Point|8484801",
-   "date": "2026-12-09",
-   "league": "NHL",
-   "sport": "Hockey",
-   "fixture_id": 2026020498,
-   "fixture_date": "2026-12-09",
-   "time_utc": "2026-12-10T02:30:00Z",
-   "home": "LAK",
-   "away": "SJS",
-   "market": "Point",
-   "subject": "M. Celebrini",
-   "team": "SJS",
-   "player_id": 8484801,
-   "detail": "M. Celebrini (SJS) fait au moins 1 point",
-   "real": 0.6795,
-   "serie": "9/10 (10 derniers à l'extérieur)",
-   "check": {
-    "type": "player",
-    "player_id": 8484801,
-    "name": "M. Celebrini",
-    "team": "SJS",
-    "stats": [
-     "g",
-     "a"
-    ],
-    "min": 1
-   },
-   "cote_winamax": null
-  },
-  {
    "uid": "2026-12-09|NHL|2026020497|Point|8478420",
    "date": "2026-12-09",
    "league": "NHL",
@@ -1499,7 +1499,7 @@
    "team": "DAL",
    "player_id": 8478420,
    "detail": "M. Rantanen (DAL) fait au moins 1 point",
-   "real": 0.674,
+   "real": 0.6742,
    "serie": "5/5 (5 derniers matchs)",
    "check": {
     "type": "player",
@@ -1582,7 +1582,7 @@
    "team": "DAL",
    "player_id": 8482740,
    "detail": "W. Johnston (DAL) fait au moins 1 point",
-   "real": 0.6692,
+   "real": 0.6695,
    "serie": "9/10 (10 derniers matchs)",
    "check": {
     "type": "player",
