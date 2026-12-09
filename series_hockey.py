@@ -353,14 +353,14 @@ class DELAdapter:
         for slug in slugs:
             html_ = first if slug == "erc-ingolstadt" else get_text(f"{self.base}/teams/{slug}/spielplan")
             for tr in re.findall(r"<tr>(.*?)</tr>", html_, flags=re.S):
-                dm = re.search(r"(\d{2}\.\d{2}\.\d{4})\s*<br>\s*(\d{1,2}:\d{2})", tr)
+                dm = re.search(r'team-result__date">\s*(\d{2}\.\d{2}\.\d{4})\s*(?:<br>\s*(\d{1,2}:\d{2}))?', tr)
                 names = [" ".join(n.split()) for n in re.findall(r'team-meta__name">(.*?)</h6>', tr, flags=re.S)]
                 if not dm or len(names) != 2:
                     continue
                 link = re.search(r'href="(/statistik/spieldetails/[^"]+_(\d+))"', tr)
                 key = link.group(2) if link else f"{dm.group(1)}|{names[0]}|{names[1]}"
                 d, m, y = dm.group(1).split(".")
-                rows[key] = {"id": key, "date": f"{y}-{m}-{d}", "time_utc": berlin_iso(dm.group(1), dm.group(2)),
+                rows[key] = {"id": key, "date": f"{y}-{m}-{d}", "time_utc": berlin_iso(dm.group(1), dm.group(2) or "19:30"),
                              "home": names[0], "away": names[1], "link": link.group(1) if link else None}
         self._rows = list(rows.values())
         return self._rows
