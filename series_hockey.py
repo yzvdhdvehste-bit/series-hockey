@@ -128,7 +128,124 @@ class NHLAdapter:
         return games
 
 
-ADAPTERS = [NHLAdapter]  # AHL, NL, DEL, Liiga, KHL : à ajouter
+class LiigaAdapter:
+    """Liiga (Finlande) : API JSON du site liiga.fi."""
+    label = "Liiga"
+    base = "https://liiga.fi/api/v2"
+
+    def __init__(self):
+        self.cache = CACHE / "liiga"
+        self._games = None
+
+    @staticmethod
+    def season(day: dt.date) -> int:
+        return day.year + 1 if day.month >= 7 else day.year
+
+    def all_games(self, day: dt.date) -> list:
+        if self._games is None:
+            self._games = get_json(f"{self.base}/games?tournament=runkosarja&season={self.season(day)}")
+        return self._games
+
+    def fixtures(self, day: dt.date) -> list:
+        out = []
+        for g in self.all_games(day):
+            if g.get("started") or (g.get("start") or "")[:10] != day.isoformat():
+                continue
+            h, a = g["homeTeam"]["teamName"], g["awayTeam"]["teamName"]
+            out.append({"id": g["id"], "date": day.isoformat(), "time_utc": g["start"], "home": h, "away": a})
+        return out
+
+    def history(self, day: dt.date) -> list:
+        season = self.season(day)
+        games = []
+        for g in self.all_games(day):
+            if not g.get("ended") or g["start"][:10] >= day.isoformat():
+                continue
+            det = get_json(f"{self.base}/games/{season}/{g['id']}", self.cache / "game" / f"{g['id']}.json")
+            goals, assists = defaultdict(int), defaultdict(int)
+            for side in ("homeTeam", "awayTeam"):
+                for e in g[side].get("goalEvents") or []:
+                    if e.get("period", 0) >= 5 or "VL" in (e.get("goalTypes") or []):
+                        continue  # but de tirs au but : ne compte pas pour le joueur
+                    goals[e.get("scorerPlayerId")] += 1
+                    for aid in e.get("assistantPlayerIds") or []:
+                        assists[aid] += 1
+            players = []
+            for side, team in (("homeTeamPlayers", g["homeTeam"]["teamName"]),
+                               ("awayTeamPlayers", g["awayTeam"]["teamName"])):
+                for p in det.get(side) or []:
+                    if p.get("line") is None or p.get("role") == "GOALIE" or p.get("removed"):
+                        continue  # pas aligné ce soir-là, ou gardien
+                    players.append({"id": p["id"], "name": f"{p['firstName'][:1]}. {p['lastName']}", "team": team,
+                                    "g": goals.get(p["id"], 0), "a": assists.get(p["id"], 0)})
+            games.append({"id": g["id"], "date": g["start"][:10], "home": g["homeTeam"]["teamName"],
+                          "away": g["awayTeam"]["teamName"], "hs": g["homeTeam"].get("goals", 0),
+                          "as": g["awayTeam"].get("goals", 0), "players": players})
+        games.sort(key=lambda x: (x["date"], x["id"]))
+        return games
+
+
+class AHLAdapter:
+    """AHL : flux HockeyTech public utilisé par theahl.com."""
+    label = "AHL"
+    base = "https://lscluster.hockeytech.com/feed/"
+    keyq = "key=50c2cd9b5e18e390&client_code=ahl"
+
+    def __init__(self):
+        self.cache = CACHE / "ahl"
+        self._sched = None
+
+    def schedule(self) -> list:
+        if self._sched is None:
+            seasons = get_json(f"{self.base}?feed=modulekit&view=seasons&{self.keyq}&fmt=json")["SiteKit"]["Seasons"]
+            sid = next(s["season_id"] for s in seasons
+                       if s.get("career") == "1" and s.get("playoff") == "0" and "Regular" in s.get("season_name", ""))
+            self._sched = get_json(f"{self.base}?feed=modulekit&view=schedule&season_id={sid}&{self.keyq}&fmt=json")["SiteKit"]["Schedule"]
+        return self._sched
+
+    def fixtures(self, day: dt.date) -> list:
+        return [{"id": g["game_id"], "date": day.isoformat(), "time_utc": g.get("GameDateISO8601", ""),
+                 "home": g["home_team_name"], "away": g["visiting_team_name"]}
+                for g in self.schedule() if g.get("date_played") == day.isoformat() and g.get("final") != "1"]
+
+    def history(self, day: dt.date) -> list:
+        games = []
+        for g in self.schedule():
+            if g.get("final") != "1" or g.get("date_played", "") >= day.isoformat():
+                continue
+            cf = self.cache / "summary" / f"{g['game_id']}.json"
+            if cf.exists():
+                summ = json.loads(cf.read_text(encoding="utf-8"))
+            else:
+                raw = None
+                for i in range(3):
+                    try:
+                        with urllib.request.urlopen(urllib.request.Request(
+                                f"{self.base}index.php?feed=statviewfeed&view=gameSummary&game_id={g['game_id']}"
+                                f"&{self.keyq}&lang=en&fmt=json", headers=UA), timeout=30) as r:
+                            raw = r.read().decode("utf-8").strip()
+                        break
+                    except Exception:
+                        time.sleep(1.5 * (i + 1))
+                if raw is None:
+                    continue
+                summ = json.loads(raw[1:-1] if raw.startswith("(") else raw)
+                cf.parent.mkdir(parents=True, exist_ok=True)
+                cf.write_text(json.dumps(summ), encoding="utf-8")
+            players = []
+            for side, team in (("homeTeam", g["home_team_name"]), ("visitingTeam", g["visiting_team_name"])):
+                for p in (summ.get(side) or {}).get("skaters") or []:
+                    info, st = p.get("info", {}), p.get("stats", {})
+                    players.append({"id": info.get("id"), "name": f"{(info.get('firstName') or ' ')[0]}. {info.get('lastName', '')}",
+                                    "team": team, "g": int(st.get("goals") or 0), "a": int(st.get("assists") or 0)})
+            games.append({"id": g["game_id"], "date": g["date_played"], "home": g["home_team_name"],
+                          "away": g["visiting_team_name"], "hs": int(g.get("home_goal_count") or 0),
+                          "as": int(g.get("visiting_goal_count") or 0), "players": players})
+        games.sort(key=lambda x: (x["date"], int(x["id"])))
+        return games
+
+
+ADAPTERS = [NHLAdapter, AHLAdapter, LiigaAdapter]  # National League, DEL, KHL : à ajouter
 
 
 # --------------------------------------------------------------------------- #
