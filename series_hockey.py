@@ -353,6 +353,9 @@ def main():
     if tok and chat:
         telegram_send(tok, chat, telegram_summary(all_res, stats, day, cfg), out)
         print("Envoyé sur Telegram.")
+    else:
+        print(f"Telegram non configuré : TELEGRAM_TOKEN {'présent' if tok else 'ABSENT'}, "
+              f"TELEGRAM_CHAT_ID {'présent' if chat else 'ABSENT'}")
     for f in all_res[:40]:
         print(f"  {f['league']} | {f['fixture']['home']}-{f['fixture']['away']} | {f['market']:9} | {f['detail']} | "
               f"{f['k']}/{f['n']} {f['window']} | saison {f['season']*100:.0f}% | réaliste {f['real']*100:.0f}%")
