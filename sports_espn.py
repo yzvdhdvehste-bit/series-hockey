@@ -323,7 +323,7 @@ class NBAAdapter(EspnAdapter):
     season_month_day = (10, 1)
 
     def keep(self, ev) -> bool:
-        return (ev.get("season") or {}).get("type") == 2  # saison régulière (Coupe NBA incluse)
+        return (ev.get("season") or {}).get("type") != 1  # tout sauf la présaison (Coupe NBA et play-offs inclus)
 
     def history(self, day):
         games = []
