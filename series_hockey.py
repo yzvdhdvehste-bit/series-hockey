@@ -438,7 +438,13 @@ class DELAdapter:
         return games
 
 
-ADAPTERS = [NHLAdapter, AHLAdapter, LiigaAdapter, DELAdapter]  # National League, KHL : à ajouter
+ADAPTERS = [NHLAdapter, AHLAdapter, LiigaAdapter, DELAdapter]
+try:  # KHL : feuilles de match PDF de khl.ru (pypdf) + calendrier OddsPapi
+    from khl import KHLAdapter
+    import pypdf  # noqa: F401
+    ADAPTERS.append(KHLAdapter)
+except ImportError as _e:
+    print(f"KHL désactivée : {_e}")
 
 
 # --------------------------------------------------------------------------- #

@@ -1,28 +1,18 @@
-import datetime as dt, json, re, io, khl
-from concurrent.futures import ThreadPoolExecutor
-from pypdf import PdfReader
-A=khl.KHLAdapter()
-def one(gid):
-    d=A._pdf(1436,gid)
-    if not d: return gid,"404",None
-    g=khl.parse_pdf(d)
-    if g:
-        s=sum(p["g"] for p in g["players"])
-        return gid,("ok" if s in (g["hs"]+g["as"],g["hs"]+g["as"]-1) else "mis"), (d if s not in (g["hs"]+g["as"],g["hs"]+g["as"]-1) else None)
-    return gid,"fail",d
-with ThreadPoolExecutor(6) as ex: res=list(ex.map(one, range(901977, 902380)))
-from collections import Counter
-print("KHLC", Counter(r[1] for r in res))
-fails=[r for r in res if r[1]=="fail"]; mis=[r for r in res if r[1]=="mis"]
-print("KHLFAILIDS", [r[0] for r in fails][:100])
-for gid,_,d in fails[:2]+mis[:2]:
-    pages=[p.extract_text(extraction_mode="layout") for p in PdfReader(io.BytesIO(d)).pages]
-    print("KHLDUMP", gid, _ )
-    for l in pages[0].splitlines()[:14]+[x for x in pages[0].splitlines() if re.search(r"G\s+A\s+PTS",x)]:
-        if l.strip(): print("KHLL0|"+l.rstrip()[:200])
-    sec=("\n".join(pages[1:])).split("SCORING SUMMARY",1)[-1].split("PENALTY SUMMARY",1)[0]
-    for l in sec.splitlines()[:14]:
-        if l.strip(): print("KHLL1|"+l.rstrip()[:230])
-import cotes_winamax as cw
-cal=json.loads(open(sorted(__import__("glob").glob("cache/odds/khl_fixtures_*"))[-1]).read()) if __import__("glob").glob("cache/odds/khl_fixtures_*") else cw._get("fixtures", tournamentId=268)
-print("KHLCAL", [(c["startTime"],c["participant1Name"],c["participant2Name"],c.get("statusName")) for c in sorted(cal,key=lambda c:c["startTime"]) if "2026-12-08"<=c["startTime"][:10]<="2026-12-12"])
+import datetime as dt, json, time, collections
+import khl, series_hockey as sh
+t=time.time(); A=khl.KHLAdapter(); day=dt.date(2026,12,9)
+h=A.history(day); print("KHLT", round(time.time()-t), "s", len(h), "games")
+bad=[g for g in h if sum(p["g"] for p in g["players"]) not in (g["hs"]+g["as"], g["hs"]+g["as"]-1)]
+print("KHLGOALMISMATCH", len(bad), [(g["id"],g["hs"],g["as"],sum(p["g"] for p in g["players"])) for g in bad[:8]])
+print("KHLTEAMS", len(A._teams()), A._teams())
+cal=A.calendar(day)
+print("KHLDATES", sorted(collections.Counter(c["startTime"][:10] for c in cal if "2026-12-01"<=c["startTime"][:10]<="2027-01-05").items()))
+nxt=min(dt.date.fromisoformat(c["startTime"][:10]) for c in cal if c["startTime"][:10]>"2026-12-09")
+d=nxt-dt.timedelta(days=1) if True else nxt
+for dd in (nxt-dt.timedelta(days=1), nxt):
+    fx=A.fixtures(dd); print("KHLFIX", dd, fx[:3], len(fx))
+    if fx:
+        res, st = sh.analyse(A, dd, sh.CFG); print("KHLRES", st, len(res))
+        for f in res[:12]: print("KHLBET", f["market"], f["detail"], f["k"], f["n"], f["window"], round(f["real"],2))
+        break
+print("KHLADAPTERS", [a.__name__ for a in sh.ADAPTERS])

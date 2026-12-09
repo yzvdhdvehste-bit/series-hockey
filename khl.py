@@ -19,6 +19,7 @@ import re
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -52,7 +53,7 @@ def parse_pdf(data: bytes) -> dict | None:
         return None
     p0, p1 = pages[0], "\n".join(pages[1:])
     lines0 = p0.splitlines()
-    if not any(l.strip().startswith("Final") for l in lines0):
+    if not any(l.strip() in ("Final", "Overtime", "Shootouts") for l in lines0):  # match terminé
         return None
     dm = re.search(r"\b(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})", p0)
     sm = next((re.match(r"^\s*(\d+)\s+Start:.*\s(\d+)\s*$", l) for l in lines0 if "Start:" in l), None)
@@ -76,7 +77,7 @@ def parse_pdf(data: bytes) -> dict | None:
     # buts : tableau SCORING SUMMARY (page 2)
     sec = p1.split("SCORING SUMMARY", 1)[-1].split("PENALTY SUMMARY", 1)[0]
     for l in sec.splitlines():
-        m = re.match(r"^\s*\d+\s+\d+\s*[–-]\s*\d+\s+(\d+):(\d\d)\s+(\S+)\s+(\S.*)$", l)
+        m = re.match(r"^\s*\d+\s+\d+\s*[–-]\s*\d+\s+(\d+):(\d\d)\s+([A-Z]+(?: ?\([A-Z]+\))?)\s+(\S.*)$", l)
         if not m:
             continue
         if int(m.group(1)) >= 65 or m.group(3).upper() in ("SO", "GWS"):
@@ -126,6 +127,13 @@ class KHLAdapter:
             time.sleep(2 * (i + 1))
         raise RuntimeError(f"KHL {gid} : {last}")
 
+    def _one(self, stage: int, gid: int):
+        data = self._pdf(stage, gid)
+        g = parse_pdf(data) if data and data[:4] == b"%PDF" else None
+        if g:
+            g["id"] = str(gid)
+        return g
+
     def history(self, day: dt.date) -> list:
         if self._hist is not None:
             return [g for g in self._hist if g["date"] < day.isoformat()]
@@ -134,24 +142,24 @@ class KHLAdapter:
         for stage, first in STAGES:
             gid, misses = first, 0
             while misses < 4:
-                f = self.cache / f"{gid}.json"
-                if f.exists():
-                    g = json.loads(f.read_text(encoding="utf-8"))
-                    misses = 0
-                else:
-                    data = self._pdf(stage, gid)
-                    fetched += 1
-                    time.sleep(0.3)
-                    g = parse_pdf(data) if data and data[:4] == b"%PDF" else None
+                ids = list(range(gid, gid + 12))
+                todo = [i for i in ids if not (self.cache / f"{i}.json").exists()]
+                with ThreadPoolExecutor(4) as ex:   # 4 téléchargements à la fois, pas plus
+                    got = dict(zip(todo, ex.map(lambda i: self._one(stage, i), todo)))
+                fetched += len(todo)
+                for i in ids:
+                    f = self.cache / f"{i}.json"
+                    g = json.loads(f.read_text(encoding="utf-8")) if f.exists() else got.get(i)
                     if g:
-                        g["id"] = str(gid)
-                        f.write_text(json.dumps(g), encoding="utf-8")
+                        if not f.exists():
+                            f.write_text(json.dumps(g), encoding="utf-8")
+                        games.append(g)
                         misses = 0
                     else:
                         misses += 1
-                if g:
-                    games.append(g)
-                gid += 1
+                    if misses >= 4:
+                        break
+                gid += 12
         print(f"KHL : {len(games)} matchs connus, {fetched} feuilles de match téléchargées")
         games.sort(key=lambda x: (x["date"], int(x["id"])))
         self._hist = games
