@@ -1,0 +1,378 @@
+"""
+Football (7 compétitions) et NBA pour le rapport des séries, via l'API publique ESPN.
+
+Source : site.api.espn.com (gratuite, sans clé, mais NON officielle : ESPN peut
+changer le format ou couper l'accès sans prévenir). Si une ligue tombe en erreur,
+elle apparaît en « erreur » dans la couverture du rapport et le reste continue.
+
+Marchés
+  Football : vainqueur, vainqueur ou nul, les deux équipes marquent (oui/non),
+             plus/moins de buts dans le match, buteur, joueur décisif (but ou passe),
+             tirs de l'équipe (plus/moins), tirs cadrés de l'équipe (plus/moins).
+  NBA      : vainqueur (prolongation incluse), vainqueur du 1er quart-temps,
+             points de l'équipe (plus/moins), total de points du match (plus/moins).
+
+Pour les marchés à seuil (plus/moins), on garde pour chaque équipe la ligne la
+plus exigeante qui atteint encore la série ≥ seuil. Les lignes « évidentes »
+(réussies par au moins 85 % de toute la ligue) sont ignorées : elles n'apprennent rien.
+"""
+from __future__ import annotations
+
+import datetime as dt
+from collections import defaultdict
+
+from series_hockey import CACHE, get_json, realistic, scan_series
+
+ESPN = "https://site.api.espn.com/apis/site/v2/sports"
+TRIVIAL = 0.85  # une ligne que 85 % des équipes de la ligue passent n'est pas une info
+
+
+def _months(start: dt.date, end: dt.date):
+    y, m = start.year, start.month
+    while (y, m) <= (end.year, end.month):
+        yield y, m
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+
+
+def _num(x, default=None):
+    try:
+        return float(str(x).replace("%", ""))
+    except (TypeError, ValueError):
+        return default
+
+
+def _stat(stats: list, *names):
+    for s in stats or []:
+        if s.get("name") in names:
+            v = s.get("value", s.get("displayValue"))
+            return _num(v)
+    return None
+
+
+class EspnAdapter:
+    sport = ""
+    slug = ""
+    label = ""
+    season_month_day = (8, 1)
+
+    def __init__(self):
+        self.cache = CACHE / "espn" / self.slug.replace("/", "_")
+
+    def season_start(self, day: dt.date) -> dt.date:
+        m, d = self.season_month_day
+        y = day.year if (day.month, day.day) >= (m, d) else day.year - 1
+        return dt.date(y, m, d)
+
+    def scoreboard(self, q: str, cache_ok: bool):
+        cf = self.cache / "sb" / f"{q}.json" if cache_ok else None
+        return get_json(f"{ESPN}/{self.sport}/{self.slug}/scoreboard?dates={q}&limit=1000", cf).get("events", [])
+
+    def keep(self, ev) -> bool:
+        return True
+
+    def events_before(self, day: dt.date) -> list:
+        evs = []
+        start = self.season_start(day)
+        for y, m in _months(start, day):
+            done = (y, m) < (day.year, day.month) and (day - dt.date(y, m, 1)).days > 40
+            evs += self.scoreboard(f"{y}{m:02d}", done)
+        out = {}
+        for e in evs:
+            st = e.get("status", {}).get("type", {})
+            d = e.get("date", "")[:10]
+            if st.get("completed") and start.isoformat() <= d < day.isoformat() and self.keep(e):
+                out[e["id"]] = e
+        return sorted(out.values(), key=lambda e: e["date"])
+
+    def fixtures(self, day: dt.date) -> list:
+        out = []
+        for e in self.scoreboard(day.strftime("%Y%m%d"), False):
+            if e.get("status", {}).get("type", {}).get("state") != "pre" or not self.keep(e):
+                continue
+            c = e["competitions"][0]["competitors"]
+            h = next(x for x in c if x["homeAway"] == "home")
+            a = next(x for x in c if x["homeAway"] == "away")
+            out.append({"id": e["id"], "date": day.isoformat(), "time_utc": e.get("date", ""),
+                        "home": h["team"].get("abbreviation", h["team"]["id"]),
+                        "away": a["team"].get("abbreviation", a["team"]["id"]),
+                        "home_id": h["team"]["id"], "away_id": a["team"]["id"],
+                        "home_name": h["team"].get("displayName", ""), "away_name": a["team"].get("displayName", "")})
+        return out
+
+
+# --------------------------------------------------------------------------- #
+# Moteur commun : séries binaires et séries à seuil (plus / moins)
+# --------------------------------------------------------------------------- #
+class SeriesBuilder:
+    def __init__(self, label, fx, cfg):
+        self.label, self.fx, self.cfg = label, fx, cfg
+        self.findings, self.tested = [], 0
+
+    def binary(self, subject, market, detail, outcomes, venues, opps, venue, opp, base, team=None):
+        self.tested += len(self.cfg["windows"]) + 4
+        for s in scan_series(outcomes, venues, opps, venue, opp, self.cfg, base):
+            self.findings.append({"league": self.label, "fixture": self.fx, "subject": subject, "team": team,
+                                  "market": market, "detail": detail, **s})
+
+    def lines(self, subject, market, what, values, venues, opps, venue, opp, lines, league_vals, unit):
+        """values : liste chronologique de nombres. Teste plus de X.5 et moins de X.5."""
+        n_league = max(1, len(league_vals))
+        for direction in ("over", "under"):
+            order = sorted(lines, reverse=(direction == "over"))  # la plus exigeante d'abord
+            for ln in order:
+                hit = (lambda v: v > ln) if direction == "over" else (lambda v: v < ln)
+                base = sum(hit(v) for v in league_vals) / n_league
+                if base >= TRIVIAL:
+                    continue
+                oc = [1 if hit(v) else 0 for v in values]
+                self.tested += len(self.cfg["windows"]) + 4
+                ss = scan_series(oc, venues, opps, venue, opp, self.cfg, base)
+                if ss:
+                    word = "plus de" if direction == "over" else "moins de"
+                    for s in ss:
+                        self.findings.append({"league": self.label, "fixture": self.fx,
+                                              "subject": subject, "market": f"{market} ({word})",
+                                              "detail": f"{what} : {word} {ln} {unit}", **s})
+                    break  # ligne la plus exigeante trouvée pour ce sens
+
+
+def best_per_key(findings):
+    best = {}
+    for f in findings:
+        key = (f["fixture"]["id"], f["subject"], f["market"])
+        if key not in best or (f["real"], f["n"]) > (best[key]["real"], best[key]["n"]):
+            best[key] = {**f, "all": best.get(key, {}).get("all", [])}
+        best[key]["all"].append(f"{f['k']}/{f['n']} ({f['window']})")
+    return sorted(best.values(), key=lambda f: -f["real"])
+
+
+def team_view(games, tid):
+    """Matchs d'une équipe, du point de vue de l'équipe."""
+    out = []
+    for g in games:
+        if tid not in (g["home_id"], g["away_id"]):
+            continue
+        home = g["home_id"] == tid
+        out.append({"g": g, "home": home, "venue": "H" if home else "A",
+                    "opp": g["away"] if home else g["home"],
+                    "for": g["hs"] if home else g["as"], "against": g["as"] if home else g["hs"],
+                    "side": "h" if home else "a"})
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# Football
+# --------------------------------------------------------------------------- #
+SOCCER_LEAGUES = [
+    ("eng.1", "Premier League"), ("ger.1", "Bundesliga"), ("fra.1", "Ligue 1"), ("esp.1", "Liga"),
+    ("uefa.champions", "Ligue des champions"), ("uefa.europa", "Ligue Europa"),
+    ("uefa.europa.conf", "Ligue Europa Conférence"),
+]
+GOAL_LINES = [0.5, 1.5, 2.5, 3.5, 4.5]
+SHOT_LINES = [6.5, 8.5, 10.5, 12.5, 14.5, 16.5, 18.5, 20.5]
+SOT_LINES = [1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5]
+
+
+class SoccerPool:
+    """Historique commun aux 7 compétitions (un club joue championnat + coupe d'Europe)."""
+    _games = None
+    _errors = {}
+
+    @classmethod
+    def games(cls, day: dt.date) -> list:
+        if cls._games is not None:
+            return cls._games
+        allg = {}
+        for slug, label in SOCCER_LEAGUES:
+            ad = SoccerAdapter(slug, label)
+            try:
+                for e in ad.events_before(day):
+                    g = ad.parse(e)
+                    if g:
+                        allg[g["id"]] = g
+            except Exception as ex:  # une compétition en panne n'arrête pas les autres
+                cls._errors[label] = str(ex)
+        cls._games = sorted(allg.values(), key=lambda g: g["date"])
+        return cls._games
+
+
+class SoccerAdapter(EspnAdapter):
+    sport = "soccer"
+    season_month_day = (7, 1)
+
+    def __init__(self, slug, label):
+        self.slug, self.label = slug, label
+        super().__init__()
+
+    def parse(self, e) -> dict | None:
+        s = get_json(f"{ESPN}/soccer/{self.slug}/summary?event={e['id']}",
+                     self.cache.parent / "summary" / f"{e['id']}.json")
+        comp = e["competitions"][0]["competitors"]
+        h = next(x for x in comp if x["homeAway"] == "home")
+        a = next(x for x in comp if x["homeAway"] == "away")
+        g = {"id": e["id"], "date": e["date"][:10], "comp": self.label,
+             "home": h["team"].get("abbreviation", h["team"]["id"]), "away": a["team"].get("abbreviation", a["team"]["id"]),
+             "home_id": h["team"]["id"], "away_id": a["team"]["id"],
+             "hs": int(_num(h.get("score"), 0)), "as": int(_num(a.get("score"), 0)),
+             "winner": "h" if h.get("winner") else ("a" if a.get("winner") else None),
+             "shots": {}, "sot": {}, "players": []}
+        for t in (s.get("boxscore") or {}).get("teams", []):
+            side = "h" if t.get("homeAway") == "home" else "a"
+            g["shots"][side] = _stat(t.get("statistics"), "totalShots", "shots")
+            g["sot"][side] = _stat(t.get("statistics"), "shotsOnTarget", "shotsOnGoal")
+        for r in s.get("rosters") or []:
+            side = "h" if r.get("homeAway") == "home" else "a"
+            tid = g["home_id"] if side == "h" else g["away_id"]
+            for p in r.get("roster") or []:
+                played = p.get("starter") or p.get("subbedIn") or (_stat(p.get("stats"), "appearances") or 0) >= 1
+                if not played:
+                    continue
+                pos = (p.get("position") or {}).get("abbreviation", "")
+                g["players"].append({"id": p["athlete"]["id"], "name": p["athlete"].get("displayName", "?"),
+                                     "team_id": tid, "gk": pos == "G", "starter": bool(p.get("starter")),
+                                     "g": int(_stat(p.get("stats"), "totalGoals") or 0),
+                                     "a": int(_stat(p.get("stats"), "goalAssists") or 0)})
+        # Le vainqueur d'un match de coupe aux tirs au but n'est pas compté comme une victoire « 90 min »
+        if g["hs"] != g["as"]:
+            g["winner"] = "h" if g["hs"] > g["as"] else "a"
+        else:
+            g["winner"] = None
+        return g
+
+    def analyse(self, day: dt.date, cfg: dict):
+        fixtures = self.fixtures(day)
+        if not fixtures:
+            return [], {"games": 0, "patterns_tested": 0}
+        hist = SoccerPool.games(day)
+        if not hist:
+            raise RuntimeError(SoccerPool._errors.get(self.label, "aucun historique"))
+        # références de ligue (moyennes) sur la compétition elle-même quand elle a assez de matchs
+        own = [g for g in hist if g["comp"] == self.label]
+        ref = own if len(own) >= 40 else hist
+        totals = [g["hs"] + g["as"] for g in ref]
+        shots = [g["shots"][s] for g in ref for s in "ha" if g["shots"].get(s) is not None]
+        sots = [g["sot"][s] for g in ref for s in "ha" if g["sot"].get(s) is not None]
+        rows = [p for g in ref for p in g["players"] if not p["gk"]]
+        base = {"win": sum(g["winner"] is not None for g in ref) / max(1, 2 * len(ref)),
+                "nolose": 1 - sum(g["winner"] is not None for g in ref) / max(1, 2 * len(ref)),
+                "btts": sum(g["hs"] > 0 and g["as"] > 0 for g in ref) / max(1, len(ref)),
+                "buteur": sum(p["g"] >= 1 for p in rows) / max(1, len(rows)),
+                "decisif": sum(p["g"] + p["a"] >= 1 for p in rows) / max(1, len(rows))}
+        builders = []
+        for fx in fixtures:
+            sb = SeriesBuilder(self.label, fx, cfg)
+            builders.append(sb)
+            for tid, tab, opp, venue in ((fx["home_id"], fx["home"], fx["away"], "H"),
+                                         (fx["away_id"], fx["away"], fx["home"], "A")):
+                tv = team_view(hist, tid)
+                if len(tv) < cfg["min_n"]:
+                    continue
+                ven = [x["venue"] for x in tv]
+                ops = [x["opp"] for x in tv]
+                sb.binary(tab, "Vainqueur", f"{tab} gagne (90 min)",
+                          [1 if x["g"]["winner"] == x["side"] else 0 for x in tv], ven, ops, venue, opp, base["win"])
+                sb.binary(tab, "Vainqueur ou nul", f"{tab} ne perd pas (90 min)",
+                          [0 if x["g"]["winner"] not in (None, x["side"]) else 1 for x in tv], ven, ops, venue, opp,
+                          base["nolose"])
+                btts = [1 if x["for"] > 0 and x["against"] > 0 else 0 for x in tv]
+                sb.binary(f"LDEM {tab}", "Les deux équipes marquent", f"Les deux équipes marquent (matchs de {tab})",
+                          btts, ven, ops, venue, opp, base["btts"])
+                sb.binary(f"LDEM non {tab}", "Les deux équipes marquent : non",
+                          f"Au moins une équipe ne marque pas (matchs de {tab})",
+                          [1 - b for b in btts], ven, ops, venue, opp, 1 - base["btts"])
+                sb.lines(f"Buts {tab}", "Buts du match", f"Matchs de {tab}", [x["for"] + x["against"] for x in tv],
+                         ven, ops, venue, opp, GOAL_LINES, totals, "buts")
+                for key, lines, mk, unit, lv in (("shots", SHOT_LINES, "Tirs de l'équipe", "tirs", shots),
+                                                 ("sot", SOT_LINES, "Tirs cadrés de l'équipe", "tirs cadrés", sots)):
+                    tvk = [x for x in tv if x["g"][key].get(x["side"]) is not None]
+                    if len(tvk) >= cfg["min_n"]:
+                        sb.lines(f"{mk} {tab}", mk, tab, [x["g"][key][x["side"]] for x in tvk],
+                                 [x["venue"] for x in tvk], [x["opp"] for x in tvk], venue, opp, lines, lv, unit)
+                # joueurs : ceux qui ont joué le dernier match de l'équipe (proxy de l'alignement, non confirmé)
+                last = tv[-1]["g"]
+                roster = {p["id"]: p["name"] for p in last["players"] if p["team_id"] == tid and not p["gk"]}
+                for pid, pname in roster.items():
+                    seq = []
+                    for x in tv:
+                        p = next((p for p in x["g"]["players"] if p["id"] == pid and p["team_id"] == tid), None)
+                        if p:
+                            seq.append((p["g"], p["a"], x["venue"], x["opp"]))
+                    if len(seq) < cfg["min_n"]:
+                        continue
+                    vf, op = [s[2] for s in seq], [s[3] for s in seq]
+                    sb.binary(pname, "Buteur", f"{pname} ({tab}) marque",
+                              [1 if s[0] >= 1 else 0 for s in seq], vf, op, venue, opp, base["buteur"], team=tab)
+                    sb.binary(pname, "Joueur décisif", f"{pname} ({tab}) marque ou fait une passe décisive",
+                              [1 if s[0] + s[1] >= 1 else 0 for s in seq], vf, op, venue, opp, base["decisif"], team=tab)
+        res = best_per_key([f for b in builders for f in b.findings])
+        return res, {"games": len(fixtures), "patterns_tested": sum(b.tested for b in builders),
+                     "history": len(own) if own else len(hist)}
+
+
+# --------------------------------------------------------------------------- #
+# NBA
+# --------------------------------------------------------------------------- #
+TEAM_PTS_LINES = [95.5, 100.5, 105.5, 110.5, 115.5, 120.5, 125.5, 130.5, 135.5]
+TOTAL_PTS_LINES = [200.5, 205.5, 210.5, 215.5, 220.5, 225.5, 230.5, 235.5, 240.5, 245.5, 250.5]
+
+
+class NBAAdapter(EspnAdapter):
+    sport = "basketball"
+    slug = "nba"
+    label = "NBA"
+    season_month_day = (10, 1)
+
+    def keep(self, ev) -> bool:
+        return (ev.get("season") or {}).get("type") == 2  # saison régulière (Coupe NBA incluse)
+
+    def history(self, day):
+        games = []
+        for e in self.events_before(day):
+            comp = e["competitions"][0]["competitors"]
+            h = next(x for x in comp if x["homeAway"] == "home")
+            a = next(x for x in comp if x["homeAway"] == "away")
+            q1 = lambda c: _num(((c.get("linescores") or [{}])[0]).get("value"), None)
+            games.append({"id": e["id"], "date": e["date"][:10],
+                          "home": h["team"]["abbreviation"], "away": a["team"]["abbreviation"],
+                          "home_id": h["team"]["id"], "away_id": a["team"]["id"],
+                          "hs": int(_num(h.get("score"), 0)), "as": int(_num(a.get("score"), 0)),
+                          "q1": {"h": q1(h), "a": q1(a)}})
+        return games
+
+    def analyse(self, day: dt.date, cfg: dict):
+        fixtures = self.fixtures(day)
+        if not fixtures:
+            return [], {"games": 0, "patterns_tested": 0}
+        hist = self.history(day)
+        team_pts = [g[s] for g in hist for s in ("hs", "as")]
+        totals = [g["hs"] + g["as"] for g in hist]
+        q1ok = [g for g in hist if None not in g["q1"].values()]
+        q1_win = sum(g["q1"]["h"] != g["q1"]["a"] for g in q1ok) / max(1, 2 * len(q1ok))
+        builders = []
+        for fx in fixtures:
+            sb = SeriesBuilder(self.label, fx, cfg)
+            builders.append(sb)
+            for tid, tab, opp, venue in ((fx["home_id"], fx["home"], fx["away"], "H"),
+                                         (fx["away_id"], fx["away"], fx["home"], "A")):
+                tv = team_view(hist, tid)
+                if len(tv) < cfg["min_n"]:
+                    continue
+                ven, ops = [x["venue"] for x in tv], [x["opp"] for x in tv]
+                sb.binary(tab, "Vainqueur", f"{tab} gagne (prolongation incluse)",
+                          [1 if x["for"] > x["against"] else 0 for x in tv], ven, ops, venue, opp, 0.5)
+                tq = [x for x in tv if None not in x["g"]["q1"].values()]
+                if len(tq) >= cfg["min_n"]:
+                    other = lambda s: "a" if s == "h" else "h"
+                    sb.binary(f"Q1 {tab}", "Vainqueur 1er quart-temps", f"{tab} gagne le 1er quart-temps",
+                              [1 if x["g"]["q1"][x["side"]] > x["g"]["q1"][other(x["side"])] else 0 for x in tq],
+                              [x["venue"] for x in tq], [x["opp"] for x in tq], venue, opp, q1_win)
+                sb.lines(f"Pts {tab}", "Points de l'équipe", tab, [x["for"] for x in tv], ven, ops, venue, opp,
+                         TEAM_PTS_LINES, team_pts, "points")
+                sb.lines(f"Total {tab}", "Total de points du match", f"Matchs de {tab}",
+                         [x["for"] + x["against"] for x in tv], ven, ops, venue, opp, TOTAL_PTS_LINES, totals, "points")
+        res = best_per_key([f for b in builders for f in b.findings])
+        return res, {"games": len(fixtures), "patterns_tested": sum(b.tested for b in builders), "history": len(hist)}
+
+
+def sport_adapters():
+    return [SoccerAdapter(s, l) for s, l in SOCCER_LEAGUES] + [NBAAdapter()]

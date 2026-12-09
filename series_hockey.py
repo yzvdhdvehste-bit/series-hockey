@@ -273,7 +273,7 @@ def render(all_res: list, stats: dict, day: dt.date, cfg: dict) -> str:
                  f"{v['patterns_tested']} séries testées, {v.get('found', 0)} retenues"
                  + (f" — erreur : {e(v['error'])}" if v.get("error") else "") + "</li>" for k, v in stats.items())
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Séries hockey – {day}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Séries sport – {day}</title>
 <style>body{{font-family:system-ui,sans-serif;margin:24px;background:#fafafa;color:#1d1d1f}}
 table{{border-collapse:collapse;width:100%;background:#fff}}th,td{{border-bottom:1px solid #e5e5e5;padding:6px 8px;
 text-align:left;font-size:14px;vertical-align:top}}th{{background:#f0f0f3}}.hi{{color:#0a7d32;font-weight:700}}
@@ -287,34 +287,49 @@ une série courte (5/5) pèse peu.</p>
 <table><tr><th>Ligue</th><th>Heure</th><th>Match</th><th>Marché</th><th>Prédiction</th><th>Série</th><th>Taux</th>
 <th>Saison</th><th>Proba réaliste</th><th>Série en cours</th><th>Autres fenêtres ≥ seuil</th></tr>{rows}</table>
 <h3>Couverture</h3><ul>{st}</ul>
-<p><small>Données : API publique NHL. Alignements non confirmés : un joueur blessé ou laissé de côté peut apparaître.
+<p><small>Données : API publique NHL (hockey), API publique ESPN non officielle (football, NBA). Alignements non confirmés : un joueur blessé ou laissé de côté peut apparaître.
 Vérifie avant de jouer. Aucune série passée ne garantit le résultat.</small></p></body></html>"""
 
 
 # --------------------------------------------------------------------------- #
 # Telegram
 # --------------------------------------------------------------------------- #
-def telegram_summary(all_res: list, stats: dict, day: dt.date, cfg: dict, top: int = 15) -> str:
-    lines = [f"🏒 Séries ≥ {cfg['threshold']*100:.0f} % – {day.strftime('%d.%m.%Y')}"]
+def telegram_summary(all_res: list, stats: dict, day: dt.date, cfg: dict, per_league: int = 5) -> list:
+    """Résumé Telegram : les meilleures séries de chaque ligue (sinon une ligue chargée noie les autres).
+    Retourne une liste de messages de moins de 4000 caractères."""
+    lines = [f"📊 Séries ≥ {cfg['threshold']*100:.0f} % – {day.strftime('%d.%m.%Y')}"]
     if not all_res:
         lines.append("Aucune série au-dessus du seuil aujourd'hui.")
-    for f in all_res[:top]:
-        fx = f["fixture"]
-        lines.append(f"\n• {f['detail']}\n  {fx['home']}–{fx['away']} {fmt_time(fx['time_utc'], cfg['tz_offset_hours'])} | "
-                     f"série {f['k']}/{f['n']} ({f['window']}) | saison {f['season']*100:.0f} % | "
-                     f"réaliste {f['real']*100:.0f} %")
-    if len(all_res) > top:
-        lines.append(f"\n… et {len(all_res) - top} autres dans le rapport joint.")
-    cov = ", ".join(f"{k} {v['games']} matchs" + (" (erreur)" if v.get("error") else "") for k, v in stats.items())
-    lines.append(f"\nCouverture : {cov}")
+    by_league = defaultdict(list)
+    for f in all_res:
+        by_league[f["league"]].append(f)
+    for league, fs in by_league.items():
+        lines.append(f"\n━━ {league} ({len(fs)} séries) ━━")
+        for f in fs[:per_league]:
+            fx = f["fixture"]
+            lines.append(f"• {f['detail']}\n  {fx['home']}–{fx['away']} {fmt_time(fx['time_utc'], cfg['tz_offset_hours'])} | "
+                         f"série {f['k']}/{f['n']} ({f['window']}) | saison {f['season']*100:.0f} % | "
+                         f"réaliste {f['real']*100:.0f} %")
+        if len(fs) > per_league:
+            lines.append(f"  … et {len(fs) - per_league} autres dans le rapport joint.")
+    cov = ", ".join(f"{k} {v['games']} matchs" + (" (erreur)" if v.get("error") else "")
+                    for k, v in stats.items() if v.get("games") or v.get("error"))
+    lines.append(f"\nCouverture : {cov or 'aucun match aujourd hui'}")
     lines.append("Proba réaliste = série corrigée par la saison. Aucune série ne garantit le résultat.")
-    return "\n".join(lines)[:4000]
+    msgs, cur = [], ""
+    for ln in lines:
+        if len(cur) + len(ln) + 1 > 3900:
+            msgs.append(cur)
+            cur = ""
+        cur += ln + "\n"
+    return msgs + [cur]
 
 
-def telegram_send(token: str, chat_id: str, text: str, file_path: Path):
+def telegram_send(token: str, chat_id: str, texts: list, file_path: Path):
     base = f"https://api.telegram.org/bot{token}"
-    data = urllib.parse.urlencode({"chat_id": chat_id, "text": text, "disable_web_page_preview": "true"}).encode()
-    urllib.request.urlopen(urllib.request.Request(f"{base}/sendMessage", data=data), timeout=30).read()
+    for text in texts:
+        data = urllib.parse.urlencode({"chat_id": chat_id, "text": text, "disable_web_page_preview": "true"}).encode()
+        urllib.request.urlopen(urllib.request.Request(f"{base}/sendMessage", data=data), timeout=30).read()
     boundary = uuid.uuid4().hex
     body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"chat_id\"\r\n\r\n{chat_id}\r\n"
             f"--{boundary}\r\nContent-Disposition: form-data; name=\"document\"; filename=\"{file_path.name}\"\r\n"
@@ -335,10 +350,16 @@ def main():
     # Les matchs NHL de "ce soir" en Europe ont lieu à la date américaine du jour
     day = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
     all_res, stats = [], {}
-    for A in ADAPTERS:
-        ad = A()
+    adapters = [A() for A in ADAPTERS]
+    try:  # football + NBA (fichier séparé)
+        from sports_espn import sport_adapters
+        adapters += sport_adapters()
+    except Exception as ex:
+        stats["Football/NBA"] = {"games": 0, "patterns_tested": 0, "error": f"module : {ex}"}
+    for ad in adapters:
         try:
-            res, st = analyse(ad, day, cfg)
+            # un adaptateur peut fournir son propre moteur (marchés propres à son sport)
+            res, st = ad.analyse(day, cfg) if hasattr(ad, "analyse") else analyse(ad, day, cfg)
             st["found"] = len(res)
         except Exception as ex:
             res, st = [], {"games": 0, "patterns_tested": 0, "error": str(ex)}

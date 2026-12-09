@@ -10,6 +10,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: test-sports-${{ github.run_id }}
+          restore-keys: test-sports-
+      - name: Rapport sans Telegram (aucun secret passé)
+        run: time python series_hockey.py --date 2026-12-09
       - run: python tools/probe.py
-
-
+      - name: Aperçu Telegram
+        run: python -c "import series_hockey as s,sports_espn" && ls -la reports
