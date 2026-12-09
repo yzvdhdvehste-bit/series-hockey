@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+from zoneinfo import ZoneInfo
 from collections import defaultdict
 
 from series_hockey import CACHE, get_json, realistic, scan_series
@@ -48,6 +49,24 @@ def _stat(stats: list, *names):
             v = s.get("value", s.get("displayValue"))
             return _num(v)
     return None
+
+
+PARIS = ZoneInfo("Europe/Paris")
+CUTOFF_HOUR = 5  # un match qui commence avant 5 h (Paris) appartient au rapport de la veille
+
+
+def paris_window(day: dt.date):
+    """[J 5 h, J+1 5 h[ en heure de Paris, renvoyé en datetimes avec fuseau."""
+    start = dt.datetime.combine(day, dt.time(CUTOFF_HOUR), PARIS)
+    return start, start + dt.timedelta(days=1)
+
+
+def _before_window(e, day: dt.date) -> bool:
+    try:
+        ko = dt.datetime.fromisoformat(e.get("date", "").replace("Z", "+00:00"))
+    except ValueError:
+        return e.get("date", "")[:10] < day.isoformat()
+    return ko < paris_window(day)[0]
 
 
 class EspnAdapter:
@@ -81,15 +100,29 @@ class EspnAdapter:
         for e in evs:
             st = e.get("status", {}).get("type", {})
             d = e.get("date", "")[:10]
-            if st.get("completed") and start.isoformat() <= d < day.isoformat() and self.keep(e):
+            # matchs terminés commencés avant J 5 h (Paris) : inclut la nuit passée (NBA)
+            if st.get("completed") and start.isoformat() <= d and _before_window(e, day) and self.keep(e):
                 out[e["id"]] = e
         return sorted(out.values(), key=lambda e: e["date"])
 
     def fixtures(self, day: dt.date) -> list:
-        out = []
-        for e in self.scoreboard(day.strftime("%Y%m%d"), False):
-            if e.get("status", {}).get("type", {}).get("state") != "pre" or not self.keep(e):
+        """Matchs du rapport du jour J : coup d'envoi entre 5 h le jour J et 5 h le jour J+1, heure de Paris
+        (règle de Hugo : un match de la nuit doit être dans le rapport de la veille pour pouvoir parier)."""
+        start, end = paris_window(day)
+        out, seen = [], set()
+        evs = []
+        for d in (day, day + dt.timedelta(days=1)):  # ESPN range par date américaine : on prend J et J+1
+            evs += self.scoreboard(d.strftime("%Y%m%d"), False)
+        for e in evs:
+            if e["id"] in seen or e.get("status", {}).get("type", {}).get("state") != "pre" or not self.keep(e):
                 continue
+            try:
+                ko = dt.datetime.fromisoformat(e.get("date", "").replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if not (start <= ko < end):
+                continue
+            seen.add(e["id"])
             c = e["competitions"][0]["competitors"]
             h = next(x for x in c if x["homeAway"] == "home")
             a = next(x for x in c if x["homeAway"] == "away")
