@@ -321,6 +321,12 @@ def selection(cands: list, sel: dict | None = None) -> list:
         c = f.get("cote") if real_only else (f.get("cote") or f["cote_est"])
         return bool(c) and s["cote_min"] <= c <= s["cote_max"] and f["real"] >= s["proba_min"]
 
+    cov = defaultdict(lambda: [0, 0])
+    for f in cands:
+        c = cov[(f["league"], f["market"])]
+        c[0] += 1
+        c[1] += bool(f.get("cote"))
+    print("Cotes Winamax trouvées par marché : " + " · ".join(f"{lg}/{m} {b}/{a}" for (lg, m), (a, b) in sorted(cov.items()) if b))
     picked = []
     by_sport = defaultdict(list)
     for f in cands:

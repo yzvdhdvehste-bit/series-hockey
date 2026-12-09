@@ -23,7 +23,11 @@ for u in ["https://www.dailyfaceoff.com/starting-goalies/"]:
             print(" pageProps keys", list(pp.keys()))
             for k, v in pp.items():
                 if isinstance(v, list) and v:
-                    print(" list", k, len(v), json.dumps(v[0])[:2500]); break
+                    print(" list", k, len(v))
+                    for kk, vv in v[0].items():
+                        if "Logo" not in kk and "Color" not in kk:
+                            print("   ", kk, "=", json.dumps(vv)[:150])
+                    break
                 if isinstance(v, dict):
                     print(" dict", k, list(v.keys())[:20])
     except Exception as ex:

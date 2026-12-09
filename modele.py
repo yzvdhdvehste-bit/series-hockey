@@ -28,6 +28,22 @@ PARAMS = {
 }
 
 
+# Calibration (réglée sur les saisons passées, backtest/modele_reglage.py) : les écarts entre équipes sont en
+# partie du hasard, donc chaque proba est ramenée vers la fréquence de la ligue : logit(p') = s.logit(p) + (1-s).logit(base)
+CALIB = {"hockey": {"win": 0.85, "total": 0.55, "team_total": 0.55},
+         "foot": {"win": 1.0, "total": 0.5, "btts": 0.4, "team_total": 0.5},
+         "basket": {"win": 1.0, "total": 1.0, "team_total": 0.8}}
+
+
+def _logit(p):
+    p = min(0.999, max(0.001, p))
+    return math.log(p / (1 - p))
+
+
+def _shrink(p, base, s):
+    return 1 / (1 + math.exp(-(s * _logit(p) + (1 - s) * _logit(base))))
+
+
 def _d(x) -> dt.date:
     return x if isinstance(x, dt.date) else dt.date.fromisoformat(str(x)[:10])
 
@@ -62,6 +78,8 @@ class Equipes:
         ma = sum(r[3] * r[4] for r in rows) / sw if rows else 1.0
         self.mu = (mh + ma) / 2 or 1.0
         self.home = math.sqrt(mh / ma) if ma > 0 and mh > 0 else 1.0   # facteur appliqué +/- de chaque côté
+        self.rows_raw = rows
+        self.sw = sw
         att = defaultdict(lambda: 1.0)
         dfn = defaultdict(lambda: 1.0)
         prior = self.p["prior"]
@@ -104,6 +122,12 @@ class Equipes:
         la = self.mu / self.home * self.att[away] * self.dfn[home] * fa[0] * fh[1] * va[0] * vh[1]
         return lh, la
 
+    def freq(self, fn) -> float:
+        """Fréquence (pondérée) d'un événement dans la ligue : fn(hs, as) -> bool."""
+        if not self.rows_raw:
+            return 0.5
+        return min(0.97, max(0.03, sum(r[4] for r in self.rows_raw if fn(r[2], r[3])) / self.sw))
+
     # ---------------- probabilités de marchés ----------------
     def matrice(self, lh, la, nmax=12):
         ph = [math.exp(-lh) * lh ** i / math.factorial(i) for i in range(nmax)]
@@ -119,6 +143,36 @@ class Equipes:
         return [[x / s for x in row] for row in m]
 
     def marches(self, home: str, away: str, match_day=None) -> dict:
+        out = self.marches_bruts(home, away, match_day)
+        cal = CALIB[self.sport]
+        if self.p.get("brut"):
+            return out
+        fr = self.freq
+        if "win" in out:
+            bh = fr(lambda h, a: h > a)
+            ba = fr(lambda h, a: a > h)
+            if self.sport == "hockey" or self.sport == "basket":
+                ph = _shrink(out["win"]["H"], bh / (bh + ba), cal["win"])
+                out["win"] = {"H": ph, "A": 1 - ph}
+            else:
+                bd = 1 - bh - ba
+                ph = _shrink(out["win"]["H"], bh, cal["win"])
+                pa = _shrink(out["win"]["A"], ba, cal["win"])
+                pa = min(pa, 0.97 - ph)
+                out["win"] = {"H": ph, "A": pa}
+                out["draw"] = 1 - ph - pa
+                out["nolose"] = {"H": 1 - pa, "A": 1 - ph}
+        out["total"] = {ln: _shrink(p, fr(lambda h, a, ln=ln: h + a > ln), cal["total"]) for ln, p in out["total"].items()}
+        if "btts" in out:
+            out["btts"] = _shrink(out["btts"], fr(lambda h, a: h > 0 and a > 0), cal.get("btts", 0.4))
+        for side in ("H", "A"):
+            tt = out.get("team_total", {}).get(side)
+            if tt:
+                out["team_total"][side] = {ln: _shrink(p, fr(lambda h, a, ln=ln, side=side: (h if side == "H" else a) > ln),
+                                                       cal["team_total"]) for ln, p in tt.items()}
+        return out
+
+    def marches_bruts(self, home: str, away: str, match_day=None) -> dict:
         """Probabilités pour chaque marché d'équipe. Clés : (type, côté/ligne)."""
         lh, la = self.lambdas(home, away, match_day)
         out = {"lambda": (lh, la)}
