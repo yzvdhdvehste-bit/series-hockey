@@ -1,13 +1,10 @@
-import urllib.request, http.cookiejar, re, io, json
-UA={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36","Accept-Language":"en"}
-cj = http.cookiejar.CookieJar()
-op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
-def get(u, h=UA):
-    r = op.open(urllib.request.Request(u, headers=h), timeout=30); return r.read()
-get("https://en.khl.ru/calendar/1436/")
-for js in ["/local/templates/2025/js/khl/Api.js","/local/templates/2025/js/khl/Actions_new.js"]:
-    t = get("https://en.khl.ru"+js).decode("utf-8","replace")
-    eps = sorted(set(re.findall(r"""['"`]([a-z_/]*(?:event|calendar|game|match|schedule)[a-z_/]*)['"`]""", t, re.I)))
-    print("KHLJS", js, len(t), eps[:60])
-    for m in list(re.finditer(r"apiUrl|khl_site|sessid", t))[:6]:
-        print("KHLCTX", re.sub(r"\s+"," ",t[max(0,m.start()-200):m.start()+250]))
+import urllib.request, urllib.parse, json, os, datetime as dt
+K=os.environ.get("ODDSPAPI_KEY","").strip(); print("KHLKEY", bool(K))
+def g(path, **q):
+    q["apiKey"]=K; u=f"https://api.oddspapi.io/v4/{path}?{urllib.parse.urlencode(q)}"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent":"Mozilla/5.0"}), timeout=60) as r: return json.loads(r.read())
+    except urllib.error.HTTPError as e: return {"err": e.code, "body": e.read()[:300].decode()}
+now=dt.datetime.utcnow()
+d=g("fixtures", tournamentId=268, **{"from": now.strftime("%Y-%m-%dT00:00:00Z"), "to": (now+dt.timedelta(days=2)).strftime("%Y-%m-%dT12:00:00Z")})
+print("KHLFX", json.dumps(d)[:2500])
