@@ -536,9 +536,10 @@ def render(all_res: list, stats: dict, day: dt.date, cfg: dict) -> str:
                  f"<td>{e(fx['home'])} – {e(fx['away'])}</td><td>{e(f['market'])}</td><td><b>{e(f['detail'])}</b></td>"
                  f"<td>{f['k']}/{f['n']} ({e(f['window'])})</td><td>{f['rate']*100:.0f} %</td>"
                  f"<td>{f['season']*100:.0f} %</td><td class='{cls}'>{f['real']*100:.0f} %</td>"
+                 f"<td>{(str(round(f['cote'], 2)).replace('.', ',')) if f.get('cote') else '—'}</td>"
                  f"<td>{f['streak']}</td><td><small>{e(' · '.join(dict.fromkeys(f['all'])))}</small></td></tr>")
     if not rows:
-        rows = "<tr><td colspan='11'>Aucune série au-dessus du seuil aujourd'hui.</td></tr>"
+        rows = "<tr><td colspan='12'>Aucune série au-dessus du seuil aujourd'hui.</td></tr>"
     st = "".join(f"<li>{e(k)} : {v['games']} matchs aujourd'hui, {v.get('history', 0)} matchs de saison analysés, "
                  f"{v['patterns_tested']} séries testées, {v.get('found', 0)} retenues"
                  + (f" — erreur : {e(v['error'])}" if v.get("error") else "") + "</li>" for k, v in stats.items())
@@ -556,7 +557,7 @@ text-align:left;font-size:14px;vertical-align:top}}th{{background:#f0f0f3}}.hi{{
 l'estimation la plus honnête pour le match du jour (elle tient compte de la saison du joueur ou de l'équipe, elle-même ramenée vers la moyenne de la ligue). Plus on teste de séries, plus certaines atteignent 90 % par pur hasard :
 une série courte (5/5) pèse peu.</p>
 <table><tr><th>Ligue</th><th>Heure</th><th>Match</th><th>Marché</th><th>Prédiction</th><th>Série</th><th>Taux</th>
-<th>Saison</th><th>Proba réaliste</th><th>Série en cours</th><th>Autres fenêtres ≥ seuil</th></tr>{rows}</table>
+<th>Saison</th><th>Proba réaliste</th><th>Cote Winamax</th><th>Série en cours</th><th>Autres fenêtres ≥ seuil</th></tr>{rows}</table>
 <h3>Couverture</h3><ul>{st}</ul>
 <p><small>Données : API publique NHL (hockey), API publique ESPN non officielle (football, NBA). Alignements non confirmés : un joueur blessé ou laissé de côté peut apparaître.
 Vérifie avant de jouer. Aucune série passée ne garantit le résultat.</small></p></body></html>"""
