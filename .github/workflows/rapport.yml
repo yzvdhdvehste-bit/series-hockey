@@ -20,7 +20,7 @@ concurrency:
 jobs:
   rapport:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Rapport du jour déjà envoyé ?
@@ -38,6 +38,9 @@ jobs:
         if: steps.garde.outputs.skip != 'true'
         with:
           python-version: "3.12"
+      - name: Lecteur PDF (feuilles de match KHL)
+        if: steps.garde.outputs.skip != 'true'
+        run: pip install -q pypdf
       - name: Cache des boxscores
         if: steps.garde.outputs.skip != 'true'
         uses: actions/cache@v4
