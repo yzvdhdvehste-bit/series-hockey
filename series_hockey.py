@@ -333,6 +333,9 @@ class _DELBox(HTMLParser):
                                      "side": self._table_idx, "g": g, "a": a})
         elif tag == "table":
             self._in_score = False
+            self._tbody = ""
+        elif tag == "tbody":
+            self._tbody = ""  # les gardiens sont dans un tbody sans classe : on ne les compte pas
 
 
 class DELAdapter:
