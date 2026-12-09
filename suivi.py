@@ -364,6 +364,9 @@ svg{width:100%;height:auto;display:block}.grid{stroke:var(--grid)}.zero{stroke:v
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--grid);background:var(--card);color:var(--ink)}
 .cards{display:grid;gap:10px}.bet{border:1px solid var(--grid);border-radius:12px;padding:10px 12px}.bt1,.bt2,.bt3{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .bt2{font-size:12px;color:var(--ink2);margin-top:2px}.bt3{margin-top:8px}.bt3 .bar{flex:1;margin:0}.big{font-size:20px;font-weight:700}
+.tree td{padding:9px 6px}.tree .lv0 td{font-weight:700;font-size:16px}.tree .lv1 td:first-child{font-weight:600}.tree .lv2 td:first-child{padding-left:26px;color:var(--ink2)}
+.day{border-bottom:1px solid var(--grid);padding:8px 0}.day summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}.day summary::-webkit-details-marker{display:none}
+.dsp{margin:8px 0 2px;font-weight:600;display:flex;justify-content:space-between}.dlg{padding-left:22px;color:var(--ink2);display:flex;justify-content:space-between;font-size:14px}
 .badge{font-size:11px;padding:1px 6px;border-radius:6px;background:var(--chip);color:var(--ink2);white-space:nowrap}"""
 
 BOARD_JS = r"""
@@ -395,9 +398,9 @@ function curve(rows){const days=Object.entries(group(rows,'date')).sort();let cp
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bénéfice cumulé en % de la mise totale">${g}<path class="ln" d="M${pts.map((p,i)=>X(i)+','+Y(p.y)).join(' L')}"/><text class="endlab" x="${X(pts.length-1)-6}" y="${Y(ly)-10}" text-anchor="end">${pct(ly/100,1,1)}</text>${hp}</svg>`}
 function rank(title,g,hrefOf,first){const ks=Object.keys(g).map(k=>[k,agg(g[k])]).sort((a,b)=>(b[1].n?b[1].roi:-9)-(a[1].n?a[1].roi:-9));
  if(!ks.length)return '';const mx=Math.max(.05,...ks.map(([,a])=>Math.abs(a.roi||0)));
- return `<section><h2>${title}</h2><div class="scroll"><table><thead><tr><th>${first}</th><th class="num">Paris</th><th class="num">Réussite</th><th class="num wide">Attendu</th><th class="num wide">Cote moy.</th><th class="num">Bénéfice</th></tr></thead><tbody>${
+ return `<section><h2>${title}</h2><div class="scroll"><table><thead><tr><th>${first}</th><th class="num">✅ Gagnés</th><th class="num">❌ Perdus</th><th class="num">Réussite</th><th class="num wide">Attendu</th><th class="num wide">Cote moy.</th><th class="num">Bénéfice</th></tr></thead><tbody>${
  ks.map(([k,a])=>{const w=Math.abs(a.roi||0)/mx*50,col=a.roi>=0?'var(--pos)':'var(--neg)',pos=a.roi>=0?`left:50%;width:${w}%`:`right:50%;width:${w}%`;
- const h=hrefOf?hrefOf(k):null;return `<tr class="${h?'go':''}" ${h?`onclick="location.hash='${h}'"`:''}><td><b>${esc(k)}</b>${h?' <span class="chev">›</span>':''}<div class="bar"><i style="${pos};background:${col}"></i></div></td><td class="num">${a.n}</td><td class="num">${pct(a.hit)}</td><td class="num muted wide">${pct(a.exp)}</td><td class="num wide">${a.odds?a.odds.toFixed(2).replace('.',','):'–'}</td><td class="num ${cls(a.roi)}"><b>${pct(a.roi,1,1)}</b></td></tr>`}).join('')}</tbody></table></div></section>`}
+ const h=hrefOf?hrefOf(k):null;return `<tr class="${h?'go':''}" ${h?`onclick="location.hash='${h}'"`:''}><td><b>${esc(k)}</b>${h?' <span class="chev">›</span>':''}<div class="bar"><i style="${pos};background:${col}"></i></div></td><td class="num"><b>${a.w}</b></td><td class="num"><b>${a.n-a.w}</b></td><td class="num">${pct(a.hit)}</td><td class="num muted wide">${pct(a.exp)}</td><td class="num wide">${a.odds?a.odds.toFixed(2).replace('.',','):'–'}</td><td class="num ${cls(a.roi)}"><b>${pct(a.roi,1,1)}</b></td></tr>`}).join('')}</tbody></table></div></section>`}
 function bets(rows,title,id){if(!rows.length)return '';const s=rows.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.real-a.real);
  return `<section><h2>${title}</h2>${id?`<div class="filters"><select id="${id}"><option value="">Tous</option><option>gagné</option><option>perdu</option><option>annulé</option></select></div>`:''}<div class="scroll"><table class="bt"><thead><tr><th></th><th>Pari</th><th class="num">Proba</th><th class="num">Cote</th><th class="num">Résultat</th></tr></thead><tbody>${
  s.map((r,i)=>`<tr data-st="${r.statut}" ${id&&i>=40?'hidden':''}><td title="${r.statut}">${ICON[r.statut]}</td><td><b>${esc(r.detail)}</b><br><small>${fd(r.date)} · ${esc(r.league)} · ${esc(r.home)}–${esc(r.away)} ${esc(r.score||'')} · ${esc(r.market)}</small></td><td class="num">${pct(r.real)}</td><td class="num">${r.cote.toFixed(2).replace('.',',')}${r.cote_source==='Winamax'?'':' <span class="badge">'+esc(r.cote_source)+'</span>'}</td><td class="num ${cls(r.profit)}">${r.statut==='gagné'||r.statut==='perdu'?pct(r.profit,1):'–'}</td></tr>`).join('')}</tbody></table></div>${id&&s.length>40?`<button class="more" onclick="this.closest('section').querySelectorAll('tr[hidden]').forEach(t=>t.hidden=false);this.remove()">Voir les ${s.length-40} autres</button>`:''}</section>`}
@@ -408,6 +411,16 @@ function today(){const T=(M.bets||[]).slice().sort((a,b)=>b.real-a.real);
   <div class="bt2"><span>${esc(p.league)} · ${esc(p.home)}–${esc(p.away)} · ${esc(p.hour)}</span><span class="muted">${p.cote?'cote Winamax':'pas de cote'}</span></div>
   <div class="bt3"><div class="bar"><i style="left:0;width:${p.real*100}%;background:var(--line)"></i></div><span class="num">${pct(p.real)}</span>${ev==null?'':`<span class="badge ${cls(ev)}">valeur ${pct(ev,1)}</span>`}</div></div>`}).join('')+'</div></section>'});
  return `<p class="muted" style="margin:10px 2px 0">${T.length} paris du jour, du plus sûr au moins sûr. « Valeur » = proba × cote − 1 : positive, le pari est mieux payé que ce que le modèle estime.</p>`+h}
+const SPI={'Hockey':'🏒','Foot':'⚽','Basket':'🏀'};
+function wl(a){return `<span class="num"><b class="pos">${a.w} ✅</b> · <b class="neg">${a.n-a.w} ❌</b></span>`}
+function tree(rows){const a=agg(rows);let h=`<section><h2>Bilan exact : gagnés et perdus</h2><table class="tree"><tbody><tr class="lv0"><td>Total</td><td class="num">${wl(a)}</td><td class="num">${pct(a.hit)}</td></tr>`;
+ const gs=group(rows,'sport');Object.keys(gs).sort().forEach(sp=>{const as=agg(gs[sp]);h+=`<tr class="lv1 go" onclick="location.hash='${link(sp)}'"><td>${SPI[sp]||''} ${esc(sp)}</td><td class="num">${wl(as)}</td><td class="num">${pct(as.hit)}</td></tr>`;
+  const gl=group(gs[sp],'league');Object.keys(gl).sort((x,y)=>gl[y].length-gl[x].length).forEach(l=>{const al=agg(gl[l]);h+=`<tr class="lv2 go" onclick="location.hash='${link(sp,l)}'"><td>${esc(l)}</td><td class="num">${wl(al)}</td><td class="num">${pct(al.hit)}</td></tr>`})});
+ return h+'</tbody></table></section>'}
+function perDay(rows){const g=group(rows,'date'),ds=Object.keys(g).sort().reverse();if(!ds.length)return '';
+ return `<section><h2>Jour par jour</h2>`+ds.map(d=>{const a=agg(g[d]);if(!a.n)return '';const gs=group(g[d].filter(x=>x.statut==='gagné'||x.statut==='perdu'),'sport');
+  const inner=Object.keys(gs).sort().map(sp=>{const gl=group(gs[sp],'league');return `<div class="dsp">${SPI[sp]||''} ${esc(sp)} ${wl(agg(gs[sp]))}</div>`+Object.keys(gl).sort().map(l=>`<div class="dlg">${esc(l)} ${wl(agg(gl[l]))}</div>`).join('')}).join('');
+  return `<details class="day"><summary><span>${fd(d)}</span>${wl(a)}<span class="num ${cls(a.roi)}">${pct(a.roi,1,1)}</span></summary>${inner}</details>`}).join('')+'</section>'}
 function render(){const r=route(),{sport,league}=r;let rows=D;if(sport)rows=rows.filter(x=>x.sport===sport);if(league)rows=rows.filter(x=>x.league===league);
  const sports=Object.keys(group(D,'sport')).sort();
  $('#tabs').innerHTML=`<a href="#" class="${r.today?'on':''}">Aujourd'hui</a><a href="#tout" class="${!r.today&&!sport?'on':''}">Bilan</a>`+sports.map(s=>`<a href="${link(s)}" class="${sport===s?'on':''}">${esc(s)}</a>`).join('');
@@ -415,12 +428,12 @@ function render(){const r=route(),{sport,league}=r;let rows=D;if(sport)rows=rows
  $('#crumb').innerHTML=!sport?'':`<a href="#tout">Bilan</a>`+(sport?` › <a href="${link(sport)}">${esc(sport)}</a>`:'')+(league?` › ${esc(league)}`:'');
  const a=agg(rows),since=n=>{const d=new Date(M.today);d.setDate(d.getDate()-n);const iso=d.toISOString().slice(0,10);return agg(rows.filter(x=>x.date>=iso))},a7=since(7),a30=since(30);
  const days=[...new Set(rows.map(x=>x.date))].sort(),ld=days[days.length-1],yr=rows.filter(x=>x.date===ld),ya=agg(yr);
- let h=`<div class="tiles">${tile('Bénéfice',pct(a.roi,1,1),`de la mise totale · ${a.n} paris`,cls(a.roi))}${tile('Réussite',pct(a.hit),`${a.w} gagnés / ${a.n} · attendu ${pct(a.exp)}`)}${tile('7 derniers jours',pct(a7.roi,1,1),`réussite ${pct(a7.hit)} · ${a7.n} paris`,cls(a7.roi))}${tile('30 derniers jours',pct(a30.roi,1,1),`réussite ${pct(a30.hit)} · ${a30.n} paris`,cls(a30.roi))}</div>`;
+ let h=tree(rows)+`<div class="tiles">${tile('Bénéfice',pct(a.roi,1,1),`de la mise totale · ${a.n} paris`,cls(a.roi))}${tile('Réussite',pct(a.hit),`${a.w} gagnés / ${a.n} · attendu ${pct(a.exp)}`)}${tile('7 derniers jours',pct(a7.roi,1,1),`réussite ${pct(a7.hit)} · ${a7.n} paris`,cls(a7.roi))}${tile('30 derniers jours',pct(a30.roi,1,1),`réussite ${pct(a30.hit)} · ${a30.n} paris`,cls(a30.roi))}</div>`;
  if(!sport)h+=rank('Rentabilité par sport',group(rows,'sport'),k=>link(k),'Sport')+rank('Classement des ligues',group(rows,'league'),k=>link(rows.find(x=>x.league===k).sport,k),'Ligue');
  else if(!league)h+=rank(`Ligues · ${esc(sport)}`,group(rows,'league'),k=>link(sport,k),'Ligue')+rank('Par type de pari',group(rows,'market'),null,'Type');
  else h+=rank('Par type de pari',group(rows,'market'),null,'Type');
  h+=`<section><h2>Bénéfice cumulé, en % de la mise totale</h2>${curve(rows)}</section>`;
- h+=rank('Par niveau de confiance',group(rows,tr),null,'Proba réaliste');
+ h+=perDay(rows);h+=rank('Par niveau de confiance',group(rows,tr),null,'Proba réaliste');
  if(ld)h+=bets(yr,`Derniers résultats (${fd(ld)}) : ${ya.w}/${ya.n} gagnés · <span class="${cls(ya.roi)}">${pct(ya.roi,1,1)}</span>`);
  h+=bets(rows,`Historique (${rows.length} paris)`,'fs');
  if(!D.length)h=`<section><p>Aucun pari réglé pour l'instant. Les premiers résultats arrivent demain à midi.</p></section>`;
@@ -481,11 +494,17 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 5) -> str | N
         last_day = daily(hist)[-1]["date"]
         ya, tot = agg([r for r in hist if r["date"] == last_day]), agg(hist)
         L.append("")
-        L.append(f"{'✅' if (ya['roi'] or 0) >= 0 else '❌'} Résultats du {fr_date(last_day)} : {ya['w']}/{ya['n']} gagnés · "
-                 f"{pct(ya['roi'], True, 1)}")
-        L.append(f"📈 Depuis le début : {pct(tot['hit'])} de réussite · {pct(tot['roi'], True, 1)}")
+        L.append(f"🗓 Résultats du {fr_date(last_day)} : {ya['w']} ✅ · {ya['l']} ❌ · {pct(ya['roi'], True, 1)}")
+        L.append("")
+        L.append(f"📋 Bilan depuis le début : {tot['w']} ✅ · {tot['l']} ❌ ({pct(tot['hit'])}) · bénéfice {pct(tot['roi'], True, 1)}")
+        icons = {"Hockey": "🏒", "Foot": "⚽", "Basket": "🏀"}
+        played = [r for r in hist if r["statut"] in ("gagné", "perdu")]
+        for sp, a in sorted(by(played, lambda r: r["sport"]).items()):
+            L.append(f"{icons.get(sp, '•')} {sp} : {a['w']} ✅ · {a['l']} ❌")
+            for lg, b in sorted(by([r for r in played if r["sport"] == sp], lambda r: r["league"]).items(), key=lambda kv: -kv[1]["n"]):
+                L.append(f"   {lg} : {b['w']} ✅ · {b['l']} ❌")
     L.append("")
-    L.append("👉 Ouvre le fichier joint : paris du jour, résultats, rentabilité par sport et ligue.")
+    L.append("👉 Fichier joint : paris du jour, bilan par sport et ligue, jour par jour.")
     return "\n".join(L)[:4000]
 
 
