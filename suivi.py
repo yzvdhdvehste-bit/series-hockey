@@ -367,10 +367,25 @@ svg{width:100%;height:auto;display:block}.grid{stroke:var(--grid)}.zero{stroke:v
 .tree td{padding:9px 6px}.tree .lv0 td{font-weight:700;font-size:16px}.tree .lv1 td:first-child{font-weight:600}.tree .lv2 td:first-child{padding-left:26px;color:var(--ink2)}
 .day{border-bottom:1px solid var(--grid);padding:8px 0}.day summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}.day summary::-webkit-details-marker{display:none}
 .dsp{margin:8px 0 2px;font-weight:600;display:flex;justify-content:space-between}.dlg{padding-left:22px;color:var(--ink2);display:flex;justify-content:space-between;font-size:14px}
+#view.in{animation:fade .45s ease both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+section,.tile,.bet{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.bar i{animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:.25s;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}
+.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s .3s cubic-bezier(.4,0,.2,1) forwards;stroke-width:2.5}@keyframes draw{to{stroke-dashoffset:0}}
+.area{opacity:0;animation:fadein .8s 1.2s forwards}.dot{fill:var(--line);opacity:0;animation:fadein .3s forwards;animation-delay:calc(.4s + var(--i)*80ms)}.endlab{opacity:0;animation:fadein .4s 1.8s forwards}@keyframes fadein{to{opacity:1}}
+.hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#1b64be,#257de0 45%,#00a888);background-size:200% 200%;animation:rise .6s both,shift 8s ease-in-out infinite alternate;color:#fff}
+@keyframes shift{to{background-position:100% 100%}}.hero .pos,.hero .neg,.hero .hroi{color:#fff}
+.ring{position:relative;width:118px;height:118px;flex:none}.ring svg{transform:rotate(-90deg)}.rbg{fill:none;stroke:rgba(255,255,255,.22);stroke-width:10}.rfg{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;animation:ring 1.4s cubic-bezier(.2,.8,.2,1) .2s both}@keyframes ring{from{stroke-dashoffset:var(--c)}}
+.rin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.rin b{font-size:26px}.rin small,.hero small{color:rgba(255,255,255,.85)}
+.ht{font-size:13px;opacity:.85;text-transform:uppercase;letter-spacing:.06em}.hwl{display:flex;flex-direction:column;gap:2px;margin:6px 0;font-size:16px}.hwl b{font-size:22px}.hroi b{font-size:20px}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;flex:none}
+.seg button{border:0;background:none;color:var(--ink2);font:inherit;font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;transition:all .25s}.seg button.on{background:var(--line);color:#fff}
+nav.tabs a{transition:background .3s,color .3s,transform .15s}nav.tabs a:active,tr.go:active,.bet:active{transform:scale(.97)}tr.go td{transition:background .2s}.bet{transition:transform .15s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ln{stroke-dashoffset:0}.area,.dot,.endlab{opacity:1}}
+.lk{color:inherit;text-decoration:none}#st{display:flex;flex-direction:column}#r-today{order:-1}.pv{display:none}#r-today,#tout{display:block}.pv:target{display:block}.pv:target~#r-today,.pv:target~#tout{display:none}#tout>nav.tabs{display:none}#tout:target>nav.tabs{display:flex}.pv .seg{display:none}
 .badge{font-size:11px;padding:1px 6px;border-radius:6px;background:var(--chip);color:var(--ink2);white-space:nowrap}"""
 
 BOARD_JS = r"""
-const D=window.DATA,M=window.META,$=s=>document.querySelector(s);
+const D=window.DATA,M=window.META,$=s=>document.querySelector(s);if(!window.STATIC){const st=document.getElementById('st');if(st)st.remove();const ap=document.getElementById('app');if(ap)ap.hidden=false}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=(x,sg,nd=0)=>x==null?'–':((sg&&x>0?'+':'')+(x*100).toFixed(nd)).replace('.',',')+' %';
 const cls=x=>x>0?'pos':(x<0?'neg':'');
@@ -383,25 +398,31 @@ function group(r,k){const g={};r.forEach(x=>{const v=typeof k==='function'?k(x):
 const tr=x=>x.real>=.8?'80 % et +':(x.real>=.7?'70 à 79 %':'65 à 69 %');
 function route(){const h=decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);if(!h.length)return{today:1};if(h[0]==='tout')return{sport:null,league:null};return{sport:h[0]||null,league:h[1]||null}}
 function link(s,l){return '#'+[s,l].filter(Boolean).map(encodeURIComponent).join('/')}
-function tile(l,v,s,c=''){return `<div class="tile"><div class="lbl">${l}</div><div class="val ${c}">${v}</div><div class="sub">${s}</div></div>`}
-function curve(rows){const days=Object.entries(group(rows,'date')).sort();let cp=0,cn=0;const pts=[];
- days.forEach(([d,r])=>{const a=agg(r);if(!a.n)return;cp+=a.roi*a.n;cn+=a.n;pts.push({d,y:cp/cn*100,a})});
+function tile(l,v,s,c=''){return `<div class="tile"><div class="lbl">${l}</div><div class="val cu ${c}">${v}</div><div class="sub">${s}</div></div>`}
+let CM='roi';
+function curve(rows,mode){mode=mode||CM;const days=Object.entries(group(rows,'date')).sort();let cp=0,cn=0,cw=0;const pts=[];
+ days.forEach(([d,r])=>{const a=agg(r);if(!a.n)return;cp+=a.roi*a.n;cn+=a.n;cw+=a.w;pts.push({d,y:mode==='hit'?cw/cn*100:cp/cn*100,a})});
  if(pts.length<2)return '<p class="muted">La courbe apparaît après deux jours de résultats.</p>';
- const W=420,H=230,L=46,R=12,T=14,B=26;let lo=Math.min(0,...pts.map(p=>p.y)),hi=Math.max(0,...pts.map(p=>p.y));
- if(hi-lo<10){const m=(hi+lo)/2;lo=m-5;hi=m+5}const pd=(hi-lo)*.1;lo-=pd;hi+=pd;
+ const W=420,H=230,L=46,R=12,T=14,B=26;let lo=mode==='hit'?Math.min(...pts.map(p=>p.y)):Math.min(0,...pts.map(p=>p.y)),hi=mode==='hit'?Math.max(...pts.map(p=>p.y)):Math.max(0,...pts.map(p=>p.y));
+ if(hi-lo<10){const m=(hi+lo)/2;lo=m-5;hi=m+5}const pd=(hi-lo)*.12;lo-=pd;hi+=pd;if(mode==='hit'){lo=Math.max(0,lo);hi=Math.min(100,hi)}
  const X=i=>L+(W-L-R)*i/(pts.length-1),Y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
  const st=[1,2,5,10,20,25,50,100].find(s=>(hi-lo)/s<=5)||200;let g='';
- for(let v=Math.ceil(lo/st)*st;v<hi;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" class="${v===0?'zero':'grid'}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" class="tick">${v>0?'+':''}${v} %</text>`;
+ for(let v=Math.ceil(lo/st)*st;v<hi;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" class="${v===0&&mode!=='hit'?'zero':'grid'}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" class="tick">${mode!=='hit'&&v>0?'+':''}${v} %</text>`;
  const k=Math.max(1,Math.round(pts.length/5));pts.forEach((p,i)=>{if(i%k===0||i===pts.length-1)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" class="tick">${fd(p.d)}</text>`});
- const cw=(W-L-R)/pts.length;let hp='';pts.forEach((p,i)=>{hp+=`<g class="hp" data-t="${fd(p.d)} · cumul ${pct(p.y/100,1,1)} · jour ${pct(p.a.roi,1,1)} (${p.a.w}/${p.a.n} gagnés)"><rect x="${X(i)-cw/2}" y="${T}" width="${cw}" height="${H-T-B}"/><line x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${H-B}"/><circle cx="${X(i)}" cy="${Y(p.y)}" r="5"/></g>`});
- const ly=pts[pts.length-1].y;
- return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bénéfice cumulé en % de la mise totale">${g}<path class="ln" d="M${pts.map((p,i)=>X(i)+','+Y(p.y)).join(' L')}"/><text class="endlab" x="${X(pts.length-1)-6}" y="${Y(ly)-10}" text-anchor="end">${pct(ly/100,1,1)}</text>${hp}</svg>`}
+ const cwid=(W-L-R)/pts.length;let hp='';pts.forEach((p,i)=>{hp+=`<g class="hp" data-t="${fd(p.d)} · ${mode==='hit'?'réussite cumulée '+pct(p.y/100):'bénéfice cumulé '+pct(p.y/100,1,1)} · jour ${p.a.w} ✅ ${p.a.n-p.a.w} ❌ (${pct(p.a.roi,1,1)})"><rect x="${X(i)-cwid/2}" y="${T}" width="${cwid}" height="${H-T-B}"/><line x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${H-B}"/><circle cx="${X(i)}" cy="${Y(p.y)}" r="5"/></g>`});
+ const ly=pts[pts.length-1].y,line=pts.map((p,i)=>X(i)+','+Y(p.y)).join(' L'),base=Y(mode==='hit'?lo:Math.max(lo,0));
+ const dots=pts.map((p,i)=>`<circle class="dot" style="--i:${i}" cx="${X(i)}" cy="${Y(p.y)}" r="3"/>`).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${mode==='hit'?'Réussite cumulée':'Bénéfice cumulé'}"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--line)" stop-opacity=".28"/><stop offset="1" stop-color="var(--line)" stop-opacity="0"/></linearGradient></defs>${g}<path class="area" d="M${X(0)},${base} L${line} L${X(pts.length-1)},${base} Z" fill="url(#ga)"/><path class="ln" pathLength="1" d="M${line}"/>${dots}<text class="endlab" x="${X(pts.length-1)-6}" y="${Y(ly)-10}" text-anchor="end">${mode==='hit'?pct(ly/100):pct(ly/100,1,1)}</text>${hp}</svg>`}
+function curveBox(rows){window._cr=rows;return `<section><div class="ch"><h2 id="cht">${CM==='hit'?'Réussite cumulée (% de paris gagnés)':'Bénéfice cumulé, en % de la mise totale'}</h2><div class="seg"><button class="${CM==='roi'?'on':''}" onclick="setCM('roi')">Bénéfice</button><button class="${CM==='hit'?'on':''}" onclick="setCM('hit')">Réussite</button></div></div><div id="cv">${curve(rows)}</div></section>`}
+function setCM(m){CM=m;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.textContent===(m==='hit'?'Réussite':'Bénéfice')));$('#cht').textContent=m==='hit'?'Réussite cumulée (% de paris gagnés)':'Bénéfice cumulé, en % de la mise totale';$('#cv').innerHTML=curve(window._cr,m)}
+function hero(a,title){const C=2*Math.PI*52,h=a.hit||0;return `<section class="hero"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rbg"/><circle cx="60" cy="60" r="52" class="rfg" style="--c:${C}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-h)}"/></svg><div class="rin"><b class="cu">${pct(a.hit)}</b><small>réussite</small></div></div>
+ <div class="hk"><div class="ht">${title}</div><div class="hwl"><span class="pos"><b class="cu">${a.w}</b> ✅ gagnés</span><span class="neg"><b class="cu">${a.n-a.w}</b> ❌ perdus</span></div><div class="hroi ${cls(a.roi)}"><b class="cu">${pct(a.roi,1,1)}</b> <small>de bénéfice</small></div></div></section>`}
 function rank(title,g,hrefOf,first){const ks=Object.keys(g).map(k=>[k,agg(g[k])]).sort((a,b)=>(b[1].n?b[1].roi:-9)-(a[1].n?a[1].roi:-9));
  if(!ks.length)return '';const mx=Math.max(.05,...ks.map(([,a])=>Math.abs(a.roi||0)));
  return `<section><h2>${title}</h2><div class="scroll"><table><thead><tr><th>${first}</th><th class="num">✅ Gagnés</th><th class="num">❌ Perdus</th><th class="num">Réussite</th><th class="num wide">Attendu</th><th class="num wide">Cote moy.</th><th class="num">Bénéfice</th></tr></thead><tbody>${
- ks.map(([k,a])=>{const w=Math.abs(a.roi||0)/mx*50,col=a.roi>=0?'var(--pos)':'var(--neg)',pos=a.roi>=0?`left:50%;width:${w}%`:`right:50%;width:${w}%`;
- const h=hrefOf?hrefOf(k):null;return `<tr class="${h?'go':''}" ${h?`onclick="location.hash='${h}'"`:''}><td><b>${esc(k)}</b>${h?' <span class="chev">›</span>':''}<div class="bar"><i style="${pos};background:${col}"></i></div></td><td class="num"><b>${a.w}</b></td><td class="num"><b>${a.n-a.w}</b></td><td class="num">${pct(a.hit)}</td><td class="num muted wide">${pct(a.exp)}</td><td class="num wide">${a.odds?a.odds.toFixed(2).replace('.',','):'–'}</td><td class="num ${cls(a.roi)}"><b>${pct(a.roi,1,1)}</b></td></tr>`}).join('')}</tbody></table></div></section>`}
-function bets(rows,title,id){if(!rows.length)return '';const s=rows.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.real-a.real);
+ ks.map(([k,a])=>{const w=Math.abs(a.roi||0)/mx*50,col=a.roi>=0?'var(--pos)':'var(--neg)',pos=a.roi>=0?`left:50%;width:${w}%;transform-origin:left`:`right:50%;width:${w}%;transform-origin:right`;
+ const h=hrefOf?hrefOf(k):null;return `<tr class="${h?'go':''}" ${h?`onclick="location.hash='${h}'"`:''}><td><b>${h?`<a class="lk" href="${h}">${esc(k)}</a>`:esc(k)}</b>${h?' <span class="chev">›</span>':''}<div class="bar"><i style="${pos};background:${col}"></i></div></td><td class="num"><b>${a.w}</b></td><td class="num"><b>${a.n-a.w}</b></td><td class="num">${pct(a.hit)}</td><td class="num muted wide">${pct(a.exp)}</td><td class="num wide">${a.odds?a.odds.toFixed(2).replace('.',','):'–'}</td><td class="num ${cls(a.roi)}"><b>${pct(a.roi,1,1)}</b></td></tr>`}).join('')}</tbody></table></div></section>`}
+function bets(rows,title,id){if(!rows.length)return '';const s=rows.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.real-a.real).slice(0,window.STATIC&&id?40:1e9);if(window.STATIC)id=null;
  return `<section><h2>${title}</h2>${id?`<div class="filters"><select id="${id}"><option value="">Tous</option><option>gagné</option><option>perdu</option><option>annulé</option></select></div>`:''}<div class="scroll"><table class="bt"><thead><tr><th></th><th>Pari</th><th class="num">Proba</th><th class="num">Cote</th><th class="num">Résultat</th></tr></thead><tbody>${
  s.map((r,i)=>`<tr data-st="${r.statut}" ${id&&i>=40?'hidden':''}><td title="${r.statut}">${ICON[r.statut]}</td><td><b>${esc(r.detail)}</b><br><small>${fd(r.date)} · ${esc(r.league)} · ${esc(r.home)}–${esc(r.away)} ${esc(r.score||'')} · ${esc(r.market)}</small></td><td class="num">${pct(r.real)}</td><td class="num">${r.cote.toFixed(2).replace('.',',')}${r.cote_source==='Winamax'?'':' <span class="badge">'+esc(r.cote_source)+'</span>'}</td><td class="num ${cls(r.profit)}">${r.statut==='gagné'||r.statut==='perdu'?pct(r.profit,1):'–'}</td></tr>`).join('')}</tbody></table></div>${id&&s.length>40?`<button class="more" onclick="this.closest('section').querySelectorAll('tr[hidden]').forEach(t=>t.hidden=false);this.remove()">Voir les ${s.length-40} autres</button>`:''}</section>`}
 function today(){const T=(M.bets||[]).slice().sort((a,b)=>b.real-a.real);
@@ -412,10 +433,10 @@ function today(){const T=(M.bets||[]).slice().sort((a,b)=>b.real-a.real);
   <div class="bt3"><div class="bar"><i style="left:0;width:${p.real*100}%;background:var(--line)"></i></div><span class="num">${pct(p.real)}</span>${ev==null?'':`<span class="badge ${cls(ev)}">valeur ${pct(ev,1)}</span>`}</div></div>`}).join('')+'</div></section>'});
  return `<p class="muted" style="margin:10px 2px 0">${T.length} paris du jour, du plus sûr au moins sûr. « Valeur » = proba × cote − 1 : positive, le pari est mieux payé que ce que le modèle estime.</p>`+h}
 const SPI={'Hockey':'🏒','Foot':'⚽','Basket':'🏀'};
-function wl(a){return `<span class="num"><b class="pos">${a.w} ✅</b> · <b class="neg">${a.n-a.w} ❌</b></span>`}
+function wl(a){return `<span class="num"><b class="pos"><span class="cu">${a.w}</span> ✅</b> · <b class="neg"><span class="cu">${a.n-a.w}</span> ❌</b></span>`}
 function tree(rows){const a=agg(rows);let h=`<section><h2>Bilan exact : gagnés et perdus</h2><table class="tree"><tbody><tr class="lv0"><td>Total</td><td class="num">${wl(a)}</td><td class="num">${pct(a.hit)}</td></tr>`;
- const gs=group(rows,'sport');Object.keys(gs).sort().forEach(sp=>{const as=agg(gs[sp]);h+=`<tr class="lv1 go" onclick="location.hash='${link(sp)}'"><td>${SPI[sp]||''} ${esc(sp)}</td><td class="num">${wl(as)}</td><td class="num">${pct(as.hit)}</td></tr>`;
-  const gl=group(gs[sp],'league');Object.keys(gl).sort((x,y)=>gl[y].length-gl[x].length).forEach(l=>{const al=agg(gl[l]);h+=`<tr class="lv2 go" onclick="location.hash='${link(sp,l)}'"><td>${esc(l)}</td><td class="num">${wl(al)}</td><td class="num">${pct(al.hit)}</td></tr>`})});
+ const gs=group(rows,'sport');Object.keys(gs).sort().forEach(sp=>{const as=agg(gs[sp]);h+=`<tr class="lv1 go" onclick="location.hash='${link(sp)}'"><td><a class="lk" href="${link(sp)}">${SPI[sp]||''} ${esc(sp)}</a></td><td class="num">${wl(as)}</td><td class="num">${pct(as.hit)}</td></tr>`;
+  const gl=group(gs[sp],'league');Object.keys(gl).sort((x,y)=>gl[y].length-gl[x].length).forEach(l=>{const al=agg(gl[l]);h+=`<tr class="lv2 go" onclick="location.hash='${link(sp,l)}'"><td><a class="lk" href="${link(sp,l)}">${esc(l)}</a></td><td class="num">${wl(al)}</td><td class="num">${pct(al.hit)}</td></tr>`})});
  return h+'</tbody></table></section>'}
 function perDay(rows){const g=group(rows,'date'),ds=Object.keys(g).sort().reverse();if(!ds.length)return '';
  return `<section><h2>Jour par jour</h2>`+ds.map(d=>{const a=agg(g[d]);if(!a.n)return '';const gs=group(g[d].filter(x=>x.statut==='gagné'||x.statut==='perdu'),'sport');
@@ -424,23 +445,62 @@ function perDay(rows){const g=group(rows,'date'),ds=Object.keys(g).sort().revers
 function render(){const r=route(),{sport,league}=r;let rows=D;if(sport)rows=rows.filter(x=>x.sport===sport);if(league)rows=rows.filter(x=>x.league===league);
  const sports=Object.keys(group(D,'sport')).sort();
  $('#tabs').innerHTML=`<a href="#" class="${r.today?'on':''}">Aujourd'hui</a><a href="#tout" class="${!r.today&&!sport?'on':''}">Bilan</a>`+sports.map(s=>`<a href="${link(s)}" class="${sport===s?'on':''}">${esc(s)}</a>`).join('');
- if(r.today){$('#crumb').innerHTML='';$('#view').innerHTML=today();window.scrollTo(0,0);return}
+ if(r.today){$('#crumb').innerHTML='';$('#view').innerHTML=today();window.scrollTo(0,0);animate();return}
  $('#crumb').innerHTML=!sport?'':`<a href="#tout">Bilan</a>`+(sport?` › <a href="${link(sport)}">${esc(sport)}</a>`:'')+(league?` › ${esc(league)}`:'');
  const a=agg(rows),since=n=>{const d=new Date(M.today);d.setDate(d.getDate()-n);const iso=d.toISOString().slice(0,10);return agg(rows.filter(x=>x.date>=iso))},a7=since(7),a30=since(30);
  const days=[...new Set(rows.map(x=>x.date))].sort(),ld=days[days.length-1],yr=rows.filter(x=>x.date===ld),ya=agg(yr);
- let h=tree(rows)+`<div class="tiles">${tile('Bénéfice',pct(a.roi,1,1),`de la mise totale · ${a.n} paris`,cls(a.roi))}${tile('Réussite',pct(a.hit),`${a.w} gagnés / ${a.n} · attendu ${pct(a.exp)}`)}${tile('7 derniers jours',pct(a7.roi,1,1),`réussite ${pct(a7.hit)} · ${a7.n} paris`,cls(a7.roi))}${tile('30 derniers jours',pct(a30.roi,1,1),`réussite ${pct(a30.hit)} · ${a30.n} paris`,cls(a30.roi))}</div>`;
+ let h=hero(a,league||sport||'Depuis le début')+tree(rows)+`<div class="tiles">${tile('Bénéfice',pct(a.roi,1,1),`de la mise totale · ${a.n} paris`,cls(a.roi))}${tile('Réussite',pct(a.hit),`${a.w} gagnés / ${a.n} · attendu ${pct(a.exp)}`)}${tile('7 derniers jours',pct(a7.roi,1,1),`réussite ${pct(a7.hit)} · ${a7.n} paris`,cls(a7.roi))}${tile('30 derniers jours',pct(a30.roi,1,1),`réussite ${pct(a30.hit)} · ${a30.n} paris`,cls(a30.roi))}</div>`;
  if(!sport)h+=rank('Rentabilité par sport',group(rows,'sport'),k=>link(k),'Sport')+rank('Classement des ligues',group(rows,'league'),k=>link(rows.find(x=>x.league===k).sport,k),'Ligue');
  else if(!league)h+=rank(`Ligues · ${esc(sport)}`,group(rows,'league'),k=>link(sport,k),'Ligue')+rank('Par type de pari',group(rows,'market'),null,'Type');
  else h+=rank('Par type de pari',group(rows,'market'),null,'Type');
- h+=`<section><h2>Bénéfice cumulé, en % de la mise totale</h2>${curve(rows)}</section>`;
+ h+=curveBox(rows);
  h+=perDay(rows);h+=rank('Par niveau de confiance',group(rows,tr),null,'Proba réaliste');
  if(ld)h+=bets(yr,`Derniers résultats (${fd(ld)}) : ${ya.w}/${ya.n} gagnés · <span class="${cls(ya.roi)}">${pct(ya.roi,1,1)}</span>`);
  h+=bets(rows,`Historique (${rows.length} paris)`,'fs');
  if(!D.length)h=`<section><p>Aucun pari réglé pour l'instant. Les premiers résultats arrivent demain à midi.</p></section>`;
- $('#view').innerHTML=h;const fs=$('#fs');if(fs)fs.onchange=()=>{const sc=fs.closest('section');sc.querySelectorAll('tbody tr').forEach(t=>{t.hidden=false;t.style.display=!fs.value||t.dataset.st===fs.value?'':'none'});const b=sc.querySelector('.more');if(b)b.remove()};window.scrollTo(0,0)}
+ $('#view').innerHTML=h;const fs=$('#fs');if(fs)fs.onchange=()=>{const sc=fs.closest('section');sc.querySelectorAll('tbody tr').forEach(t=>{t.hidden=false;t.style.display=!fs.value||t.dataset.st===fs.value?'':'none'});const b=sc.querySelector('.more');if(b)b.remove()};window.scrollTo(0,0);animate()}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el){const t=el.textContent,m=t.match(/([+-]?)(\d+)(?:,(\d+))?/);if(!m)return;const sign=m[1],dec=(m[3]||'').length,v=parseFloat(m[2]+'.'+(m[3]||'0')),pre=t.slice(0,m.index),post=t.slice(m.index+m[0].length);
+ const t0=performance.now(),D=900;const f=n=>pre+sign+n.toFixed(dec).replace('.',',')+post;el.textContent=f(0);
+ const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);el.textContent=f(v*e);if(k<1)requestAnimationFrame(step);else el.textContent=t};requestAnimationFrame(step)}
+function animate(){const v=$('#view');v.classList.remove('in');void v.offsetWidth;v.classList.add('in');
+ v.querySelectorAll('section,.tile,.bet').forEach((e,i)=>e.style.setProperty('--i',Math.min(i,12)));
+ if(RM)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.cu').forEach(countUp);e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});
+ v.querySelectorAll('section,.tiles').forEach(s=>io.observe(s))}
 addEventListener('hashchange',render);render();
 const tip=$('#tip');document.addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.hp');if(!g){tip.style.display='none';return}
  tip.textContent=g.dataset.t;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-230)+'px';tip.style.top=(e.clientY-36)+'px'});"""
+
+
+PRERENDER_JS = r"""
+const el=()=>({innerHTML:'',hidden:true,classList:{add(){},remove(){},toggle(){}},offsetWidth:0,style:{setProperty(){}},querySelectorAll:()=>[],onchange:null,closest:()=>null,remove(){}});
+const E={};global.window=global;global.STATIC=1;global.location={hash:''};global.addEventListener=()=>{};global.scrollTo=()=>{};
+global.matchMedia=()=>({matches:true});global.requestAnimationFrame=()=>{};global.IntersectionObserver=class{observe(){}unobserve(){}};
+global.document={querySelector:s=>E[s]||(E[s]=el()),getElementById:()=>null,addEventListener:()=>{},querySelectorAll:()=>[]};
+const fs=require('fs');const inp=JSON.parse(fs.readFileSync(0,'utf8'));window.DATA=inp.data;window.META=inp.meta;
+eval(inp.js);
+const routes=[['',  'r-today'],['tout','tout']];const sp={};DATA.forEach(x=>{(sp[x.sport]=sp[x.sport]||new Set()).add(x.league)});
+Object.keys(sp).sort().forEach(s=>{routes.push([encodeURIComponent(s),s]);[...sp[s]].sort().forEach(l=>routes.push([encodeURIComponent(s)+'/'+encodeURIComponent(l),s+'/'+l]))});
+let out='';routes.slice(2).concat([routes[1],routes[0]]).forEach(([h,id])=>{location.hash='#'+h;render();
+ out+=`<div class="pv" id="${id.replace(/"/g,'&quot;')}"><nav class="tabs">${E['#tabs'].innerHTML}</nav><div class="crumb">${E['#crumb'].innerHTML}</div><div>${E['#view'].innerHTML}</div></div>`});
+process.stdout.write(out);
+"""
+
+
+def prerender(data: str, meta: str) -> str:
+    """Rend toutes les vues en HTML statique (affichage sans JavaScript, ex. aperçu Telegram sur téléphone)."""
+    import subprocess
+    try:
+        inp = json.dumps({"data": json.loads(data.replace("<\\/", "</")), "meta": json.loads(meta.replace("<\\/", "</")),
+                          "js": BOARD_JS})
+        r = subprocess.run(["node", "-e", PRERENDER_JS], input=inp, capture_output=True, text=True, timeout=120)
+        if r.returncode != 0:
+            print("Pré-rendu statique impossible :", r.stderr[-500:])
+            return ""
+        return r.stdout
+    except Exception as ex:  # noqa: BLE001
+        print("Pré-rendu statique impossible :", ex)
+        return ""
 
 
 def render_board(hist: list, today: dt.date, c: dict) -> str:
@@ -452,11 +512,12 @@ def render_board(hist: list, today: dt.date, c: dict) -> str:
             for p in load_today(today)]
     meta = json.dumps({"today": today.isoformat(), "bets": bets}, ensure_ascii=False).replace("</", "<\\/")
     marge = f"{1 + c['marge']:.2f}".replace(".", ",")
+    static = prerender(data, meta)
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Suivi des paris – {today.strftime('%d/%m/%Y')}</title>
 <style>{BOARD_CSS}</style></head><body><main>
 <h1>Paris & suivi</h1><div class="muted">Mis à jour le {today.strftime('%d/%m/%Y')} à midi · paris à {c['min_real']*100:.0f} % de proba réaliste et plus</div>
-<nav class="tabs" id="tabs"></nav><div class="crumb" id="crumb"></div><div id="view"></div>
+<div id="st">{static}</div><div id="app" hidden><nav class="tabs" id="tabs"></nav><div class="crumb" id="crumb"></div><div id="view"></div></div>
 <p class="muted"><small>Mise identique sur chaque pari, à la cote Winamax relevée le jour du rapport. Sans cote Winamax disponible,
 la cote est estimée (1 ÷ (proba réaliste × {marge})) et marquée « estimée ». « Bénéfice » = gain net ÷ total misé.
 « Attendu » = proba réaliste moyenne annoncée : une réussite au-dessus veut dire que le modèle est prudent.
