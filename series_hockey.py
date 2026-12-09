@@ -25,6 +25,8 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import re
+from html.parser import HTMLParser
 import html
 import json
 import os
@@ -245,7 +247,148 @@ class AHLAdapter:
         return games
 
 
-ADAPTERS = [NHLAdapter, AHLAdapter, LiigaAdapter]  # National League, DEL, KHL : à ajouter
+
+def get_text(url: str, cache_file: Path | None = None, retries: int = 3) -> str:
+    if cache_file and cache_file.exists():
+        return cache_file.read_text(encoding="utf-8")
+    last = None
+    for i in range(retries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                txt = r.read().decode("utf-8", "replace")
+            if cache_file:
+                cache_file.parent.mkdir(parents=True, exist_ok=True)
+                cache_file.write_text(txt, encoding="utf-8")
+            return txt
+        except Exception as e:
+            last = e
+            time.sleep(1.5 * (i + 1))
+    raise RuntimeError(f"Échec {url} : {last}")
+
+
+def berlin_iso(date_dmy: str, hm: str) -> str:
+    d, m, y = date_dmy.split(".")
+    try:
+        from zoneinfo import ZoneInfo
+        t = dt.datetime(int(y), int(m), int(d), *map(int, hm.split(":")), tzinfo=ZoneInfo("Europe/Berlin"))
+    except Exception:
+        t = dt.datetime(int(y), int(m), int(d), *map(int, hm.split(":")), tzinfo=dt.timezone(dt.timedelta(hours=1)))
+    return t.isoformat()
+
+
+class _DELBox(HTMLParser):
+    """Lit la page /boxscore d'un match DEL : équipes, score final, G/A par patineur."""
+
+    def __init__(self):
+        super().__init__()
+        self.teams, self.score_rows, self.players = [], [], []
+        self._h6 = self._cell = False
+        self._buf = ""
+        self._tbody = ""
+        self._row = None
+        self._href = None
+        self._in_score = False
+        self._table_idx = -1
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        cls = a.get("class") or ""
+        if tag == "h6" and "team-meta__name" in cls:
+            self._h6, self._buf = True, ""
+        elif tag == "table":
+            self._in_score = "scoreboard-table" in cls
+            if "alc-table-stats" in cls:
+                self._table_idx += 1
+        elif tag == "tbody":
+            self._tbody = cls
+        elif tag == "tr":
+            self._row, self._href = [], None
+        elif tag in ("td", "th") and self._row is not None:
+            self._cell, self._buf = True, ""
+        elif tag == "a" and self._row is not None and "spielerdetails" in (a.get("href") or ""):
+            self._href = a["href"]
+
+    def handle_data(self, data):
+        if self._h6 or self._cell:
+            self._buf += data
+
+    def handle_endtag(self, tag):
+        if tag == "h6" and self._h6:
+            self._h6 = False
+            self.teams.append(" ".join(self._buf.split()))
+        elif tag in ("td", "th") and self._cell:
+            self._cell = False
+            self._row.append(" ".join(self._buf.split()))
+        elif tag == "tr" and self._row is not None:
+            row, self._row = self._row, None
+            if self._in_score and row and row[-1].isdigit():
+                self.score_rows.append(row)
+            elif self._href and ("forward" in self._tbody or "defen" in self._tbody) and len(row) >= 5:
+                m = re.search(r"-(\d+)/details", self._href)
+                try:
+                    g, a = int(row[3]), int(row[4])
+                except ValueError:
+                    return
+                self.players.append({"id": m.group(1) if m else row[2], "name": row[2].replace(" *", "").strip(),
+                                     "side": self._table_idx, "g": g, "a": a})
+        elif tag == "table":
+            self._in_score = False
+
+
+class DELAdapter:
+    """DEL (Allemagne) : pages HTML de penny-del.org (calendrier par équipe + feuille de match)."""
+    label = "DEL"
+    base = "https://www.penny-del.org"
+
+    def __init__(self):
+        self.cache = CACHE / "del"
+        self._rows = None
+
+    def rows(self) -> list:
+        if self._rows is not None:
+            return self._rows
+        first = get_text(f"{self.base}/teams/erc-ingolstadt/spielplan")
+        slugs = list(dict.fromkeys(re.findall(r'href="/teams/([a-z0-9-]+)/spielplan"', first))) or ["erc-ingolstadt"]
+        rows = {}
+        for slug in slugs:
+            html_ = first if slug == "erc-ingolstadt" else get_text(f"{self.base}/teams/{slug}/spielplan")
+            for tr in re.findall(r"<tr>(.*?)</tr>", html_, flags=re.S):
+                dm = re.search(r"(\d{2}\.\d{2}\.\d{4})\s*<br>\s*(\d{1,2}:\d{2})", tr)
+                names = [" ".join(n.split()) for n in re.findall(r'team-meta__name">(.*?)</h6>', tr, flags=re.S)]
+                if not dm or len(names) != 2:
+                    continue
+                link = re.search(r'href="(/statistik/spieldetails/[^"]+_(\d+))"', tr)
+                key = link.group(2) if link else f"{dm.group(1)}|{names[0]}|{names[1]}"
+                d, m, y = dm.group(1).split(".")
+                rows[key] = {"id": key, "date": f"{y}-{m}-{d}", "time_utc": berlin_iso(dm.group(1), dm.group(2)),
+                             "home": names[0], "away": names[1], "link": link.group(1) if link else None}
+        self._rows = list(rows.values())
+        return self._rows
+
+    def fixtures(self, day: dt.date) -> list:
+        return [{k: r[k] for k in ("id", "date", "time_utc", "home", "away")}
+                for r in self.rows() if r["date"] == day.isoformat() and not r["link"]]
+
+    def history(self, day: dt.date) -> list:
+        games = []
+        for r in self.rows():
+            if not r["link"] or r["date"] >= day.isoformat():
+                continue
+            page = get_text(f"{self.base}{r['link']}/boxscore", self.cache / "box" / f"{r['id']}.html")
+            p = _DELBox()
+            p.feed(page)
+            if len(p.score_rows) < 2:
+                continue
+            teams = [r["home"], r["away"]]
+            players = [{"id": f"{x['id']}", "name": x["name"], "team": teams[x["side"]] if x["side"] in (0, 1) else "?",
+                        "g": x["g"], "a": x["a"]} for x in p.players]
+            games.append({"id": r["id"], "date": r["date"], "home": r["home"], "away": r["away"],
+                          "hs": int(p.score_rows[0][-1]), "as": int(p.score_rows[1][-1]), "players": players})
+        games.sort(key=lambda x: (x["date"], x["id"]))
+        return games
+
+
+ADAPTERS = [NHLAdapter, AHLAdapter, LiigaAdapter, DELAdapter]  # National League, KHL : à ajouter
 
 
 # --------------------------------------------------------------------------- #
