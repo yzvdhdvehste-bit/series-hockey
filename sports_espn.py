@@ -23,7 +23,7 @@ import json
 from zoneinfo import ZoneInfo
 from collections import defaultdict
 
-from series_hockey import CACHE, get_json, realistic, scan_series
+from series_hockey import CACHE, get_json, realistic, report_window, scan_series
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 TRIVIAL = 0.80  # une ligne que 80 % de la ligue passe n'est pas une info
@@ -52,13 +52,12 @@ def _stat(stats: list, *names):
 
 
 PARIS = ZoneInfo("Europe/Paris")
-CUTOFF_HOUR = 5  # un match qui commence avant 5 h (Paris) appartient au rapport de la veille
 
 
 def paris_window(day: dt.date):
-    """[J 5 h, J+1 5 h[ en heure de Paris, renvoyé en datetimes avec fuseau."""
-    start = dt.datetime.combine(day, dt.time(CUTOFF_HOUR), PARIS)
-    return start, start + dt.timedelta(days=1)
+    """Fenêtre du rapport du jour J, commune à tous les sports (report_window du moteur) :
+    un match de la nuit est dans le rapport de la veille."""
+    return report_window(day)
 
 
 def _before_window(e, day: dt.date) -> bool:
@@ -100,13 +99,13 @@ class EspnAdapter:
         for e in evs:
             st = e.get("status", {}).get("type", {})
             d = e.get("date", "")[:10]
-            # matchs terminés commencés avant J 5 h (Paris) : inclut la nuit passée (NBA)
+            # matchs terminés commencés avant le début de la fenêtre du jour : inclut la nuit passée (NBA)
             if st.get("completed") and start.isoformat() <= d and _before_window(e, day) and self.keep(e):
                 out[e["id"]] = e
         return sorted(out.values(), key=lambda e: e["date"])
 
     def fixtures(self, day: dt.date) -> list:
-        """Matchs du rapport du jour J : coup d'envoi entre 5 h le jour J et 5 h le jour J+1, heure de Paris
+        """Matchs du rapport du jour J : coup d'envoi dans report_window(J), heure de Paris
         (règle de Hugo : un match de la nuit doit être dans le rapport de la veille pour pouvoir parier)."""
         start, end = paris_window(day)
         out, seen = [], set()
