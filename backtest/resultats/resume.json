@@ -1,0 +1,799 @@
+{
+ "config": {
+  "threshold": 0.9,
+  "min_n": 5,
+  "windows": [
+   5,
+   10,
+   15,
+   20
+  ],
+  "prior_games": 20,
+  "min_real": 0.65,
+  "min_cote": 1.35,
+  "min_value": 1.05
+ },
+ "sports": {
+  "nhl": {
+   "Vainqueur": {
+    "strategie_cloture": {
+     "paris": 482,
+     "gagnes": 250,
+     "taux": 0.5187,
+     "proba_annoncee": 0.6996,
+     "proba_bookmaker": 0.5613,
+     "cote_moy": 1.815,
+     "roi": -0.0779,
+     "roi_erreur": 0.0412
+    },
+    "strategie_winamax": {
+     "paris": 438,
+     "gagnes": 225,
+     "taux": 0.5137,
+     "proba_annoncee": 0.7,
+     "proba_bookmaker": 0.552,
+     "cote_moy": 1.843,
+     "roi": -0.1003,
+     "roi_erreur": 0.0425
+    },
+    "sans_filtre_value": {
+     "paris": 659,
+     "gagnes": 370,
+     "taux": 0.5615,
+     "proba_annoncee": 0.699,
+     "proba_bookmaker": 0.6046,
+     "cote_moy": 1.701,
+     "roi": -0.0722,
+     "roi_erreur": 0.0329
+    },
+    "toutes_series": {
+     "paris": 873,
+     "gagnes": 492,
+     "taux": 0.5636,
+     "proba_annoncee": 0.6792,
+     "proba_bookmaker": 0.5903,
+     "cote_moy": 1.751,
+     "roi": -0.0451,
+     "roi_erreur": 0.0294
+    },
+    "par_saison": {
+     "2016-17": {
+      "paris": 98,
+      "gagnes": 57,
+      "taux": 0.5816,
+      "proba_annoncee": 0.7026,
+      "proba_bookmaker": 0.5609,
+      "cote_moy": 1.811,
+      "roi": 0.0459,
+      "roi_erreur": 0.0916
+     },
+     "2017-18": {
+      "paris": 79,
+      "gagnes": 36,
+      "taux": 0.4557,
+      "proba_annoncee": 0.6881,
+      "proba_bookmaker": 0.5627,
+      "cote_moy": 1.814,
+      "roi": -0.2005,
+      "roi_erreur": 0.1001
+     },
+     "2018-19": {
+      "paris": 72,
+      "gagnes": 37,
+      "taux": 0.5139,
+      "proba_annoncee": 0.7144,
+      "proba_bookmaker": 0.5605,
+      "cote_moy": 1.821,
+      "roi": -0.0971,
+      "roi_erreur": 0.1061
+     },
+     "2019-20": {
+      "paris": 77,
+      "gagnes": 40,
+      "taux": 0.5195,
+      "proba_annoncee": 0.6865,
+      "proba_bookmaker": 0.5522,
+      "cote_moy": 1.839,
+      "roi": -0.0383,
+      "roi_erreur": 0.1079
+     },
+     "2020-21": {
+      "paris": 58,
+      "gagnes": 27,
+      "taux": 0.4655,
+      "proba_annoncee": 0.6986,
+      "proba_bookmaker": 0.5714,
+      "cote_moy": 1.782,
+      "roi": -0.2019,
+      "roi_erreur": 0.1152
+     },
+     "2021-22": {
+      "paris": 98,
+      "gagnes": 53,
+      "taux": 0.5408,
+      "proba_annoncee": 0.7059,
+      "proba_bookmaker": 0.5621,
+      "cote_moy": 1.815,
+      "roi": -0.0465,
+      "roi_erreur": 0.0907
+     }
+    },
+    "calibration": [
+     {
+      "tranche": "50-55 %",
+      "paris": 7,
+      "proba_annoncee": 0.5384,
+      "taux_reel": 0.7143,
+      "proba_bookmaker": 0.4632
+     },
+     {
+      "tranche": "55-60 %",
+      "paris": 33,
+      "proba_annoncee": 0.5824,
+      "taux_reel": 0.4848,
+      "proba_bookmaker": 0.5066
+     },
+     {
+      "tranche": "60-65 %",
+      "paris": 173,
+      "proba_annoncee": 0.6292,
+      "taux_reel": 0.5838,
+      "proba_bookmaker": 0.5581
+     },
+     {
+      "tranche": "65-70 %",
+      "paris": 364,
+      "proba_annoncee": 0.6748,
+      "taux_reel": 0.5522,
+      "proba_bookmaker": 0.5878
+     },
+     {
+      "tranche": "70-75 %",
+      "paris": 234,
+      "proba_annoncee": 0.7185,
+      "taux_reel": 0.5598,
+      "proba_bookmaker": 0.6219
+     },
+     {
+      "tranche": "75-80 %",
+      "paris": 56,
+      "proba_annoncee": 0.765,
+      "taux_reel": 0.6429,
+      "proba_bookmaker": 0.651
+     },
+     {
+      "tranche": "80-100 %",
+      "paris": 5,
+      "proba_annoncee": 0.8049,
+      "taux_reel": 0.4,
+      "proba_bookmaker": 0.497
+     }
+    ]
+   }
+  },
+  "nba": {
+   "Vainqueur": {
+    "strategie_cloture": {
+     "paris": 491,
+     "gagnes": 259,
+     "taux": 0.5275,
+     "proba_annoncee": 0.7285,
+     "proba_bookmaker": 0.5412,
+     "cote_moy": 2.029,
+     "roi": -0.0282,
+     "roi_erreur": 0.0466
+    },
+    "strategie_winamax": {
+     "paris": 437,
+     "gagnes": 223,
+     "taux": 0.5103,
+     "proba_annoncee": 0.7279,
+     "proba_bookmaker": 0.5236,
+     "cote_moy": 2.099,
+     "roi": -0.0573,
+     "roi_erreur": 0.0495
+    },
+    "sans_filtre_value": {
+     "paris": 1181,
+     "gagnes": 803,
+     "taux": 0.6799,
+     "proba_annoncee": 0.7305,
+     "proba_bookmaker": 0.7124,
+     "cote_moy": 1.552,
+     "roi": -0.0436,
+     "roi_erreur": 0.0224
+    },
+    "toutes_series": {
+     "paris": 1400,
+     "gagnes": 937,
+     "taux": 0.6693,
+     "proba_annoncee": 0.7128,
+     "proba_bookmaker": 0.695,
+     "cote_moy": 1.603,
+     "roi": -0.0364,
+     "roi_erreur": 0.021
+    },
+    "par_saison": {
+     "2016-17": {
+      "paris": 52,
+      "gagnes": 26,
+      "taux": 0.5,
+      "proba_annoncee": 0.7373,
+      "proba_bookmaker": 0.5516,
+      "cote_moy": 2.123,
+      "roi": 0.0044,
+      "roi_erreur": 0.2002
+     },
+     "2017-18": {
+      "paris": 102,
+      "gagnes": 59,
+      "taux": 0.5784,
+      "proba_annoncee": 0.7349,
+      "proba_bookmaker": 0.5542,
+      "cote_moy": 1.933,
+      "roi": 0.031,
+      "roi_erreur": 0.0948
+     },
+     "2018-19": {
+      "paris": 79,
+      "gagnes": 35,
+      "taux": 0.443,
+      "proba_annoncee": 0.7047,
+      "proba_bookmaker": 0.5348,
+      "cote_moy": 1.991,
+      "roi": -0.1569,
+      "roi_erreur": 0.1151
+     },
+     "2019-20": {
+      "paris": 104,
+      "gagnes": 61,
+      "taux": 0.5865,
+      "proba_annoncee": 0.7393,
+      "proba_bookmaker": 0.5393,
+      "cote_moy": 2.021,
+      "roi": 0.0627,
+      "roi_erreur": 0.0948
+     },
+     "2020-21": {
+      "paris": 63,
+      "gagnes": 34,
+      "taux": 0.5397,
+      "proba_annoncee": 0.7228,
+      "proba_bookmaker": 0.537,
+      "cote_moy": 2.106,
+      "roi": -0.014,
+      "roi_erreur": 0.1223
+     },
+     "2021-22": {
+      "paris": 91,
+      "gagnes": 44,
+      "taux": 0.4835,
+      "proba_annoncee": 0.7286,
+      "proba_bookmaker": 0.5312,
+      "cote_moy": 2.074,
+      "roi": -0.1154,
+      "roi_erreur": 0.1014
+     }
+    },
+    "calibration": [
+     {
+      "tranche": "50-55 %",
+      "paris": 10,
+      "proba_annoncee": 0.5182,
+      "taux_reel": 0.8,
+      "proba_bookmaker": 0.4466
+     },
+     {
+      "tranche": "55-60 %",
+      "paris": 30,
+      "proba_annoncee": 0.5802,
+      "taux_reel": 0.6333,
+      "proba_bookmaker": 0.5855
+     },
+     {
+      "tranche": "60-65 %",
+      "paris": 178,
+      "proba_annoncee": 0.6296,
+      "taux_reel": 0.6011,
+      "proba_bookmaker": 0.6157
+     },
+     {
+      "tranche": "65-70 %",
+      "paris": 386,
+      "proba_annoncee": 0.6778,
+      "taux_reel": 0.6295,
+      "proba_bookmaker": 0.6618
+     },
+     {
+      "tranche": "70-75 %",
+      "paris": 386,
+      "proba_annoncee": 0.7231,
+      "taux_reel": 0.6865,
+      "proba_bookmaker": 0.7183
+     },
+     {
+      "tranche": "75-80 %",
+      "paris": 293,
+      "proba_annoncee": 0.7742,
+      "taux_reel": 0.7235,
+      "proba_bookmaker": 0.7413
+     },
+     {
+      "tranche": "80-100 %",
+      "paris": 116,
+      "proba_annoncee": 0.8202,
+      "taux_reel": 0.7155,
+      "proba_bookmaker": 0.7878
+     }
+    ]
+   }
+  },
+  "epl": {
+   "Vainqueur": {
+    "strategie_cloture": {
+     "paris": 34,
+     "gagnes": 18,
+     "taux": 0.5294,
+     "proba_annoncee": 0.7389,
+     "proba_bookmaker": 0.5519,
+     "cote_moy": 1.941,
+     "roi": -0.0694,
+     "roi_erreur": 0.1577
+    },
+    "strategie_winamax": {
+     "paris": 29,
+     "gagnes": 16,
+     "taux": 0.5517,
+     "proba_annoncee": 0.7395,
+     "proba_bookmaker": 0.5293,
+     "cote_moy": 2.023,
+     "roi": -0.0384,
+     "roi_erreur": 0.1691
+    },
+    "sans_filtre_value": {
+     "paris": 96,
+     "gagnes": 68,
+     "taux": 0.7083,
+     "proba_annoncee": 0.7245,
+     "proba_bookmaker": 0.711,
+     "cote_moy": 1.503,
+     "roi": -0.0174,
+     "roi_erreur": 0.0694
+    },
+    "toutes_series": {
+     "paris": 165,
+     "gagnes": 107,
+     "taux": 0.6485,
+     "proba_annoncee": 0.6725,
+     "proba_bookmaker": 0.6628,
+     "cote_moy": 1.766,
+     "roi": -0.0299,
+     "roi_erreur": 0.0666
+    },
+    "par_saison": {
+     "2019-20": {
+      "paris": 14,
+      "gagnes": 10,
+      "taux": 0.7143,
+      "proba_annoncee": 0.7761,
+      "proba_bookmaker": 0.5698,
+      "cote_moy": 1.871,
+      "roi": 0.2529,
+      "roi_erreur": 0.2354
+     },
+     "2020-21": {
+      "paris": 5,
+      "gagnes": 2,
+      "taux": 0.4,
+      "proba_annoncee": 0.7286,
+      "proba_bookmaker": 0.5772,
+      "cote_moy": 1.784,
+      "roi": -0.214,
+      "roi_erreur": 0.4897
+     },
+     "2021-22": {
+      "paris": 6,
+      "gagnes": 4,
+      "taux": 0.6667,
+      "proba_annoncee": 0.7125,
+      "proba_bookmaker": 0.5531,
+      "cote_moy": 2.01,
+      "roi": 0.1483,
+      "roi_erreur": 0.3708
+     },
+     "2022-23": {
+      "paris": 6,
+      "gagnes": 2,
+      "taux": 0.3333,
+      "proba_annoncee": 0.7197,
+      "proba_bookmaker": 0.5304,
+      "cote_moy": 1.933,
+      "roi": -0.4533,
+      "roi_erreur": 0.3458
+     },
+     "2023-24": {
+      "paris": 2,
+      "gagnes": 0,
+      "taux": 0.0,
+      "proba_annoncee": 0.6733,
+      "proba_bookmaker": 0.3824,
+      "cote_moy": 2.83,
+      "roi": -1.0,
+      "roi_erreur": 0.0
+     },
+     "2024-25": {
+      "paris": 0
+     },
+     "2025-26": {
+      "paris": 1,
+      "gagnes": 0,
+      "taux": 0.0,
+      "proba_annoncee": 0.6736,
+      "proba_bookmaker": 0.6369,
+      "cote_moy": 1.57,
+      "roi": -1.0,
+      "roi_erreur": 0.0
+     }
+    },
+    "calibration": [
+     {
+      "tranche": "50-55 %",
+      "paris": 1,
+      "proba_annoncee": 0.5419,
+      "taux_reel": 1.0,
+      "proba_bookmaker": 0.7299
+     },
+     {
+      "tranche": "55-60 %",
+      "paris": 30,
+      "proba_annoncee": 0.5783,
+      "taux_reel": 0.5,
+      "proba_bookmaker": 0.5419
+     },
+     {
+      "tranche": "60-65 %",
+      "paris": 36,
+      "proba_annoncee": 0.6263,
+      "taux_reel": 0.6111,
+      "proba_bookmaker": 0.6491
+     },
+     {
+      "tranche": "65-70 %",
+      "paris": 38,
+      "proba_annoncee": 0.6738,
+      "taux_reel": 0.7368,
+      "proba_bookmaker": 0.7355
+     },
+     {
+      "tranche": "70-75 %",
+      "paris": 32,
+      "proba_annoncee": 0.7217,
+      "taux_reel": 0.6875,
+      "proba_bookmaker": 0.706
+     },
+     {
+      "tranche": "75-80 %",
+      "paris": 11,
+      "proba_annoncee": 0.7648,
+      "taux_reel": 0.6364,
+      "proba_bookmaker": 0.6693
+     },
+     {
+      "tranche": "80-100 %",
+      "paris": 15,
+      "proba_annoncee": 0.8295,
+      "taux_reel": 0.7333,
+      "proba_bookmaker": 0.6902
+     }
+    ]
+   },
+   "Vainqueur ou nul": {
+    "strategie_cloture": {
+     "paris": 299,
+     "gagnes": 155,
+     "taux": 0.5184,
+     "proba_annoncee": 0.7623,
+     "proba_bookmaker": 0.5459,
+     "cote_moy": 1.999,
+     "roi": -0.0564,
+     "roi_erreur": 0.0563
+    },
+    "strategie_winamax": {
+     "paris": 266,
+     "gagnes": 133,
+     "taux": 0.5,
+     "proba_annoncee": 0.7621,
+     "proba_bookmaker": 0.5257,
+     "cote_moy": 2.072,
+     "roi": -0.0845,
+     "roi_erreur": 0.0597
+    },
+    "sans_filtre_value": {
+     "paris": 1007,
+     "gagnes": 748,
+     "taux": 0.7428,
+     "proba_annoncee": 0.7884,
+     "proba_bookmaker": 0.7753,
+     "cote_moy": 1.407,
+     "roi": -0.0458,
+     "roi_erreur": 0.0202
+    },
+    "toutes_series": {
+     "paris": 1011,
+     "gagnes": 750,
+     "taux": 0.7418,
+     "proba_annoncee": 0.7878,
+     "proba_bookmaker": 0.7747,
+     "cote_moy": 1.408,
+     "roi": -0.0469,
+     "roi_erreur": 0.0202
+    },
+    "par_saison": {
+     "2019-20": {
+      "paris": 36,
+      "gagnes": 19,
+      "taux": 0.5278,
+      "proba_annoncee": 0.7559,
+      "proba_bookmaker": 0.4895,
+      "cote_moy": 2.51,
+      "roi": 0.0503,
+      "roi_erreur": 0.1891
+     },
+     "2020-21": {
+      "paris": 43,
+      "gagnes": 25,
+      "taux": 0.5814,
+      "proba_annoncee": 0.7566,
+      "proba_bookmaker": 0.5383,
+      "cote_moy": 2.0,
+      "roi": -0.0023,
+      "roi_erreur": 0.1344
+     },
+     "2021-22": {
+      "paris": 34,
+      "gagnes": 13,
+      "taux": 0.3824,
+      "proba_annoncee": 0.7499,
+      "proba_bookmaker": 0.5418,
+      "cote_moy": 1.995,
+      "roi": -0.2996,
+      "roi_erreur": 0.169
+     },
+     "2022-23": {
+      "paris": 44,
+      "gagnes": 21,
+      "taux": 0.4773,
+      "proba_annoncee": 0.7753,
+      "proba_bookmaker": 0.5789,
+      "cote_moy": 1.789,
+      "roi": -0.1591,
+      "roi_erreur": 0.1396
+     },
+     "2023-24": {
+      "paris": 30,
+      "gagnes": 15,
+      "taux": 0.5,
+      "proba_annoncee": 0.7663,
+      "proba_bookmaker": 0.5643,
+      "cote_moy": 1.939,
+      "roi": -0.1285,
+      "roi_erreur": 0.1672
+     },
+     "2024-25": {
+      "paris": 56,
+      "gagnes": 28,
+      "taux": 0.5,
+      "proba_annoncee": 0.7707,
+      "proba_bookmaker": 0.5599,
+      "cote_moy": 1.912,
+      "roi": -0.0935,
+      "roi_erreur": 0.1299
+     },
+     "2025-26": {
+      "paris": 56,
+      "gagnes": 34,
+      "taux": 0.6071,
+      "proba_annoncee": 0.7576,
+      "proba_bookmaker": 0.5406,
+      "cote_moy": 1.957,
+      "roi": 0.1378,
+      "roi_erreur": 0.1321
+     }
+    },
+    "calibration": [
+     {
+      "tranche": "60-65 %",
+      "paris": 4,
+      "proba_annoncee": 0.6307,
+      "taux_reel": 0.5,
+      "proba_bookmaker": 0.6307
+     },
+     {
+      "tranche": "65-70 %",
+      "paris": 56,
+      "proba_annoncee": 0.68,
+      "taux_reel": 0.5179,
+      "proba_bookmaker": 0.5852
+     },
+     {
+      "tranche": "70-75 %",
+      "paris": 204,
+      "proba_annoncee": 0.7312,
+      "taux_reel": 0.6618,
+      "proba_bookmaker": 0.6902
+     },
+     {
+      "tranche": "75-80 %",
+      "paris": 345,
+      "proba_annoncee": 0.7721,
+      "taux_reel": 0.7217,
+      "proba_bookmaker": 0.7694
+     },
+     {
+      "tranche": "80-100 %",
+      "paris": 402,
+      "proba_annoncee": 0.8465,
+      "taux_reel": 0.8333,
+      "proba_bookmaker": 0.85
+     }
+    ]
+   }
+  }
+ },
+ "joueurs_nhl": {
+  "Buteur": {
+   "proba_annoncee_moy": 0.4594,
+   "taux_reel": 0.3134,
+   "paris_65": 0,
+   "calibration": [
+    {
+     "tranche": "30-40 %",
+     "paris": 7,
+     "proba_annoncee": 0.3784,
+     "taux_reel": 0.2857,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "40-50 %",
+     "paris": 49,
+     "proba_annoncee": 0.449,
+     "taux_reel": 0.3265,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "50-55 %",
+     "paris": 6,
+     "proba_annoncee": 0.5272,
+     "taux_reel": 0.1667,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "55-60 %",
+     "paris": 4,
+     "proba_annoncee": 0.5833,
+     "taux_reel": 0.5,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "60-65 %",
+     "paris": 1,
+     "proba_annoncee": 0.6331,
+     "taux_reel": 0.0,
+     "proba_bookmaker": null
+    }
+   ]
+  },
+  "Passeur": {
+   "proba_annoncee_moy": 0.5677,
+   "taux_reel": 0.4932,
+   "paris_65": 60,
+   "calibration": [
+    {
+     "tranche": "30-40 %",
+     "paris": 6,
+     "proba_annoncee": 0.3697,
+     "taux_reel": 0.8333,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "40-50 %",
+     "paris": 76,
+     "proba_annoncee": 0.473,
+     "taux_reel": 0.3553,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "50-55 %",
+     "paris": 130,
+     "proba_annoncee": 0.5244,
+     "taux_reel": 0.5692,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "55-60 %",
+     "paris": 120,
+     "proba_annoncee": 0.5752,
+     "taux_reel": 0.4667,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "60-65 %",
+     "paris": 121,
+     "proba_annoncee": 0.6221,
+     "taux_reel": 0.4959,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "65-70 %",
+     "paris": 51,
+     "proba_annoncee": 0.669,
+     "taux_reel": 0.5294,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "70-80 %",
+     "paris": 9,
+     "proba_annoncee": 0.7166,
+     "taux_reel": 0.4444,
+     "proba_bookmaker": null
+    }
+   ]
+  },
+  "Point": {
+   "proba_annoncee_moy": 0.6619,
+   "taux_reel": 0.6108,
+   "paris_65": 1727,
+   "calibration": [
+    {
+     "tranche": "40-50 %",
+     "paris": 39,
+     "proba_annoncee": 0.4713,
+     "taux_reel": 0.3846,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "50-55 %",
+     "paris": 132,
+     "proba_annoncee": 0.5306,
+     "taux_reel": 0.4015,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "55-60 %",
+     "paris": 408,
+     "proba_annoncee": 0.5798,
+     "taux_reel": 0.5147,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "60-65 %",
+     "paris": 633,
+     "proba_annoncee": 0.6266,
+     "taux_reel": 0.594,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "65-70 %",
+     "paris": 860,
+     "proba_annoncee": 0.6743,
+     "taux_reel": 0.6407,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "70-80 %",
+     "paris": 800,
+     "proba_annoncee": 0.736,
+     "taux_reel": 0.67,
+     "proba_bookmaker": null
+    },
+    {
+     "tranche": "80-100 %",
+     "paris": 67,
+     "proba_annoncee": 0.822,
+     "taux_reel": 0.806,
+     "proba_bookmaker": null
+    }
+   ]
+  }
+ }
+}
