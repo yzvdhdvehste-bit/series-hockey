@@ -349,7 +349,8 @@ def main():
     out = REPORTS / f"series_{day.isoformat()}.html"
     out.write_text(render(all_res, stats, day, cfg), encoding="utf-8")
     print(f"Rapport : {out}")
-    tok, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    tok = (os.environ.get("TELEGRAM_TOKEN") or "").strip()
+    chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     if tok and chat:
         telegram_send(tok, chat, telegram_summary(all_res, stats, day, cfg), out)
         print("Envoyé sur Telegram.")
