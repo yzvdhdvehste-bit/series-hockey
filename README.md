@@ -33,3 +33,15 @@ Les séries ont été remplacées par un modèle (`modele.py`, `analyse_modele.p
 - Sélection : cote Winamax entre 1,35 et 2,00, 3 à 5 paris par sport, un seul par match, 2 du même type au plus. La value (proba × cote) est affichée à titre indicatif, elle ne filtre pas.
 - Mise : quart de Kelly en unités (1 u = 1 % de la bankroll), entre 0,5 et 2 u, moins 0,25 u par contre-indication. Le CRM calcule le bénéfice avec ces mises.
 - CLV : `clv.py` (workflow « Cote de clôture », 20 h 15 Paris, 1 requête OddsPapi) relève la cote une seconde fois ; CLV positive = la cote a baissé après le pari.
+
+## Alertes live (depuis le 9 décembre 2026)
+
+`live.py` (workflow « Alertes live ») surveille **tous** les matchs en cours toutes les 30 s et envoie une alerte Telegram quand il voit une occasion. Aucun appel à une IA : c'est un script, donc zéro token.
+
+- Sources live gratuites : foot ESPN (`soccer/all` : tous les championnats, tirs, tirs cadrés, possession, corners, cartons rouges), NHL (`api-web.nhle.com/v1/score/now` : score, tirs au but, buts), NBA ESPN (score par quart-temps). KHL, DEL, AHL, Liiga : pas encore de stats live branchées.
+- Déclencheurs : une équipe domine (tirs, tirs cadrés, possession, pression des 15 dernières minutes) mais est menée d'un but ou à égalité → prochain but, les deux équipes marquent ou victoire ; profil de la saison (combien de fois l'équipe revient quand elle encaisse le 1er but) ; total de buts (plus de X buts si le match est très ouvert, moins de X si fermé) ; NBA : favori mené de 3 à 10 points.
+- Anti-spam : la situation doit tenir 2 lectures de suite, 2 alertes au plus par match, 15 min de jeu entre deux alertes d'un même match, 40 par jour au plus. Tous les seuils sont dans `CFG` en haut de `live.py`.
+- Cote : réponds à l'alerte sur Telegram avec la cote (« 2,10 ») ou « non » si tu ne joues pas. Sans réponse, l'alerte compte avec la cote minimale estimée.
+- Suivi : `suivi/live/alertes.json`, réglé à la fin du match. Le rapport de midi a une rubrique « ⚡ Live » et les lives comptent dans le bilan global (1 unité par alerte).
+- Hébergement : le dépôt est public, donc les minutes GitHub Actions sont gratuites et illimitées. La tâche planifiée relance la surveillance toutes les 20 min ; une exécution boucle tant qu'il y a des matchs (5 h 45 au plus) et s'arrête en moins d'une minute s'il n'y a rien.
+- Test : onglet Actions → « Alertes live » → Run workflow → cocher « Envoyer seulement une alerte de test ».
