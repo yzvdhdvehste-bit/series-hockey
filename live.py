@@ -69,6 +69,10 @@ CFG = {
     "nhl_tirs_ecart": 8, "nhl_recent_min": 10, "nhl_recent_tirs": 5,
     # NBA
     "nba_retard": (3, 10), "nba_fav_proba": 0.62,
+    # total de buts (plus / moins)
+    "foot_total_minute": (25, 75), "foot_over_cadres_90": 10, "foot_over_tirs_90": 28,
+    "foot_under_minute": (55, 75), "foot_under_cadres_max": 3,
+    "nhl_over_tirs_60": 70, "total_proba_min": 0.58,
     # profils (remontadas)
     "profil_min_n": 5, "profil_foot_taux": 0.55, "profil_nhl_taux": 0.40, "profil_nba_taux": 0.35,
 }
@@ -81,7 +85,8 @@ NOMS_FR = {"UEFA Champions League": "Ligue des champions", "UEFA Europa League":
            "Portuguese Primeira Liga": "Liga Portugal"}
 
 SPORT_ICON = {"Foot": "⚽", "Hockey": "🏒", "Basket": "🏀"}
-MARCHES = {"next": "Prochain but", "btts": "Les deux équipes marquent", "win": "Victoire", "dc": "Double chance"}
+MARCHES = {"next": "Prochain but", "btts": "Les deux équipes marquent", "win": "Victoire", "dc": "Double chance",
+           "over": "Plus de buts", "under": "Moins de buts"}
 
 
 # --------------------------------------------------------------------------- #
@@ -551,6 +556,21 @@ def p_marque(lam_min: float, reste: float) -> float:
     return 1 - math.exp(-lam_min * max(reste, 0))
 
 
+def p_au_moins(k: int, mu: float) -> float:
+    """P(N >= k) pour N ~ Poisson(mu)."""
+    return 1 - sum(math.exp(-mu) * mu ** i / math.factorial(i) for i in range(k))
+
+
+def ligne_over(buts: int, mu: float):
+    """La ligne la plus haute (buts + 0,5 ou + 1,5) qui garde une proba suffisante : (ligne, proba) ou None."""
+    best = None
+    for k in (1, 2, 3):
+        p = p_au_moins(k, mu)
+        if p >= CFG["total_proba_min"]:
+            best = (buts + k - 0.5, p)
+    return best
+
+
 def regles_foot(g, H: Historique, P: Profils) -> list:
     out = []
     lo, hi = CFG["foot_minute"]
@@ -559,6 +579,8 @@ def regles_foot(g, H: Historique, P: Profils) -> list:
     st = g["stats"]
     has = all(st[k].get("totalShots") is not None for k in "ha") and (st["h"].get("totalShots") or 0) + (st["a"].get("totalShots") or 0) > 0
     reste = 93 - g["el"]
+    if has:
+        out += total_foot(g, reste)
     for x, y in (("h", "a"), ("a", "h")):
         diff = g[f"{x}s"] - g[f"{y}s"]
         if diff not in (-1, 0) or g["red"][x] > g["red"][y]:
@@ -613,6 +635,36 @@ def regles_foot(g, H: Historique, P: Profils) -> list:
     return out
 
 
+def total_foot(g, reste) -> list:
+    """Plus de buts : match très ouvert (beaucoup de tirs cadrés des deux côtés). Moins de buts : match fermé."""
+    st, el = g["stats"], max(g["el"], 1)
+    sh = (st["h"].get("totalShots") or 0) + (st["a"].get("totalShots") or 0)
+    ot = (st["h"].get("shotsOnTarget") or 0) + (st["a"].get("shotsOnTarget") or 0)
+    buts = g["hs"] + g["as"]
+    ot90, sh90 = ot / el * 90, sh / el * 90
+    raisons = [f"📊 Tirs {int(st['h'].get('totalShots') or 0)}-{int(st['a'].get('totalShots') or 0)} · "
+               f"cadrés {int(st['h'].get('shotsOnTarget') or 0)}-{int(st['a'].get('shotsOnTarget') or 0)}",
+               f"📈 Rythme : {ot90:.0f} tirs cadrés par match (moyenne ≈ 8)"]
+    lo, hi = CFG["foot_total_minute"]
+    out = []
+    if lo <= g["el"] <= hi and ot90 >= CFG["foot_over_cadres_90"] and sh90 >= CFG["foot_over_tirs_90"] \
+            and min(st["h"].get("shotsOnTarget") or 0, st["a"].get("shotsOnTarget") or 0) >= 2:
+        lam = 2.7 / 90 * clamp(ot90 / 8, 0.9, 1.35)
+        lp = ligne_over(buts, lam * reste)
+        if lp:
+            out.append({"side": "t", "market": "over", "ligne": lp[0], "p": lp[1], "raisons": raisons,
+                        "pourquoi": "Match très ouvert, les deux équipes tirent beaucoup au but"})
+    lo, hi = CFG["foot_under_minute"]
+    if lo <= g["el"] <= hi and ot <= CFG["foot_under_cadres_max"] and abs(g["hs"] - g["as"]) <= 1 and not any(g["red"].values()):
+        lam = 2.7 / 90 * clamp(ot90 / 8, 0.45, 1.0)
+        p0 = math.exp(-lam * reste)
+        p = p0 * (1 + lam * reste)  # au plus 1 but de plus
+        if p >= CFG["total_proba_min"]:
+            out.append({"side": "t", "market": "under", "ligne": buts + 1.5, "p": p, "raisons": raisons,
+                        "pourquoi": "Match fermé, presque aucun tir cadré"})
+    return out
+
+
 def regles_nhl(g, H: Historique, P: Profils) -> list:
     out = []
     lo, hi = CFG["nhl_min"]
@@ -622,6 +674,14 @@ def regles_nhl(g, H: Historique, P: Profils) -> list:
     if sh is None or sa is None:
         return out
     reste = 60 - g["el"]
+    rythme = (sh + sa) / max(g["el"], 1) * 60
+    if rythme >= CFG["nhl_over_tirs_60"] and g["el"] <= 50:
+        lam = 6.1 / 60 * clamp(rythme / 58, 0.9, 1.3)
+        lp = ligne_over(g["hs"] + g["as"], lam * reste)
+        if lp:
+            out.append({"side": "t", "market": "over", "ligne": lp[0], "p": lp[1],
+                        "raisons": [f"📊 Tirs au but {int(sh)}-{int(sa)}", f"📈 Rythme : {rythme:.0f} tirs par match (moyenne ≈ 58)"],
+                        "pourquoi": "Match très ouvert, énormément de tirs"})
     for x, y in (("h", "a"), ("a", "h")):
         diff = g[f"{x}s"] - g[f"{y}s"]
         if diff not in (-1, 0):
@@ -708,7 +768,10 @@ def charger(path: Path, defaut):
         return defaut
 
 
-def libelle(market: str, nom: str, sport: str) -> str:
+def libelle(market: str, nom: str, sport: str, ligne=None) -> str:
+    if market in ("over", "under"):
+        return f"{'Plus' if market == 'over' else 'Moins'} de {vir(ligne, 1)} buts dans le match" + (
+            " (prolongation incluse)" if sport == "Hockey" else "")
     if market == "next":
         return f"Prochain but : {nom}"
     if market == "btts":
@@ -737,6 +800,10 @@ def settle(a: dict, g: dict):
         return None
     x = a["side"]
     y = "a" if x == "h" else "h"
+    if a["market"] == "over":
+        return g["hs"] + g["as"] > a["ligne"]
+    if a["market"] == "under":
+        return g["hs"] + g["as"] < a["ligne"]
     if a["market"] == "next":
         n0 = a["buts_alerte"]
         if len(g["goals"]) > n0:
@@ -808,7 +875,7 @@ class Live:
             self.vu[k] = 0
 
     def alerter(self, g, c):
-        nom = g["home"] if c["side"] == "h" else g["away"]
+        nom = {"h": g["home"], "a": g["away"]}.get(c["side"], "")
         p = clamp(c["p"], 0.05, 0.95)
         now = dt.datetime.now(TZ)
         minute = g["clock"] or f"{g['el']:.0f}'"
@@ -818,7 +885,7 @@ class Live:
             "league": league_name(g) if g["sport"] == "Foot" else g["league"],
             "home": g["home"], "away": g["away"], "side": c["side"], "team": nom,
             "market": c["market"], "market_label": f"Live · {MARCHES[c['market']]}",
-            "detail": libelle(c["market"], nom, g["sport"]), "pourquoi": c["pourquoi"], "raisons": c["raisons"],
+            "ligne": c.get("ligne"), "detail": libelle(c["market"], nom, g["sport"], c.get("ligne")), "pourquoi": c["pourquoi"], "raisons": c["raisons"],
             "score_alerte": f"{g['hs']}-{g['as']}", "buts_alerte": g["hs"] + g["as"], "el": round(g["el"], 1), "minute": minute,
             "proba": round(p, 3), "real": round(p, 3), "cote_mini": round(1 / p, 2),
             "statut": "en cours", "joue": None, "cote_hugo": None, "message_id": None,

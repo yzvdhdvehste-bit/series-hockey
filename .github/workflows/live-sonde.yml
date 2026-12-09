@@ -8,15 +8,12 @@ permissions:
 jobs:
   sonde:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python live.py --une-passe
+      - run: timeout 780 python live.py --sans-envoi --minutes 12 || true
         env: {PYTHONUNBUFFERED: "1"}
-      - run: timeout 240 python live.py --sans-envoi --minutes 3.5 || true
-        env: {PYTHONUNBUFFERED: "1"}
-      - run: python live_sonde/sonde.py || true
-      - run: cat suivi/live/alertes.json 2>/dev/null | head -c 3000 || true
+      - run: cat suivi/live/alertes.json 2>/dev/null | head -c 4000 || true
