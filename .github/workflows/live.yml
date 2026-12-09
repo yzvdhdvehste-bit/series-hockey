@@ -1,0 +1,50 @@
+name: Alertes live
+
+# Surveille les matchs en cours (foot, NHL, NBA) toutes les 30 s et envoie les alertes sur Telegram.
+# Une exécution boucle tant qu'il y a des matchs (5 h 45 au plus) ; s'il n'y a rien, elle s'arrête en
+# moins d'une minute. La tâche planifiée la relance toutes les 20 min (une seule à la fois).
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Envoyer seulement une alerte de test"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # sauvegarde des alertes (suivi/live/) pour le bilan
+
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache des profils d'équipes
+        uses: actions/cache@v4
+        with:
+          path: cache/live
+          key: live-cache-${{ github.run_id }}
+          restore-keys: live-cache-
+      - name: Alerte de test
+        if: inputs.test
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python live.py --test
+      - name: Surveillance des matchs en cours
+        if: ${{ !inputs.test }}
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PYTHONUNBUFFERED: "1"
+        run: python live.py --git --minutes 345
