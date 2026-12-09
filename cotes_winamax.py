@@ -170,6 +170,22 @@ def _player_want(sid: int, ck: dict):
     return None
 
 
+DEBUG = bool(os.environ.get("ODDS_DEBUG"))
+_dumped = set()
+
+
+def _dump(tid, ofx, cat_by_id):
+    if not DEBUG or tid in _dumped:
+        return
+    _dumped.add(tid)
+    for mid, m in ((ofx.get("bookmakerOdds") or {}).get(BOOK, {}).get("markets") or {}).items():
+        c = cat_by_id.get(str(mid), {})
+        outs = m.get("outcomes") or {}
+        sample = [(o, list((v.get("players") or {}).values())[:1]) for o, v in list(outs.items())[:2]]
+        sample = [(o, (pl[0].get("playerName"), pl[0].get("price")) if pl else None) for o, pl in sample]
+        print("DUMP", tid, mid, c.get("marketName"), c.get("marketType"), c.get("period"), c.get("handicap"), sample)
+
+
 def _index_markets(cat: list) -> dict:
     idx = {}
     for m in cat:
@@ -197,7 +213,9 @@ def ajouter_cotes(all_res: list) -> dict:
     try:
         sids = sorted({TOURNAMENTS[l][0] for l in leagues})
         parts = {sid: _cached(f"participants_{sid}.json", 7, lambda sid=sid: _get("participants", sportId=sid)) for sid in sids}
-        mkts = {sid: _index_markets(_cached(f"markets_{sid}.json", 30, lambda sid=sid: _get("markets", sportId=sid))) for sid in sids}
+        cats = {sid: _cached(f"markets_{sid}.json", 30, lambda sid=sid: _get("markets", sportId=sid)) for sid in sids}
+        mkts = {sid: _index_markets(cats[sid]) for sid in sids}
+        cat_by_id = {str(m["marketId"]): m for sid in sids for m in cats[sid]}
         tids = [TOURNAMENTS[l][1] for l in leagues]
         fixtures = []
         for i in range(0, len(tids), 5):
@@ -220,8 +238,12 @@ def ajouter_cotes(all_res: list) -> dict:
         m = cache_fx[key]
         if not m:
             STATS["missing"] += 1
+            if DEBUG:
+                print("NOFIX", f["league"], fx.get("home"), fx.get("home_name"), fx.get("away"), fx.get("away_name"), fx.get("time_utc"),
+                      [(names_of(parts[sid], c)) for c in by_t.get(tid, [])][:12])
             continue
         ofx, home_side = m
+        _dump(tid, ofx, cat_by_id)
         ck = _check(f) or {}
         team = ck.get("team") or f.get("team")
         side = None
@@ -255,8 +277,14 @@ def ajouter_cotes(all_res: list) -> dict:
             STATS["found"] += 1
         else:
             STATS["missing"] += 1
+            if DEBUG:
+                print("NOPRICE", f["league"], f["market"], f["detail"], json.dumps(ck), "side", side)
     print(f"Cotes Winamax : {STATS['found']} trouvées, {STATS['missing']} manquantes, {STATS['requests']} requêtes OddsPapi")
     return STATS
+
+
+def names_of(names, c):
+    return (names.get(str(c.get("participant1Id"))), names.get(str(c.get("participant2Id"))), c.get("startTime"))
 
 
 def _match_fixture(fx: dict, cands: list, names: dict):
