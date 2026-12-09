@@ -15,3 +15,9 @@ Chaque série affiche sa taille d'échantillon et une « proba réaliste » rame
 
 - Secrets requis (Settings → Secrets and variables → Actions) : `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`
 - Lancer à la main : onglet Actions → « Rapport series hockey » → Run workflow
+
+## Suivi des gains et pertes (CRM)
+
+- Chaque jour, les paris du rapport (proba réaliste ≥ 65 %) sont enregistrés dans `suivi/paris/`, avec la cote Winamax du moment.
+- Le lendemain à midi, `suivi.py` les règle avec les vrais scores, met à jour `suivi/historique.json` et envoie sur Telegram le récap de la veille + le CRM (`suivi/tableau_de_bord.html` : Tout › Sport › Ligue, bénéfice en % de la mise).
+- Cotes : `cotes_winamax.py` via OddsPapi (secret `ODDSPAPI_KEY`, formule gratuite, ~3 requêtes/jour). Sans cote Winamax disponible, cote estimée = 1 ÷ (proba × 1,07), marquée « estimée ».
