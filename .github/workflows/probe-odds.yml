@@ -1,14 +1,25 @@
-name: Test cotes (temporaire)
+name: Test suivi + cotes (temporaire)
 on:
   push:
     branches: [claude/project-thread-nsr3dc]
-    paths: [tools/probe_odds.py, .github/workflows/probe-odds.yml]
 jobs:
-  probe:
+  test:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - env: {ODDSPAPI_KEY: "${{ secrets.ODDSPAPI_KEY }}"}
-        run: python tools/probe_odds.py
+      - uses: actions/cache/restore@v4
+        with:
+          path: cache
+          key: hockey-cache-none
+          restore-keys: hockey-cache-
+      - name: Paris d'hier (sans Telegram)
+        env: {ODDSPAPI_KEY: "${{ secrets.ODDSPAPI_KEY }}"}
+        run: python series_hockey.py --date $(date -u -d yesterday +%F) | grep -E "Cotes|Suivi|ERREUR|Rapport" ; ls suivi/paris; python -c "import json,glob;d=json.load(open(glob.glob('suivi/paris/*.json')[0]));print('NPARIS',len(d['paris']));[print('P',p['league'],p['market'],p['detail'],p['real'],p['cote_winamax'],json.dumps(p['check'])) for p in d['paris'][:60]]"
+      - name: Règlement (sans Telegram)
+        run: python suivi.py --no-telegram; python -c "import json;h=json.load(open('suivi/historique.json'));from collections import Counter;print('STAT',Counter(x['statut'] for x in h));[print('H',x['statut'],x['league'],x['market'],x['detail'],x.get('score'),x['cote'],x['cote_source']) for x in h]"
+      - name: Cotes du jour (sans Telegram)
+        env: {ODDSPAPI_KEY: "${{ secrets.ODDSPAPI_KEY }}"}
+        run: rm -rf suivi/paris; python series_hockey.py | grep -E "Cotes|Suivi|ERREUR"; python -c "import json,glob;d=json.load(open(glob.glob('suivi/paris/*.json')[0]));ps=d['paris'];print('NPARIS',len(ps),'AVEC COTE',sum(1 for p in ps if p['cote_winamax']));[print('C',p['league'],p['market'],'|',p['detail'],'|',p['real'],p['cote_winamax']) for p in ps[:80]]"

@@ -6,6 +6,9 @@ on:
     - cron: "45 10 * * *"
   workflow_dispatch: {}
 
+permissions:
+  contents: write   # pour sauvegarder l'historique des paris (dossier suivi/)
+
 concurrency:
   group: rapport
   cancel-in-progress: false
@@ -29,10 +32,28 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
         run: python series_hockey.py
+      - name: Suivi des gains et pertes (résultats de la veille + CRM sur Telegram)
+        if: always()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python suivi.py
+      - name: Sauvegarde de l'historique dans le dépôt
+        if: always()
+        run: |
+          git config user.name "rapport-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add suivi/
+          git diff --cached --quiet && exit 0
+          git commit -m "Suivi des paris : $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
       - name: Rapport en pièce jointe du run
         uses: actions/upload-artifact@v4
         with:
           name: rapport
-          path: reports/
+          path: |
+            reports/
+            suivi/tableau_de_bord.html
           retention-days: 30

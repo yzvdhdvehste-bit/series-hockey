@@ -639,6 +639,16 @@ def main():
         all_res += res
         stats[ad.label] = st
     all_res.sort(key=lambda f: -f["real"])
+    try:  # cotes Winamax (OddsPapi) : f["cote"]
+        import cotes_winamax
+        cotes_winamax.ajouter_cotes(all_res)
+    except Exception as ex:
+        print(f"Cotes Winamax : erreur {ex}")
+    try:  # suivi des gains et pertes : sauvegarde des paris du jour (suivi/paris/)
+        import suivi
+        suivi.enregistrer_paris(day, all_res, cfg)
+    except Exception as ex:
+        print(f"Suivi : erreur à l'enregistrement {ex}")
     REPORTS.mkdir(parents=True, exist_ok=True)
     out = REPORTS / f"series_{day.isoformat()}.html"
     out.write_text(render(all_res, stats, day, cfg), encoding="utf-8")
