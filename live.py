@@ -197,6 +197,8 @@ def espn_soccer(ev: dict) -> dict | None:
     goals.sort(key=lambda x: x[1])
     fav, pfav = None, None
     for o in c.get("odds") or []:
+        if not isinstance(o, dict):
+            continue
         ml = {k: num((o.get(f"{n}TeamOdds") or {}).get("moneyLine")) for k, n in (("h", "home"), ("a", "away"))}
         ml["n"] = num((o.get("drawOdds") or {}).get("moneyLine"))
         if all(v is not None for v in ml.values()):
@@ -285,6 +287,8 @@ def espn_nba(ev: dict) -> dict | None:
     fav = pfav = None
     ph, pa = pct(comp["home"]), pct(comp["away"])
     for o in c.get("odds") or []:
+        if not isinstance(o, dict):
+            continue
         spread = num(o.get("spread"))
         if spread is not None:  # spread < 0 : le domicile est favori
             fav = "h" if spread < 0 else "a"
