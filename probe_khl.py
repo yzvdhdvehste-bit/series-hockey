@@ -4,12 +4,10 @@ cj = http.cookiejar.CookieJar()
 op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
 def get(u, h=UA):
     r = op.open(urllib.request.Request(u, headers=h), timeout=30); return r.read()
-h = get("https://en.khl.ru/calendar/1436/").decode("utf-8","replace")
-for k in ["Lokomotiv","December","10.12","json","__","api","rest/","data-game","902"]:
-    idx=[m.start() for m in re.finditer(re.escape(k), h)][:3]
-    print("KHLK", k, len(re.findall(re.escape(k),h)), [re.sub(r"\s+"," ",h[max(0,i-150):i+150]) for i in idx[:2]])
-print("KHLSCRIPTS", re.findall(r'<script[^>]+src="([^"]+)"', h)[:30])
-for u in ["https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=2026-12-10&s=Ice_Hockey"]:
-    for hh in [{"User-Agent":"python-requests/2.32"}, {}]:
-        try: print("KHLTSDB", hh, get(u, hh)[:800])
-        except Exception as e: print("KHLTSDB", hh, "ERR", str(e)[:100])
+get("https://en.khl.ru/calendar/1436/")
+for js in ["/local/templates/2025/js/khl/Api.js","/local/templates/2025/js/khl/Actions_new.js"]:
+    t = get("https://en.khl.ru"+js).decode("utf-8","replace")
+    eps = sorted(set(re.findall(r"""['"`]([a-z_/]*(?:event|calendar|game|match|schedule)[a-z_/]*)['"`]""", t, re.I)))
+    print("KHLJS", js, len(t), eps[:60])
+    for m in list(re.finditer(r"apiUrl|khl_site|sessid", t))[:6]:
+        print("KHLCTX", re.sub(r"\s+"," ",t[max(0,m.start()-200):m.start()+250]))
