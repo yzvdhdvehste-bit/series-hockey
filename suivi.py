@@ -580,6 +580,11 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 5) -> str | N
         L.append(f"🗓 Résultats du {fr_date(last_day)} : {ya['w']} ✅ · {ya['l']} ❌ · {pct(ya['roi'], True, 1)}")
         L.append("")
         L.append(f"📋 Bilan depuis le début : {tot['w']} ✅ · {tot['l']} ❌ ({pct(tot['hit'])}) · bénéfice {pct(tot['roi'], True, 1)}")
+        lv = [r for r in hist if r.get("live")]
+        if lv:
+            la, lt = agg([r for r in lv if r["date"] == last_day]), agg(lv)
+            L.append(f"⚡ Live : hier {la['w']} ✅ · {la['l']} ❌ · depuis le début {lt['w']} ✅ · {lt['l']} ❌ ({pct(lt['hit'])})"
+                     f" · bénéfice {pct(lt['roi'], True, 1)}")
         clv = [r["clv"] for r in hist if r.get("clv") is not None]
         if clv:
             L.append(f"📈 Qualité des cotes (CLV) : {pct(sum(clv) / len(clv), True, 1)} sur {len(clv)} paris"
@@ -619,6 +624,11 @@ def main():
     c = cfg_suivi(cfg)
     today = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
     hist = regler(today, cfg)
+    try:  # alertes live réglées (live.py) : rubrique Live + bilan global
+        import rapport_or
+        hist = hist + rapport_or.charger_live()
+    except Exception as ex:  # noqa: BLE001
+        print(f"Alertes live non chargées ({ex!r})")
     DIR.mkdir(parents=True, exist_ok=True)
     try:  # rapport « Paris pour le goat » (rapport_or.py) ; en cas de pépin, l'ancien tableau de bord part à la place
         import rapport_or

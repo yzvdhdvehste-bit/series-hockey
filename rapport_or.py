@@ -29,7 +29,8 @@ PARIS = HERE / "suivi" / "paris"
 HIST = HERE / "suivi" / "historique.json"
 CSS = HERE / "rapport_or.css"
 TZ = ZoneInfo("Europe/Paris")
-SP = {"Hockey": "🏒", "Foot": "⚽", "Basket": "🏀"}
+SP = {"Hockey": "🏒", "Foot": "⚽", "Basket": "🏀", "Live": "⚡"}
+LIVE = HERE / "suivi" / "live" / "alertes.json"
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
         "novembre", "décembre"]
@@ -414,10 +415,15 @@ def ligne_arbre(nom_html, rows, cls, i) -> str:
 
 
 def v_bilan(jour: str, hist: list, filtre: str, sports: list, genere: str) -> str:
-    rows = hist if filtre == "Tout" else [r for r in hist if r.get("sport") == filtre]
+    if filtre == "Tout":
+        rows = hist
+    elif filtre == "Live":
+        rows = [r for r in hist if r.get("live")]
+    else:
+        rows = [r for r in hist if r.get("sport") == filtre]
     a = agg(rows)
     h = tete(jour) + ('<h1 class="titre rev" style="--i:1">Le <span class="or">bilan</span></h1>'
-                      '<p class="sous rev" style="--i:2">Bénéfice en % des mises (0,5 à 2 unités par pari, 1 pour les anciens), à la cote Winamax du jour ou estimée.</p>')
+                      '<p class="sous rev" style="--i:2">Bénéfice en % des mises (0,5 à 2 unités par pari, 1 pour les anciens), à la cote Winamax du jour ou estimée. Les alertes live (⚡) comptent dans le total : 1 unité, à la cote que tu as donnée, sinon à la cote minimale estimée.</p>')
     h += '<div class="chips-sp rev" style="--i:2">' + "".join(
         f'<a href="#{"bilan" if s == "Tout" else "bilan-" + s}" class="{"on" if s == filtre else ""}">{SP.get(s, "")} {e(s)}</a>'
         for s in ["Tout"] + sports) + "</div>"
@@ -436,7 +442,7 @@ def v_bilan(jour: str, hist: list, filtre: str, sports: list, genere: str) -> st
             i += 1
             h += ligne_arbre(e(lg), RL, "l2", i)
     h += "</div>" + section_titre('Par type de <span class="or">pari</span>') + '<div class="carte arbre rev">'
-    for m, R in sorted(grp(rows, lambda r: r.get("market")).items(), key=lambda kv: -len(kv[1])):
+    for m, R in sorted(grp(rows, lambda r: r.get("market_label") or r.get("market")).items(), key=lambda kv: -len(kv[1])):
         i += 1
         h += ligne_arbre(e(m), R, "l1", i)
     return h + "</div>" + pied(genere)
@@ -465,7 +471,7 @@ def v_histo(jour: str, hist: list, ancres_h: dict, genere: str) -> str:
             pr = r.get("profit") or 0
             anc = ancres_h.get(cle_match(r))
             tag, attr = ("a", f' href="#{anc}"') if anc else ("div", "")
-            h += (f'<{tag} class="ligne-pari tap"{attr}><span class="ic">{ic}</span><span class="t">{e(r.get("detail"))}'
+            h += (f'<{tag} class="ligne-pari tap"{attr}><span class="ic">{ic}</span><span class="t">{"⚡ " if r.get("live") else ""}{e(r.get("detail"))}'
                   f'<small>{SP.get(r.get("sport"), "")} {e(r.get("league"))} · {e(r.get("home"))}–{e(r.get("away"))}'
                   f'{" · " + e(r["score"]) if r.get("score") else ""}</small></span><span class="p num {"pos" if pr > 0 else ("neg" if pr < 0 else "")}">'
                   f'@ {vir(r.get("cote"))}<br>{"+" if pr > 0 else ""}{vir(pr)}</span></{tag}>')
@@ -484,7 +490,16 @@ def charger_paris(jour: dt.date) -> list:
 
 
 def charger_hist() -> list:
-    return json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else []
+    return (json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else []) + charger_live()
+
+
+def charger_live() -> list:
+    """Alertes live réglées (live.py), au format de l'historique. Celles que Hugo n'a pas jouées (« non ») sont exclues."""
+    try:
+        A = json.loads(LIVE.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return []
+    return [a for a in A if a.get("statut") in ("gagné", "perdu") and a.get("joue") is not False]
 
 
 def rendre(hist: list, paris: list, today: dt.date, genere: dt.datetime | None = None) -> str:
@@ -509,11 +524,11 @@ def rendre(hist: list, paris: list, today: dt.date, genere: dt.datetime | None =
         sections.append(f'<section class="vue" id="m{k}">{v_match(M, "accueil")}{nav(None)}</section>')
     # fiches de l'historique récent
     ancres_h = {}
-    recents = [r for r in hist if r["date"] in jours_h]
+    recents = [r for r in hist if r["date"] in jours_h and not r.get("live")]
     for k, (cm, M) in enumerate(grp(recents, cle_match).items()):
         ancres_h[cm] = f"h{k}"
         sections.append(f'<section class="vue" id="h{k}">{v_match(M, "historique")}{nav("historique")}</section>')
-    sports = sorted({r.get("sport") for r in hist if r.get("sport")})
+    sports = sorted({r.get("sport") for r in hist if r.get("sport")}) + (["Live"] if any(r.get("live") for r in hist) else [])
     sections.append(f'<section class="vue" id="bilan">{v_bilan(jour, hist, "Tout", sports, gtxt)}{nav("bilan")}</section>')
     for s in sports:
         sections.append(f'<section class="vue" id="bilan-{e(s)}">{v_bilan(jour, hist, s, sports, gtxt)}{nav("bilan")}</section>')

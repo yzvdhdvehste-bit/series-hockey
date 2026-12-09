@@ -306,21 +306,41 @@ def espn_nba(ev: dict) -> dict | None:
     }
 
 
+_ERR_VUES = set()
+
+
+def _parse_all(fn, events) -> list:
+    out = []
+    for e in events:
+        try:
+            g = fn(e)
+        except Exception as ex:  # noqa: BLE001  (un match mal formé ne bloque pas les autres)
+            k = (fn.__name__, type(ex).__name__, str(ex))
+            if k not in _ERR_VUES:
+                _ERR_VUES.add(k)
+                import traceback
+                print(f"{fn.__name__} : match {e.get('id')} ignoré ({ex!r})\n{traceback.format_exc(limit=3)}")
+            continue
+        if g:
+            out.append(g)
+    return out
+
+
 def poll_foot(date: str | None = None) -> list:
     q = f"?dates={date}" if date else ""
     sb = get_json(f"{ESPN}/soccer/all/scoreboard{q}")
-    return [g for g in (espn_soccer(e) for e in sb.get("events", [])) if g]
+    return _parse_all(espn_soccer, sb.get("events", []))
 
 
 def poll_nhl(date: str | None = None) -> list:
     sb = get_json(f"{NHL}/score/{date or 'now'}")
-    return [nhl_game(g) for g in sb.get("games", [])]
+    return _parse_all(nhl_game, sb.get("games", []))
 
 
 def poll_nba(date: str | None = None) -> list:
     q = f"?dates={date}" if date else ""
     sb = get_json(f"{ESPN}/basketball/nba/scoreboard{q}")
-    return [g for g in (espn_nba(e) for e in sb.get("events", [])) if g]
+    return _parse_all(espn_nba, sb.get("events", []))
 
 
 SOURCES = {"Foot": poll_foot, "Hockey": poll_nhl, "Basket": poll_nba}
@@ -348,6 +368,23 @@ def league_name(g: dict) -> str:
 # --------------------------------------------------------------------------- #
 FOOT_LIGUES = ["fra.1", "esp.1", "eng.1", "ger.1", "ita.1", "uefa.champions", "uefa.europa", "uefa.europa.conf",
                "fra.2", "eng.2", "ned.1", "por.1"]
+
+
+def _months(start: dt.date, end: dt.date):
+    y, m = start.year, start.month
+    while (y, m) <= (end.year, end.month):
+        yield y, m
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+
+
+def espn_saison(chemin: str, start: dt.date, today: dt.date) -> list:
+    """Tous les matchs d'une compétition ESPN depuis `start`, mois par mois (mois terminés gardés en cache)."""
+    evs = []
+    for y, m in _months(start, today):
+        fini = (y, m) < (today.year, today.month)
+        cf = CACHE / "espn" / f"{chemin.replace('/', '_')}_{y}{m:02d}{'' if fini else '_' + today.isoformat()}.json"
+        evs += get_json(f"{ESPN}/{chemin}/scoreboard?dates={y}{m:02d}&limit=1000", timeout=40, cache=cf).get("events", [])
+    return evs
 
 
 def _season_start(day: dt.date, month: int) -> dt.date:
@@ -386,16 +423,21 @@ class Profils:
 
     def _foot(self, today):
         a = _season_start(today, 8)
-        rng = f"{a:%Y%m%d}-{today - dt.timedelta(days=1):%Y%m%d}"
+        vus = set()
         for lg in FOOT_LIGUES:
             try:
-                sb = get_json(f"{ESPN}/soccer/{lg}/scoreboard?dates={rng}&limit=1000", timeout=40,
-                              cache=CACHE / f"foot_{lg}_{today}.json")
+                evs = espn_saison(f"soccer/{lg}", a, today)
             except Exception as ex:  # noqa: BLE001
                 print(f"Profils foot {lg} : {ex}")
                 continue
-            for ev in sb.get("events", []):
-                g = espn_soccer(ev)
+            for ev in evs:
+                if ev.get("id") in vus:
+                    continue
+                vus.add(ev.get("id"))
+                try:
+                    g = espn_soccer(ev)
+                except Exception:  # noqa: BLE001
+                    continue
                 if not g or not g["done"]:
                     continue
                 first = g["goals"][0][0] if g["goals"] else None
@@ -425,11 +467,11 @@ class Profils:
 
     def _nba(self, today):
         a = dt.date(today.year if today.month >= 10 else today.year - 1, 10, 15)
-        rng = f"{a:%Y%m%d}-{today - dt.timedelta(days=1):%Y%m%d}"
-        sb = get_json(f"{ESPN}/basketball/nba/scoreboard?dates={rng}&limit=1000", timeout=40,
-                      cache=CACHE / f"nba_{today}.json")
-        for ev in sb.get("events", []):
-            g = espn_nba(ev)
+        for ev in espn_saison("basketball/nba", a, today):
+            try:
+                g = espn_nba(ev)
+            except Exception:  # noqa: BLE001
+                continue
             if not g or not g["done"]:
                 continue
             qh, qa = g["stats"]["h"]["q"], g["stats"]["a"]["q"]
