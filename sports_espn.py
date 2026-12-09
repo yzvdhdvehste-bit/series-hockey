@@ -108,11 +108,14 @@ class SeriesBuilder:
         self.label, self.fx, self.cfg = label, fx, cfg
         self.findings, self.tested = [], 0
 
-    def binary(self, subject, market, detail, outcomes, venues, opps, venue, opp, base, team=None):
+    def binary(self, subject, market, detail, outcomes, venues, opps, venue, opp, base, team=None, player_id=None):
         self.tested += len(self.cfg["windows"]) + 4
         for s in scan_series(outcomes, venues, opps, venue, opp, self.cfg, base):
-            self.findings.append({"league": self.label, "fixture": self.fx, "subject": subject, "team": team,
-                                  "market": market, "detail": detail, **s})
+            f = {"league": self.label, "fixture": self.fx, "subject": subject, "team": team,
+                 "market": market, "detail": detail, **s}
+            if player_id is not None:
+                f["player_id"] = player_id
+            self.findings.append(f)
 
     def lines(self, subject, market, what, values, venues, opps, venue, opp, lines, league_vals, unit):
         """values : liste chronologique de nombres. Teste plus de X.5 et moins de X.5."""
@@ -136,14 +139,15 @@ class SeriesBuilder:
                     break  # ligne la plus exigeante trouvée pour ce sens
 
 
-def best_per_key(findings):
+def best_per_key(findings, cfg=None):
     best = {}
     for f in findings:
         key = (f["fixture"]["id"], f["subject"], f["market"])
         if key not in best or (f["real"], f["n"]) > (best[key]["real"], best[key]["n"]):
             best[key] = {**f, "all": best.get(key, {}).get("all", [])}
         best[key]["all"].append(f"{f['k']}/{f['n']} ({f['window']})")
-    return sorted(best.values(), key=lambda f: -f["real"])
+    floor = (cfg or {}).get("min_real", 0)  # même seuil de proba réaliste que le hockey
+    return sorted((f for f in best.values() if f["real"] >= floor), key=lambda f: -f["real"])
 
 
 def team_view(games, tid):
@@ -301,10 +305,10 @@ class SoccerAdapter(EspnAdapter):
                         continue
                     vf, op = [s[2] for s in seq], [s[3] for s in seq]
                     sb.binary(pname, "Buteur", f"{pname} ({tab}) marque",
-                              [1 if s[0] >= 1 else 0 for s in seq], vf, op, venue, opp, base["buteur"], team=tab)
+                              [1 if s[0] >= 1 else 0 for s in seq], vf, op, venue, opp, base["buteur"], team=tab, player_id=pid)
                     sb.binary(pname, "Joueur décisif", f"{pname} ({tab}) marque ou fait une passe décisive",
-                              [1 if s[0] + s[1] >= 1 else 0 for s in seq], vf, op, venue, opp, base["decisif"], team=tab)
-        res = best_per_key([f for b in builders for f in b.findings])
+                              [1 if s[0] + s[1] >= 1 else 0 for s in seq], vf, op, venue, opp, base["decisif"], team=tab, player_id=pid)
+        res = best_per_key([f for b in builders for f in b.findings], cfg)
         return res, {"games": len(fixtures), "patterns_tested": sum(b.tested for b in builders),
                      "history": len(own) if own else len(hist)}
 
@@ -370,7 +374,7 @@ class NBAAdapter(EspnAdapter):
                          TEAM_PTS_LINES, team_pts, "points")
                 sb.lines(f"Total {tab}", "Total de points du match", f"Matchs de {tab}",
                          [x["for"] + x["against"] for x in tv], ven, ops, venue, opp, TOTAL_PTS_LINES, totals, "points")
-        res = best_per_key([f for b in builders for f in b.findings])
+        res = best_per_key([f for b in builders for f in b.findings], cfg)
         return res, {"games": len(fixtures), "patterns_tested": sum(b.tested for b in builders), "history": len(hist)}
 
 
