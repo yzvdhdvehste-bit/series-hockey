@@ -1,77 +1,134 @@
 {
  "date": "2026-12-09",
- "min_real": 0.65,
+ "min_real": 0,
  "paris": [
   {
-   "uid": "2026-12-09|Ligue des champions|401915367|Vainqueur ou nul|ARS",
+   "uid": "2026-12-09|Ligue des champions|401915281|Vainqueur ou nul|LAS",
    "date": "2026-12-09",
    "league": "Ligue des champions",
    "sport": "Foot",
-   "fixture_id": "401915367",
+   "fixture_id": "401915281",
    "fixture_date": "2026-12-09",
+   "home_name": "LASK Linz",
+   "away_name": "Fenerbahce",
    "time_utc": "2026-12-09T20:00Z",
-   "home": "ARS",
-   "away": "RMA",
+   "home": "LAS",
+   "away": "FEN",
    "market": "Vainqueur ou nul",
-   "subject": "ARS",
+   "subject": "LAS",
    "team": null,
    "player_id": null,
-   "detail": "ARS ne perd pas (90 min)",
-   "real": 0.8496,
-   "serie": "18/19 (saison)",
+   "detail": "LAS ne perd pas (90 min)",
+   "real": 0.7444,
+   "serie": "modèle · rien contre",
    "check": {
     "type": "team_not_lose",
-    "team": "ARS"
+    "team": "LAS"
    },
-   "cote_winamax": 1.39
-  },
-  {
-   "uid": "2026-12-09|Ligue des champions|401915367|Buts du match (plus de)|Buts RMA",
-   "date": "2026-12-09",
-   "league": "Ligue des champions",
-   "sport": "Foot",
-   "fixture_id": "401915367",
-   "fixture_date": "2026-12-09",
-   "time_utc": "2026-12-09T20:00Z",
-   "home": "ARS",
-   "away": "RMA",
-   "market": "Buts du match (plus de)",
-   "subject": "Buts RMA",
-   "team": null,
-   "player_id": null,
-   "detail": "Matchs de RMA : plus de 2.5 buts",
-   "real": 0.8161,
-   "serie": "9/10 (10 derniers matchs)",
-   "check": {
-    "type": "total",
-    "stat": "goals",
-    "op": "over",
-    "line": 2.5
+   "cote_winamax": 1.6,
+   "pour": [
+    "Buts attendus 2.3–1.5",
+    "Forme LAS (5 derniers) : 2V 3D · FEN : 2V 2N 1D",
+    "LAS à domicile cette saison : 1V 1D",
+    "LAS dans cette compétition : 2V 3D"
+   ],
+   "contre": [],
+   "value": 1.191,
+   "fiche": {
+    "attendu": [
+     2.25,
+     1.55
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ],
+     "away": [
+      "N",
+      "D",
+      "N",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "1V 1D",
+     "away": "1V 1D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [],
+     "away": []
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Yvan Dibango",
+       "g5": 0,
+       "a5": 3,
+       "matchs": 4,
+       "g": 0,
+       "a": 3
+      },
+      {
+       "nom": "Kasper Jørgensen",
+       "g5": 2,
+       "a5": 1,
+       "matchs": 5,
+       "g": 2,
+       "a": 1
+      },
+      {
+       "nom": "Robert Ljubicic",
+       "g5": 2,
+       "a5": 1,
+       "matchs": 5,
+       "g": 2,
+       "a": 1
+      }
+     ],
+     "away": [
+      {
+       "nom": "Archie Brown",
+       "g5": 2,
+       "a5": 1,
+       "matchs": 5,
+       "g": 2,
+       "a": 1
+      },
+      {
+       "nom": "Mason Greenwood",
+       "g5": 2,
+       "a5": 1,
+       "matchs": 5,
+       "g": 2,
+       "a": 1
+      },
+      {
+       "nom": "Vedat Muriqi",
+       "g5": 2,
+       "a5": 0,
+       "matchs": 5,
+       "g": 2,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
    },
-   "cote_winamax": 1.66
-  },
-  {
-   "uid": "2026-12-09|Ligue des champions|401915367|Vainqueur ou nul|RMA",
-   "date": "2026-12-09",
-   "league": "Ligue des champions",
-   "sport": "Foot",
-   "fixture_id": "401915367",
-   "fixture_date": "2026-12-09",
-   "time_utc": "2026-12-09T20:00Z",
-   "home": "ARS",
-   "away": "RMA",
-   "market": "Vainqueur ou nul",
-   "subject": "RMA",
-   "team": null,
-   "player_id": null,
-   "detail": "RMA ne perd pas (90 min)",
-   "real": 0.7799,
-   "serie": "9/10 (10 derniers matchs)",
-   "check": {
-    "type": "team_not_lose",
-    "team": "RMA"
-   },
-   "cote_winamax": 1.6
+   "mise": 2.0
   },
   {
    "uid": "2026-12-09|Ligue des champions|401915368|Vainqueur ou nul|DOR",
@@ -80,6 +137,8 @@
    "sport": "Foot",
    "fixture_id": "401915368",
    "fixture_date": "2026-12-09",
+   "home_name": "Borussia Dortmund",
+   "away_name": "Internazionale",
    "time_utc": "2026-12-09T20:00Z",
    "home": "DOR",
    "away": "INT",
@@ -88,257 +147,928 @@
    "team": null,
    "player_id": null,
    "detail": "DOR ne perd pas (90 min)",
-   "real": 0.7778,
-   "serie": "9/10 (10 derniers matchs)",
+   "real": 0.7244,
+   "serie": "modèle · rien contre",
    "check": {
     "type": "team_not_lose",
     "team": "DOR"
    },
-   "cote_winamax": 1.54
+   "cote_winamax": 1.54,
+   "pour": [
+    "Buts attendus 1.5–1.1",
+    "Forme DOR (5 derniers) : 3V 1N 1D · INT : 3V 2D",
+    "DOR à domicile cette saison : 6V 1N 1D",
+    "DOR dans cette compétition : 3V 1N 1D"
+   ],
+   "contre": [],
+   "value": 1.116,
+   "fiche": {
+    "attendu": [
+     1.45,
+     1.1
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "N",
+      "D",
+      "V"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "6V 1N 1D",
+     "away": "1V 1D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [],
+     "away": []
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Felix Nmecha",
+       "g5": 4,
+       "a5": 0,
+       "matchs": 17,
+       "g": 6,
+       "a": 0
+      },
+      {
+       "nom": "Maximilian Beier",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 17,
+       "g": 3,
+       "a": 3
+      },
+      {
+       "nom": "Serhou Guirassy",
+       "g5": 2,
+       "a5": 0,
+       "matchs": 15,
+       "g": 8,
+       "a": 2
+      }
+     ],
+     "away": [
+      {
+       "nom": "Lautaro Martínez",
+       "g5": 3,
+       "a5": 1,
+       "matchs": 3,
+       "g": 3,
+       "a": 1
+      },
+      {
+       "nom": "Carlos Augusto",
+       "g5": 2,
+       "a5": 0,
+       "matchs": 4,
+       "g": 2,
+       "a": 0
+      },
+      {
+       "nom": "Federico Dimarco",
+       "g5": 0,
+       "a5": 2,
+       "matchs": 4,
+       "g": 0,
+       "a": 2
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 2.0
   },
   {
-   "uid": "2026-12-09|Ligue des champions|401915365|Buts du match (moins de)|Buts LILL",
+   "uid": "2026-12-09|Ligue des champions|401915365|Total buts (moins de)|Total VFB-LILL",
    "date": "2026-12-09",
    "league": "Ligue des champions",
    "sport": "Foot",
    "fixture_id": "401915365",
    "fixture_date": "2026-12-09",
+   "home_name": "VfB Stuttgart",
+   "away_name": "Lille",
    "time_utc": "2026-12-09T20:00Z",
    "home": "VFB",
    "away": "LILL",
-   "market": "Buts du match (moins de)",
-   "subject": "Buts LILL",
+   "market": "Total buts (moins de)",
+   "subject": "Total VFB-LILL",
    "team": null,
    "player_id": null,
-   "detail": "Matchs de LILL : moins de 3.5 buts",
-   "real": 0.7423,
-   "serie": "8/8 (saison à l'extérieur)",
+   "detail": "VFB–LILL : moins de 3.5 buts",
+   "real": 0.692,
+   "serie": "modèle · rien contre",
    "check": {
     "type": "total",
     "stat": "goals",
     "op": "under",
     "line": 3.5
    },
-   "cote_winamax": 1.58
+   "cote_winamax": 1.62,
+   "pour": [
+    "Total attendu 2.5 buts",
+    "Total moyen des 5 derniers matchs des deux équipes : 2.6"
+   ],
+   "contre": [],
+   "value": 1.121,
+   "fiche": {
+    "attendu": [
+     1.37,
+     1.13
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "V",
+      "N",
+      "D",
+      "N",
+      "D"
+     ],
+     "away": [
+      "V",
+      "D",
+      "V",
+      "D",
+      "N"
+     ]
+    },
+    "lieu": {
+     "home": "3V 2N 2D",
+     "away": "3V 2N 3D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [],
+     "away": []
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Deniz Undav",
+       "g5": 1,
+       "a5": 1,
+       "matchs": 17,
+       "g": 2,
+       "a": 4
+      },
+      {
+       "nom": "Grischa Prömel",
+       "g5": 1,
+       "a5": 1,
+       "matchs": 16,
+       "g": 2,
+       "a": 1
+      },
+      {
+       "nom": "Dzenan Pejcinovic",
+       "g5": 1,
+       "a5": 1,
+       "matchs": 15,
+       "g": 1,
+       "a": 2
+      }
+     ],
+     "away": [
+      {
+       "nom": "Ayase Ueda",
+       "g5": 3,
+       "a5": 0,
+       "matchs": 10,
+       "g": 6,
+       "a": 0
+      },
+      {
+       "nom": "Nathan Ngoy",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 17,
+       "g": 1,
+       "a": 2
+      },
+      {
+       "nom": "Soriba Diaoune",
+       "g5": 1,
+       "a5": 1,
+       "matchs": 11,
+       "g": 3,
+       "a": 2
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 2.0
   },
   {
-   "uid": "2026-12-09|Ligue des champions|401915366|Buts du match (moins de)|Buts ATM",
+   "uid": "2026-12-09|Ligue des champions|401915283|Total buts (plus de)|Total BET-COMO",
    "date": "2026-12-09",
    "league": "Ligue des champions",
    "sport": "Foot",
-   "fixture_id": "401915366",
+   "fixture_id": "401915283",
    "fixture_date": "2026-12-09",
-   "time_utc": "2026-12-09T20:00Z",
-   "home": "PSV",
-   "away": "ATM",
-   "market": "Buts du match (moins de)",
-   "subject": "Buts ATM",
+   "home_name": "Real Betis",
+   "away_name": "Como",
+   "time_utc": "2026-12-09T17:45Z",
+   "home": "BET",
+   "away": "COMO",
+   "market": "Total buts (plus de)",
+   "subject": "Total BET-COMO",
    "team": null,
    "player_id": null,
-   "detail": "Matchs de ATM : moins de 3.5 buts",
-   "real": 0.7113,
-   "serie": "9/10 (10 derniers à l'extérieur)",
+   "detail": "BET–COMO : plus de 2.5 buts",
+   "real": 0.6712,
+   "serie": "modèle · rien contre",
    "check": {
     "type": "total",
     "stat": "goals",
-    "op": "under",
-    "line": 3.5
+    "op": "over",
+    "line": 2.5
    },
-   "cote_winamax": 1.62
+   "cote_winamax": 1.45,
+   "pour": [
+    "Total attendu 3.9 buts",
+    "Total moyen des 5 derniers matchs des deux équipes : 4.4"
+   ],
+   "contre": [],
+   "value": 0.973,
+   "fiche": {
+    "attendu": [
+     1.79,
+     2.13
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "V",
+      "N",
+      "V",
+      "D",
+      "V"
+     ],
+     "away": [
+      "V",
+      "D",
+      "V",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "7V 2D",
+     "away": "1V 1D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [],
+     "away": []
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Cucho Hernández",
+       "g5": 4,
+       "a5": 0,
+       "matchs": 13,
+       "g": 6,
+       "a": 2
+      },
+      {
+       "nom": "Isco",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 19,
+       "g": 5,
+       "a": 4
+      },
+      {
+       "nom": "Pablo Fornals",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 17,
+       "g": 1,
+       "a": 4
+      }
+     ],
+     "away": [
+      {
+       "nom": "Nico Paz",
+       "g5": 3,
+       "a5": 5,
+       "matchs": 5,
+       "g": 3,
+       "a": 5
+      },
+      {
+       "nom": "Tasos Douvikas",
+       "g5": 6,
+       "a5": 1,
+       "matchs": 5,
+       "g": 6,
+       "a": 1
+      },
+      {
+       "nom": "Martin Baturina",
+       "g5": 2,
+       "a5": 2,
+       "matchs": 5,
+       "g": 2,
+       "a": 2
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
   },
   {
-   "uid": "2026-12-09|Ligue des champions|401915368|Buts du match (moins de)|Buts DOR",
+   "uid": "2026-12-09|Ligue des champions|401915369|Les deux équipes marquent|LDEM LIV-FCP",
    "date": "2026-12-09",
    "league": "Ligue des champions",
    "sport": "Foot",
-   "fixture_id": "401915368",
+   "fixture_id": "401915369",
    "fixture_date": "2026-12-09",
+   "home_name": "Liverpool",
+   "away_name": "FC Porto",
    "time_utc": "2026-12-09T20:00Z",
-   "home": "DOR",
-   "away": "INT",
-   "market": "Buts du match (moins de)",
-   "subject": "Buts DOR",
+   "home": "LIV",
+   "away": "FCP",
+   "market": "Les deux équipes marquent",
+   "subject": "LDEM LIV-FCP",
    "team": null,
    "player_id": null,
-   "detail": "Matchs de DOR : moins de 3.5 buts",
-   "real": 0.7017,
-   "serie": "9/10 (10 derniers matchs)",
+   "detail": "LIV–FCP : les deux équipes marquent",
+   "real": 0.585,
+   "serie": "modèle · rien contre",
    "check": {
-    "type": "total",
-    "stat": "goals",
-    "op": "under",
-    "line": 3.5
+    "type": "btts"
    },
-   "cote_winamax": 1.62
+   "cote_winamax": 1.55,
+   "pour": [
+    "Buts attendus 2.0–1.1"
+   ],
+   "contre": [],
+   "value": 0.907,
+   "fiche": {
+    "attendu": [
+     2.03,
+     1.15
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "N",
+      "V",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "5V 2N 2D",
+     "away": "1V 1D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [],
+     "away": []
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Florian Wirtz",
+       "g5": 3,
+       "a5": 2,
+       "matchs": 19,
+       "g": 5,
+       "a": 6
+      },
+      {
+       "nom": "Dominik Szoboszlai",
+       "g5": 2,
+       "a5": 1,
+       "matchs": 15,
+       "g": 4,
+       "a": 2
+      },
+      {
+       "nom": "Rio Ngumoha",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 17,
+       "g": 1,
+       "a": 4
+      }
+     ],
+     "away": [
+      {
+       "nom": "Gabri Veiga",
+       "g5": 2,
+       "a5": 1,
+       "matchs": 5,
+       "g": 2,
+       "a": 1
+      },
+      {
+       "nom": "Samu Aghehowa",
+       "g5": 2,
+       "a5": 0,
+       "matchs": 4,
+       "g": 2,
+       "a": 0
+      },
+      {
+       "nom": "Jakub Kiwior",
+       "g5": 1,
+       "a5": 0,
+       "matchs": 5,
+       "g": 1,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
   },
   {
-   "uid": "2026-12-09|Liiga|2701346|Point|60544772",
+   "uid": "2026-12-09|Liiga|2701521|Total buts (moins de)|Total KalPa-TPS",
    "date": "2026-12-09",
    "league": "Liiga",
    "sport": "Hockey",
-   "fixture_id": 2701346,
+   "fixture_id": 2701521,
    "fixture_date": "2026-12-09",
+   "home_name": null,
+   "away_name": null,
    "time_utc": "2026-12-09T16:30:00Z",
-   "home": "Pelicans",
-   "away": "Ilves",
-   "market": "Point",
-   "subject": "L. Jasek",
-   "team": "Ilves",
-   "player_id": 60544772,
-   "detail": "L. Jasek (Ilves) fait au moins 1 point",
-   "real": 0.689,
-   "serie": "10/10 (10 derniers matchs)",
+   "home": "KalPa",
+   "away": "TPS",
+   "market": "Total buts (moins de)",
+   "subject": "Total KalPa-TPS",
+   "team": null,
+   "player_id": null,
+   "detail": "KalPa–TPS : moins de 6.5 buts",
+   "real": 0.6826,
+   "serie": "modèle · rien contre",
    "check": {
-    "type": "player",
-    "player_id": 60544772,
-    "name": "L. Jasek",
-    "team": "Ilves",
-    "stats": [
-     "g",
-     "a"
-    ],
-    "min": 1
+    "type": "total",
+    "stat": "goals",
+    "op": "under",
+    "line": 6.5
    },
-   "cote_winamax": null
+   "cote_winamax": 1.35,
+   "pour": [
+    "Total attendu 5.6 buts",
+    "Total moyen des 5 derniers matchs des deux équipes : 5.8",
+    "Face-à-face cette saison : 5.0 buts en moyenne"
+   ],
+   "contre": [],
+   "value": 0.922,
+   "fiche": {
+    "attendu": [
+     3.0,
+     2.57
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "7V 8D",
+     "away": "6V 9D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-09",
+      "home": "TPS",
+      "away": "KalPa",
+      "score": "3-2"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": []
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "K. Kapanen",
+       "g5": 0,
+       "a5": 6,
+       "matchs": 28,
+       "g": 6,
+       "a": 14
+      },
+      {
+       "nom": "V. Ruotsalainen",
+       "g5": 1,
+       "a5": 5,
+       "matchs": 28,
+       "g": 4,
+       "a": 12
+      },
+      {
+       "nom": "J. Saarelainen",
+       "g5": 2,
+       "a5": 2,
+       "matchs": 28,
+       "g": 12,
+       "a": 5
+      }
+     ],
+     "away": [
+      {
+       "nom": "L. Wernblom",
+       "g5": 6,
+       "a5": 2,
+       "matchs": 24,
+       "g": 14,
+       "a": 12
+      },
+      {
+       "nom": "A. Binner",
+       "g5": 1,
+       "a5": 5,
+       "matchs": 24,
+       "g": 2,
+       "a": 12
+      },
+      {
+       "nom": "V. Savinainen",
+       "g5": 2,
+       "a5": 3,
+       "matchs": 21,
+       "g": 5,
+       "a": 6
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
   },
   {
-   "uid": "2026-12-09|AHL|1029465|Point|10468",
+   "uid": "2026-12-09|AHL|1029469|Total buts (moins de)|Total Laval Rocket-Utica Comets",
    "date": "2026-12-09",
    "league": "AHL",
    "sport": "Hockey",
-   "fixture_id": "1029465",
+   "fixture_id": "1029469",
    "fixture_date": "2026-12-09",
-   "time_utc": "2026-12-09T19:00:00-06:00",
-   "home": "Chicago Wolves",
-   "away": "Manitoba Moose",
-   "market": "Point",
-   "subject": "B. Nadeau",
-   "team": "Chicago Wolves",
-   "player_id": 10468,
-   "detail": "B. Nadeau (Chicago Wolves) fait au moins 1 point",
-   "real": 0.6868,
-   "serie": "10/10 (10 derniers matchs)",
-   "check": {
-    "type": "player",
-    "player_id": 10468,
-    "name": "B. Nadeau",
-    "team": "Chicago Wolves",
-    "stats": [
-     "g",
-     "a"
-    ],
-    "min": 1
-   },
-   "cote_winamax": null
-  },
-  {
-   "uid": "2026-12-09|Liga|401882849|Tirs de l'équipe (plus de)|Tirs de l'équipe ATH",
-   "date": "2026-12-09",
-   "league": "Liga",
-   "sport": "Foot",
-   "fixture_id": "401882849",
-   "fixture_date": "2026-12-09",
-   "time_utc": "2026-12-09T19:00Z",
-   "home": "RAY",
-   "away": "ATH",
-   "market": "Tirs de l'équipe (plus de)",
-   "subject": "Tirs de l'équipe ATH",
+   "home_name": null,
+   "away_name": null,
+   "time_utc": "2026-12-09T19:00:00-05:00",
+   "home": "Laval Rocket",
+   "away": "Utica Comets",
+   "market": "Total buts (moins de)",
+   "subject": "Total Laval Rocket-Utica Comets",
    "team": null,
    "player_id": null,
-   "detail": "ATH : plus de 12.5 tirs",
-   "real": 0.6831,
-   "serie": "5/5 (5 derniers matchs)",
+   "detail": "Laval Rocket–Utica Comets : moins de 6.5 buts",
+   "real": 0.666,
+   "serie": "modèle · rien contre",
    "check": {
-    "type": "team_stat",
-    "team": "ATH",
-    "stat": "shots",
-    "op": "over",
-    "line": 12.5
+    "type": "total",
+    "stat": "goals",
+    "op": "under",
+    "line": 6.5
    },
-   "cote_winamax": null
+   "cote_winamax": 1.38,
+   "pour": [
+    "Total attendu 5.3 buts",
+    "Total moyen des 5 derniers matchs des deux équipes : 4.5",
+    "Face-à-face cette saison : 3.5 buts en moyenne"
+   ],
+   "contre": [],
+   "value": 0.919,
+   "fiche": {
+    "attendu": [
+     2.88,
+     2.43
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "V",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "5V 7D",
+     "away": "6V 3D"
+    },
+    "h2h": [
+     {
+      "date": "2026-10-17",
+      "home": "Utica Comets",
+      "away": "Laval Rocket",
+      "score": "0-4"
+     },
+     {
+      "date": "2026-11-27",
+      "home": "Utica Comets",
+      "away": "Laval Rocket",
+      "score": "1-2"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": []
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "L. Mittelstadt",
+       "g5": 0,
+       "a5": 8,
+       "matchs": 18,
+       "g": 5,
+       "a": 19
+      },
+      {
+       "nom": "H. McKown",
+       "g5": 1,
+       "a5": 4,
+       "matchs": 24,
+       "g": 5,
+       "a": 9
+      },
+      {
+       "nom": "L. Dauphin",
+       "g5": 0,
+       "a5": 2,
+       "matchs": 21,
+       "g": 3,
+       "a": 18
+      }
+     ],
+     "away": [
+      {
+       "nom": "X. Parent",
+       "g5": 4,
+       "a5": 0,
+       "matchs": 21,
+       "g": 9,
+       "a": 4
+      },
+      {
+       "nom": "B. Steeves",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 21,
+       "g": 5,
+       "a": 8
+      },
+      {
+       "nom": "G. Klassen",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 17,
+       "g": 6,
+       "a": 3
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
   },
   {
-   "uid": "2026-12-09|NHL|2026020497|Point|8478420",
+   "uid": "2026-12-09|NHL|2026020496|Point|8480002",
    "date": "2026-12-09",
    "league": "NHL",
    "sport": "Hockey",
-   "fixture_id": 2026020497,
+   "fixture_id": 2026020496,
    "fixture_date": "2026-12-09",
-   "time_utc": "2026-12-10T00:30:00Z",
-   "home": "DAL",
-   "away": "TOR",
+   "home_name": "Devils",
+   "away_name": "Red Wings",
+   "time_utc": "2026-12-10T00:00:00Z",
+   "home": "NJD",
+   "away": "DET",
    "market": "Point",
-   "subject": "M. Rantanen",
-   "team": "DAL",
-   "player_id": 8478420,
-   "detail": "M. Rantanen (DAL) fait au moins 1 point",
-   "real": 0.6742,
-   "serie": "5/5 (5 derniers matchs)",
+   "subject": "N. Hischier",
+   "team": "NJD",
+   "player_id": 8480002,
+   "detail": "N. Hischier (NJD) fait au moins 1 point",
+   "real": 0.6557,
+   "serie": "modèle · 1 contre",
    "check": {
     "type": "player",
-    "player_id": 8478420,
-    "name": "M. Rantanen",
-    "team": "DAL",
+    "player_id": 8480002,
+    "name": "N. Hischier",
+    "team": "NJD",
     "stats": [
      "g",
      "a"
     ],
     "min": 1
    },
-   "cote_winamax": null
-  },
-  {
-   "uid": "2026-12-09|AHL|1029468|Vainqueur|Milwaukee Admirals",
-   "date": "2026-12-09",
-   "league": "AHL",
-   "sport": "Hockey",
-   "fixture_id": "1029468",
-   "fixture_date": "2026-12-09",
-   "time_utc": "2026-12-09T19:00:00-06:00",
-   "home": "Iowa Wild",
-   "away": "Milwaukee Admirals",
-   "market": "Vainqueur",
-   "subject": "Milwaukee Admirals",
-   "team": null,
-   "player_id": null,
-   "detail": "Milwaukee Admirals gagne",
-   "real": 0.6727,
-   "serie": "5/5 (5 derniers matchs)",
-   "check": {
-    "type": "team_win",
-    "team": "Milwaukee Admirals"
-   },
-   "cote_winamax": null
-  },
-  {
-   "uid": "2026-12-09|Liiga|2701520|Point|32675788",
-   "date": "2026-12-09",
-   "league": "Liiga",
-   "sport": "Hockey",
-   "fixture_id": 2701520,
-   "fixture_date": "2026-12-09",
-   "time_utc": "2026-12-09T16:30:00Z",
-   "home": "Jukurit",
-   "away": "HIFK",
-   "market": "Point",
-   "subject": "D. Mäkiaho",
-   "team": "HIFK",
-   "player_id": 32675788,
-   "detail": "D. Mäkiaho (HIFK) fait au moins 1 point",
-   "real": 0.6723,
-   "serie": "9/10 (10 derniers à l'extérieur)",
-   "check": {
-    "type": "player",
-    "player_id": 32675788,
-    "name": "D. Mäkiaho",
-    "team": "HIFK",
-    "stats": [
-     "g",
-     "a"
+   "cote_winamax": 1.49,
+   "pour": [
+    "Saison : 14 buts, 15 passes en 31 matchs",
+    "5 derniers : 4 buts, 7 passes",
+    "NJD attendu à 3.8 buts (défense adverse et lieu compris)"
+   ],
+   "contre": [
+    "Gardien adverse en forme : Daniil Tarasov (confirmed, arrêts ,921, 12 décisions)"
+   ],
+   "value": 0.977,
+   "fiche": {
+    "attendu": [
+     3.85,
+     2.48
     ],
-    "min": 1
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "13V 3D",
+     "away": "5V 8D"
+    },
+    "h2h": [
+     {
+      "date": "2026-10-13",
+      "home": "DET",
+      "away": "NJD",
+      "score": "4-5"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Brett Pesce (Injured Reserve)",
+      "Amadeus Lombardi (Injured Reserve)",
+      "Cody Glass (Out)",
+      "Evan Rodrigues (Day-To-Day)",
+      "Jesper Bratt (Injured Reserve)",
+      "Johnathan Kovacevic (Injured Reserve)"
+     ],
+     "away": [
+      "Michael Rasmussen (Out)",
+      "Mason Appleton (Injured Reserve)",
+      "Sam Montembeault (Injured Reserve)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "N. Hischier",
+       "g5": 4,
+       "a5": 7,
+       "matchs": 31,
+       "g": 14,
+       "a": 15
+      },
+      {
+       "nom": "L. Evangelista",
+       "g5": 3,
+       "a5": 8,
+       "matchs": 28,
+       "g": 8,
+       "a": 15
+      },
+      {
+       "nom": "J. Hughes",
+       "g5": 4,
+       "a5": 6,
+       "matchs": 31,
+       "g": 15,
+       "a": 29
+      }
+     ],
+     "away": [
+      {
+       "nom": "L. Raymond",
+       "g5": 1,
+       "a5": 3,
+       "matchs": 29,
+       "g": 11,
+       "a": 16
+      },
+      {
+       "nom": "A. Copp",
+       "g5": 3,
+       "a5": 0,
+       "matchs": 29,
+       "g": 6,
+       "a": 8
+      },
+      {
+       "nom": "V. Arvidsson",
+       "g5": 0,
+       "a5": 2,
+       "matchs": 29,
+       "g": 9,
+       "a": 11
+      }
+     ]
+    },
+    "gardiens": {
+     "home": "Connor Hellebuyck",
+     "away": "Daniil Tarasov"
+    }
    },
-   "cote_winamax": null
+   "mise": 0.5
   },
   {
    "uid": "2026-12-09|NHL|2026020497|Point|8482740",
@@ -347,6 +1077,8 @@
    "sport": "Hockey",
    "fixture_id": 2026020497,
    "fixture_date": "2026-12-09",
+   "home_name": "Stars",
+   "away_name": "Maple Leafs",
    "time_utc": "2026-12-10T00:30:00Z",
    "home": "DAL",
    "away": "TOR",
@@ -355,8 +1087,8 @@
    "team": "DAL",
    "player_id": 8482740,
    "detail": "W. Johnston (DAL) fait au moins 1 point",
-   "real": 0.6695,
-   "serie": "9/10 (10 derniers matchs)",
+   "real": 0.6237,
+   "serie": "modèle · rien contre",
    "check": {
     "type": "player",
     "player_id": 8482740,
@@ -368,7 +1100,278 @@
     ],
     "min": 1
    },
-   "cote_winamax": null
+   "cote_winamax": 1.41,
+   "pour": [
+    "Saison : 11 buts, 19 passes en 27 matchs",
+    "5 derniers : 3 buts, 5 passes",
+    "DAL attendu à 3.3 buts (défense adverse et lieu compris)",
+    "Gardien adverse fragile : Sergei Bobrovsky (non confirmé, arrêts ,881, 16 décisions)"
+   ],
+   "contre": [],
+   "value": 0.879,
+   "fiche": {
+    "attendu": [
+     3.26,
+     2.7
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "V"
+     ],
+     "away": [
+      "V",
+      "D",
+      "V",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "10V 6D",
+     "away": "6V 7D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Kyle Capobianco (Injured Reserve)",
+      "Radek Faksa (Injured Reserve)",
+      "Matt Duchene (Injured Reserve)",
+      "Lian Bichsel (Injured Reserve)"
+     ],
+     "away": [
+      "Cole McWard (Injured Reserve)",
+      "Oliver Ekman-Larsson (Day-To-Day)",
+      "Gavin McKenna (Injured Reserve)",
+      "Chris Tanev (Injured Reserve)",
+      "Marshall Rifai (Injured Reserve)",
+      "Cade Webber (Injured Reserve)",
+      "Elvis Merzlikins (Injured Reserve)",
+      "William Villeneuve (Injured Reserve)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "J. Robertson",
+       "g5": 5,
+       "a5": 6,
+       "matchs": 29,
+       "g": 15,
+       "a": 22
+      },
+      {
+       "nom": "M. Rantanen",
+       "g5": 5,
+       "a5": 4,
+       "matchs": 29,
+       "g": 15,
+       "a": 22
+      },
+      {
+       "nom": "W. Johnston",
+       "g5": 3,
+       "a5": 5,
+       "matchs": 27,
+       "g": 11,
+       "a": 19
+      }
+     ],
+     "away": [
+      {
+       "nom": "D. Raddysh",
+       "g5": 1,
+       "a5": 3,
+       "matchs": 29,
+       "g": 2,
+       "a": 20
+      },
+      {
+       "nom": "A. Matthews",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 29,
+       "g": 15,
+       "a": 22
+      },
+      {
+       "nom": "C. Sissons",
+       "g5": 2,
+       "a5": 1,
+       "matchs": 22,
+       "g": 3,
+       "a": 5
+      }
+     ]
+    },
+    "gardiens": {
+     "home": "Jake Oettinger",
+     "away": "Sergei Bobrovsky"
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-09|NHL|2026020498|Passeur|8478550",
+   "date": "2026-12-09",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020498,
+   "fixture_date": "2026-12-09",
+   "home_name": "Kings",
+   "away_name": "Sharks",
+   "time_utc": "2026-12-10T02:30:00Z",
+   "home": "LAK",
+   "away": "SJS",
+   "market": "Passeur",
+   "subject": "A. Panarin",
+   "team": "LAK",
+   "player_id": 8478550,
+   "detail": "A. Panarin (LAK) fait au moins 1 passe",
+   "real": 0.5369,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": 8478550,
+    "name": "A. Panarin",
+    "team": "LAK",
+    "stats": [
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": 1.75,
+   "pour": [
+    "Saison : 10 buts, 17 passes en 22 matchs",
+    "5 derniers : 3 buts, 5 passes",
+    "LAK attendu à 3.9 buts (défense adverse et lieu compris)",
+    "Gardien adverse fragile : Yaroslav Askarov (non confirmé, arrêts ,887, 21 décisions)"
+   ],
+   "contre": [],
+   "value": 0.94,
+   "fiche": {
+    "attendu": [
+     3.85,
+     2.52
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "D",
+      "V"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "D",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "5V 9D",
+     "away": "6V 12D"
+    },
+    "h2h": [
+     {
+      "date": "2026-10-03",
+      "home": "SJS",
+      "away": "LAK",
+      "score": "5-4"
+     },
+     {
+      "date": "2026-11-04",
+      "home": "LAK",
+      "away": "SJS",
+      "score": "7-2"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Erik Gustafsson (Injured Reserve)"
+     ],
+     "away": [
+      "Mason Marchment (Out)",
+      "Igor Chernyshov (Injured Reserve)",
+      "Quentin Musty (Injured Reserve)",
+      "Kyle Keyser (Injured Reserve)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "A. Panarin",
+       "g5": 3,
+       "a5": 5,
+       "matchs": 22,
+       "g": 10,
+       "a": 17
+      },
+      {
+       "nom": "A. Laferriere",
+       "g5": 2,
+       "a5": 4,
+       "matchs": 26,
+       "g": 7,
+       "a": 12
+      },
+      {
+       "nom": "A. Kempe",
+       "g5": 2,
+       "a5": 3,
+       "matchs": 25,
+       "g": 8,
+       "a": 11
+      }
+     ],
+     "away": [
+      {
+       "nom": "M. Celebrini",
+       "g5": 3,
+       "a5": 6,
+       "matchs": 32,
+       "g": 15,
+       "a": 29
+      },
+      {
+       "nom": "A. Wennberg",
+       "g5": 3,
+       "a5": 4,
+       "matchs": 22,
+       "g": 4,
+       "a": 8
+      },
+      {
+       "nom": "I. Stenberg",
+       "g5": 2,
+       "a5": 4,
+       "matchs": 34,
+       "g": 11,
+       "a": 13
+      }
+     ]
+    },
+    "gardiens": {
+     "home": "Darcy Kuemper",
+     "away": "Yaroslav Askarov"
+    }
+   },
+   "mise": 0.5
   }
  ]
 }
