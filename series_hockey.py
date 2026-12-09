@@ -46,6 +46,7 @@ CFG = {
     "min_n": 5,             # taille d'échantillon minimale
     "windows": [5, 10, 15, 20],
     "prior_games": 20,      # force de la régression vers la moyenne de saison
+    "min_real": 0.65,       # n'affiche que les paris dont la proba réaliste atteint ce seuil
     "tz_offset_hours": 1,   # heure de Paris (hiver)
 }
 
@@ -500,6 +501,7 @@ def analyse(adapter, day: dt.date, cfg: dict):
                     tested += len(cfg["windows"]) + 4
                     for s in scan_series(oc, vf, op, venue, opp, cfg, lb[market]):
                         findings.append({"league": adapter.label, "fixture": fx, "subject": pname, "team": team,
+                                         "player_id": pid,
                                          "market": market, "detail": f"{pname} ({team}) {verb}", **s})
     # une ligne par sujet/marché : on garde la fenêtre la plus solide (plus grand n, puis taux)
     best = {}
@@ -509,7 +511,7 @@ def analyse(adapter, day: dt.date, cfg: dict):
             others = best.get(key, {}).get("all", [])
             best[key] = {**f, "all": others}
         best[key]["all"].append(f"{f['k']}/{f['n']} ({f['window']})")
-    res = sorted(best.values(), key=lambda f: -f["real"])
+    res = sorted((f for f in best.values() if f["real"] >= cfg.get("min_real", 0)), key=lambda f: -f["real"])
     return res, {"games": len(fixtures), "patterns_tested": tested, "history": len(hist)}
 
 
@@ -548,6 +550,7 @@ text-align:left;font-size:14px;vertical-align:top}}th{{background:#f0f0f3}}.hi{{
 .mid{{color:#b26b00;font-weight:700}}.lo{{color:#b00020;font-weight:700}}small{{color:#666}}
 .box{{background:#fff3cd;padding:10px 14px;border-radius:6px;font-size:14px}}</style></head><body>
 <h1>Séries ≥ {cfg['threshold']*100:.0f} % – {day.strftime('%d.%m.%Y')}</h1>
+<p>Seuls les paris avec une proba réaliste d'au moins {cfg.get('min_real', 0)*100:.0f} % sont affichés.</p>
 <p class="box"><b>Comment lire :</b> « Série » = ce qui s'est passé (ex. 9/10). « Saison » = taux sur toute la saison.
 « Proba réaliste » = la série ramenée vers la moyenne de saison (prior de {cfg['prior_games']} matchs) : c'est
 l'estimation la plus honnête pour le match du jour (elle tient compte de la saison du joueur ou de l'équipe, elle-même ramenée vers la moyenne de la ligue). Plus on teste de séries, plus certaines atteignent 90 % par pur hasard :
