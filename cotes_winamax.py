@@ -142,7 +142,9 @@ def _want(sid: int, ck: dict, side: int):
     t = ck.get("type")
     one_two = "1" if side == 1 else "2"
     if t == "team_win":
-        return {15: [("moneyline", "result", 0.0, one_two)], 11: [("moneyline", "result", 0.0, one_two)],
+        return {15: [("moneyline", "result", 0.0, one_two), ("moneyline", "fulltime+overtime", 0.0, one_two),
+                     ("moneyline", "fulltime", 0.0, one_two)],
+                11: [("moneyline", "result", 0.0, one_two)],
                 10: [("1x2", "fulltime", 0.0, one_two)]}[sid]
     if t == "team_not_lose" and sid == 10:
         return [("doublechance", "fulltime", 0.0, "1X" if side == 1 else "2X")]

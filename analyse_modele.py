@@ -86,6 +86,46 @@ def absent(st) -> bool:
 
 
 # --------------------------------------------------------------------------- #
+# Gardiens partants NHL (DailyFaceoff, page publique : confirmé / probable / non confirmé)
+# --------------------------------------------------------------------------- #
+_GOAL = {}
+
+
+def gardiens() -> dict:
+    """{abréviation NHL: {nom, statut, sv, matchs}} pour les matchs du jour (date américaine)."""
+    if "nhl" in _GOAL:
+        return _GOAL["nhl"]
+    out = {}
+    try:
+        import urllib.request
+        req = urllib.request.Request("https://www.dailyfaceoff.com/starting-goalies/", headers={"User-Agent": "Mozilla/5.0"})
+        h = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', h, re.S)
+        for g in json.loads(m.group(1))["props"]["pageProps"]["data"]:
+            for side in ("home", "away"):
+                ab = g.get(f"{side}TeamAbbreviation")
+                if not ab or not g.get(f"{side}GoalieName"):
+                    continue
+                try:
+                    sv = float(g.get(f"{side}GoalieSavePercentage") or 0) or None
+                except ValueError:
+                    sv = None
+                n = sum(int(g.get(f"{side}Goalie{k}") or 0) for k in ("Wins", "Losses", "OvertimeLosses"))
+                out[ab] = {"nom": g[f"{side}GoalieName"], "statut": g.get(f"{side}NewsStrengthName") or "non confirmé",
+                           "sv": sv, "matchs": n}
+        print(f"Gardiens partants NHL : {len(out)} équipes")
+    except Exception as ex:  # noqa: BLE001
+        print(f"Gardiens partants indisponibles : {ex}")
+    _GOAL["nhl"] = out
+    return out
+
+
+def gardien_txt(gd: dict) -> str:
+    sv = f", arrêts {gd['sv']:.3f}".replace("0.", ",") if gd.get("sv") else ""
+    return f"{gd['nom']} ({gd['statut'].lower()}{sv}, {gd['matchs']} décisions)"
+
+
+# --------------------------------------------------------------------------- #
 # Historique au format commun
 # --------------------------------------------------------------------------- #
 def vue(adapter, day):
@@ -149,6 +189,32 @@ def taux_v(lst):
     return lst.count("V") / len(lst) if lst else None
 
 
+def fiche(games, kh, ka, ab, ch, ca, lam, unite, b2b, absents, gard):
+    """Résumé du match pour le site (tous les champs sont optionnels côté site)."""
+    def meilleurs(team):
+        tg = [g for g in games if team in (g["home"], g["away"])]
+        if not tg or not tg[-1].get("players"):
+            return []
+        roster = {p["id"]: p["name"] for p in tg[-1]["players"] if p.get("team") == team}
+        rows = []
+        for pid, name in roster.items():
+            seq = [p for g in tg for p in g.get("players", []) if p["id"] == pid]
+            g5, a5 = sum(p["g"] for p in seq[-5:]), sum(p["a"] for p in seq[-5:])
+            rows.append({"nom": name, "g5": g5, "a5": a5, "matchs": len(seq),
+                         "g": sum(p["g"] for p in seq), "a": sum(p["a"] for p in seq)})
+        return sorted(rows, key=lambda r: (-(r["g5"] + r["a5"]), -(r["g"] + r["a"])))[:3]
+    h2h = [{"date": str(r[2]["date"])[:10], "home": ab.get(r[2]["home"], r[2].get("ab", {}).get(r[2]["home"], r[2]["home"])),
+            "away": ab.get(r[2]["away"], r[2].get("ab", {}).get(r[2]["away"], r[2]["away"])),
+            "score": f"{r[2]['hs']}-{r[2]['as']}"} for r in ch["h2h"]]
+    return {"attendu": [round(lam[0], 2), round(lam[1], 2)], "unite": unite,
+            "forme": {"home": ch["forme"], "away": ca["forme"]},
+            "lieu": {"home": bilan(ch["dom"]), "away": bilan(ca["ext"])},
+            "h2h": h2h, "absents": {"home": absents.get(kh, []), "away": absents.get(ka, [])},
+            "fatigue": {"home": b2b[kh], "away": b2b[ka]},
+            "joueurs": {"home": meilleurs(kh), "away": meilleurs(ka)},
+            "gardiens": {"home": gard.get(kh), "away": gard.get(ka)}}
+
+
 # --------------------------------------------------------------------------- #
 # Candidats
 # --------------------------------------------------------------------------- #
@@ -161,9 +227,10 @@ def candidats(adapter, day: dt.date):
     label = adapter.label
     eq = modele.Equipes(games, day, sport)
     J = modele.Joueurs(games, day) if sport != "basket" else None
-    inj = {}
+    inj, goal = {}, {}
     if label == "NHL":
         inj = blessures("hockey/nhl")
+        goal = gardiens()
     elif label == "NBA":
         inj = blessures("basketball/nba")
     out = []
@@ -192,6 +259,9 @@ def candidats(adapter, day: dt.date):
         n_out = {}
         for k in (kh, ka):
             n_out[k] = [full for _, full, st in inj.get(espn_ab[k], []) if absent(st)]
+        base["fiche"] = fiche(games, kh, ka, ab, ch, ca, (lh, la), "pts" if sport == "basket" else "buts", b2b,
+                              {k: [f"{full} ({st})" for _, full, st in inj.get(espn_ab[k], [])] for k in (kh, ka)},
+                              {k: goal[ab[k]]["nom"] for k in (kh, ka) if ab[k] in goal})
 
         # ---- vainqueur (et vainqueur ou nul au foot)
         for side, team, opp, ct, co in (("H", kh, ka, ch, ca), ("A", ka, kh, ca, ch)):
@@ -220,6 +290,13 @@ def candidats(adapter, day: dt.date):
                 contre.append(f"Absents {ab[team]} : " + ", ".join(n_out[team][:4]))
             if len(n_out[opp]) >= 2:
                 pour.append(f"Absents {ab[opp]} : " + ", ".join(n_out[opp][:4]))
+            gt, go = goal.get(ab[team]), goal.get(ab[opp])
+            if gt:
+                faible = (gt.get("sv") and gt["sv"] < 0.895) or gt["matchs"] < 5
+                (contre if faible else pour).append(f"Gardien {ab[team]} : " + gardien_txt(gt))
+            if go:
+                faible = (go.get("sv") and go["sv"] < 0.895) or go["matchs"] < 5
+                (pour if faible else contre if go.get("sv") and go["sv"] >= 0.915 else pour).append(f"Gardien {ab[opp]} : " + gardien_txt(go))
             if sport == "foot" and ct["comp"]:
                 pour.append(f"{ab[team]} dans cette compétition : {bilan(ct['comp'])}")
             if sport == "foot":
@@ -298,6 +375,12 @@ def candidats(adapter, day: dt.date):
                         contre.append(f"{ab[team]} joue son 2e match en 2 soirs")
                     if st:
                         contre.append(f"Statut blessure : {st}")
+                    go = goal.get(ab[opp])
+                    if go and go.get("sv"):
+                        if go["sv"] >= 0.915:
+                            contre.append(f"Gardien adverse en forme : " + gardien_txt(go))
+                        elif go["sv"] < 0.895 or go["matchs"] < 5:
+                            pour.append(f"Gardien adverse fragile : " + gardien_txt(go))
                     add(market, name, f"{name} ({ab[team]}) {verb}", p,
                         {"type": "player", "player_id": pid, "name": name, "team": ab[team], "stats": stats, "min": 1},
                         pour, contre, team=ab[team], player_id=pid, kind="player")
@@ -345,5 +428,11 @@ def selection(cands: list, sel: dict | None = None) -> list:
                 chosen.append(f)
         picked += chosen
     for f in picked:
+        # mise selon la confiance : quart de Kelly (1 u = 1 % de la bankroll), entre 0,5 et 2 u,
+        # 0,25 u de moins par contre-indication, arrondi au demi
+        c = f.get("cote") or f["cote_est"]
+        kelly = (f["real"] * c - 1) / (c - 1) if c > 1 else 0
+        u = min(2.0, max(0.5, 25 * kelly)) - 0.25 * len(f["contre"])
+        f["mise"] = max(0.5, round(u * 2) / 2)
         f["serie"] = "modèle · " + (f"{len(f['contre'])} contre" if f["contre"] else "rien contre")
     return sorted(picked, key=lambda f: (sport_of(f["league"]), -f["score"]))

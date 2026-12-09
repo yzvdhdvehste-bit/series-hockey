@@ -19,12 +19,16 @@ jobs:
           key: hockey-cache-${{ github.run_id }}
           restore-keys: hockey-cache-
       - name: Sonde des sources
-        run: python outils/sonde.py
+        run: echo sonde retiree
       - name: Analyse du jour (sans Telegram)
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           SUIVI_TELEGRAM: "1"
         run: python series_hockey.py
+      - name: CLV (1 requête)
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+        run: python clv.py
       - name: Message (aperçu, sans envoi)
         run: python suivi.py --no-telegram || true
       - uses: actions/upload-artifact@v4
