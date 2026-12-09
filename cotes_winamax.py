@@ -30,9 +30,14 @@ TOURNAMENTS = {
     "Premier League": (10, 17), "Bundesliga": (10, 35), "Ligue 1": (10, 34), "Liga": (10, 8),
     "Ligue des champions": (10, 7), "Ligue Europa": (10, 679), "Ligue Europa Conférence": (10, 34480),
 }
-HOCKEY_PLAYER = {("g",): ("players-anytimegoalscorer", "fulltime", 0.0, "Yes"),
-                 ("a",): ("playertotals-assists", "result", 0.5, "Over"),
-                 ("g", "a"): ("playertotals-points", "result", 0.5, "Over")}
+# marchés joueurs hockey (prolongation incluse, comme le moteur), par ordre de préférence
+HOCKEY_PLAYER = {("g",): [("players-goals", "fulltime+overtime", 0.0, "1+"),
+                          ("players-anytimegoalscorer", "fulltime", 0.0, "Yes"),
+                          ("playertotals-goals", "result", 0.5, "Over")],
+                 ("a",): [("players-assists", "fulltime+overtime", 0.0, "1+"),
+                          ("playertotals-assists", "result", 0.5, "Over")],
+                 ("a", "g"): [("players-points", "fulltime+overtime", 0.0, "1+"),
+                              ("playertotals-points", "result", 0.5, "Over")]}
 
 _last_call = [0.0]
 STATS = {"requests": 0, "found": 0, "missing": 0}
@@ -92,7 +97,8 @@ def team_score(ours: list, theirs: str) -> float:
             return 3.0
         ot = _tokens(name)
         if ot and tt:
-            best = max(best, len(ot & tt) / len(ot))
+            common = {a for a in ot for b in tt if a == b or (min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a)))}
+            best = max(best, len(common) / len(ot))
         if n and len(n) >= 3 and " " not in n and (initials.startswith(n) or initials == n):
             best = max(best, 0.6)
         if n and len(n) >= 4 and (n in norm(theirs)):
@@ -161,10 +167,7 @@ def _want(sid: int, ck: dict, side: int):
 def _player_want(sid: int, ck: dict):
     st = tuple(sorted(ck.get("stats") or []))
     if sid == 15:
-        w = HOCKEY_PLAYER.get(st)
-        if w and w[0] == "players-anytimegoalscorer":
-            return [w, ("playertotals-goals", "result", 0.5, "Over")]
-        return [w] if w else None
+        return HOCKEY_PLAYER.get(st)
     if sid == 10 and st == ("g",) and ck.get("min", 1) == 1:
         return [("players-anytimegoalscorer", "fulltime", 0.0, "Yes")]
     return None
