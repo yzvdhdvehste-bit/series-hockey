@@ -591,7 +591,7 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 5) -> str | N
             for lg, b in sorted(by([r for r in played if r["sport"] == sp], lambda r: r["league"]).items(), key=lambda kv: -kv[1]["n"]):
                 L.append(f"   {lg} : {b['w']} ✅ · {b['l']} ❌")
     L.append("")
-    L.append("👉 Fichier joint : paris du jour, bilan par sport et ligue, jour par jour.")
+    L.append("👉 Fichier joint Noir & Or : paris du jour avec une fiche par match, bilan, historique jour par jour.")
     return "\n".join(L)[:4000]
 
 
@@ -620,7 +620,13 @@ def main():
     today = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
     hist = regler(today, cfg)
     DIR.mkdir(parents=True, exist_ok=True)
-    BOARD.write_text(render_board(hist, today, c), encoding="utf-8")
+    try:  # rapport « Noir & Or » (rapport_or.py) ; en cas de pépin, l'ancien tableau de bord part à la place
+        import rapport_or
+        page = rapport_or.rendre(hist, load_today(today), today)
+    except Exception as ex:  # noqa: BLE001
+        print(f"Rapport Noir & Or indisponible ({ex!r}) : ancien tableau de bord envoyé.")
+        page = render_board(hist, today, c)
+    BOARD.write_text(page, encoding="utf-8")
     a = agg(hist)
     print(f"Suivi : {len(hist)} paris réglés, réussite {pct(a['hit'])}, bénéfice {pct(a['roi'], True, 1)} → {BOARD}")
     msg = telegram_recap(hist, today, c)
