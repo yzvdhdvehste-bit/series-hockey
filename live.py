@@ -7,8 +7,8 @@ une alerte Telegram quand une équipe domine mais est menée ou à égalité, ou
 de la saison (remontadas) suggère qu'elle va marquer / gagner.
 
 Sources live (gratuites, sans clé)
-  Foot   : site.api.espn.com soccer/all/scoreboard (tous les championnats en 1 requête :
-           score, buts, cartons rouges, tirs, tirs cadrés, possession, corners)
+  Foot   : site.api.espn.com soccer/<compétition>/scoreboard, seulement LIVE_FOOT (Premier League,
+           Ligue 1, Bundesliga, Liga, coupes d'Europe) : score, buts, rouges, tirs, cadrés, possession, corners
   NHL    : api-web.nhle.com/v1/score/now (score, tirs au but, buts)
   NBA    : site.api.espn.com basketball/nba/scoreboard (score par quart-temps)
   KHL, DEL, AHL, Liiga : pas de stats live gratuites fiables branchées pour l'instant.
@@ -335,10 +335,27 @@ def _parse_all(fn, events) -> list:
     return out
 
 
+# Championnats suivis en live (choix de Hugo, 10/12/2026) : rien d'autre (pas de U17, Inde, amicaux…).
+LIVE_FOOT = {"eng.1": "Premier League", "fra.1": "Ligue 1", "ger.1": "Bundesliga", "esp.1": "Liga",
+             "uefa.champions": "Ligue des champions", "uefa.europa": "Ligue Europa",
+             "uefa.europa.conf": "Ligue Europa Conférence"}
+
+
 def poll_foot(date: str | None = None) -> list:
     q = f"?dates={date}" if date else ""
-    sb = get_json(f"{ESPN}/soccer/all/scoreboard{q}")
-    return _parse_all(espn_soccer, sb.get("events", []))
+    out, err = [], []
+    for slug, nom in LIVE_FOOT.items():
+        try:
+            sb = get_json(f"{ESPN}/soccer/{slug}/scoreboard{q}")
+        except Exception as ex:  # noqa: BLE001  (une compétition en panne ne bloque pas les autres)
+            err.append(f"{nom} : {ex}")
+            continue
+        for g in _parse_all(espn_soccer, sb.get("events", [])):
+            g["league"] = nom
+            out.append(g)
+    if err and not out:
+        raise RuntimeError(" ; ".join(err))
+    return out
 
 
 def poll_nhl(date: str | None = None) -> list:
