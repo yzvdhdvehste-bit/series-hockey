@@ -38,7 +38,7 @@ Les séries ont été remplacées par un modèle (`modele.py`, `analyse_modele.p
 
 `live.py` (workflow « Alertes live ») surveille **tous** les matchs en cours toutes les 30 s et envoie une alerte Telegram quand il voit une occasion. Aucun appel à une IA : c'est un script, donc zéro token.
 
-- Sources live gratuites : foot ESPN (`soccer/all` : tous les championnats, tirs, tirs cadrés, possession, corners, cartons rouges), NHL (`api-web.nhle.com/v1/score/now` : score, tirs au but, buts), NBA ESPN (score par quart-temps). KHL, DEL, AHL, Liiga : pas encore de stats live branchées.
+- Sources live gratuites : foot ESPN, seulement Premier League, Ligue 1, Bundesliga, Liga et coupes d'Europe (`LIVE_FOOT` dans `live.py` : tirs, tirs cadrés, possession, corners, cartons rouges), NHL (`api-web.nhle.com/v1/score/now` : score, tirs au but, buts), NBA ESPN (score par quart-temps). KHL, DEL, AHL, Liiga : pas encore de stats live branchées.
 - Déclencheurs : une équipe domine (tirs, tirs cadrés, possession, pression des 15 dernières minutes) mais est menée d'un but ou à égalité → prochain but, les deux équipes marquent ou victoire ; profil de la saison (combien de fois l'équipe revient quand elle encaisse le 1er but) ; total de buts (plus de X buts si le match est très ouvert, moins de X si fermé) ; NBA : favori mené de 3 à 10 points.
 - Anti-spam : la situation doit tenir 2 lectures de suite, 2 alertes au plus par match, 15 min de jeu entre deux alertes d'un même match, 40 par jour au plus. Tous les seuils sont dans `CFG` en haut de `live.py`.
 - Cote : réponds à l'alerte sur Telegram avec la cote (« 2,10 ») ou « non » si tu ne joues pas. Sans réponse, l'alerte compte avec la cote minimale estimée.
