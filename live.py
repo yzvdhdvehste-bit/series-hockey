@@ -335,26 +335,57 @@ def _parse_all(fn, events) -> list:
     return out
 
 
-# Championnats suivis en live (choix de Hugo, 10/12/2026) : rien d'autre (pas de U17, Inde, amicaux…).
-LIVE_FOOT = {"eng.1": "Premier League", "fra.1": "Ligue 1", "ger.1": "Bundesliga", "esp.1": "Liga",
-             "uefa.champions": "Ligue des champions", "uefa.europa": "Ligue Europa",
-             "uefa.europa.conf": "Ligue Europa Conférence"}
+# Championnats suivis en live (Hugo, 10/12/2026) : les compétitions sérieuses proposées en live sur Winamax.
+# Jamais de jeunes (U17, U19…), d'amicaux ni de petits championnats exotiques.
+LIVE_FOOT = {
+    # Europe : 1re et 2e divisions des grands pays
+    "fra.1": "Ligue 1", "fra.2": "Ligue 2", "eng.1": "Premier League", "eng.2": "Championship",
+    "esp.1": "Liga", "esp.2": "Liga 2", "ger.1": "Bundesliga", "ger.2": "2. Bundesliga",
+    "ita.1": "Serie A", "ita.2": "Serie B", "ned.1": "Eredivisie", "por.1": "Liga Portugal",
+    "bel.1": "Pro League (Belgique)", "tur.1": "Süper Lig", "sco.1": "Premiership (Écosse)",
+    "sui.1": "Super League (Suisse)", "aut.1": "Bundesliga (Autriche)", "gre.1": "Super League (Grèce)",
+    # coupes d'Europe et nationales
+    "uefa.champions": "Ligue des champions", "uefa.europa": "Ligue Europa", "uefa.europa.conf": "Ligue Europa Conférence",
+    "fra.coupe_de_france": "Coupe de France", "eng.fa": "FA Cup", "eng.league_cup": "Carabao Cup",
+    "esp.copa_del_rey": "Coupe du Roi", "ger.dfb_pokal": "Coupe d'Allemagne", "ita.coppa_italia": "Coupe d'Italie",
+    # Amériques
+    "usa.1": "MLS", "bra.1": "Brasileirão", "arg.1": "Liga Profesional (Argentine)", "mex.1": "Liga MX",
+    "conmebol.libertadores": "Copa Libertadores",
+    # sélections (compétitions officielles seulement, pas d'amicaux)
+    "fifa.world": "Coupe du monde", "uefa.euro": "Euro", "uefa.nations": "Ligue des nations",
+    "fifa.worldq.uefa": "Qualifs Coupe du monde (Europe)", "uefa.euroq": "Qualifs Euro", "conmebol.america": "Copa América",
+    "caf.nations": "Coupe d'Afrique des nations",
+}
+_LIGUES: dict = {}          # "l:<id ESPN>" -> nom affiché, construit au premier passage
+_JEUNES = ("U17", "U18", "U19", "U20", "U21", "U23", "Youth", "Women", "Féminin")
+
+
+def ligues_suivies() -> dict:
+    """Identifiants ESPN des compétitions de LIVE_FOOT (1 requête par compétition, une seule fois)."""
+    if not _LIGUES:
+        for slug, nom in LIVE_FOOT.items():
+            try:
+                lg = (get_json(f"{ESPN}/soccer/{slug}/scoreboard").get("leagues") or [{}])[0]
+                lid = (lg.get("uid") or "").split("~")[-1]
+                if lid.startswith("l:"):
+                    _LIGUES[lid] = nom
+            except Exception as ex:  # noqa: BLE001
+                print(f"Compétition {slug} indisponible ({ex})")
+        print(f"Foot live : {len(_LIGUES)} compétitions suivies sur {len(LIVE_FOOT)}")
+    return _LIGUES
 
 
 def poll_foot(date: str | None = None) -> list:
+    """Tous les matchs du jour en 1 requête (soccer/all), filtrés sur les compétitions suivies."""
+    ok = ligues_suivies()
     q = f"?dates={date}" if date else ""
-    out, err = [], []
-    for slug, nom in LIVE_FOOT.items():
-        try:
-            sb = get_json(f"{ESPN}/soccer/{slug}/scoreboard{q}")
-        except Exception as ex:  # noqa: BLE001  (une compétition en panne ne bloque pas les autres)
-            err.append(f"{nom} : {ex}")
-            continue
-        for g in _parse_all(espn_soccer, sb.get("events", [])):
-            g["league"] = nom
-            out.append(g)
-    if err and not out:
-        raise RuntimeError(" ; ".join(err))
+    sb = get_json(f"{ESPN}/soccer/all/scoreboard{q}")
+    evs = [e for e in sb.get("events", []) if e.get("uid", "").split("~")[1] in ok
+           and not any(j in e.get("name", "") for j in _JEUNES)]
+    out = []
+    for g in _parse_all(espn_soccer, evs):
+        g["league"] = ok.get(g["luid"], g["league"])
+        out.append(g)
     return out
 
 
