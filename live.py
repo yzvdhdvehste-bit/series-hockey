@@ -378,7 +378,7 @@ def ligues_suivies() -> dict:
 def poll_foot(date: str | None = None) -> list:
     """Tous les matchs du jour en 1 requête (soccer/all), filtrés sur les compétitions suivies."""
     ok = ligues_suivies()
-    q = f"?dates={date}" if date else ""
+    q = f"?dates={date.replace('-', '')}" if date else ""
     sb = get_json(f"{ESPN}/soccer/all/scoreboard{q}")
     evs = [e for e in sb.get("events", []) if e.get("uid", "").split("~")[1] in ok
            and not any(j in e.get("name", "") for j in _JEUNES)]
@@ -395,12 +395,83 @@ def poll_nhl(date: str | None = None) -> list:
 
 
 def poll_nba(date: str | None = None) -> list:
-    q = f"?dates={date}" if date else ""
+    q = f"?dates={date.replace('-', '')}" if date else ""
     sb = get_json(f"{ESPN}/basketball/nba/scoreboard{q}")
     return _parse_all(espn_nba, sb.get("events", []))
 
 
-SOURCES = {"Foot": poll_foot, "Hockey": poll_nhl, "Basket": poll_nba}
+# --------------------------------------------------------------------------- #
+# AHL (HockeyTech, clé publique du site theahl.com) : scorebar = score, période, horloge ;
+# gamesummary (GC) = tirs par période et liste des buts, lu seulement pour les matchs en cours.
+# --------------------------------------------------------------------------- #
+AHL = "https://lscluster.hockeytech.com/feed/index.php"
+AHL_KEY = "key=50c2cd9b5e18e390&client_code=ahl"
+_AHL_FINI: dict = {}   # id -> (stats, goals) des matchs terminés (lus une fois)
+
+
+def _ahl_detail(gid: str):
+    gs = get_json(f"{AHL}?feed=gc&tab=gamesummary&game_id={gid}&{AHL_KEY}&fmt=json&lang_code=en")
+    gs = (gs.get("GC") or {}).get("Gamesummary") or {}
+    tot = gs.get("totalShots") or {}
+    stats = {"h": {"sog": num(tot.get("home"))}, "a": {"sog": num(tot.get("visitor"))}}
+    goals = []
+    for b in gs.get("goals") or []:
+        try:
+            per = int(b.get("period_id") or 1)
+            mm, ss = (b.get("time") or "0:0").split(":")[:2]
+            goals.append(("h" if str(b.get("home")) == "1" else "a", (per - 1) * 20 + int(mm) + int(ss) / 60))
+        except (ValueError, TypeError):
+            continue
+    goals.sort(key=lambda x: x[1])
+    return stats, goals
+
+
+def ahl_game(m: dict) -> dict:
+    st = str(m.get("GameStatus"))
+    state = "pre" if st == "1" else ("post" if st == "4" else "in")
+    per = int(num(m.get("Period"), 0) or 0)
+    try:
+        mm, ss = (m.get("GameClock") or "20:00").split(":")[-2:]
+        rem = int(mm) + int(ss) / 60
+    except ValueError:
+        rem = 20
+    el = (per - 1) * 20 + (20 - rem) if per else 0
+    if str(m.get("Intermission")) == "1":
+        el = per * 20
+    g = {
+        "key": f"ahl:{m['ID']}", "id": m["ID"], "sport": "Hockey", "league": "AHL",
+        "home": m.get("HomeLongName") or m.get("HomeCode"), "away": m.get("VisitorLongName") or m.get("VisitorCode"),
+        "hid": f"ahl{m.get('HomeID')}", "aid": f"ahl{m.get('VisitorID')}",
+        "hs": int(num(m.get("HomeGoals"), 0)), "as": int(num(m.get("VisitorGoals"), 0)), "state": state,
+        "done": state == "post", "el": el, "total": 60, "per": per, "ot": per >= 4,
+        "clock": f"P{per} {m.get('GameClock', '')}" if state == "in" else "",
+        "start": parse_iso(m["GameDateISO8601"]).astimezone(dt.timezone.utc),
+        "stats": {"h": {"sog": None}, "a": {"sog": None}}, "goals": [], "red": {"h": 0, "a": 0},
+        "fav": None, "pfav": None,
+    }
+    if state == "in" or (state == "post" and m["ID"] in _AHL_FINI):
+        if state == "post" and _AHL_FINI.get(m["ID"]):
+            g["stats"], g["goals"] = _AHL_FINI[m["ID"]]
+        else:
+            g["stats"], g["goals"] = _ahl_detail(m["ID"])
+    return g
+
+
+def poll_ahl(date: str | None = None) -> list:
+    back = 1
+    if date:
+        back = max(1, (dt.datetime.now(TZ).date() - dt.date.fromisoformat(date)).days + 1)
+    sb = get_json(f"{AHL}?feed=modulekit&view=scorebar&{AHL_KEY}&numberofdaysahead=0&numberofdaysback={back}&fmt=json")
+    out = _parse_all(ahl_game, ((sb.get("SiteKit") or {}).get("Scorebar") or []))
+    for g in out:   # un match qui vient de finir : on relira une fois son détail (buts) pour régler les alertes
+        if g["state"] == "in":
+            _AHL_FINI.setdefault(g["id"], None)
+        elif g["state"] == "post" and g["id"] in _AHL_FINI and _AHL_FINI[g["id"]] is None:
+            _AHL_FINI[g["id"]] = (g["stats"], g["goals"])
+    return out
+
+
+SOURCES = {"Foot": [poll_foot], "Hockey": [poll_nhl, poll_ahl], "Basket": [poll_nba]}
 
 _LEAGUE_NAMES: dict = {}
 
@@ -880,16 +951,20 @@ class Live:
         self.vu = defaultdict(int)       # confirmations : (match, marché, côté) -> nb de lectures de suite
         self.games = {}
         self.dirty = False
+        for a in self.alertes:           # alertes AHL pas encore réglées : relire le détail du match fini
+            if a.get("statut") == "en cours" and a.get("key", "").startswith("ahl:"):
+                _AHL_FINI.setdefault(a["key"].split(":", 1)[1], None)
         self.relu = 0.0                  # dernière relecture des journées passées (règlement)
 
     # ---- lecture
     def poll(self) -> list:
         out = []
-        for sp, fn in SOURCES.items():
-            try:
-                out += fn()
-            except Exception as ex:  # noqa: BLE001
-                print(f"{sp} : lecture impossible ({ex})")
+        for sp, fns in SOURCES.items():
+            for fn in fns:
+                try:
+                    out += fn()
+                except Exception as ex:  # noqa: BLE001
+                    print(f"{fn.__name__} : lecture impossible ({ex})")
         return out
 
     # ---- alertes
@@ -995,8 +1070,7 @@ class Live:
             for d in dates:
                 for dd in {d, (dt.date.fromisoformat(d) - dt.timedelta(days=1)).isoformat()}:
                     try:
-                        arg = dd if sp == "Hockey" else dd.replace("-", "")
-                        for g in SOURCES[sp](arg):
+                        for g in [x for fn in SOURCES[sp] for x in fn(dd)]:
                             for a in attente:
                                 if a["key"] == g["key"] and a["statut"] == "en cours":
                                     self._regle(a, g)
