@@ -1,6 +1,8 @@
 # Séries sport (hockey, football, NBA)
 
-Rapport quotidien des séries ≥ 90 %, envoyé chaque jour vers 12 h (Paris) sur Telegram.
+Rapport quotidien des séries ≥ 90 %, envoyé chaque jour vers 8 h (Paris) sur Telegram, pour tous les matchs de 8 h à 8 h le lendemain.
+Le lancement vient d'une tâche planifiée du projet Claude « ps » ; la planification GitHub ne sert que de secours.
+`series_joueurs.py` affiche en plus dans le journal les séries des joueurs NHL (point, passe, but).
 Chaque série affiche sa taille d'échantillon et une « proba réaliste » ramenée vers la moyenne de saison et de ligue.
 
 | Sport | Compétitions | Marchés | Source |

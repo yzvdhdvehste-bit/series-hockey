@@ -234,7 +234,7 @@ def carte_pari(p: dict, ancre: str, i: int) -> str:
 def v_accueil(jour: str, paris: list, hist: list, ancres: dict, genere: str) -> str:
     h = tete(jour)
     h += (f'<h1 class="titre rev" style="--i:1">Les paris <span class="or">du jour</span></h1><p class="sous rev" style="--i:2">'
-          + (f"{len(paris)} paris sélectionnés, matchs de midi à 5 h du matin. Touche un match pour sa fiche complète."
+          + (f"{len(paris)} paris sélectionnés, matchs de 8 h à 8 h le lendemain. Touche un match pour sa fiche complète."
              if paris else "Aucun pari retenu aujourd'hui : le modèle n'a rien trouvé d'assez solide.") + "</p>")
     if hist:
         h += heros(hist)
@@ -265,7 +265,7 @@ def v_accueil(jour: str, paris: list, hist: list, ancres: dict, genere: str) -> 
 
 
 def pied(genere: str) -> str:
-    return f'<p class="pied">Généré le {e(genere)} · nouveau rapport chaque jour à midi<br>Pariez avec modération.</p>'
+    return f'<p class="pied">Généré le {e(genere)} · nouveau rapport chaque jour à 8 h<br>Pariez avec modération.</p>'
 
 
 def pastilles(f) -> str:

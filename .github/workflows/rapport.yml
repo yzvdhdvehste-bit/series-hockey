@@ -1,14 +1,30 @@
 name: Rapport series hockey
 
 on:
+  # Lancement principal : la tâche planifiée du projet Claude « ps » lance ce workflow vers 7 h 40 (Paris).
+  # Secours : les essais ci-dessous (GitHub les retarde ou les saute souvent). Le premier envoi du jour
+  # laisse une trace dans suivi/envois/ ; les suivants voient la trace et s'arrêtent.
   schedule:
-    # GitHub retarde (ou saute) parfois les tâches planifiées : 3 essais entre 10 h 30 et
-    # 11 h 30 (Paris, hiver). Le premier qui envoie le rapport laisse une trace dans
-    # suivi/envois/ ; les suivants voient la trace et s'arrêtent (pas de double envoi).
-    - cron: "30 9 * * *"
-    - cron: "0 10 * * *"
-    - cron: "30 10 * * *"
-  workflow_dispatch: {}
+    - cron: "10 6 * * *"   # 8 h 10 Paris en été (7 h 10 en hiver : ignoré, trop tôt)
+    - cron: "10 7 * * *"   # 8 h 10 Paris en hiver
+    - cron: "40 7 * * *"
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai : pas d'envoi Telegram, rien d'enregistré"
+        type: boolean
+        default: false
+      forcer:
+        description: "Renvoyer même si le rapport du jour est déjà parti"
+        type: boolean
+        default: false
+      date:
+        description: "Date AAAA-MM-JJ (essai seulement)"
+        type: string
+        default: ""
+
+env:
+  TZ: Europe/Paris
 
 permissions:
   contents: write   # pour sauvegarder l'historique des paris (dossier suivi/)
@@ -25,11 +41,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Rapport du jour déjà envoyé ?
         id: garde
+        env:
+          ESSAI: ${{ inputs.essai }}
+          FORCER: ${{ inputs.forcer }}
         run: |
-          d=$(TZ=Europe/Paris date +%F)
-          # seuls les lancements planifiés se bloquent entre eux ; un lancement manuel envoie toujours
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "suivi/envois/$d.txt" ]; then
+          d=$(date +%F)
+          if [ "$ESSAI" = "true" ] || [ "$FORCER" = "true" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          elif [ -f "suivi/envois/$d.txt" ]; then
             echo "Rapport du $d déjà envoyé : rien à faire."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$(date +%H%M)" -lt 0800 ]; then
+            echo "Trop tôt : rien à faire."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
@@ -55,21 +78,27 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           SUIVI_TELEGRAM: "1"   # un seul message court + un seul fichier, envoyés par suivi.py
-        run: python series_hockey.py
+          DATE_ESSAI: ${{ inputs.essai && inputs.date || '' }}
+        run: python series_hockey.py ${DATE_ESSAI:+--date "$DATE_ESSAI"}
+      - name: Séries joueurs NHL (point, passe, but)
+        if: always() && steps.garde.outputs.skip != 'true'
+        env:
+          DATE_ESSAI: ${{ inputs.essai && inputs.date || '' }}
+        run: python series_joueurs.py ${DATE_ESSAI:+--date "$DATE_ESSAI"}
       - name: Message Telegram + fichier (paris du jour, résultats, CRM)
         id: envoi
-        if: always() && steps.garde.outputs.skip != 'true'
+        if: always() && steps.garde.outputs.skip != 'true' && !inputs.essai
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python suivi.py
       - name: Trace de l'envoi du jour (évite un second envoi par les essais suivants)
-        if: always() && github.event_name == 'schedule' && steps.garde.outputs.skip != 'true' && steps.envoi.outcome == 'success'
+        if: always() && !inputs.essai && steps.garde.outputs.skip != 'true' && steps.envoi.outcome == 'success'
         run: |
           mkdir -p suivi/envois
           date -u +%FT%TZ > "suivi/envois/$(TZ=Europe/Paris date +%F).txt"
       - name: Sauvegarde de l'historique dans le dépôt
-        if: always() && steps.garde.outputs.skip != 'true'
+        if: always() && !inputs.essai && steps.garde.outputs.skip != 'true'
         run: |
           git config user.name "rapport-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

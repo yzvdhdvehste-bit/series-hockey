@@ -74,8 +74,8 @@ def get_json(url: str, cache_file: Path | None = None, retries: int = 3):
 
 
 # --------------------------------------------------------------------------- #
-# Fenêtre du rapport : le rapport de midi du jour J couvre les matchs qui
-# commencent entre J 12:00 et J+1 12:00, heure de Paris (donc toute la nuit
+# Fenêtre du rapport : le rapport de 8 h du jour J couvre les matchs qui
+# commencent entre J 08:00 et J+1 08:00, heure de Paris (donc toute la nuit
 # NHL/NBA jusqu'à 5 h et au-delà), pour pouvoir parier la veille au soir.
 # --------------------------------------------------------------------------- #
 def _paris_tz():
@@ -88,7 +88,7 @@ def _paris_tz():
 
 def report_window(day: dt.date):
     tz = _paris_tz()
-    start = dt.datetime(day.year, day.month, day.day, 12, 0, tzinfo=tz)
+    start = dt.datetime(day.year, day.month, day.day, 8, 0, tzinfo=tz)
     return start, start + dt.timedelta(days=1)
 
 
