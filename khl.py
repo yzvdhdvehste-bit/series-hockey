@@ -75,6 +75,7 @@ def parse_pdf(data: bytes) -> dict | None:
         roster[(side, m.group(1))] = {"id": f"khl:{m.group(3).strip()}", "name": m.group(3).strip(),
                                       "team": side, "g": 0, "a": 0}
     # buts : tableau SCORING SUMMARY (page 2)
+    t1 = {home: 0, away: 0}   # buts du 1er tiers-temps
     sec = p1.split("SCORING SUMMARY", 1)[-1].split("PENALTY SUMMARY", 1)[0]
     for l in sec.splitlines():
         m = re.match(r"^\s*\d+\s+\d+\s*[–-]\s*\d+\s+(\d+):(\d\d)\s+([A-Z]+(?: ?\([A-Z]+\))?)\s+(\S.*)$", l)
@@ -86,6 +87,8 @@ def parse_pdf(data: bytes) -> dict | None:
         team = segs[0] if segs else ""
         if team not in (home, away):
             continue
+        if int(m.group(1)) < 20:
+            t1[team] += 1
         nums, i = [], 1
         while i < len(segs) and len(nums) < 3:
             s = segs[i]
@@ -100,7 +103,7 @@ def parse_pdf(data: bytes) -> dict | None:
             p = roster.get((team, n))
             if p:
                 p["g" if k == 0 else "a"] += 1
-    return {"date": date, "home": home, "away": away, "hs": int(sm.group(1)), "as": int(sm.group(2)),
+    return {"date": date, "home": home, "away": away, "hs": int(sm.group(1)), "as": int(sm.group(2)), "p1": t1,
             "players": list(roster.values())}
 
 
@@ -143,12 +146,12 @@ class KHLAdapter:
             gid, misses = first, 0
             while misses < 4:
                 ids = list(range(gid, gid + 12))
-                todo = [i for i in ids if not (self.cache / f"{i}.json").exists()]
+                todo = [i for i in ids if not (self.cache / f"{i}.v2.json").exists()]
                 with ThreadPoolExecutor(4) as ex:   # 4 téléchargements à la fois, pas plus
                     got = dict(zip(todo, ex.map(lambda i: self._one(stage, i), todo)))
                 fetched += len(todo)
                 for i in ids:
-                    f = self.cache / f"{i}.json"
+                    f = self.cache / f"{i}.v2.json"
                     g = json.loads(f.read_text(encoding="utf-8")) if f.exists() else got.get(i)
                     if g:
                         if not f.exists():

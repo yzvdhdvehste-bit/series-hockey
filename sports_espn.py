@@ -22,6 +22,7 @@ import datetime as dt
 import json
 from zoneinfo import ZoneInfo
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 
 from series_hockey import CACHE, get_json, realistic, report_window, scan_series
 
@@ -205,10 +206,11 @@ def team_view(games, tid):
 # Football
 # --------------------------------------------------------------------------- #
 SOCCER_LEAGUES = [
-    ("eng.1", "Premier League"), ("ger.1", "Bundesliga"), ("fra.1", "Ligue 1"), ("esp.1", "Liga"),
+    ("eng.1", "Premier League"), ("ger.1", "Bundesliga"), ("fra.1", "Ligue 1"), ("esp.1", "Liga"), ("ita.1", "Serie A"),
     ("uefa.champions", "Ligue des champions"), ("uefa.europa", "Ligue Europa"),
     ("uefa.europa.conf", "Ligue Europa Conférence"),
 ]
+CHAMPIONNATS = {"Premier League", "Bundesliga", "Ligue 1", "Liga", "Serie A"}   # paris proposés ; les coupes ne servent que d'historique
 GOAL_LINES = [0.5, 1.5, 2.5, 3.5, 4.5]
 SHOT_LINES = [6.5, 8.5, 10.5, 12.5, 14.5, 16.5, 18.5, 20.5]
 SOT_LINES = [1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5]
@@ -273,6 +275,12 @@ class SoccerAdapter(EspnAdapter):
                                      "team_id": tid, "gk": pos == "G", "starter": bool(p.get("starter")),
                                      "g": int(_stat(p.get("stats"), "totalGoals") or 0),
                                      "a": int(_stat(p.get("stats"), "goalAssists") or 0)})
+        mt = {}   # buts à la mi-temps
+        for t in ((s.get("header") or {}).get("competitions") or [{}])[0].get("competitors") or []:
+            ls = t.get("linescores") or []
+            if ls:
+                mt["h" if t.get("homeAway") == "home" else "a"] = _num(ls[0].get("displayValue", ls[0].get("value")))
+        g["mt"] = [mt.get("h"), mt.get("a")] if mt.get("h") is not None and mt.get("a") is not None else None
         g["stats"] = {g["home"]: {"goals": g["hs"], "shots": g["shots"].get("h"), "sot": g["sot"].get("h")},
                       g["away"]: {"goals": g["as"], "shots": g["shots"].get("a"), "sot": g["sot"].get("a")}}
         # Le vainqueur d'un match de coupe aux tirs au but n'est pas compté comme une victoire « 90 min »
@@ -395,15 +403,46 @@ class NBAAdapter(EspnAdapter):
             h = next(x for x in comp if x["homeAway"] == "home")
             a = next(x for x in comp if x["homeAway"] == "away")
             q1 = lambda c: _num(((c.get("linescores") or [{}])[0]).get("value"), None)
+            qs = lambda c: [_num(x.get("value", x.get("displayValue"))) for x in c.get("linescores") or []]
             games.append({"id": e["id"], "date": e["date"][:10],
                           "home": h["team"]["abbreviation"], "away": a["team"]["abbreviation"],
                           "home_id": h["team"]["id"], "away_id": a["team"]["id"],
                           "hs": int(_num(h.get("score"), 0)), "as": int(_num(a.get("score"), 0)),
-                          "q1": {"h": q1(h), "a": q1(a)}})
+                          "q1": {"h": q1(h), "a": q1(a)}, "q": [qs(h), qs(a)]})
             g = games[-1]
             g["stats"] = {g["home"]: {"points": g["hs"], "q1": g["q1"]["h"]},
                           g["away"]: {"points": g["as"], "q1": g["q1"]["a"]}}
+        with ThreadPoolExecutor(6) as ex:   # points par joueur : 1 feuille de match par match, gardée en cache
+            for g, pl in zip(games, ex.map(self._joueurs, [g["id"] for g in games])):
+                g["players"] = pl
         return games
+
+    def _joueurs(self, eid, s=None) -> list:
+        cf = self.cache / "joueurs" / f"{eid}.json"
+        if cf.exists():
+            return json.loads(cf.read_text(encoding="utf-8"))
+        try:
+            s = s or get_json(f"{ESPN}/basketball/nba/summary?event={eid}")
+        except Exception:  # noqa: BLE001  (feuille indisponible : le match compte sans ses joueurs)
+            return []
+        out = []
+        for t in (s.get("boxscore") or {}).get("players") or []:
+            tid = (t.get("team") or {}).get("id")
+            for bloc in t.get("statistics") or []:
+                noms = bloc.get("names") or bloc.get("labels") or []
+                if "PTS" not in noms or "MIN" not in noms:
+                    continue
+                ip, im = noms.index("PTS"), noms.index("MIN")
+                for a in bloc.get("athletes") or []:
+                    st = a.get("stats") or []
+                    if a.get("didNotPlay") or len(st) <= max(ip, im) or not _num(st[im]):
+                        continue
+                    out.append({"id": a["athlete"]["id"], "name": a["athlete"].get("displayName", "?"), "team_id": tid,
+                                "pts": int(_num(st[ip], 0)), "min": _num(st[im], 0), "g": 0, "a": 0})
+        if out:
+            cf.parent.mkdir(parents=True, exist_ok=True)
+            cf.write_text(json.dumps(out), encoding="utf-8")
+        return out
 
     def result(self, event_id) -> dict | None:
         s = get_json(f"{ESPN}/basketball/nba/summary?event={event_id}")
@@ -418,6 +457,8 @@ class NBAAdapter(EspnAdapter):
         g = {"id": str(event_id), "home": h["team"]["abbreviation"], "away": a["team"]["abbreviation"],
              "hs": int(_num(h.get("score"), 0)), "as": int(_num(a.get("score"), 0)), "q1": {"h": q1(h), "a": q1(a)}}
         g["stats"] = {g["home"]: {"points": g["hs"], "q1": g["q1"]["h"]}, g["away"]: {"points": g["as"], "q1": g["q1"]["a"]}}
+        g["q"] = [[_num(x.get("displayValue", x.get("value"))) for x in t.get("linescores") or []] for t in (h, a)]
+        g["players"] = self._joueurs(event_id, s)
         return g
 
     def analyse(self, day: dt.date, cfg: dict):
@@ -465,6 +506,19 @@ def settle_check(check: dict, g: dict):
         return None
     t = check.get("type")
     teams = (g["home"], g["away"])
+    if t == "dnb":   # remboursé si nul
+        if check["team"] not in teams:
+            return None
+        d = (g["hs"] - g["as"]) * (1 if check["team"] == g["home"] else -1)
+        return "void" if d == 0 else d > 0
+    if t == "mt_total":
+        return None if not g.get("mt") else sum(g["mt"]) > check["line"]
+    if t == "periode_total":   # NBA : quarts-temps (1 à 4), prolongation exclue
+        q = g.get("q") or [[], []]
+        if min(len(q[0]), len(q[1])) < max(check["quarts"]):
+            return None
+        v = sum(c[i - 1] for c in q for i in check["quarts"])
+        return v > check["line"] if check["op"] == "over" else v < check["line"]
     if t in ("team_win", "team_not_lose", "team_win_q1"):
         team = check["team"]
         if team not in teams:
@@ -489,7 +543,7 @@ def settle_check(check: dict, g: dict):
     if t == "player":
         p = next((p for p in g.get("players", []) if str(p["id"]) == str(check["player_id"])), None)
         if p is None:
-            return None  # n'a pas joué : pari annulé chez la plupart des bookmakers
+            return "void" if g.get("players") else None  # n'a pas joué : pari annulé chez la plupart des bookmakers
         return sum(p.get(k, 0) for k in check["stats"]) >= check["min"]
     return None
 
@@ -506,4 +560,4 @@ EspnAdapter.settle = _settle
 
 
 def sport_adapters():
-    return [SoccerAdapter(s, l) for s, l in SOCCER_LEAGUES] + [NBAAdapter()]
+    return [SoccerAdapter(s, l) for s, l in SOCCER_LEAGUES if l in CHAMPIONNATS] + [NBAAdapter()]

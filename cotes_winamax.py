@@ -1,7 +1,7 @@
-"""Cotes Winamax (winamax.fr) via l'API OddsPapi (formule gratuite : 250 requêtes / mois).
+"""Cotes Winamax et Betclic via l'API OddsPapi (formule gratuite : 250 requêtes / mois).
 
 ajouter_cotes(all_res) pose f["cote"] (float, ou None si introuvable) sur chaque série.
-Coût par jour : 1 requête par groupe de 5 compétitions qui ont des séries (3 au maximum),
+Coût par jour : 1 requête par bookmaker et par groupe de 5 compétitions qui jouent (4 au maximum),
 plus les listes d'équipes et de marchés, gardées en cache (cache/odds/) une semaine / un mois.
 Sans clé ODDSPAPI_KEY, ne fait rien.
 """
@@ -22,10 +22,11 @@ HERE = Path(__file__).resolve().parent
 CACHE = HERE / "cache" / "odds"
 BASE = "https://api.oddspapi.io/v4"
 BOOK = "winamax.fr"
+BOOKS = {"winamax.fr": "Winamax", "betclic.fr": "Betclic"}   # la meilleure des deux cotes est gardée
 
 # compétition du rapport -> (sportId OddsPapi, tournamentId OddsPapi)
 TOURNAMENTS = {
-    "NHL": (15, 234), "AHL": (15, 844), "Liiga": (15, 134), "DEL": (15, 225), "KHL": (15, 268),
+    "Serie A": (10, 23), "NHL": (15, 234), "AHL": (15, 844), "Liiga": (15, 134), "DEL": (15, 225), "KHL": (15, 268),
     "NBA": (11, 132),
     "Premier League": (10, 17), "Bundesliga": (10, 35), "Ligue 1": (10, 34), "Liga": (10, 8),
     "Ligue des champions": (10, 7), "Ligue Europa": (10, 679), "Ligue Europa Conférence": (10, 34480),
@@ -148,6 +149,15 @@ def _want(sid: int, ck: dict, side: int):
                 10: [("1x2", "fulltime", 0.0, one_two)]}[sid]
     if t == "team_not_lose" and sid == 10:
         return [("doublechance", "fulltime", 0.0, "1X" if side == 1 else "2X")]
+    if t == "dnb" and sid == 10:
+        return [("drawnobet", "fulltime", 0.0, one_two)]
+    if t == "mt_total" and sid == 10:
+        return [("totals", "p1", ck["line"], "Over")]
+    if t == "but_t1" and sid == 15:
+        return [(f"toscore-team{side}", "p1", 0.0, "Yes"), (f"teamtotals-team{side}", "p1", 0.5, "Over")]
+    if t == "periode_total" and sid == 11:
+        per = {(1,): "p1", (2,): "p2", (3,): "p3", (4,): "p4", (1, 2): "p1+p2", (3, 4): "p3+p4"}[tuple(ck["quarts"])]
+        return [("totals", per, ck["line"], "Over" if ck["op"] == "over" else "Under")]
     if t in ("btts", "btts_no") and sid == 10:
         return [("bothteamsscore", "fulltime", 0.0, "Yes" if t == "btts" else "No")]
     if t == "team_win_q1" and sid == 11:
@@ -161,8 +171,8 @@ def _want(sid: int, ck: dict, side: int):
         if stat in ("goals", "points", "score"):
             per = "fulltime" if sid == 10 else "result"
             return [(f"teamtotals-team{side}", per, ck["line"], ou)]
-        if stat == "shots" and sid == 10:
-            return [(f"teamtotals-shots-team{side}", "fulltime", ck["line"], ou)]
+        if stat == "shots" and sid == 10:   # les tirs cadrés par équipe n'existent pas chez OddsPapi : cote estimée
+            return [(f"teamtotals-shots-team{side}", per, ck["line"], ou) for per in ("fulltime", "result")]
     return None
 
 
@@ -170,25 +180,11 @@ def _player_want(sid: int, ck: dict):
     st = tuple(sorted(ck.get("stats") or []))
     if sid == 15:
         return HOCKEY_PLAYER.get(st)
+    if sid == 11 and st == ("pts",):
+        return [("playertotals-points", "result", ck["line"], "Over"), ("players-points", "result", 0.0, f"{ck['min']}+")]
     if sid == 10 and st == ("g",) and ck.get("min", 1) == 1:
         return [("players-anytimegoalscorer", "fulltime", 0.0, "Yes")]
     return None
-
-
-DEBUG = bool(os.environ.get("ODDS_DEBUG"))
-_dumped = set()
-
-
-def _dump(tid, ofx, cat_by_id):
-    if not DEBUG or tid in _dumped:
-        return
-    _dumped.add(tid)
-    for mid, m in ((ofx.get("bookmakerOdds") or {}).get(BOOK, {}).get("markets") or {}).items():
-        c = cat_by_id.get(str(mid), {})
-        outs = m.get("outcomes") or {}
-        sample = [(o, list((v.get("players") or {}).values())[:1]) for o, v in list(outs.items())[:2]]
-        sample = [(o, (pl[0].get("playerName"), pl[0].get("price")) if pl else None) for o, pl in sample]
-        print("DUMP", tid, mid, c.get("marketName"), c.get("marketType"), c.get("period"), c.get("handicap"), sample)
 
 
 def _index_markets(cat: list) -> dict:
@@ -207,7 +203,34 @@ def _parse_t(s: str):
         return None
 
 
-def ajouter_cotes(all_res: list) -> dict:
+def _prix(f, m, sid, idx):
+    """Cote du pari f chez un bookmaker (match m déjà associé), ou None."""
+    fx = f["fixture"]
+    ofx, home_side, book = m
+    ck = _check(f) or {}
+    team = ck.get("team") or f.get("team")
+    side = None
+    if team is not None:
+        side = home_side if team == fx["home"] else (3 - home_side if team == fx["away"] else None)
+    markets = ((ofx.get("bookmakerOdds") or {}).get(book) or {}).get("markets") or {}
+    joueur = ck.get("type") == "player"
+    if not joueur and not side and ck.get("type") not in ("total", "btts", "btts_no", "mt_total", "periode_total"):
+        return None
+    for want in (_player_want(sid, ck) if joueur else _want(sid, ck, side or 1)) or []:
+        ids = idx.get(((want[0], want[1], float(want[2])), want[3]))
+        if not ids or ids[0] not in markets:
+            continue
+        pl = (markets[ids[0]].get("outcomes") or {}).get(ids[1], {}).get("players") or {}
+        for p in (pl.values() if joueur else [pl.get("0") or {}]):
+            if joueur and not player_match(ck.get("name") or f.get("subject"), p.get("playerName") or ""):
+                continue
+            if p.get("active", True) and p.get("price") and float(p["price"]) > 1:
+                return round(float(p["price"]), 2)
+    return None
+
+
+def ajouter_cotes(all_res: list, books=None) -> dict:
+    """Pose f["cote"] (la meilleure entre Winamax et Betclic) et f["bookmaker"]. books : bookmakers à interroger."""
     for f in all_res:
         f.setdefault("cote", None)
     if not _key() or not all_res:
@@ -220,71 +243,40 @@ def ajouter_cotes(all_res: list) -> dict:
         parts = {sid: _cached(f"participants_{sid}.json", 7, lambda sid=sid: _get("participants", sportId=sid)) for sid in sids}
         cats = {sid: _cached(f"markets_{sid}.json", 30, lambda sid=sid: _get("markets", sportId=sid)) for sid in sids}
         mkts = {sid: _index_markets(cats[sid]) for sid in sids}
-        cat_by_id = {str(m["marketId"]): m for sid in sids for m in cats[sid]}
-        tids = [TOURNAMENTS[l][1] for l in leagues]
-        fixtures = []
-        for i in range(0, len(tids), 5):
-            fixtures += _get("odds-by-tournaments", bookmaker=BOOK, tournamentIds=",".join(map(str, tids[i:i + 5]))) or []
     except Exception as ex:  # noqa: BLE001
-        print(f"Cotes Winamax indisponibles : {ex}")
+        print(f"Cotes indisponibles : {ex}")
         return STATS
-    by_t = {}
-    for fx in fixtures:
-        by_t.setdefault(fx.get("tournamentId"), []).append(fx)
-    cache_fx = {}
-    for f in all_res:
-        if f["league"] not in TOURNAMENTS:
+    tids = [TOURNAMENTS[l][1] for l in leagues]
+    trouvees = {}
+    for book in books or BOOKS:
+        by_t = {}
+        try:
+            for i in range(0, len(tids), 5):
+                for fx in _get("odds-by-tournaments", bookmaker=book, tournamentIds=",".join(map(str, tids[i:i + 5]))) or []:
+                    by_t.setdefault(fx.get("tournamentId"), []).append(fx)
+        except Exception as ex:  # noqa: BLE001  (un bookmaker en panne n'empêche pas l'autre)
+            print(f"Cotes {BOOKS.get(book, book)} indisponibles : {ex}")
             continue
-        sid, tid = TOURNAMENTS[f["league"]]
-        fx = f["fixture"]
-        key = (f["league"], fx["id"])
-        if key not in cache_fx:
-            cache_fx[key] = _match_fixture(fx, by_t.get(tid, []), parts[sid])
-        m = cache_fx[key]
-        if not m:
-            STATS["missing"] += 1
-            if DEBUG:
-                print("NOFIX", f["league"], fx.get("home"), fx.get("home_name"), fx.get("away"), fx.get("away_name"), fx.get("time_utc"),
-                      [(names_of(parts[sid], c)) for c in by_t.get(tid, [])][:12])
-            continue
-        ofx, home_side = m
-        _dump(tid, ofx, cat_by_id)
-        ck = _check(f) or {}
-        team = ck.get("team") or f.get("team")
-        side = None
-        if team is not None:
-            side = home_side if team == fx["home"] else (3 - home_side if team == fx["away"] else None)
-        books = (ofx.get("bookmakerOdds") or {}).get(BOOK) or {}
-        markets = books.get("markets") or {}
-        price = None
-        if ck.get("type") == "player":
-            for want in _player_want(sid, ck) or []:
-                ids = mkts[sid].get(((want[0], want[1], float(want[2])), want[3]))
-                if not ids or ids[0] not in markets:
-                    continue
-                for pid, p in ((markets[ids[0]].get("outcomes") or {}).get(ids[1], {}).get("players") or {}).items():
-                    if p.get("active", True) and player_match(ck.get("name") or f.get("subject"), p.get("playerName") or ""):
-                        price = p.get("price")
-                        break
-                if price:
-                    break
-        elif side or ck.get("type") in ("total", "btts", "btts_no"):
-            for want in _want(sid, ck, side or 1) or []:
-                ids = mkts[sid].get(((want[0], want[1], float(want[2])), want[3]))
-                if not ids or ids[0] not in markets:
-                    continue
-                p = ((markets[ids[0]].get("outcomes") or {}).get(ids[1], {}).get("players") or {}).get("0") or {}
-                if p.get("active", True) and p.get("price"):
-                    price = p["price"]
-                    break
-        if price and float(price) > 1:
-            f["cote"] = round(float(price), 2)
-            STATS["found"] += 1
-        else:
-            STATS["missing"] += 1
-            if DEBUG:
-                print("NOPRICE", f["league"], f["market"], f["detail"], json.dumps(ck), "side", side)
-    print(f"Cotes Winamax : {STATS['found']} trouvées, {STATS['missing']} manquantes, {STATS['requests']} requêtes OddsPapi")
+        assoc, n = {}, 0
+        for f in all_res:
+            if f["league"] not in TOURNAMENTS:
+                continue
+            sid, tid = TOURNAMENTS[f["league"]]
+            key = (f["league"], f["fixture"]["id"])
+            if key not in assoc:
+                r = _match_fixture(f["fixture"], by_t.get(tid, []), parts[sid])
+                assoc[key] = (r[0], r[1], book) if r else None
+            prix = _prix(f, assoc[key], sid, mkts[sid]) if assoc[key] else None
+            if prix:
+                n += 1
+                if prix > (f["cote"] or 0):
+                    f["cote"], f["bookmaker"] = prix, BOOKS.get(book, book)
+        trouvees[BOOKS.get(book, book)] = n
+        print(f"  {BOOKS.get(book, book)} : {sum(len(v) for v in by_t.values())} matchs reçus, "
+              f"{sum(1 for v in assoc.values() if v)}/{len(assoc)} matchs reconnus, {n} cotes")
+    STATS["found"] = sum(1 for f in all_res if f["cote"])
+    STATS["missing"] = len(all_res) - STATS["found"]
+    print(f"Cotes : {STATS['found']} trouvées, {STATS['missing']} manquantes, {STATS['requests']} requêtes OddsPapi")
     return STATS
 
 

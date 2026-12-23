@@ -1,20 +1,26 @@
 name: Alertes live
 
-# Surveille les matchs en cours (foot, NHL, NBA) toutes les 30 s et envoie les alertes sur Telegram.
-# Une exécution boucle tant qu'il y a des matchs (5 h 45 au plus) ; s'il n'y a rien, elle s'arrête en
-# moins d'une minute. La tâche planifiée la relance toutes les 20 min (une seule à la fois).
+# Surveille les matchs en cours (foot, NHL, AHL, NBA) toutes les 30 s et envoie les alertes sur Telegram.
+# Lancée chaque matin par rapport.yml : elle attend le premier match, surveille, et s'arrête quand il n'y a plus
+# de match d'ici le lendemain 8 h. Au bout de 5 h 45 (limite GitHub) elle se passe le relais à elle-même.
+# La planification GitHub, peu fiable, sert de secours (une seule exécution à la fois).
 on:
   schedule:
-    - cron: "*/20 * * * *"
+    - cron: "5 11,16,19,23 * * *"
   workflow_dispatch:
     inputs:
       test:
         description: "Envoyer seulement une alerte de test"
         type: boolean
         default: false
+      essai:
+        description: "Une seule lecture des matchs en cours, aucun envoi"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # sauvegarde des alertes (suivi/live/) pour le bilan
+  actions: write    # se passer le relais
 
 concurrency:
   group: live
@@ -41,10 +47,19 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python live.py --test
+      - name: Essai sans envoi
+        if: inputs.essai
+        run: python live.py --une-passe
       - name: Surveillance des matchs en cours
-        if: ${{ !inputs.test }}
+        id: surveille
+        if: ${{ !inputs.test && !inputs.essai }}
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PYTHONUNBUFFERED: "1"
         run: python live.py --git --minutes 345
+      - name: Relais (il reste des matchs)
+        if: steps.surveille.outputs.relais == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run live.yml --ref "$GITHUB_REF_NAME"

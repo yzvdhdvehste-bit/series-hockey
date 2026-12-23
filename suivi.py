@@ -90,7 +90,7 @@ def enregistrer_paris(day: dt.date, all_res: list, cfg: dict | None = None) -> P
                       "player_id": f.get("player_id"), "detail": f["detail"], "real": round(f["real"], 4),
                       "serie": f.get("serie") or f"{f['k']}/{f['n']} ({f['window']})", "check": _check_for(f),
                       "cote_winamax": f.get("cote"), "pour": f.get("pour", []), "contre": f.get("contre", []),
-                      "value": f.get("value"), "fiche": f.get("fiche"), "mise": f.get("mise")})
+                      "value": f.get("value"), "fun": bool(f.get("fun")), "bookmaker": f.get("bookmaker"), "fiche": f.get("fiche"), "mise": f.get("mise")})
     PARIS.mkdir(parents=True, exist_ok=True)
     out = PARIS / f"{day.isoformat()}.json"
     out.write_text(json.dumps({"date": day.isoformat(), "min_real": c["min_real"], "paris": picks},
@@ -198,6 +198,9 @@ def evaluate(pick: dict, game: dict):
         opp = game["away"] if ck["team"] == game["home"] else game["home"]
         a_, b_ = _value(game, ck["team"], "q1"), _value(game, opp, "q1")
         return None if a_ is None or b_ is None else a_ > b_
+    if t == "but_t1":   # l'équipe marque au 1er tiers-temps
+        p1 = game.get("p1")
+        return None if not p1 or ck.get("team") not in p1 else p1[ck["team"]] >= 1
     if t == "btts_no":
         return None if "hs" not in game else not (game["hs"] > 0 and game["as"] > 0)
     if t == "btts":
@@ -234,7 +237,7 @@ def stake_odds(p: dict, c: dict, cotes: dict) -> tuple[float, str]:
     if p["uid"] in cotes:
         return cotes[p["uid"]], "saisie"
     if p.get("cote_winamax"):
-        return float(p["cote_winamax"]), "Winamax"
+        return float(p["cote_winamax"]), p.get("bookmaker") or "Winamax"
     if c["cote_mode"] == "fixe":
         return c["cote_fixe"], "fixe"
     return max(1.01, round(1 / (p["real"] * (1 + c["marge"])), 2)), "estimée"
@@ -403,7 +406,7 @@ const fd=s=>s.slice(8,10)+'/'+s.slice(5,7);
 const ICON={'gagné':'✅','perdu':'❌','annulé':'↩️','non réglé':'❔'};
 function agg(r){const p=r.filter(x=>x.statut==='gagné'||x.statut==='perdu'),w=p.filter(x=>x.statut==='gagné').length,n=p.length,
  pr=p.reduce((a,x)=>a+x.profit,0),sk=p.reduce((a,x)=>a+(x.mise||1),0);return{n,w,sk,hit:n?w/n:null,roi:sk?pr/sk:null,exp:n?p.reduce((a,x)=>a+x.real,0)/n:null,
- odds:n?p.reduce((a,x)=>a+x.cote,0)/n:null,wina:r.length?r.filter(x=>x.cote_source==='Winamax').length/r.length:null,all:r.length}}
+ odds:n?p.reduce((a,x)=>a+x.cote,0)/n:null,wina:r.length?r.filter(x=>['Winamax','Betclic'].includes(x.cote_source)).length/r.length:null,all:r.length}}
 function group(r,k){const g={};r.forEach(x=>{const v=typeof k==='function'?k(x):x[k];(g[v]=g[v]||[]).push(x)});return g}
 const tr=x=>x.real>=.8?'80 % et +':(x.real>=.7?'70 à 79 %':'65 à 69 %');
 function route(){const h=decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);if(!h.length)return{today:1};if(h[0]==='tout')return{sport:null,league:null};return{sport:h[0]||null,league:h[1]||null}}
@@ -434,12 +437,12 @@ function rank(title,g,hrefOf,first){const ks=Object.keys(g).map(k=>[k,agg(g[k])]
  const h=hrefOf?hrefOf(k):null;return `<tr class="${h?'go':''}" ${h?`onclick="location.hash='${h}'"`:''}><td><b>${h?`<a class="lk" href="${h}">${esc(k)}</a>`:esc(k)}</b>${h?' <span class="chev">›</span>':''}<div class="bar"><i style="${pos};background:${col}"></i></div></td><td class="num"><b>${a.w}</b></td><td class="num"><b>${a.n-a.w}</b></td><td class="num">${pct(a.hit)}</td><td class="num muted wide">${pct(a.exp)}</td><td class="num wide">${a.odds?a.odds.toFixed(2).replace('.',','):'–'}</td><td class="num ${cls(a.roi)}"><b>${pct(a.roi,1,1)}</b></td></tr>`}).join('')}</tbody></table></div></section>`}
 function bets(rows,title,id){if(!rows.length)return '';const s=rows.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.real-a.real).slice(0,window.STATIC&&id?40:1e9);if(window.STATIC)id=null;
  return `<section><h2>${title}</h2>${id?`<div class="filters"><select id="${id}"><option value="">Tous</option><option>gagné</option><option>perdu</option><option>annulé</option></select></div>`:''}<div class="scroll"><table class="bt"><thead><tr><th></th><th>Pari</th><th class="num">Proba</th><th class="num">Cote</th><th class="num">Résultat</th></tr></thead><tbody>${
- s.map((r,i)=>`<tr data-st="${r.statut}" ${id&&i>=40?'hidden':''}><td title="${r.statut}">${ICON[r.statut]}</td><td><b>${esc(r.detail)}</b><br><small>${fd(r.date)} · ${esc(r.league)} · ${esc(r.home)}–${esc(r.away)} ${esc(r.score||'')} · ${esc(r.market)}</small></td><td class="num">${pct(r.real)}</td><td class="num">${r.cote.toFixed(2).replace('.',',')}${r.cote_source==='Winamax'?'':' <span class="badge">'+esc(r.cote_source)+'</span>'}</td><td class="num ${cls(r.profit)}">${r.statut==='gagné'||r.statut==='perdu'?pct(r.profit/(r.mise||1),1):'–'}</td></tr>`).join('')}</tbody></table></div>${id&&s.length>40?`<button class="more" onclick="this.closest('section').querySelectorAll('tr[hidden]').forEach(t=>t.hidden=false);this.remove()">Voir les ${s.length-40} autres</button>`:''}</section>`}
+ s.map((r,i)=>`<tr data-st="${r.statut}" ${id&&i>=40?'hidden':''}><td title="${r.statut}">${ICON[r.statut]}</td><td><b>${esc(r.detail)}</b><br><small>${fd(r.date)} · ${esc(r.league)} · ${esc(r.home)}–${esc(r.away)} ${esc(r.score||'')} · ${esc(r.market)}</small></td><td class="num">${pct(r.real)}</td><td class="num">${r.cote.toFixed(2).replace('.',',')}${['Winamax','Betclic'].includes(r.cote_source)?'':' <span class="badge">'+esc(r.cote_source)+'</span>'}</td><td class="num ${cls(r.profit)}">${r.statut==='gagné'||r.statut==='perdu'?pct(r.profit/(r.mise||1),1):'–'}</td></tr>`).join('')}</tbody></table></div>${id&&s.length>40?`<button class="more" onclick="this.closest('section').querySelectorAll('tr[hidden]').forEach(t=>t.hidden=false);this.remove()">Voir les ${s.length-40} autres</button>`:''}</section>`}
 function today(){const T=(M.bets||[]).slice().sort((a,b)=>b.real-a.real);
  if(!T.length)return '<section><p>Aucun pari assez sûr et assez bien payé aujourd\'hui.</p></section>';
  const g=group(T,'sport');let h='';Object.keys(g).sort().forEach(sp=>{h+=`<section><h2>${esc(sp)} · ${g[sp].length} paris</h2><div class="cards">`+g[sp].map(p=>{
   const ev=p.cote?p.real*p.cote-1:null;return `<div class="bet"><div class="bt1"><b>${esc(p.detail)}</b><span class="num big">${p.cote?p.cote.toFixed(2).replace('.',','):'–'}</span></div>
-  <div class="bt2"><span>${esc(p.league)} · ${esc(p.home)}–${esc(p.away)} · ${esc(p.hour)}</span><span class="muted">${p.cote?'cote Winamax':'pas de cote'}</span></div>
+  <div class="bt2"><span>${esc(p.league)} · ${esc(p.home)}–${esc(p.away)} · ${esc(p.hour)}</span><span class="muted">${p.cote?'cote relevée':'pas de cote'}</span></div>
   <div class="bt3"><div class="bar"><i style="left:0;width:${p.real*100}%;background:var(--line)"></i></div><span class="num">${pct(p.real)}</span>${ev==null?'':`<span class="badge ${cls(ev)}">valeur ${pct(ev,1)}</span>`}</div>${(p.pour||[]).map(x=>`<div class="why">✅ ${esc(x)}</div>`).join('')}${(p.contre||[]).map(x=>`<div class="why neg">⚠️ ${esc(x)}</div>`).join('')}</div>`}).join('')+'</div></section>'});
  return `<p class="muted" style="margin:10px 2px 0">${T.length} paris du jour, du plus sûr au moins sûr. « Valeur » = proba × cote − 1 (indicatif) : positive, le pari est mieux payé que ce que le modèle estime. ⚠️ = ce qui contredit le pari.</p>`+h}
 const SPI={'Hockey':'🏒','Foot':'⚽','Basket':'🏀'};
@@ -529,7 +532,7 @@ def render_board(hist: list, today: dt.date, c: dict) -> str:
 <style>{BOARD_CSS}</style></head><body><main>
 <h1>Paris & suivi</h1><div class="muted">Mis à jour le {today.strftime('%d/%m/%Y')} à midi · paris à {c['min_real']*100:.0f} % de proba et plus, cote ≥ {str(c['min_cote']).replace('.', ',')}, value ≥ {str(c['min_value']).replace('.', ',')}</div>
 <div id="st">{static}</div><div id="app" hidden><nav class="tabs" id="tabs"></nav><div class="crumb" id="crumb"></div><div id="view"></div></div>
-<p class="muted"><small>Mise identique sur chaque pari, à la cote Winamax relevée le jour du rapport. Sans cote Winamax disponible,
+<p class="muted"><small>Mise identique sur chaque pari, à la meilleure cote Winamax ou Betclic relevée le jour du rapport. Sans cote disponible,
 la cote est estimée (1 ÷ (proba réaliste × {marge})) et marquée « estimée ». « Bénéfice » = gain net ÷ total misé.
 « Attendu » = proba réaliste moyenne annoncée : une réussite au-dessus veut dire que le modèle est prudent.
 Un pari joueur dont le joueur n'a pas joué est annulé (remboursé). Aucun résultat passé ne garantit les suivants.</small></p>
@@ -559,17 +562,17 @@ def by_sport_picks(picks: list) -> dict:
     return out
 
 
-def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 5) -> str | None:
-    picks = sorted(load_today(today), key=lambda p: -p["real"])
+def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8) -> str | None:
+    picks = sorted(load_today(today), key=lambda p: (bool(p.get("fun")), -p["real"]))
     if not hist and not picks:
         return None
     L = [f"📊 Paris du {today.strftime('%d/%m')} : {len(picks)} paris",
-         "(modèle de proba, cote 1,35 à 2,00, 3 à 5 par sport, un par match)"]
+         "(séries + modèle de proba, cote 1,30 à 2,00 ; 🎲 fun : 1,70 à 4,00)"]
     icons = {"Hockey": "🏒", "Foot": "⚽", "Basket": "🏀"}
     for sp, ps in sorted(by_sport_picks(picks).items()):
         L.append(f"{icons.get(sp, '•')} {sp}")
         for p in ps[:top]:
-            cote = f"cote {p['cote_winamax']:.2f}".replace(".", ",") if p.get("cote_winamax") else "cote estimée"
+            cote = f"cote {p['cote_winamax']:.2f} {p.get('bookmaker') or ''}".strip().replace(".", ",") if p.get("cote_winamax") else "cote estimée " + f"{1 / (p['real'] * 1.07):.2f}".replace(".", ",")
             warn = f" · ⚠️{len(p['contre'])}" if p.get("contre") else ""
             mise = f" · mise {p['mise']:g} u".replace(".", ",") if p.get("mise") else ""
             L.append(f"• {p['detail']} – {pct(p['real'])} · {cote}{mise} · {paris_hour(p)}{warn}")

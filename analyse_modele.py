@@ -1,5 +1,5 @@
 """Analyse du jour avec le modèle de proba (modele.py) : candidats de paris pour tous les matchs,
-avec les arguments pour et les contre-indications, puis sélection de 3 à 5 paris par sport.
+avec les arguments pour et les contre-indications, puis sélection (voir selection()). Les marchés sont dans marches.py.
 
 Ce qui est pris en compte, pour chaque match :
 - force d'attaque et de défense de chaque équipe sur toute la saison, la forme récente pesant plus ;
@@ -20,9 +20,11 @@ import re
 import unicodedata
 from collections import defaultdict
 
+import marches
 import modele
 
-SEL = {"cote_min": 1.35, "cote_max": 2.00, "par_sport": 5, "min_sport": 3, "proba_min": 0.50, "par_marche": 2,
+SEL = {"cote_min": 1.30, "cote_max": 2.00, "par_sport": 5, "proba_min": 0.50, "par_marche": 2,
+       "fun_min": 1.70, "fun_max": 4.00, "fun_sport": 3, "fun_proba": 0.27, "fun_value": 0.90,
        "penalite_contre": 0.03, "marge_estimee": 0.07}
 SPORT_OF = {"NHL": "Hockey", "AHL": "Hockey", "Liiga": "Hockey", "DEL": "Hockey", "KHL": "Hockey", "NBA": "Basket"}
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
@@ -215,6 +217,36 @@ def fiche(games, kh, ka, ab, ch, ca, lam, unite, b2b, absents, gard):
             "gardiens": {"home": gard.get(kh), "away": gard.get(ka)}}
 
 
+def contexte_equipe(sport, team, opp, ct, co, ab, b2b, n_out, goal, dom: bool):
+    """Arguments (pour, contre) communs à tous les marchés favorables à une équipe."""
+    pour, contre = [], []
+    pour.append(f"Forme {ab[team]} (5 derniers) : {bilan(ct['forme'])} · {ab[opp]} : {bilan(co['forme'])}")
+    rec, lieu = (ct["dom"], "à domicile") if dom else (ct["ext"], "à l'extérieur")
+    if rec:
+        (pour if (taux_v(rec) or 0) >= 0.5 else contre).append(f"{ab[team]} {lieu} cette saison : {bilan(rec)}")
+    if ct["h2h"]:
+        hv = [r[0] for r in ct["h2h"]]
+        (pour if hv.count("V") >= hv.count("D") else contre).append(f"Face-à-face cette saison : {bilan(hv)}")
+    if b2b[team] and not b2b[opp]:
+        contre.append(f"{ab[team]} joue son 2e match en 2 soirs (fatigue)")
+    if b2b[opp] and not b2b[team]:
+        pour.append(f"{ab[opp]} joue son 2e match en 2 soirs (fatigue)")
+    if ct["serie_d"] >= 3:
+        contre.append(f"{ab[team]} reste sur {ct['serie_d']} défaites de suite")
+    if co["serie_v"] >= 4:
+        contre.append(f"{ab[opp]} reste sur {co['serie_v']} victoires de suite")
+    if len(n_out[team]) >= 2:
+        contre.append(f"Absents {ab[team]} : " + ", ".join(n_out[team][:4]))
+    if len(n_out[opp]) >= 2:
+        pour.append(f"Absents {ab[opp]} : " + ", ".join(n_out[opp][:4]))
+    go = goal.get(ab[opp])
+    if go and go.get("sv"):
+        faible = go["sv"] < 0.895 or go["matchs"] < 5
+        if faible or go["sv"] >= 0.915:
+            (pour if faible else contre).append(f"Gardien {ab[opp]} : " + gardien_txt(go))
+    return pour, contre
+
+
 # --------------------------------------------------------------------------- #
 # Candidats
 # --------------------------------------------------------------------------- #
@@ -227,6 +259,10 @@ def candidats(adapter, day: dt.date):
     label = adapter.label
     eq = modele.Equipes(games, day, sport)
     J = modele.Joueurs(games, day) if sport != "basket" else None
+    brut = adapter.history(day) if sport != "hockey" else games   # format complet (tirs, mi-temps, quarts-temps)
+    tirs = {c: marches.Tirs(brut, day, c) for c in ("shots", "sot")} if sport == "foot" else {}
+    mt = marches.part_mi_temps(brut) if sport == "foot" else None
+    periodes = marches.stats_periodes(brut) if sport == "basket" else {}
     inj, goal = {}, {}
     if label == "NHL":
         inj = blessures("hockey/nhl")
@@ -263,78 +299,28 @@ def candidats(adapter, day: dt.date):
                               {k: [f"{full} ({st})" for _, full, st in inj.get(espn_ab[k], [])] for k in (kh, ka)},
                               {k: goal[ab[k]]["nom"] for k in (kh, ka) if ab[k] in goal})
 
-        # ---- vainqueur (et vainqueur ou nul au foot)
-        for side, team, opp, ct, co in (("H", kh, ka, ch, ca), ("A", ka, kh, ca, ch)):
-            p = mk["win"][side]
-            lieu = "à domicile" if side == "H" else "à l'extérieur"
-            rec = ct["dom"] if side == "H" else ct["ext"]
-            pour, contre = [], []
-            pour.append(f"Buts attendus {lh:.1f}–{la:.1f}" if sport != "basket" else f"Score attendu {lh:.0f}–{la:.0f}")
-            pour.append(f"Forme {ab[team]} (5 derniers) : {bilan(ct['forme'])} · {ab[opp]} : {bilan(co['forme'])}")
-            if rec:
-                (pour if (taux_v(rec) or 0) >= 0.5 else contre).append(f"{ab[team]} {lieu} cette saison : {bilan(rec)}")
-            if ct["h2h"]:
-                hv = [r[0] for r in ct["h2h"]]
-                (pour if hv.count("V") >= hv.count("D") else contre).append(f"Face-à-face cette saison : {bilan(hv)}")
-            if b2b[team] and not b2b[opp]:
-                contre.append(f"{ab[team]} joue son 2e match en 2 soirs (fatigue" + (", gardien remplaçant probable)" if sport == "hockey" else ")"))
-            if b2b[opp] and not b2b[team]:
-                pour.append(f"{ab[opp]} joue son 2e match en 2 soirs (fatigue)")
-            if co["serie_v"] >= 4:
-                contre.append(f"{ab[opp]} reste sur {co['serie_v']} victoires de suite")
-            if ct["serie_d"] >= 3:
-                contre.append(f"{ab[team]} reste sur {ct['serie_d']} défaites de suite")
-            if ct["serie_v"] >= 3:
-                pour.append(f"{ab[team]} reste sur {ct['serie_v']} victoires de suite")
-            if len(n_out[team]) >= 2:
-                contre.append(f"Absents {ab[team]} : " + ", ".join(n_out[team][:4]))
-            if len(n_out[opp]) >= 2:
-                pour.append(f"Absents {ab[opp]} : " + ", ".join(n_out[opp][:4]))
-            gt, go = goal.get(ab[team]), goal.get(ab[opp])
-            if gt:
-                faible = (gt.get("sv") and gt["sv"] < 0.895) or gt["matchs"] < 5
-                (contre if faible else pour).append(f"Gardien {ab[team]} : " + gardien_txt(gt))
-            if go:
-                faible = (go.get("sv") and go["sv"] < 0.895) or go["matchs"] < 5
-                (pour if faible else contre if go.get("sv") and go["sv"] >= 0.915 else pour).append(f"Gardien {ab[opp]} : " + gardien_txt(go))
-            if sport == "foot" and ct["comp"]:
-                pour.append(f"{ab[team]} dans cette compétition : {bilan(ct['comp'])}")
-            if sport == "foot":
-                add("Vainqueur", ab[team], f"{ab[team]} gagne (90 min)", p, {"type": "team_win", "team": ab[team]}, pour, contre)
-                add("Vainqueur ou nul", ab[team], f"{ab[team]} ne perd pas (90 min)", mk["nolose"][side],
-                    {"type": "team_not_lose", "team": ab[team]}, pour, contre)
-            else:
-                txt = "prolongation incluse"
-                add("Vainqueur", ab[team], f"{ab[team]} gagne ({txt})", p, {"type": "team_win", "team": ab[team]}, pour, contre)
+        cotes_eq = {kh: contexte_equipe(sport, kh, ka, ch, ca, ab, b2b, n_out, goal, True),
+                    ka: contexte_equipe(sport, ka, kh, ca, ch, ab, b2b, n_out, goal, False)}
 
-        # ---- total du match
-        h2h_tot = [r[3] + r[4] for r in ch["h2h"]]
-        recent_tot = (ch["buts_pour5"] + ch["buts_contre5"] + ca["buts_pour5"] + ca["buts_contre5"]) / 2
-        for ln, p_over in mk["total"].items():
-            for op, p, word in (("over", p_over, "plus de"), ("under", 1 - p_over, "moins de")):
-                pour = [f"Total attendu {lh + la:.1f} {unit}", f"Total moyen des 5 derniers matchs des deux équipes : {recent_tot:.1f}"]
-                contre = []
-                if h2h_tot:
-                    m = sum(h2h_tot) / len(h2h_tot)
-                    ok = m > ln if op == "over" else m < ln
-                    (pour if ok else contre).append(f"Face-à-face cette saison : {m:.1f} {unit} en moyenne")
-                if (recent_tot > ln) != (op == "over"):
-                    contre.append(f"Les 5 derniers matchs vont dans l'autre sens ({recent_tot:.1f})")
-                add(f"Total {unit} ({word})", f"Total {ab[kh]}-{ab[ka]}", f"{ab[kh]}–{ab[ka]} : {word} {ln} {unit}", p,
-                    {"type": "total", "stat": "points" if sport == "basket" else "goals", "op": op, "line": ln}, pour, contre)
-        # ---- les deux équipes marquent (foot)
+        def ajoute(market, subject, detail, p, check, pour, contre, equipe=None, **kw):
+            """Ajoute le contexte de l'équipe (forme, lieu, face-à-face, fatigue, absents) aux arguments du marché."""
+            po, co = cotes_eq.get(equipe, ([], [])) if kw.get("kind") != "player" else ([], [])
+            add(market, subject, detail, p, check, pour + po, contre + co, **kw)
+
         if sport == "foot":
-            for yes, p, txt in ((True, mk["btts"], "Les deux équipes marquent"), (False, 1 - mk["btts"], "Au moins une équipe ne marque pas")):
-                add("Les deux équipes marquent" + ("" if yes else " : non"), f"LDEM {ab[kh]}-{ab[ka]}", f"{ab[kh]}–{ab[ka]} : {txt.lower()}",
-                    p, {"type": "btts" if yes else "btts_no"}, [f"Buts attendus {lh:.1f}–{la:.1f}"], [])
-        # ---- équipe : total de l'équipe (NBA)
-        if sport == "basket":
+            marches.foot(ajoute, brut, fx, eq, mk, tirs, mt)
+        elif sport == "hockey":
+            marches.hockey(ajoute, games, fx, eq, mk)
+        else:
+            def statut(k, name):
+                st = statut_joueur(inj, espn_ab[k], name)
+                return "absent" if absent(st) else st
+            marches.basket(ajoute, brut, fx, eq, mk, periodes, statut)
             for side, team in (("H", kh), ("A", ka)):
-                for ln, p_over in mk["team_total"][side].items():
-                    for op, p, word in (("over", p_over, "plus de"), ("under", 1 - p_over, "moins de")):
-                        add(f"Points de l'équipe ({word})", f"Points {ab[team]}", f"{ab[team]} : {word} {ln} points", p,
-                            {"type": "team_stat", "team": ab[team], "stat": "points", "op": op, "line": ln},
-                            [f"Score attendu {lh:.0f}–{la:.0f}"], [])
+                v = [int(((g["hs"] > g["as"]) == (g["home"] == team))) for g in games if team in (g["home"], g["away"])]
+                ajoute("Vainqueur", ab[team], f"{ab[team]} gagne (prolongation incluse)", marches.corrige(mk["win"][side], v),
+                       {"type": "team_win", "team": ab[team]}, [f"Score attendu {lh:.0f}–{la:.0f}", marches.texte(v, "Victoires")], [],
+                       equipe=team)
 
         # ---- joueurs (hockey : buteur, passeur, point ; foot : buteur, décisif)
         if J is None:
@@ -358,12 +344,13 @@ def candidats(adapter, day: dt.date):
                 gs, as_ = sum(p["g"] for p in seq), sum(p["a"] for p in seq)
                 markets = (("Buteur", "g", ["g"], "marque"), ("Passeur", "a", ["a"], "fait au moins 1 passe"),
                            ("Point", "p", ["g", "a"], "fait au moins 1 point")) if sport == "hockey" else \
-                          (("Buteur", "g", ["g"], "marque"), ("Joueur décisif", "p", ["g", "a"], "marque ou fait une passe décisive"))
+                          (("Buteur", "g", ["g"], "marque"),)
                 for market, stat, stats, verb in markets:
-                    p = J.proba(pid, stat, fac)
-                    if p < 0.3:
+                    suite = [int(sum(x[q] for q in stats) >= 1) for x in seq]
+                    p = marches.corrige(J.proba(pid, stat, fac), suite)
+                    if p < 0.25:
                         continue
-                    pour = [f"Saison : {gs} buts, {as_} passes en {len(seq)} matchs", f"5 derniers : {g5} buts, {a5} passes",
+                    pour = [marches.texte(suite), f"Saison : {gs} buts, {as_} passes en {len(seq)} matchs", f"5 derniers : {g5} buts, {a5} passes",
                             f"{ab[team]} attendu à {lam:.1f} buts (défense adverse et lieu compris)"]
                     contre = []
                     hit5 = sum(1 for x in seq[-5:] if sum(x[s] for s in stats) >= 1)
@@ -388,55 +375,65 @@ def candidats(adapter, day: dt.date):
 
 
 # --------------------------------------------------------------------------- #
-# Sélection : 3 à 5 paris par sport, un seul par match
+# Sélection (Hugo, 24/12/2026) : par sport, au plus 5 paris entre 1,30 et 2,00 (un par match), puis 3 paris fun
+# entre 1,70 et 4,00 (buteurs au foot, joueurs au hockey) même si la série est moins forte.
 # --------------------------------------------------------------------------- #
+def est_fun(f) -> bool:
+    return f["kind"] == "player" and sport_of(f["league"]) != "Basket"
+
+
 def selection(cands: list, sel: dict | None = None) -> list:
     s = dict(SEL, **(sel or {}))
     for f in cands:
         cote = f.get("cote")
-        f["cote_source"] = "Winamax" if cote else "estimée"
+        f["cote_source"] = (f.get("bookmaker") or "Winamax") if cote else "estimée"
         if not cote:
             f["cote_est"] = round(1 / (f["real"] * (1 + s["marge_estimee"])), 2)
         c = cote or f["cote_est"]
         f["value"] = round(f["real"] * c, 3)
-        f["score"] = f["real"] - s["penalite_contre"] * len(f["contre"])
-    def ok(f, real_only):
-        c = f.get("cote") if real_only else (f.get("cote") or f["cote_est"])
-        return bool(c) and s["cote_min"] <= c <= s["cote_max"] and f["real"] >= s["proba_min"]
-
+        # une vraie cote passe devant une cote estimée ; à proba proche, la value départage
+        f["score"] = f["real"] - s["penalite_contre"] * len(f["contre"]) + 0.25 * min(0.15, max(-0.15, f["value"] - 1)) \
+            - (0 if cote else 0.05)
     cov = defaultdict(lambda: [0, 0])
     for f in cands:
         c = cov[(f["league"], f["market"])]
         c[0] += 1
         c[1] += bool(f.get("cote"))
-    print("Cotes Winamax trouvées par marché : " + " · ".join(f"{lg}/{m} {b}/{a}" for (lg, m), (a, b) in sorted(cov.items()) if b))
-    picked = []
+    print("Cotes trouvées par marché : " + " · ".join(f"{lg}/{m} {b}/{a}" for (lg, m), (a, b) in sorted(cov.items())))
     by_sport = defaultdict(list)
     for f in cands:
         by_sport[sport_of(f["league"])].append(f)
+    picked = []
     for sp, fs in by_sport.items():
-        chosen, used = [], set()
-        # d'abord les paris avec une vraie cote Winamax, puis (si moins de 3) les cotes estimées
-        for real_only in (True, False):
-            for f in sorted((f for f in fs if ok(f, real_only)), key=lambda f: -f["score"]):
+        for fun in (False, True):
+            lo, hi, pmin, nmax = ((s["fun_min"], s["fun_max"], s["fun_proba"], s["fun_sport"]) if fun
+                                  else (s["cote_min"], s["cote_max"], s["proba_min"], s["par_sport"]))
+            pris = {(c["league"], c["fixture"]["id"], c["subject"]) for c in picked}
+            chosen, used = [], set()
+            for f in sorted(fs, key=lambda f: -(f["score"] + (0.6 * (f["value"] - 1) if fun else 0))):
+                c = f.get("cote") or f["cote_est"]
+                if not (lo <= c <= hi) or f["real"] < pmin or (fun and not est_fun(f)):
+                    continue
+                if fun and f["value"] < s["fun_value"]:
+                    continue
+                if sp == "Foot" and f["market"] == "Buteur" and not fun:   # les buteurs foot sont toujours des paris fun
+                    continue
                 key = (f["league"], f["fixture"]["id"])
                 fam = f["market"].split(" (")[0]
-                if key in used or len(chosen) >= s["par_sport"]:
+                if key in used or key + (f["subject"],) in pris or len(chosen) >= nmax:
                     continue
-                # pas plus de 2 paris du même type par sport (ex. 5 « moins de 6,5 buts ») : on varie les sources d'avantage
-                if sum(1 for c in chosen if c["market"].split(" (")[0] == fam) >= s["par_marche"]:
+                if not fun and sum(1 for x in chosen if x["market"].split(" (")[0] == fam) >= s["par_marche"]:
                     continue
-                if not real_only and len(chosen) >= s["min_sport"]:
-                    break
                 used.add(key)
+                f["fun"] = fun
                 chosen.append(f)
-        picked += chosen
+            picked += chosen
     for f in picked:
-        # mise selon la confiance : quart de Kelly (1 u = 1 % de la bankroll), entre 0,5 et 2 u,
-        # 0,25 u de moins par contre-indication, arrondi au demi
         c = f.get("cote") or f["cote_est"]
         kelly = (f["real"] * c - 1) / (c - 1) if c > 1 else 0
         u = min(2.0, max(0.5, 25 * kelly)) - 0.25 * len(f["contre"])
-        f["mise"] = max(0.5, round(u * 2) / 2)
+        f["mise"] = 0.5 if f["fun"] or not f.get("cote") else max(0.5, round(u * 2) / 2)
         f["serie"] = "modèle · " + (f"{len(f['contre'])} contre" if f["contre"] else "rien contre")
-    return sorted(picked, key=lambda f: (sport_of(f["league"]), -f["score"]))
+        if f["fun"]:
+            f["detail"] = "🎲 " + f["detail"]
+    return sorted(picked, key=lambda f: (sport_of(f["league"]), f["fun"], -f["score"]))

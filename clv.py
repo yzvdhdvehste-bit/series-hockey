@@ -46,7 +46,11 @@ def relever(day: dt.date, now: dt.datetime | None = None) -> int:
                        "detail": p["detail"], "check": p.get("check"), "player_id": p.get("player_id"),
                        "fixture": {"id": p["fixture_id"], "home": p["home"], "away": p["away"], "time_utc": p.get("time_utc", ""),
                                    "home_name": p.get("home_name"), "away_name": p.get("away_name")}, "_p": p})
-    cotes_winamax.ajouter_cotes(pseudo)
+    noms = {v: k for k, v in cotes_winamax.BOOKS.items()}   # même bookmaker que le matin
+    top = Counter(p.get("bookmaker") or "Winamax" for p in todo).most_common(1)[0][0]
+    todo = [p for p in todo if (p.get("bookmaker") or "Winamax") == top]
+    pseudo = [q for q in pseudo if q["_p"] in todo]
+    cotes_winamax.ajouter_cotes(pseudo, [noms[top]])
     n = 0
     for q in pseudo:
         p = q["_p"]

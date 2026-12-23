@@ -47,7 +47,7 @@ CFG = {
     "windows": [5, 10, 15, 20],
     "prior_games": 20,      # force de la régression vers la moyenne de saison
     "min_real": 0.65,       # n'affiche que les paris dont la proba réaliste atteint ce seuil
-    "min_cote": 1.35,       # cote Winamax minimale (cote estimée si la réelle manque)
+    "min_cote": 1.30,       # cote Winamax minimale (cote estimée si la réelle manque)
     "min_value": 1.05,      # proba réaliste x cote Winamax minimale (value), quand la cote réelle est connue
     "tz_offset_hours": 1,   # heure de Paris (hiver)
 }
@@ -143,7 +143,7 @@ class NHLAdapter:
         return out
 
     def history(self, day: dt.date) -> list:
-        ids = []
+        ids, t1 = [], {}
         d = self.season_start(day)
         while d < day:
             # les journées passées ne changent plus : cache permanent (sauf la veille)
@@ -152,6 +152,12 @@ class NHLAdapter:
             for g in sc.get("games", []):
                 if g.get("gameType") == 2 and g.get("gameState") in ("OFF", "FINAL"):
                     ids.append(g["id"])
+                    if g.get("goals") is not None:   # buts du 1er tiers-temps par équipe
+                        p1 = {g["homeTeam"]["abbrev"]: 0, g["awayTeam"]["abbrev"]: 0}
+                        for b in g["goals"]:
+                            if b.get("period") == 1 and b.get("teamAbbrev") in p1:
+                                p1[b["teamAbbrev"]] += 1
+                        t1[g["id"]] = p1
             d += dt.timedelta(days=1)
         games = []
         for gid in dict.fromkeys(ids):
@@ -165,7 +171,7 @@ class NHLAdapter:
                                         "g": p.get("goals", 0), "a": p.get("assists", 0)})
             games.append({"id": gid, "date": b["gameDate"], "home": b["homeTeam"]["abbrev"],
                           "away": b["awayTeam"]["abbrev"], "hs": b["homeTeam"].get("score", 0),
-                          "as": b["awayTeam"].get("score", 0), "players": players})
+                          "as": b["awayTeam"].get("score", 0), "p1": t1.get(gid), "players": players})
         games.sort(key=lambda g: (g["date"], g["id"]))
         return games
 
@@ -281,7 +287,13 @@ class AHLAdapter:
                     info, st = p.get("info", {}), p.get("stats", {})
                     players.append({"id": info.get("id"), "name": f"{(info.get('firstName') or ' ')[0]}. {info.get('lastName', '')}",
                                     "team": team, "g": int(st.get("goals") or 0), "a": int(st.get("assists") or 0)})
-            games.append({"id": g["game_id"], "date": g["date_played"], "home": g["home_team_name"],
+            p1 = {g["home_team_name"]: 0, g["visiting_team_name"]: 0}
+            for per in summ.get("periods") or []:
+                if str((per.get("info") or {}).get("id")) == "1":
+                    for b in per.get("goals") or []:
+                        dom = (b.get("team") or {}).get("id") == ((summ.get("homeTeam") or {}).get("info") or {}).get("id")
+                        p1[g["home_team_name"] if dom else g["visiting_team_name"]] += 1
+            games.append({"id": g["game_id"], "p1": p1 if summ.get("periods") else None, "date": g["date_played"], "home": g["home_team_name"],
                           "away": g["visiting_team_name"], "hs": int(g.get("home_goal_count") or 0),
                           "as": int(g.get("visiting_goal_count") or 0), "players": players})
         games.sort(key=lambda x: (x["date"], int(x["id"])))
@@ -438,7 +450,7 @@ class DELAdapter:
         return games
 
 
-ADAPTERS = [NHLAdapter, AHLAdapter, LiigaAdapter, DELAdapter]
+ADAPTERS = [NHLAdapter, AHLAdapter]   # + KHL ci-dessous ; Liiga et DEL gardées dans le code mais plus suivies (Hugo, 24/12/2026)
 try:  # KHL : feuilles de match PDF de khl.ru (pypdf) + calendrier OddsPapi
     from khl import KHLAdapter
     import pypdf  # noqa: F401
@@ -596,8 +608,8 @@ def render(all_res: list, stats: dict, day: dt.date, cfg: dict) -> str:
 padding:10px 12px;margin:10px 0;box-shadow:0 1px 3px #0002}}.t{{display:flex;justify-content:space-between;gap:8px}}.t span{{font-weight:700}}
 .m{{color:#666;font-size:13px;margin:4px 0}}.p,.n{{font-size:13px}}.n{{color:#b00020}}i{{font-weight:400;color:#888}}</style></head><body>
 <h1>Paris du {day.strftime('%d.%m.%Y')}</h1>
-<p>Modèle de proba (forme, adversaire, domicile/extérieur, fatigue, joueurs, blessures). 3 à 5 paris par sport,
-cote entre 1,35 et 2,00, un seul pari par match. « Value » = proba × cote (indicatif).</p>{cards}
+<p>Modèle de proba (forme, adversaire, domicile/extérieur, fatigue, joueurs, blessures). Au plus 5 paris par sport,
+cote entre 1,30 et 2,00, un seul par match, plus 3 paris fun par sport (1,70 à 4,00). « Value » = proba × cote (indicatif).</p>{cards}
 <h3>Couverture</h3><ul>{st}</ul></body></html>"""
 
 

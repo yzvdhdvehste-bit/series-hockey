@@ -7,11 +7,17 @@ une alerte Telegram quand une équipe domine mais est menée ou à égalité, ou
 de la saison (remontadas) suggère qu'elle va marquer / gagner.
 
 Sources live (gratuites, sans clé)
-  Foot   : site.api.espn.com soccer/<compétition>/scoreboard, seulement LIVE_FOOT (Premier League,
-           Ligue 1, Bundesliga, Liga, coupes d'Europe) : score, buts, rouges, tirs, cadrés, possession, corners
+  Foot   : site.api.espn.com soccer/<compétition>/scoreboard, seulement LIVE_FOOT (les 5
+           grands championnats) : score, buts, rouges, tirs, cadrés, possession, corners
   NHL    : api-web.nhle.com/v1/score/now (score, tirs au but, buts)
   NBA    : site.api.espn.com basketball/nba/scoreboard (score par quart-temps)
-  KHL, DEL, AHL, Liiga : pas de stats live gratuites fiables branchées pour l'instant.
+  AHL    : HockeyTech (score, tirs, buts)
+  KHL    : pas de stats live gratuites et fiables, donc pas d'alertes.
+
+Marchés (Hugo, 24/12/2026)
+  Foot   : les deux équipes marquent, gagnant ou nul, remboursé si nul, plus de 1,5 but en 1re mi-temps
+  Hockey : équipe qui domine et va marquer (jamais le nombre de buts du match)
+  NBA    : gagnant
 
 Cotes : Hugo répond à l'alerte sur Telegram avec la cote (« 2,10 ») ou « non » s'il ne joue pas.
 Sans réponse, l'alerte compte quand même dans le bilan, avec la cote minimale estimée.
@@ -69,10 +75,9 @@ CFG = {
     "nhl_tirs_ecart": 8, "nhl_recent_min": 10, "nhl_recent_tirs": 5,
     # NBA
     "nba_retard": (3, 10), "nba_fav_proba": 0.62,
-    # total de buts (plus / moins)
-    "foot_total_minute": (25, 75), "foot_over_cadres_90": 10, "foot_over_tirs_90": 28,
-    "foot_under_minute": (55, 75), "foot_under_cadres_max": 3,
-    "nhl_over_tirs_60": 70, "total_proba_min": 0.58,
+    # foot, +1,5 but en 1re mi-temps
+    "mt_minute": (12, 32), "mt_cadres_90": 10, "mt_tirs_90": 26,
+    "proba_min": 0.50, "cote_plancher": 1.30,   # cote mini annoncée entre 1,30 et 2,00
     # profils (remontadas)
     "profil_min_n": 5, "profil_foot_taux": 0.55, "profil_nhl_taux": 0.40, "profil_nba_taux": 0.35,
 }
@@ -85,8 +90,9 @@ NOMS_FR = {"UEFA Champions League": "Ligue des champions", "UEFA Europa League":
            "Portuguese Primeira Liga": "Liga Portugal"}
 
 SPORT_ICON = {"Foot": "⚽", "Hockey": "🏒", "Basket": "🏀"}
-MARCHES = {"next": "Prochain but", "btts": "Les deux équipes marquent", "win": "Victoire", "dc": "Double chance",
-           "over": "Plus de buts", "under": "Moins de buts"}
+MARCHES = {"next": "Prochain but", "btts": "Les deux équipes marquent", "win": "Victoire", "dc": "Gagnant ou nul",
+           "dnb": "Remboursé si nul", "mt": "+1,5 but en 1re mi-temps", "marque": "Équipe qui marque",
+           "over": "Plus de buts", "under": "Moins de buts"}   # over / under : anciennes alertes seulement
 
 
 # --------------------------------------------------------------------------- #
@@ -335,27 +341,8 @@ def _parse_all(fn, events) -> list:
     return out
 
 
-# Championnats suivis en live (Hugo, 10/12/2026) : les compétitions sérieuses proposées en live sur Winamax.
-# Jamais de jeunes (U17, U19…), d'amicaux ni de petits championnats exotiques.
-LIVE_FOOT = {
-    # Europe : 1re et 2e divisions des grands pays
-    "fra.1": "Ligue 1", "fra.2": "Ligue 2", "eng.1": "Premier League", "eng.2": "Championship",
-    "esp.1": "Liga", "esp.2": "Liga 2", "ger.1": "Bundesliga", "ger.2": "2. Bundesliga",
-    "ita.1": "Serie A", "ita.2": "Serie B", "ned.1": "Eredivisie", "por.1": "Liga Portugal",
-    "bel.1": "Pro League (Belgique)", "tur.1": "Süper Lig", "sco.1": "Premiership (Écosse)",
-    "sui.1": "Super League (Suisse)", "aut.1": "Bundesliga (Autriche)", "gre.1": "Super League (Grèce)",
-    # coupes d'Europe et nationales
-    "uefa.champions": "Ligue des champions", "uefa.europa": "Ligue Europa", "uefa.europa.conf": "Ligue Europa Conférence",
-    "fra.coupe_de_france": "Coupe de France", "eng.fa": "FA Cup", "eng.league_cup": "Carabao Cup",
-    "esp.copa_del_rey": "Coupe du Roi", "ger.dfb_pokal": "Coupe d'Allemagne", "ita.coppa_italia": "Coupe d'Italie",
-    # Amériques
-    "usa.1": "MLS", "bra.1": "Brasileirão", "arg.1": "Liga Profesional (Argentine)", "mex.1": "Liga MX",
-    "conmebol.libertadores": "Copa Libertadores",
-    # sélections (compétitions officielles seulement, pas d'amicaux)
-    "fifa.world": "Coupe du monde", "uefa.euro": "Euro", "uefa.nations": "Ligue des nations",
-    "fifa.worldq.uefa": "Qualifs Coupe du monde (Europe)", "uefa.euroq": "Qualifs Euro", "conmebol.america": "Copa América",
-    "caf.nations": "Coupe d'Afrique des nations",
-}
+# Championnats suivis en live (Hugo, 24/12/2026) : les 5 grands championnats, rien d'autre.
+LIVE_FOOT = {"fra.1": "Ligue 1", "esp.1": "Liga", "ger.1": "Bundesliga", "ita.1": "Serie A", "eng.1": "Premier League"}
 _LIGUES: dict = {}          # "l:<id ESPN>" -> nom affiché, construit au premier passage
 _JEUNES = ("U17", "U18", "U19", "U20", "U21", "U23", "Youth", "Women", "Féminin")
 
@@ -675,31 +662,31 @@ def p_marque(lam_min: float, reste: float) -> float:
     return 1 - math.exp(-lam_min * max(reste, 0))
 
 
-def p_au_moins(k: int, mu: float) -> float:
-    """P(N >= k) pour N ~ Poisson(mu)."""
-    return 1 - sum(math.exp(-mu) * mu ** i / math.factorial(i) for i in range(k))
-
-
-def ligne_over(buts: int, mu: float):
-    """La ligne la plus haute (buts + 0,5 ou + 1,5) qui garde une proba suffisante : (ligne, proba) ou None."""
-    best = None
-    for k in (1, 2, 3):
-        p = p_au_moins(k, mu)
-        if p >= CFG["total_proba_min"]:
-            best = (buts + k - 0.5, p)
-    return best
+def issues(diff: int, mx: float, my: float) -> tuple:
+    """(P(gagne), P(nul), P(perd)) pour une équipe à `diff` buts d'écart, avec mx et my buts attendus d'ici la fin."""
+    w = n = 0.0
+    px = [math.exp(-mx) * mx ** i / math.factorial(i) for i in range(9)]
+    py = [math.exp(-my) * my ** i / math.factorial(i) for i in range(9)]
+    for i, a in enumerate(px):
+        for j, b in enumerate(py):
+            e = diff + i - j
+            w += a * b * (e > 0)
+            n += a * b * (e == 0)
+    return w, n, max(0.0, 1 - w - n)
 
 
 def regles_foot(g, H: Historique, P: Profils) -> list:
     out = []
     lo, hi = CFG["foot_minute"]
-    if g["state"] != "in" or g.get("halftime") or not (lo <= g["el"] <= hi):
+    if g["state"] != "in" or g.get("halftime") or not (CFG["mt_minute"][0] <= g["el"] <= hi):
         return out
     st = g["stats"]
     has = all(st[k].get("totalShots") is not None for k in "ha") and (st["h"].get("totalShots") or 0) + (st["a"].get("totalShots") or 0) > 0
     reste = 93 - g["el"]
     if has:
-        out += total_foot(g, reste)
+        out += mi_temps_foot(g)
+    if g["el"] < lo:
+        return out
     for x, y in (("h", "a"), ("a", "h")):
         diff = g[f"{x}s"] - g[f"{y}s"]
         if diff not in (-1, 0) or g["red"][x] > g["red"][y]:
@@ -739,49 +726,35 @@ def regles_foot(g, H: Historique, P: Profils) -> list:
         # buts par minute de l'équipe, gonflés par la domination
         lam_x = 1.35 / 90 * clamp(2 * share, 0.6, 1.8) * (1.25 if g["red"][y] > g["red"][x] else 1)
         lam_y = 1.35 / 90 * clamp(2 * (1 - share), 0.4, 1.4)
-        p_next = lam_x / (lam_x + lam_y) * p_marque(lam_x + lam_y, reste)
+        w, nul, l = issues(diff, lam_x * reste, lam_y * reste)
         if diff == -1 and g[f"{x}s"] == 0:
             out.append({"side": x, "market": "btts", "p": p_marque(lam_x, reste), "raisons": raisons,
                         "pourquoi": f"{nom} domine mais n'a pas encore marqué" if (dom_total or dom_recent) else f"{nom} revient souvent au score"})
-        elif diff == 0 and g["fav"] == x and dom_total and g["el"] >= 55:
-            p_win = p_next * (1 - 0.35 * p_marque(lam_y, reste / 2))
-            out.append({"side": x, "market": "win", "p": p_win, "raisons": raisons, "pourquoi": f"{nom}, favori, écrase le match à égalité"})
+        elif diff == 0:
+            out.append({"side": x, "market": "dnb", "p": w / max(0.01, w + l), "raisons": raisons,
+                        "pourquoi": f"{nom} domine à égalité"})
         else:
-            pq = f"{nom} domine mais est mené" if diff == -1 else f"{nom} pousse à égalité"
-            if remontada and not (dom_total or dom_recent):
-                pq = f"{nom} est mené mais revient souvent au score"
-            out.append({"side": x, "market": "next", "p": p_next, "raisons": raisons, "pourquoi": pq})
+            out.append({"side": x, "market": "dc", "p": w + nul, "raisons": raisons,
+                        "pourquoi": f"{nom} domine mais est mené" if (dom_total or dom_recent)
+                        else f"{nom} est mené mais revient souvent au score"})
     return out
 
 
-def total_foot(g, reste) -> list:
-    """Plus de buts : match très ouvert (beaucoup de tirs cadrés des deux côtés). Moins de buts : match fermé."""
+def mi_temps_foot(g) -> list:
+    """Plus de 1,5 but en 1re mi-temps : il manque 1 but et le match est très ouvert."""
     st, el = g["stats"], max(g["el"], 1)
+    lo, hi = CFG["mt_minute"]
+    if not (lo <= g["el"] <= hi) or g["hs"] + g["as"] != 1:
+        return []
     sh = (st["h"].get("totalShots") or 0) + (st["a"].get("totalShots") or 0)
     ot = (st["h"].get("shotsOnTarget") or 0) + (st["a"].get("shotsOnTarget") or 0)
-    buts = g["hs"] + g["as"]
-    ot90, sh90 = ot / el * 90, sh / el * 90
-    raisons = [f"📊 Tirs {int(st['h'].get('totalShots') or 0)}-{int(st['a'].get('totalShots') or 0)} · "
-               f"cadrés {int(st['h'].get('shotsOnTarget') or 0)}-{int(st['a'].get('shotsOnTarget') or 0)}",
-               f"📈 Rythme : {ot90:.0f} tirs cadrés par match (moyenne ≈ 8)"]
-    lo, hi = CFG["foot_total_minute"]
-    out = []
-    if lo <= g["el"] <= hi and ot90 >= CFG["foot_over_cadres_90"] and sh90 >= CFG["foot_over_tirs_90"] \
-            and min(st["h"].get("shotsOnTarget") or 0, st["a"].get("shotsOnTarget") or 0) >= 2:
-        lam = 2.7 / 90 * clamp(ot90 / 8, 0.9, 1.35)
-        lp = ligne_over(buts, lam * reste)
-        if lp:
-            out.append({"side": "t", "market": "over", "ligne": lp[0], "p": lp[1], "raisons": raisons,
-                        "pourquoi": "Match très ouvert, les deux équipes tirent beaucoup au but"})
-    lo, hi = CFG["foot_under_minute"]
-    if lo <= g["el"] <= hi and ot <= CFG["foot_under_cadres_max"] and abs(g["hs"] - g["as"]) <= 1 and not any(g["red"].values()):
-        lam = 2.7 / 90 * clamp(ot90 / 8, 0.45, 1.0)
-        p0 = math.exp(-lam * reste)
-        p = p0 * (1 + lam * reste)  # au plus 1 but de plus
-        if p >= CFG["total_proba_min"]:
-            out.append({"side": "t", "market": "under", "ligne": buts + 1.5, "p": p, "raisons": raisons,
-                        "pourquoi": "Match fermé, presque aucun tir cadré"})
-    return out
+    if ot / el * 90 < CFG["mt_cadres_90"] or sh / el * 90 < CFG["mt_tirs_90"]:
+        return []
+    lam = 2.7 / 90 * clamp(ot / el * 90 / 8, 0.9, 1.35)
+    return [{"side": "t", "market": "mt", "ligne": 1.5, "p": p_marque(lam, 47 - el),
+             "raisons": [f"📊 Tirs {int(st['h'].get('totalShots') or 0)}-{int(st['a'].get('totalShots') or 0)} · "
+                         f"cadrés {int(st['h'].get('shotsOnTarget') or 0)}-{int(st['a'].get('shotsOnTarget') or 0)}"],
+             "pourquoi": "Match très ouvert, il manque 1 but avant la pause"}]
 
 
 def regles_nhl(g, H: Historique, P: Profils) -> list:
@@ -793,14 +766,6 @@ def regles_nhl(g, H: Historique, P: Profils) -> list:
     if sh is None or sa is None:
         return out
     reste = 60 - g["el"]
-    rythme = (sh + sa) / max(g["el"], 1) * 60
-    if rythme >= CFG["nhl_over_tirs_60"] and g["el"] <= 50:
-        lam = 6.1 / 60 * clamp(rythme / 58, 0.9, 1.3)
-        lp = ligne_over(g["hs"] + g["as"], lam * reste)
-        if lp:
-            out.append({"side": "t", "market": "over", "ligne": lp[0], "p": lp[1],
-                        "raisons": [f"📊 Tirs au but {int(sh)}-{int(sa)}", f"📈 Rythme : {rythme:.0f} tirs par match (moyenne ≈ 58)"],
-                        "pourquoi": "Match très ouvert, énormément de tirs"})
     for x, y in (("h", "a"), ("a", "h")):
         diff = g[f"{x}s"] - g[f"{y}s"]
         if diff not in (-1, 0):
@@ -826,19 +791,12 @@ def regles_nhl(g, H: Historique, P: Profils) -> list:
         share = (sx + 2) / (sx + sy + 4)
         if dom_recent and rx + ry > 0:
             share = 0.5 * share + 0.5 * (rx + 1) / (rx + ry + 2)
-        lam = 3.0 / 60  # buts par minute dans un match NHL (les 2 équipes)
-        p_next = clamp(share, 0.5, 0.75) * p_marque(lam * (1.25 if diff == -1 and reste < 5 else 1), reste)
-        if diff == -1 and reste <= 5:  # gardien sorti : le prochain but peut aussi être dans la cage vide
-            p_next *= 0.85
-        if diff == 0 and g["fav"] == x and g["el"] >= 40 and (dom_total or dom_recent):
-            p_win = clamp(share, 0.5, 0.72) * 0.95 + 0.0
-            out.append({"side": x, "market": "win", "p": p_win, "raisons": raisons,
-                        "pourquoi": f"{nom}, favori, domine à égalité (prolongation incluse)"})
-        else:
-            pq = f"{nom} domine mais est mené" if diff == -1 else f"{nom} pousse à égalité"
-            if remontada and not (dom_total or dom_recent):
-                pq = f"{nom} est mené mais revient souvent"
-            out.append({"side": x, "market": "next", "p": p_next, "raisons": raisons, "pourquoi": pq})
+        lam = 3.0 / 60  # buts par minute et par équipe
+        p = p_marque(2 * lam * clamp(share, 0.5, 0.72), reste)
+        pq = f"{nom} domine mais est mené" if diff == -1 else f"{nom} pousse à égalité"
+        if remontada and not (dom_total or dom_recent):
+            pq = f"{nom} est mené mais revient souvent"
+        out.append({"side": x, "market": "marque", "p": p, "raisons": raisons, "pourquoi": pq})
     return out
 
 
@@ -893,6 +851,12 @@ def libelle(market: str, nom: str, sport: str, ligne=None) -> str:
             " (prolongation incluse)" if sport == "Hockey" else "")
     if market == "next":
         return f"Prochain but : {nom}"
+    if market == "marque":
+        return f"{nom} marque encore au moins 1 but (temps réglementaire)"
+    if market == "mt":
+        return "Plus de 1,5 but en 1re mi-temps"
+    if market == "dnb":
+        return f"{nom} gagne, remboursé si nul"
     if market == "btts":
         return "Les deux équipes marquent : oui"
     if market == "win":
@@ -930,6 +894,18 @@ def settle(a: dict, g: dict):
         if g[f"{x}s"] + g[f"{y}s"] > n0:   # buts sans détail (rare) : on ne sait pas
             return None
         return False                        # plus aucun but
+    if a["market"] == "marque":
+        if len(g["goals"]) < min(g["hs"] + g["as"], 1):
+            return None
+        avant = int(a["score_alerte"].split("-")[0 if x == "h" else 1])
+        return sum(c == x and m <= 60 for c, m in g["goals"]) > avant
+    if a["market"] == "mt":
+        if len(g["goals"]) < g["hs"] + g["as"]:   # buts sans minute : on ne sait pas
+            return None
+        return sum(m < 46 for _, m in g["goals"]) > 1.5   # ESPN : 45'+x = 45, la 46e = 46
+    if a["market"] == "dnb":
+        d = g[f"{x}s"] - g[f"{y}s"]
+        return "void" if d == 0 else d > 0
     if a["market"] == "btts":
         return g["hs"] > 0 and g["as"] > 0
     if a["market"] == "win":
@@ -991,7 +967,7 @@ class Live:
             self.vu[k] += 1
             if self.vu[k] < CFG["confirmations"] or not self.peut_alerter(g, c["market"], c["side"]):
                 continue
-            if c["p"] < 0.40:   # trop incertain pour valoir une alerte
+            if c["p"] < CFG["proba_min"]:   # cote mini au-dessus de 2,00 : trop incertain
                 continue
             self.alerter(g, c)
         for k in [k for k in self.vu if k[0] == g["key"] and k not in vus]:
@@ -1010,7 +986,7 @@ class Live:
             "market": c["market"], "market_label": f"Live · {MARCHES[c['market']]}",
             "ligne": c.get("ligne"), "detail": libelle(c["market"], nom, g["sport"], c.get("ligne")), "pourquoi": c["pourquoi"], "raisons": c["raisons"],
             "score_alerte": f"{g['hs']}-{g['as']}", "buts_alerte": g["hs"] + g["as"], "el": round(g["el"], 1), "minute": minute,
-            "proba": round(p, 3), "real": round(p, 3), "cote_mini": round(1 / p, 2),
+            "proba": round(p, 3), "real": round(p, 3), "cote_mini": max(CFG["cote_plancher"], round(1 / p, 2)),
             "statut": "en cours", "joue": None, "cote_hugo": None, "message_id": None,
         }
         print(f"ALERTE {a['detail']} | {a['home']} {a['score_alerte']} {a['away']} {minute} | p={p:.2f}")
@@ -1081,12 +1057,12 @@ class Live:
         r = settle(a, g)
         if r is None:
             return
-        a["statut"] = "gagné" if r else "perdu"
+        a["statut"] = "annulé" if r == "void" else ("gagné" if r else "perdu")
         a["score"] = f"{g['hs']}-{g['as']}"
         cote = a.get("cote_hugo") or a["cote_mini"]
         a["cote"], a["cote_source"] = cote, ("Hugo" if a.get("cote_hugo") else "estimée")
         a["mise"] = 1.0
-        a["profit"] = round(cote - 1 if r else -1.0, 4)
+        a["profit"] = 0.0 if r == "void" else round(cote - 1 if r else -1.0, 4)
         a["regle_le"] = dt.datetime.now(TZ).date().isoformat()
         self.dirty = True
         print(f"Réglé : {a['detail']} ({a['home']}-{a['away']}) → {a['statut']}")
@@ -1115,6 +1091,32 @@ class Live:
         self.reponses()
         self.regler(self.games)
         return games
+
+
+def prochain_match(games: list) -> dt.datetime | None:
+    """Début du prochain match suivi d'ici demain 8 h (Paris). Relit aussi la journée d'aujourd'hui : le matin,
+    les tableaux « en direct » américains montrent encore la veille."""
+    now = now_utc()
+    loc = now.astimezone(TZ)
+    fin = loc.replace(hour=8, minute=0, second=0, microsecond=0)
+    if loc.hour >= 7:   # la veille de 8 h incluse : le rapport lance la surveillance vers 7 h 45
+        fin += dt.timedelta(days=1)
+    tous = list(games)
+    for fn in (poll_foot, poll_nhl, poll_nba):
+        try:
+            tous += fn(loc.date().isoformat())
+        except Exception as ex:  # noqa: BLE001
+            print(f"{fn.__name__} : programme du jour illisible ({ex})")
+    d = [g["start"] for g in tous if g["state"] == "pre" and now - dt.timedelta(hours=1) <= g["start"] <= fin]
+    return min(d) if d else None
+
+
+def demander_relais():
+    """Dit au workflow de se relancer (limite de durée atteinte alors qu'il reste des matchs)."""
+    print("Durée maximale atteinte : relais demandé.")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write("relais=true\n")
 
 
 def git_push():
@@ -1174,13 +1176,6 @@ def main():
         sys.exit(0 if mid else 1)
 
     L = Live(envoyer=not (args.une_passe or args.sans_envoi))
-    if not args.une_passe:  # rien en cours ni imminent et rien à régler : on s'arrête tout de suite (économise les minutes)
-        bientot = now_utc() + dt.timedelta(minutes=CFG["attente_sortie_min"])
-        g0 = L.poll()
-        if not any(g["state"] == "in" or (g["state"] == "pre" and g["start"] <= bientot) for g in g0) \
-                and not any(a["statut"] == "en cours" for a in L.alertes):
-            print(f"{len(g0)} matchs au programme, aucun en cours ni dans les {CFG['attente_sortie_min']} min : rien à surveiller.")
-            return
     if not args.sans_profils:
         L.P.build(dt.datetime.now(TZ).date())
     if args.une_passe:
@@ -1189,8 +1184,7 @@ def main():
         return
 
     fin = time.time() + args.minutes * 60
-    vide = 0
-    dernier_git = 0.0
+    vide, dernier_git = 0, 0.0
     while time.time() < fin:
         t0 = time.time()
         try:
@@ -1198,7 +1192,6 @@ def main():
         except Exception as ex:  # noqa: BLE001
             print(f"Tour raté : {ex}")
             games = []
-        # sortie quand rien n'est en cours ni ne commence bientôt (le workflow relance plus tard)
         bientot = now_utc() + dt.timedelta(minutes=CFG["attente_sortie_min"])
         actif = any(g["state"] == "in" or (g["state"] == "pre" and g["start"] <= bientot) for g in games)
         attente = any(a["statut"] == "en cours" for a in L.alertes)
@@ -1208,11 +1201,22 @@ def main():
         if L.dirty and (time.time() - dernier_git > 60 or not actif):
             L.sauver(git=args.git)
             dernier_git = time.time()
-        if vide >= 3 and not (attente and vide < 20):
-            print("Aucun match en cours ni imminent : arrêt.")
-            break
+        if vide >= 3 and not (attente and vide < 20):   # plus rien en cours : attendre le prochain match, ou finir
+            debut = prochain_match(games)
+            if debut is None:
+                print("Plus aucun match suivi d'ici demain 8 h : arrêt.")
+                L.sauver(git=args.git)
+                return
+            reveil = min(fin, debut.timestamp() - 600)
+            print(f"Prochain match à {debut.astimezone(TZ):%H:%M} : pause.")
+            while time.time() < reveil:
+                time.sleep(min(300, max(1, reveil - time.time())))
+                L.reponses()   # les réponses de Hugo sur Telegram restent lues pendant la pause
+            vide = 0
+            continue
         time.sleep(max(1.0, CFG["intervalle_s"] - (time.time() - t0)))
     L.sauver(git=args.git)
+    demander_relais()
 
 
 if __name__ == "__main__":

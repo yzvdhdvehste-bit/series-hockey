@@ -423,7 +423,7 @@ def v_bilan(jour: str, hist: list, filtre: str, sports: list, genere: str) -> st
         rows = [r for r in hist if r.get("sport") == filtre]
     a = agg(rows)
     h = tete(jour) + ('<h1 class="titre rev" style="--i:1">Le <span class="or">bilan</span></h1>'
-                      '<p class="sous rev" style="--i:2">Bénéfice en % des mises (0,5 à 2 unités par pari, 1 pour les anciens), à la cote Winamax du jour ou estimée. Les alertes live (⚡) comptent dans le total : 1 unité, à la cote que tu as donnée, sinon à la cote minimale estimée.</p>')
+                      '<p class="sous rev" style="--i:2">Bénéfice en % des mises (0,5 à 2 unités par pari, 1 pour les anciens), à la cote Winamax ou Betclic du jour ou estimée. Les alertes live (⚡) comptent dans le total : 1 unité, à la cote que tu as donnée, sinon à la cote minimale estimée.</p>')
     h += '<div class="chips-sp rev" style="--i:2">' + "".join(
         f'<a href="#{"bilan" if s == "Tout" else "bilan-" + s}" class="{"on" if s == filtre else ""}">{SP.get(s, "")} {e(s)}</a>'
         for s in ["Tout"] + sports) + "</div>"

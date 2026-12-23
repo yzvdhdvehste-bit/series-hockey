@@ -28,6 +28,7 @@ env:
 
 permissions:
   contents: write   # pour sauvegarder l'historique des paris (dossier suivi/)
+  actions: write    # pour lancer la surveillance live du jour
 
 concurrency:
   group: rapport
@@ -106,6 +107,11 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Suivi des paris : $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - name: Lancement des alertes live du jour
+        if: always() && !inputs.essai && steps.garde.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run live.yml --ref "$GITHUB_REF_NAME"
       - name: Rapport en pièce jointe du run
         if: always() && steps.garde.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
