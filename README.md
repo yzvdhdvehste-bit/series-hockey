@@ -51,7 +51,7 @@ Quota OddsPapi (250 requêtes par mois) : 2 requêtes Winamax et 1 repère Unibe
 ## Débrief et alertes sur mesure
 
 - `debrief.py` : chaque matin, chaque pari de la veille reçoit un verdict (solide, de justesse, malchance, mauvaise analyse) d'après l'écart à la ligne et ce qui s'est passé dans le match. Fichier `suivi/debrief/<jour>.json`, résumé sur Telegram.
-- `alertes_perso.py` : un message « Alertes : nom ; nom ; nom » envoyé au bot est épinglé et sert de liste. Le matin, une belle série (8 sur 10 récents, 60 % de chances au moins) déclenche un message. La liste n'est ni dans le dépôt, ni dans les journaux.
+- `alertes_perso.py` : un message « Alertes : nom ; nom ; nom » envoyé au bot est épinglé et sert de liste. Le matin, une belle série (8 sur 10 récents, 60 % de chances au moins) déclenche un message. La liste n'est ni dans le dépôt, ni dans les journaux. Les jours sans match, le bot ne répond pas tout de suite : la liste est lue au plus tard avec le rapport de 8 h.
 
 ## Tennis
 
@@ -63,7 +63,7 @@ Test de `backtest/tennis_test.py` (24/12/2026, 48 852 matchs ATP et WTA de 2022 
 
 - Marge des bookmakers français, relevée le 24/12/2026 sur 50 matchs environ : 12 à 18 % chez Winamax et Unibet (NBA 16 %, hockey 15 %, foot 13 %), contre 5 à 6 % dans les cotes du test sur les saisons passées. Le calcul enlève maintenant la marge lue sur chaque marché, 15 % quand elle est inconnue.
 - `backtest/petits_marches.py` : 14 729 matchs de foot (2024-25 à décembre 2026), cotes Bet365. Le modèle n'ajoute rien à la cote, ni dans les 5 grands championnats, ni dans 17 petits. Marge de 5,6 % dans les grands et de 7,9 % dans les petits. Les paris que le modèle seul trouve bons perdent 11 % dans les deux cas. Entre 1,30 et 2,00, un pari au hasard perd 4 à 5 %, contre 7 à 9 % sur toutes les cotes.
-- « Les deux équipes marquent au 1er tiers », contrôle sur les matchs joués : AHL 2025-26, 973 matchs, « non » annoncé 66,4 % et réel 66,7 % ; AHL 2026-27, 322 matchs, 69,3 % et 69,3 % ; KHL 2026-27, 286 matchs, 75,5 % et 73,8 %.
+- « Les deux équipes marquent au 1er tiers », contrôle sur les matchs joués : AHL 2025-26, 973 matchs, « non » annoncé 66,4 % et réel 66,7 % ; AHL 2026-27, 322 matchs, 69,3 % et 69,3 % ; KHL 2026-27, 286 matchs, 75,5 % et 73,8 %. En NHL, « oui » arrive 3 points de plus que prévu sur les deux saisons (1 479 matchs) : le calcul y est un peu prudent.
 - AHL et KHL : pas de cotes passées gratuites, donc pas de test possible. Winamax propose l'AHL (résultat, périodes, les deux équipes marquent) et rien n'a été vu pour la KHL ; Unibet a les deux. `carnet.py` suit le rendement par championnat (`ligues` dans `suivi/cotes/bilan.json`).
 
 ## Montante
