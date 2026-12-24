@@ -568,7 +568,12 @@ def by_sport_picks(picks: list) -> dict:
 # Départ 10 €, encaissement après 5 paliers gagnés ; un palier perdu fait repartir à 10 €. L'état est recalculé
 # à chaque fois à partir des paris marqués "montante" dans l'historique.
 # --------------------------------------------------------------------------- #
-MONTANTE = {"depart": 10.0, "paliers": 5, "cote_min": 1.30, "cote_max": 1.60, "proba_min": 0.60}
+BANKROLL = 100.0   # € ; 1 unité = 1 % de la bankroll
+MONTANTE = {"depart": 5.0, "paliers": 5, "cote_min": 1.30, "cote_max": 1.60, "proba_min": 0.60}
+
+
+def euros(x: float) -> str:
+    return (f"{x:.0f}" if x == int(x) else f"{x:.2f}").replace(".", ",") + " €"
 
 
 def montante_etat(hist: list) -> dict:
@@ -655,7 +660,7 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: 
                 L.append(f"\n{p['home']}–{p['away']} · {paris_hour(p)}")
             cote = f"cote {p['cote_winamax']:.2f} {p.get('bookmaker') or ''}".strip().replace(".", ",") if p.get("cote_winamax") else "cote estimée " + f"{1 / (p['real'] * 1.07):.2f}".replace(".", ",")
             warn = f" · ⚠️{len(p['contre'])}" if p.get("contre") else ""
-            mise = f" · mise {p['mise']:g} u".replace(".", ",") if p.get("mise") else ""
+            mise = f" · mise {p['mise']:g} u ({euros(p['mise'] * BANKROLL / 100)})".replace(".", ",") if p.get("mise") else ""
             L.append(f"• {p['detail']} – {pct(p['real'])} · {cote}{mise} · {paris_hour(p)}{warn}")
     if hist:
         last_day = daily(hist)[-1]["date"]
