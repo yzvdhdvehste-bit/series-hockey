@@ -727,6 +727,13 @@ def main():
         carnet.enregistrer(day, cands, cotes_winamax.STATS["requests"])
     except Exception as ex:
         print(f"Carnet de cotes : erreur à l'enregistrement {ex!r}")
+    try:  # tennis : cotes du vainqueur gardées dans le carnet, sans pari conseillé
+        import tennis
+        lignes, req = tennis.relever(day)
+        if lignes or req:
+            carnet.ajouter(day, lignes, req)
+    except Exception as ex:
+        print(f"Tennis : erreur {ex!r}")
     if not args.date:
         try:  # alertes sur ses équipes et ses joueurs (liste privée, lue sur Telegram : ne rien imprimer d'elle)
             import alertes_perso

@@ -59,6 +59,17 @@ def _ecrire(path: Path, data: dict):
     path.write_text(json.dumps(tete, ensure_ascii=False)[:-1] + ', "cotes": [\n' + lignes + "\n]}\n", encoding="utf-8")
 
 
+def ajouter(day: dt.date, lignes: list, requetes: int):
+    """Ajoute des lignes déjà prêtes au carnet du jour (tennis : suivi seulement, aucun pari conseillé)."""
+    f = DIR / f"{day.isoformat()}.json"
+    data = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"date": day.isoformat(), "requetes": 0, "cotes": []}
+    neufs = {c["sport"] for c in lignes}
+    data["cotes"] = [c for c in data["cotes"] if c["sport"] not in neufs] + lignes
+    data["requetes"] = int(data.get("requetes") or 0) + requetes
+    DIR.mkdir(parents=True, exist_ok=True)
+    _ecrire(f, data)
+
+
 def compter_requetes(day: dt.date, n: int):
     """Ajoute n requêtes au compte du jour (second contrôle)."""
     f = DIR / f"{day.isoformat()}.json"

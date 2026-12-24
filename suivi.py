@@ -803,7 +803,9 @@ def main():
     hist = regler(today, cfg, resultats)
     try:   # carnet de cotes : toutes les vraies cotes des jours passés
         import carnet
-        carnet.regler(today, lambda c: resultats(c)[0])
+        import tennis
+        res_tennis = tennis.Resultats(today)
+        carnet.regler(today, lambda c: res_tennis(c) if c["sport"] == "Tennis" else resultats(c)[0])
     except Exception as ex:  # noqa: BLE001
         print(f"Carnet de cotes non réglé ({ex!r})")
     try:   # débrief : ce qui est passé, ce qui a raté, et pourquoi

@@ -11,78 +11,23 @@ Pas de cotes gratuites ici : ce test dit si les chances annoncées sont justes, 
 """
 from __future__ import annotations
 
-import concurrent.futures as cf
 import datetime as dt
 import json
 import math
-import re
 import sys
-import unicodedata
-import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
-BRUT = ICI.parent / "cache" / "tennis.json"
+sys.path.insert(0, str(ICI.parent))
+import tennis  # noqa: E402
+from tennis import BRUT, abandon, cinq_sets, quand, surface  # noqa: E402
+
 SORTIE = ICI / "resultats" / "tennis.json"
-URL = "https://site.api.espn.com/apis/site/v2/sports/tennis/{}/scoreboard?dates={:%Y%m%d}"
-GAZON = ("wimbledon", "halle", "hertogenbosch", "rosmalen", "eastbourne", "mallorca", "nottingham", "birmingham", "bad homburg", "newport", "queen")
-TERRE = ("buenos aires", "rio de janeiro", "santiago", "cordoba", "houston", "marrakech", "charleston", "bogota", "monte", "barcelona", "madrid",
-         "rome", "geneva", "hamburg", "bastad", "gstaad", "umag", "kitzbuhel", "estoril", "bucharest", "munich", "belgrade", "rabat", "strasbourg",
-         "palermo", "lausanne", "budapest", "iasi", "contrexeville", "florianopolis", "parma", "rouen", "istanbul", "cagliari", "roland garros",
-         "banja luka", "saint-malo", "makarska", "la bisbal", "oeiras", "antalya", "valencia", "bol", "reus")
-
-
-def net(s):
-    return unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
-
-
-def surface(nom, lieu, d):
-    t = net(nom + " " + lieu)
-    m = d.month
-    if any(x in t for x in GAZON) or (m == 6 and any(x in t for x in ("london", "stuttgart", "berlin"))):
-        return "gazon"
-    if any(x in t for x in TERRE) or (m in (4, 5) and "miami" not in t) or (m == 5 and "paris" in t) or ("lyon" in t and m == 5):
-        return "terre"
-    return "dur"
-
-
-def lire(tour, d):
-    for _ in range(3):
-        try:
-            with urllib.request.urlopen(URL.format(tour, d), timeout=60) as r:
-                return json.loads(r.read())
-        except Exception as ex:  # noqa: BLE001
-            err = ex
-    print("illisible", tour, d, err)
-    return {}
 
 
 def collecte():
-    M, jours, d = {}, [], dt.date(2022, 1, 3)
-    while d <= dt.date(2026, 12, 20):
-        jours += [("atp", d), ("wta", d)]
-        d += dt.timedelta(days=4)
-    with cf.ThreadPoolExecutor(8) as ex:
-        for s in ex.map(lambda x: lire(*x), jours):
-            for e in s.get("events", []):
-                for g in e.get("groupings") or []:
-                    sl = g["grouping"]["slug"]
-                    if "singles" not in sl:
-                        continue
-                    for c in g["competitions"]:
-                        J = c.get("competitors") or []
-                        if not c["status"]["type"].get("completed") or len(J) != 2 or not any(j.get("winner") for j in J):
-                            continue
-                        if any(not (j.get("athlete") or {}).get("displayName") or str(j.get("id", "-")).startswith("-") for j in J):
-                            continue
-                        w, l = (J if J[0].get("winner") else J[::-1])
-                        M[c["id"]] = {"id": c["id"], "d": c["date"][:16], "t": "ATP" if sl.startswith("mens") else "WTA", "nom": e["name"],
-                                      "lieu": (c.get("venue") or {}).get("fullName") or "", "gc": bool(e.get("major")),
-                                      "tour": (c.get("round") or {}).get("displayName") or "",
-                                      "w": w["id"], "l": l["id"], "wn": w["athlete"]["displayName"], "ln": l["athlete"]["displayName"],
-                                      "sw": [int(x["value"]) for x in w.get("linescores") or []], "sl": [int(x["value"]) for x in l.get("linescores") or []],
-                                      "note": ((c.get("notes") or [{}])[0].get("text") or "")}
+    M = tennis.collecter(dt.date(2022, 1, 3), dt.date(2026, 12, 20))
     BRUT.parent.mkdir(exist_ok=True)
     BRUT.write_text(json.dumps(sorted(M.values(), key=lambda m: m["d"])))
     print("COLLECTE", len(M), "matchs")
@@ -132,46 +77,19 @@ def set_prob(p, cinq):
 
 def analyse():
     M = json.loads(BRUT.read_text())
-    R, n_ab = [], 0
-    E, S, N, NS = defaultdict(lambda: 1500.0), defaultdict(lambda: 1500.0), defaultdict(int), defaultdict(int)
-    H, F, D = defaultdict(int), defaultdict(list), defaultdict(list)
-    surf = defaultdict(int)
+    R, n_ab, N, surf = [], 0, tennis.Niveaux(), defaultdict(int)
     for m in M:
-        d = dt.datetime.fromisoformat(m["d"].replace("Z", ""))
-        cinq = m["t"] == "ATP" and m["gc"] and "qualif" not in m["tour"].lower()
-        besoin = 3 if cinq else 2
-        gagnes = sum(a > b for a, b in zip(m["sw"], m["sl"]))
-        abandon = gagnes < besoin or not m["sw"] or bool(re.search(r"\bret|walk|w/o|def\.", m["note"].lower()))
+        d, cinq = quand(m), cinq_sets(m)
         s = surface(m["nom"], m["lieu"], d.date())
         a, b = sorted((m["w"], m["l"]))
-        if not abandon:
-            f = {}
-            for j in (a, b):
-                rec = [x for x in D[j] if (d - x).days <= 14]
-                f[j] = {"e": E[j], "s": 0.5 * E[j] + 0.5 * S[(j, s)], "forme": sum(F[j][-10:]) / max(1, len(F[j][-10:])), "fat": len(rec),
-                        "abs": int(bool(D[j]) and (d - D[j][-1]).days > 45), "n": N[j]}
-            x = [(f[a]["e"] - f[b]["e"]) / 400, (f[a]["s"] - f[b]["s"]) / 400, f[a]["forme"] - f[b]["forme"],
-                 math.tanh((H[(a, b)] - H[(b, a)]) / 2), (f[a]["fat"] - f[b]["fat"]) / 5, f[a]["abs"] - f[b]["abs"]]
-            tot = sum(m["sw"]) + sum(m["sl"])
-            R.append({"an": d.year, "t": m["t"], "s": s, "cinq": cinq, "x": x, "y": int(m["w"] == a), "nmin": min(f[a]["n"], f[b]["n"]),
-                      "s1": int((m["sw"][0] > m["sl"][0]) == (m["w"] == a)), "sets": len(m["sw"]), "jeux": tot,
+        if not abandon(m):
+            R.append({"an": d.year, "t": m["t"], "s": s, "cinq": cinq, "x": N.traits(a, b, s, d), "y": int(m["w"] == a), "nmin": min(N.N[a], N.N[b]),
+                      "s1": int((m["sw"][0] > m["sl"][0]) == (m["w"] == a)), "sets": len(m["sw"]), "jeux": sum(m["sw"]) + sum(m["sl"]),
                       "tb": int(any({p, q} == {6, 7} for p, q in zip(m["sw"], m["sl"])))})
             surf[(d.year, s)] += 1
         else:
             n_ab += 1
-        if not m["sw"] or (gagnes == 0 and abandon):
-            continue   # forfait avant le match : aucune information
-        for T, C, kw, kl in ((E, N, m["w"], m["l"]), (S, NS, (m["w"], s), (m["l"], s))):
-            p = 1 / (1 + 10 ** ((T[kl] - T[kw]) / 400))
-            T[kw] += 250 / (C[kw] + 5) ** 0.4 * (1 - p)
-            T[kl] -= 250 / (C[kl] + 5) ** 0.4 * (1 - p)
-            C[kw] += 1
-            C[kl] += 1
-        H[(m["w"], m["l"])] += 1
-        F[m["w"]].append(1)
-        F[m["l"]].append(0)
-        D[m["w"]].append(d)
-        D[m["l"]].append(d)
+        N.ajoute(m, s, d)
     print("MATCHS", len(M), "abandons", n_ab, "surfaces", dict(surf))
     out = {"maj": dt.date.today().isoformat(), "matchs": len(R), "marches": []}
     NOMS = ["elo", "elo_surface", "forme10", "face_a_face", "fatigue", "absence45"]
