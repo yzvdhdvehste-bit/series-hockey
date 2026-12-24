@@ -178,7 +178,7 @@ def collecte(quoi):
     DATA.mkdir(parents=True, exist_ok=True)
     AM.blessures = lambda p: {}
     AM.gardiens = lambda: {}
-    AM.fiche = lambda *a, **k: None
+    AM.fiche = lambda *a, **k: {"joueurs": {"home": [], "away": []}}   # pas de fiche à dessiner ici
     marches.corrige = _corrige
     marches.modele_seul = lambda p, s: _corrige(p, s)   # on garde les deux versions : avec et sans série
     if hasattr(marches, "CALIB"):   # on mesure le modèle brut
