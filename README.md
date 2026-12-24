@@ -22,7 +22,7 @@ Chaque série affiche sa taille d'échantillon et une « proba réaliste » rame
 
 - Chaque jour, les paris du rapport sont enregistrés dans `suivi/paris/`, avec la cote Winamax du moment.
 - Le lendemain à midi, `suivi.py` les règle avec les vrais scores, met à jour `suivi/historique.json` et envoie sur Telegram le récap de la veille + le CRM (`suivi/paris_pour_le_goat.html`, rapport « Paris pour le goat » : fiche par match, Tout › Sport › Ligue, bénéfice en % de la mise).
-- Cotes : `cotes_winamax.py` via OddsPapi (secret `ODDSPAPI_KEY`, formule gratuite, 250 requêtes/mois), meilleure cote entre Winamax et Betclic. Sans cote disponible, cote estimée = 1 ÷ (proba × 1,07), marquée « estimée ».
+- Cotes : `cotes_winamax.py` via OddsPapi (secret `ODDSPAPI_KEY`, formule gratuite, 250 requêtes/mois), cote Winamax (Betclic est refusé par la formule gratuite). Sans cote disponible, cote estimée = 1 ÷ (proba × 1,07), marquée « estimée ».
 
 ## Modèle de proba (depuis décembre 2026)
 

@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 CACHE = HERE / "cache" / "odds"
 BASE = "https://api.oddspapi.io/v4"
 BOOK = "winamax.fr"
-BOOKS = {"winamax.fr": "Winamax", "betclic.fr": "Betclic"}   # la meilleure des deux cotes est gardée
+BOOKS = {"winamax.fr": "Winamax"}   # la meilleure cote est gardée. Betclic ("betclic.fr") est refusé par la formule gratuite OddsPapi (erreur 403).
 
 # compétition du rapport -> (sportId OddsPapi, tournamentId OddsPapi)
 TOURNAMENTS = {

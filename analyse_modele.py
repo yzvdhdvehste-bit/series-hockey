@@ -393,7 +393,7 @@ def selection(cands: list, sel: dict | None = None) -> list:
         f["value"] = round(f["real"] * c, 3)
         # une vraie cote passe devant une cote estimée ; à proba proche, la value départage
         f["score"] = f["real"] - s["penalite_contre"] * len(f["contre"]) + 0.25 * min(0.15, max(-0.15, f["value"] - 1)) \
-            - (0 if cote else 0.05)
+            - (0 if cote else 0.10)
     cov = defaultdict(lambda: [0, 0])
     for f in cands:
         c = cov[(f["league"], f["market"])]
