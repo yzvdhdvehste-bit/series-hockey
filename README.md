@@ -66,6 +66,14 @@ Test de `backtest/tennis_test.py` (24/12/2026, 48 852 matchs ATP et WTA de 2022 
 - « Les deux équipes marquent au 1er tiers », contrôle sur les matchs joués : AHL 2025-26, 973 matchs, « non » annoncé 66,4 % et réel 66,7 % ; AHL 2026-27, 322 matchs, 69,3 % et 69,3 % ; KHL 2026-27, 286 matchs, 75,5 % et 73,8 %. En NHL, « oui » arrive 3 points de plus que prévu sur les deux saisons (1 479 matchs) : le calcul y est un peu prudent.
 - AHL et KHL : pas de cotes passées gratuites, donc pas de test possible. Winamax propose l'AHL (résultat, périodes, les deux équipes marquent) et rien n'a été vu pour la KHL ; Unibet a les deux. `carnet.py` suit le rendement par championnat (`ligues` dans `suivi/cotes/bilan.json`).
 
+## Remise à zéro du bilan
+
+`BILAN_DEBUT` dans `suivi.py` : seuls les paris datés de ce jour ou après comptent dans le bilan (Telegram, rapport, montante, appli). `historique.json` garde tout.
+
+## Trois paris par jour au plus
+
+`par_jour` dans `SEL` (`analyse_modele.py`) : 3 paris au plus, tous sports confondus, à vérifier et fun compris. Ceux qui ont une cote Winamax passent d'abord. Aucun pari n'est ajouté pour remplir.
+
 ## Montante
 
 Chaque jour, `suivi.py` choisit un palier parmi les paris du jour (cote 1,30 à 1,60, la plus forte proba, vraie cote Winamax en priorité). Départ 5 €, 5 paliers, la mise suivante = mise + gains ; palier perdu = retour au départ, palier retiré avant le match = même palier le lendemain. Réglages : `MONTANTE` dans `suivi.py`.

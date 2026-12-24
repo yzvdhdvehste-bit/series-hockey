@@ -28,7 +28,8 @@ SEL = {"cote_min": 1.30, "cote_max": 2.00, "par_sport": 3, "proba_min": 0.50, "p
        "fun_min": 1.70, "fun_max": 4.00, "fun_sport": 2, "fun_proba": 0.27,
        "avantage_min": 0.03,   # règle de Hugo : chances >= 1 / cote + 3 points
        "ecart_max": 0.15,      # modèle plus de 15 points au-dessus de 1 / cote : il lui manque une info, on écarte
-       "si_cote_sport": 2, "info_marche": 2, "mise_max": 1.0, "mise_max_prouve": 3.0,
+       "par_jour": 3,          # tous sports confondus, à vérifier et fun compris (Hugo, 24/12/2026 : la qualité avant la quantité)
+       "si_cote_sport": 2, "info_marche": 1, "mise_max": 1.0, "mise_max_prouve": 3.0,
        "penalite_contre": 0.03, "marge_estimee": marches.MARGE_COTE}
 SPORT_OF = {"NHL": "Hockey", "AHL": "Hockey", "Liiga": "Hockey", "DEL": "Hockey", "KHL": "Hockey", "NBA": "Basket"}
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
@@ -483,7 +484,10 @@ def selection(cands: list, sel: dict | None = None) -> list:
                 deja.add(f["fixture"]["id"])
                 f["fun"] = False
                 picked.append(f)
-    return finir(picked)
+    # les meilleurs du jour seulement : cote Winamax d'abord, puis repère Unibet, puis sans cote ; jamais de pari pour remplir
+    jouables = sorted((f for f in picked if f["statut_conseil"] != "info"),
+                      key=lambda f: (f["statut_conseil"] != "conseil", not cote_ref(f), -f["score"]))[:s["par_jour"]]
+    return finir(jouables + [f for f in picked if f["statut_conseil"] == "info"])
 
 
 def carte_nba(cands: list, picked: list) -> list:

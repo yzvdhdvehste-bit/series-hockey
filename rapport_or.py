@@ -515,7 +515,8 @@ def charger_paris(jour: dt.date) -> list:
 
 
 def charger_hist() -> list:
-    return (json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else []) + charger_live()
+    from suivi import depuis_debut
+    return depuis_debut((json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else []) + charger_live())
 
 
 def charger_live() -> list:

@@ -105,6 +105,15 @@ def enregistrer_paris(day: dt.date, all_res: list, cfg: dict | None = None, info
 # --------------------------------------------------------------------------- #
 # 2. Règlement des paris de la veille
 # --------------------------------------------------------------------------- #
+# Bilan remis à zéro par Hugo : seuls les paris datés de ce jour ou après comptent (Telegram, rapport, montante, appli).
+# Les paris d'avant restent dans historique.json. Garder cette ligne telle quelle : l'appli lit la date ici.
+BILAN_DEBUT = "2026-12-25"
+
+
+def depuis_debut(hist: list) -> list:
+    return [h for h in hist if h["date"] >= BILAN_DEBUT]
+
+
 def load_hist() -> list:
     return json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else []
 
@@ -632,7 +641,7 @@ def montante_etat(hist: list) -> dict:
 
 def montante_du_jour(hist: list, today: dt.date) -> dict:
     """État + "pari" du jour (choisi une seule fois, puis marqué dans suivi/paris/), ou "attente" / aucun pari."""
-    et = {**montante_etat(hist), "pari": None, "attente": False}
+    et = {**montante_etat(depuis_debut(hist)), "pari": None, "attente": False}
     regles = {h["uid"] for h in hist}
     for f in PARIS.glob("*.json") if PARIS.exists() else []:
         if f.stem < today.isoformat():
@@ -704,7 +713,7 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: 
     f = PARIS / f"{today.isoformat()}.json"
     infos = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     picks = sorted(infos.get("paris", []), key=lambda p: (bool(p.get("fun")), -p["real"]))
-    if not hist and not picks and not infos:
+    if not hist and not picks and not infos and not bilan_veille:
         return None
     G = defaultdict(list)
     for p in picks:
@@ -738,21 +747,23 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: 
         L += ["", "🔎 Second contrôle avant les matchs : je te préviens ici si un joueur est absent ou si la cote est tombée trop bas."]
         if any(p["league"] in ("AHL", "KHL") for p in G["conseil"] + G["si_cote"]):
             L.append("(AHL et KHL : pas de source gratuite pour les absents, regarde la compo avant de jouer.)")
-    if hist:
+    if bilan_veille:
+        import debrief
+        L += ["", *debrief.lignes_telegram(bilan_veille)]
+    if not hist:
+        L += ["", f"📋 Bilan remis à zéro : il compte les paris à partir du {fr_date(BILAN_DEBUT)}. Rien de réglé pour l'instant."]
+    else:
         last_day = daily(hist)[-1]["date"]
         ya, tot = agg([r for r in hist if r["date"] == last_day]), agg(hist)
-        if bilan_veille:
-            import debrief
-            L += ["", *debrief.lignes_telegram(bilan_veille)]
         L.append("")
         L.append(f"🗓 Bénéfice du {fr_date(last_day)} : {pct(ya['roi'], True, 1)} ({ya['w']} ✅ · {ya['l']} ❌)")
         L.append("")
-        L.append(f"📋 Bilan depuis le début : {tot['w']} ✅ · {tot['l']} ❌ ({pct(tot['hit'])}) · bénéfice {pct(tot['roi'], True, 1)}"
+        L.append(f"📋 Bilan depuis le {fr_date(BILAN_DEBUT)} : {tot['w']} ✅ · {tot['l']} ❌ ({pct(tot['hit'])}) · bénéfice {pct(tot['roi'], True, 1)}"
                  + (" (trop peu de paris pour conclure)" if tot["n"] < 50 else ""))
         lv = [r for r in hist if r.get("live")]
         if lv:
             la, lt = agg([r for r in lv if r["date"] == last_day]), agg(lv)
-            L.append(f"⚡ Live : hier {la['w']} ✅ · {la['l']} ❌ · depuis le début {lt['w']} ✅ · {lt['l']} ❌ ({pct(lt['hit'])})"
+            L.append(f"⚡ Live : hier {la['w']} ✅ · {la['l']} ❌ · depuis le {fr_date(BILAN_DEBUT)} {lt['w']} ✅ · {lt['l']} ❌ ({pct(lt['hit'])})"
                      f" · bénéfice {pct(lt['roi'], True, 1)}")
         clv = [r["clv"] for r in hist if r.get("clv") is not None]
         if clv:
@@ -821,6 +832,7 @@ def main():
         hist = hist + rapport_or.charger_live()
     except Exception as ex:  # noqa: BLE001
         print(f"Alertes live non chargées ({ex!r})")
+    hist = depuis_debut(hist)   # l'affichage repart de zéro, historique.json garde tout
     DIR.mkdir(parents=True, exist_ok=True)
     try:  # rapport « Paris pour le goat » (rapport_or.py) ; en cas de pépin, l'ancien tableau de bord part à la place
         import rapport_or
