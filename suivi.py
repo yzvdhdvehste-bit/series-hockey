@@ -562,12 +562,84 @@ def by_sport_picks(picks: list) -> dict:
     return out
 
 
-def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8) -> str | None:
+# --------------------------------------------------------------------------- #
+# Montante (Hugo, 24/12/2026) : un palier par jour, la mise du palier suivant = mise + gains du palier gagné.
+# Départ 10 €, encaissement après 5 paliers gagnés ; un palier perdu fait repartir à 10 €. L'état est recalculé
+# à chaque fois à partir des paris marqués "montante" dans l'historique.
+# --------------------------------------------------------------------------- #
+MONTANTE = {"depart": 10.0, "paliers": 5, "cote_min": 1.30, "cote_max": 1.60, "proba_min": 0.60}
+
+
+def montante_etat(hist: list) -> dict:
+    """{"palier", "mise"} du prochain palier + bilan des montantes passées (net en €)."""
+    m, palier, mise, finies, cassees, dernier = MONTANTE, 1, MONTANTE["depart"], 0, 0, None
+    net = 0.0
+    for h in sorted((h for h in hist if h.get("montante")), key=lambda h: h["date"]):
+        if h["statut"] == "gagné":
+            mise, palier = round(mise * h["cote"], 2), palier + 1
+            if palier > m["paliers"]:
+                net, finies = net + mise - m["depart"], finies + 1
+                palier, mise = 1, m["depart"]
+        elif h["statut"] == "perdu":
+            net, cassees = net - m["depart"], cassees + 1
+            palier, mise = 1, m["depart"]
+        dernier = h
+    return {"palier": palier, "mise": mise, "finies": finies, "cassees": cassees, "net": round(net, 2), "dernier": dernier}
+
+
+def montante_du_jour(hist: list, today: dt.date) -> dict:
+    """État + "pari" du jour (choisi une seule fois, puis marqué dans suivi/paris/), ou "attente" / aucun pari."""
+    et = {**montante_etat(hist), "pari": None, "attente": False}
+    regles = {h["uid"] for h in hist}
+    for f in PARIS.glob("*.json") if PARIS.exists() else []:
+        if f.stem < today.isoformat():
+            et["attente"] |= any(p.get("montante") and p["uid"] not in regles
+                                 for p in json.loads(f.read_text(encoding="utf-8")).get("paris", []))
+    f = PARIS / f"{today.isoformat()}.json"
+    if et["attente"] or not f.exists():
+        return et
+    data = json.loads(f.read_text(encoding="utf-8"))
+    paris = data.get("paris", [])
+    et["pari"] = next((p for p in paris if p.get("montante")), None)
+    if et["pari"] is None:
+        c = cfg_suivi({})
+        ok = [p for p in paris if not p.get("fun") and p["real"] >= MONTANTE["proba_min"]
+              and MONTANTE["cote_min"] <= stake_odds(p, c, {})[0] <= MONTANTE["cote_max"]]
+        if ok:   # une vraie cote d'abord, puis la plus forte proba, puis le moins d'arguments contre
+            et["pari"] = max(ok, key=lambda p: (bool(p.get("cote_winamax")), p["real"], -len(p.get("contre") or [])))
+            et["pari"]["montante"] = True
+            f.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    return et
+
+
+def montante_lignes(et: dict) -> list:
+    eur = lambda x: f"{x:.2f} €".replace(".", ",")
+    p, d = et["pari"], et["dernier"]
+    L = []
+    if d:
+        L.append(f"Dernier palier : {ICON[d['statut']]} {d['detail']}")
+    if et["attente"]:
+        L.append("Le palier précédent n'est pas encore réglé : pas de nouveau palier aujourd'hui.")
+    elif not p:
+        L.append("Aucun pari assez sûr aujourd'hui : on ne joue pas, la montante reste au même palier.")
+    else:
+        cote, src = stake_odds(p, cfg_suivi({}), {})
+        L.append(f"Palier {et['palier']}/{MONTANTE['paliers']} : {p['detail']}")
+        L.append(f"{p['home']}–{p['away']} · {paris_hour(p)} · proba {pct(p['real'])} · cote {cote:.2f}".replace(".", ",") + f" ({src})")
+        L.append(f"Mise {eur(et['mise'])} → {eur(et['mise'] * cote)} si gagné")
+    if et["finies"] or et["cassees"]:
+        L.append(f"Montantes : {et['finies']} réussie(s), {et['cassees']} perdue(s), net {eur(et['net'])}")
+    return L
+
+
+def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: dict | None = None) -> str | None:
     picks = sorted(load_today(today), key=lambda p: (bool(p.get("fun")), -p["real"]))
     if not hist and not picks:
         return None
     L = [f"📊 Paris du {today.strftime('%d/%m')} : {len(picks)} paris",
          "(séries + modèle de proba, cote 1,30 à 2,00 ; 🎲 fun : 1,70 à 4,00)"]
+    if montante:
+        L += ["", "📈 MONTANTE", *montante_lignes(montante), ""]
     icons = {"Hockey": "🏒", "Foot": "⚽", "Basket": "🏀"}
     for sp, ps in sorted(by_sport_picks(picks).items()):
         L.append(f"{icons.get(sp, '•')} {sp}")
@@ -627,6 +699,8 @@ def main():
     c = cfg_suivi(cfg)
     today = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
     hist = regler(today, cfg)
+    montante = montante_du_jour(hist, today)
+    print("MONTANTE | " + " | ".join(montante_lignes(montante)))
     try:  # alertes live réglées (live.py) : rubrique Live + bilan global
         import rapport_or
         hist = hist + rapport_or.charger_live()
@@ -642,7 +716,7 @@ def main():
     BOARD.write_text(page, encoding="utf-8")
     a = agg(hist)
     print(f"Suivi : {len(hist)} paris réglés, réussite {pct(a['hit'])}, bénéfice {pct(a['roi'], True, 1)} → {BOARD}")
-    msg = telegram_recap(hist, today, c)
+    msg = telegram_recap(hist, today, c, montante=montante)
     tok = (os.environ.get("TELEGRAM_TOKEN") or "").strip()
     chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     if msg and tok and chat and not args.no_telegram:

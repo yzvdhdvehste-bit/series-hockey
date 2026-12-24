@@ -36,6 +36,10 @@ Les séries ont été remplacées par un modèle (`modele.py`, `analyse_modele.p
 - Mise : quart de Kelly en unités (1 u = 1 % de la bankroll), entre 0,5 et 2 u, moins 0,25 u par contre-indication. Le CRM calcule le bénéfice avec ces mises.
 - CLV : `clv.py` (workflow « Cote de clôture », 20 h 15 Paris, 1 requête OddsPapi) relève la cote une seconde fois ; CLV positive = la cote a baissé après le pari.
 
+## Montante
+
+Chaque jour, `suivi.py` choisit un palier parmi les paris du jour (cote 1,30 à 1,60, la plus forte proba, vraie cote Winamax en priorité). Départ 10 €, 5 paliers, la mise suivante = mise + gains ; palier perdu = retour à 10 €. Réglages : `MONTANTE` dans `suivi.py`.
+
 ## Alertes live (depuis le 9 décembre 2026)
 
 `live.py` (workflow « Alertes live ») surveille **tous** les matchs en cours toutes les 30 s et envoie une alerte Telegram quand il voit une occasion. Aucun appel à une IA : c'est un script, donc zéro token.
