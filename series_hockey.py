@@ -727,6 +727,11 @@ def main():
         carnet.enregistrer(day, cands, cotes_winamax.STATS["requests"])
     except Exception as ex:
         print(f"Carnet de cotes : erreur à l'enregistrement {ex!r}")
+    try:  # « Demande au goat » (appli) : toutes les probas du jour, sans effet sur les paris
+        import demande
+        demande.ecrire(day, cands, adapters)
+    except Exception as ex:
+        print(f"Demande au goat : erreur {ex!r}")
     try:  # suivi des gains et pertes : sauvegarde des paris du jour (suivi/paris/)
         import suivi
         suivi.enregistrer_paris(day, all_res, {**cfg, "min_real": 0}, {
