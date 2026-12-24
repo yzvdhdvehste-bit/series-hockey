@@ -104,6 +104,14 @@ def expliquer(p: dict, g: dict | None, games: list | None = None) -> tuple[str, 
             return ("solide" if min(g["hs"], g["as"]) >= 2 or min(sot.get("h") or 0, sot.get("a") or 0) >= 4 else "de justesse"), f"{score}.{cadres}"
         muets = [s for s, b in (("h", g["hs"]), ("a", g["as"])) if not b]
         return ("malchance" if cadres and all((sot.get(s) or 0) >= 4 for s in muets) else "mauvaise analyse"), f"{score}.{cadres}"
+    if t == "btts_t1":
+        a, b = ((g.get("p1") or {}).get(g[k], 0) for k in ("home", "away"))
+        muet = (g.get("hs") if a < b else g.get("as")) or 0   # buts dans le match de l'équipe qui n'a pas marqué au 1er tiers
+        if ck.get("oui", True):
+            v = ("solide" if min(a, b) >= 2 else "de justesse") if ok else ("malchance" if max(a, b) and muet >= 3 else "mauvaise analyse")
+        else:
+            v = ("solide" if not max(a, b) else "de justesse") if ok else ("malchance" if min(a, b) == 1 and (g.get("hs") or 0) + (g.get("as") or 0) <= 4 else "mauvaise analyse")
+        return v, f"{a}-{b} après le 1er tiers."
     if t == "but_t1":
         b = (g.get("p1") or {}).get(ck["team"])
         total = g.get("hs") if ck["team"] == g["home"] else g.get("as")

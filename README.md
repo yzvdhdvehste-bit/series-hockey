@@ -57,6 +57,12 @@ Quota OddsPapi (250 requêtes par mois) : 2 requêtes Winamax et 1 repère Unibe
 
 Test de `backtest/tennis_test.py` (24/12/2026, 48 852 matchs ATP et WTA de 2022 à 2026, ESPN) : modèle Elo général + surface, face-à-face, fatigue, absence. Sur 2026, les chances annoncées pour le vainqueur se réalisent (64,2 % annoncés, 64,5 % réels chez les hommes ; 64,8 % et 65,2 % chez les femmes). La forme sur 10 matchs n'apporte rien de plus. Les marchés en sets sont trop optimistes : 36 % des matchs vont au 3e set, le calcul en attendait 47 %. Pas de cotes passées dans ce test : aucun pari tennis conseillé tant que la rentabilité n'est pas connue.
 
+## Petits marchés
+
+- Marge des bookmakers français, relevée le 24/12/2026 sur 50 matchs environ : 12 à 18 % chez Winamax et Unibet (NBA 16 %, hockey 15 %, foot 13 %), contre 5 à 6 % dans les cotes du test sur les saisons passées. Le calcul enlève maintenant la marge lue sur chaque marché, 15 % quand elle est inconnue.
+- `backtest/petits_marches.py` : 14 729 matchs de foot (2024-25 à décembre 2026), cotes Bet365. Le modèle n'ajoute rien à la cote, ni dans les 5 grands championnats, ni dans 17 petits. Marge de 5,6 % dans les grands et de 7,9 % dans les petits. Les paris que le modèle seul trouve bons perdent 11 % dans les deux cas. Entre 1,30 et 2,00, un pari au hasard perd 4 à 5 %, contre 7 à 9 % sur toutes les cotes.
+- AHL et KHL : pas de cotes passées gratuites, donc pas de test possible. Winamax propose l'AHL (résultat, périodes, les deux équipes marquent) et rien n'a été vu pour la KHL ; Unibet a les deux. `carnet.py` suit le rendement par championnat (`ligues` dans `suivi/cotes/bilan.json`).
+
 ## Montante
 
 Chaque jour, `suivi.py` choisit un palier parmi les paris du jour (cote 1,30 à 1,60, la plus forte proba, vraie cote Winamax en priorité). Départ 5 €, 5 paliers, la mise suivante = mise + gains ; palier perdu = retour au départ, palier retiré avant le match = même palier le lendemain. Réglages : `MONTANTE` dans `suivi.py`.

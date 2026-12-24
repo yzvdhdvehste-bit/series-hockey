@@ -27,9 +27,9 @@ import modele
 SEL = {"cote_min": 1.30, "cote_max": 2.00, "par_sport": 3, "proba_min": 0.50, "par_marche": 2,
        "fun_min": 1.70, "fun_max": 4.00, "fun_sport": 2, "fun_proba": 0.27,
        "avantage_min": 0.03,   # règle de Hugo : chances >= 1 / cote + 3 points
-       "ecart_max": 0.15,      # modèle plus de 15 points au-dessus du bookmaker : il lui manque une info, on écarte
+       "ecart_max": 0.15,      # modèle plus de 15 points au-dessus de 1 / cote : il lui manque une info, on écarte
        "si_cote_sport": 2, "info_marche": 2, "mise_max": 1.0, "mise_max_prouve": 3.0,
-       "penalite_contre": 0.03, "marge_estimee": 0.07}
+       "penalite_contre": 0.03, "marge_estimee": marches.MARGE_COTE}
 SPORT_OF = {"NHL": "Hockey", "AHL": "Hockey", "Liiga": "Hockey", "DEL": "Hockey", "KHL": "Hockey", "NBA": "Basket"}
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 # abréviations NHL (api-web.nhle.com) -> ESPN
@@ -404,7 +404,7 @@ def candidats(adapter, day: dt.date):
 # Aucun pari ne passe ? Alors aucun pari ce jour-là.
 # --------------------------------------------------------------------------- #
 def est_fun(f) -> bool:
-    return f["kind"] == "player" and sport_of(f["league"]) != "Basket"
+    return (f["kind"] == "player" and sport_of(f["league"]) != "Basket") or f["market"].endswith("au 1er tiers (oui)")
 
 
 def cote_ref(f):
@@ -418,7 +418,7 @@ def evaluer(f: dict, s: dict):
     c = cote_ref(f)
     if c:   # une vraie cote est connue : elle pèse dans les chances (90 % sur les marchés testés, 50 % ailleurs)
         f["real"] = marches.avec_cote(f["real_modele"], c, marches.POIDS_COTE if f["market"] in marches.PERDANTS
-                                      else marches.POIDS_COTE_INCONNU)
+                                      else marches.POIDS_COTE_INCONNU, f.get("marge_cote"))
     f["cote_source"] = (f.get("bookmaker") or "Winamax") if f.get("cote") else f"{f['repere']} (repère)" if c else "estimée"
     if not c:
         f["cote_est"] = c = round(1 / (f["real"] * (1 + s["marge_estimee"])), 2)
@@ -430,7 +430,7 @@ def evaluer(f: dict, s: dict):
         f["statut_conseil"] = "info"
     elif not cote_ref(f):
         f["statut_conseil"] = "si_cote"
-    elif c < f["cote_mini"] or f["real_modele"] - marches.MARGE_COTE / c > s["ecart_max"]:
+    elif c < f["cote_mini"] or f["real_modele"] - 1 / c > s["ecart_max"]:
         f["statut_conseil"] = None   # cote trop basse, ou écart trop beau : le bookmaker sait sans doute quelque chose
     else:
         f["statut_conseil"] = "conseil" if f.get("cote") else "si_cote"

@@ -160,6 +160,8 @@ def _want(sid: int, ck: dict, side: int):
         return [("totals", "p1", ck["line"], "Over")]
     if t == "but_t1" and sid == 15:
         return [(f"toscore-team{side}", "p1", 0.0, "Yes"), (f"teamtotals-team{side}", "p1", 0.5, "Over")]
+    if t == "btts_t1" and sid == 15:
+        return [("bothteamsscore", "p1", 0.0, "Yes" if ck.get("oui", True) else "No")]
     if t == "periode_total" and sid == 11:
         per = {(1,): "p1", (2,): "p2", (3,): "p3", (4,): "p4", (1, 2): "p1+p2", (3, 4): "p3+p4"}[tuple(ck["quarts"])]
         return [("totals", per, ck["line"], "Over" if ck["op"] == "over" else "Under")]
@@ -209,7 +211,7 @@ def _parse_t(s: str):
 
 
 def _prix(f, m, sid, idx):
-    """Cote du pari f chez un bookmaker (match m déjà associé), ou None."""
+    """(cote, marge du bookmaker sur ce marché ou None) du pari f (match m déjà associé), ou None."""
     fx = f["fixture"]
     ofx, home_side, book = m
     ck = _check(f) or {}
@@ -219,19 +221,31 @@ def _prix(f, m, sid, idx):
         side = home_side if team == fx["home"] else (3 - home_side if team == fx["away"] else None)
     markets = ((ofx.get("bookmakerOdds") or {}).get(book) or {}).get("markets") or {}
     joueur = ck.get("type") == "player"
-    if not joueur and not side and ck.get("type") not in ("total", "btts", "btts_no", "mt_total", "periode_total"):
+    if not joueur and not side and ck.get("type") not in ("total", "btts", "btts_no", "btts_t1", "mt_total", "periode_total"):
         return None
     for want in (_player_want(sid, ck) if joueur else _want(sid, ck, side or 1)) or []:
         ids = idx.get(((want[0], want[1], float(want[2])), want[3]))
         if not ids or ids[0] not in markets:
             continue
-        pl = (markets[ids[0]].get("outcomes") or {}).get(ids[1], {}).get("players") or {}
+        issues = markets[ids[0]].get("outcomes") or {}
+        pl = issues.get(ids[1], {}).get("players") or {}
         for p in (pl.values() if joueur else [pl.get("0") or {}]):
             if joueur and not player_match(ck.get("name") or f.get("subject"), p.get("playerName") or ""):
                 continue
             if p.get("active", True) and p.get("price") and float(p["price"]) > 1:
-                return round(float(p["price"]), 2)
+                return round(float(p["price"]), 2), None if joueur else _marge(want, ids[0], issues, idx)
     return None
+
+
+def _marge(want, mid: str, issues: dict, idx) -> float | None:
+    """Marge du bookmaker : somme des 1/cote de toutes les issues du marché, moins 1. None s'il manque une issue."""
+    attendues = {v[1] for v in idx.values() if v[0] == mid}
+    prix = [float(p["price"]) for oid in attendues for p in [((issues.get(oid) or {}).get("players") or {}).get("0") or {}]
+            if p.get("active", True) and (p.get("price") or 0) > 1]
+    if len(prix) != len(attendues) or len(prix) not in (2, 3):
+        return None
+    m = sum(1 / x for x in prix) / (2 if want[0] == "doublechance" else 1) - 1   # double chance : chaque résultat y est deux fois
+    return round(m, 3) if 0 <= m <= 0.4 else None
 
 
 def quota_ok(jour: dt.date | None = None) -> bool:
@@ -265,7 +279,7 @@ def ajouter_reperes(cands: list, max_ligues: int = 5) -> int:
     n = 0
     for c in copies:
         if c.get("cote"):
-            c["_f"]["cote_repere"], c["_f"]["repere"] = c["cote"], "Unibet"
+            c["_f"]["cote_repere"], c["_f"]["repere"], c["_f"]["marge_cote"] = c["cote"], "Unibet", c.get("marge_cote")
             n += 1
     print(f"Repère Unibet : {n} cotes sur {len(copies)} paris sans cote Winamax ({', '.join(ordre)})")
     return n
@@ -308,11 +322,11 @@ def ajouter_cotes(all_res: list, books=None) -> dict:
             if key not in assoc:
                 r = _match_fixture(f["fixture"], by_t.get(tid, []), parts[sid])
                 assoc[key] = (r[0], r[1], book) if r else None
-            prix = _prix(f, assoc[key], sid, mkts[sid]) if assoc[key] else None
-            if prix:
+            lu = _prix(f, assoc[key], sid, mkts[sid]) if assoc[key] else None
+            if lu:
                 n += 1
-                if prix > (f["cote"] or 0):
-                    f["cote"], f["bookmaker"] = prix, BOOKS.get(book, book)
+                if lu[0] > (f["cote"] or 0):
+                    f["cote"], f["marge_cote"], f["bookmaker"] = *lu, BOOKS.get(book, book)
         trouvees[BOOKS.get(book, book)] = n
         print(f"  {BOOKS.get(book, book)} : {sum(len(v) for v in by_t.values())} matchs reçus, "
               f"{sum(1 for v in assoc.values() if v)}/{len(assoc)} matchs reconnus, {n} cotes")

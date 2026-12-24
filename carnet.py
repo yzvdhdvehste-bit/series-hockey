@@ -15,6 +15,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+import marches
+
 HERE = Path(__file__).resolve().parent
 DIR = HERE / "suivi" / "cotes"
 BILAN = DIR / "bilan.json"
@@ -37,7 +39,7 @@ def enregistrer(day: dt.date, cands: list, requetes: int) -> Path:
         L.append({"league": f["league"], "sport": sport_of(f["league"]), "fixture_id": fx["id"], "fixture_date": fx.get("date", day.isoformat()),
                   "home": fx["home"], "away": fx["away"], "time_utc": fx.get("time_utc", ""), "market": f["market"],
                   "subject": f["subject"], "detail": f["detail"].replace("🎲 ", ""), "check": _check_for(f), "cote": cote,
-                  "book": f.get("bookmaker") if f.get("cote") else f.get("repere"),
+                  "book": f.get("bookmaker") if f.get("cote") else f.get("repere"), "marge": f.get("marge_cote"),
                   "p_modele": round(f.get("real_modele", f["real"]), 4), "p": round(f["real"], 4),
                   "regle": f.get("statut_conseil") in ("conseil", "si_cote"), "res": None})
     DIR.mkdir(parents=True, exist_ok=True)
@@ -90,18 +92,19 @@ def regler(today: dt.date, resultat) -> dict:
 def _resume(L: list) -> dict:
     k = len(L)
     return {"n": k, "reussite": round(sum(c["res"] for c in L) / k, 4), "chances": round(sum(c["p_modele"] for c in L) / k, 4),
-            "attendu_cote": round(sum(0.95 / c["cote"] for c in L) / k, 4),
+            "attendu_cote": round(sum(marches.chances_cote(c["cote"], c.get("marge")) for c in L) / k, 4),
             "rendement": round(sum(c["cote"] * c["res"] - 1 for c in L) / k, 4)}
 
 
 def bilan(today: dt.date) -> dict:
-    par, jours = defaultdict(list), 0
+    par, ligues, jours = defaultdict(list), defaultdict(list), 0
     for f in sorted(DIR.glob("20*.json")) if DIR.exists() else []:
         data = json.loads(f.read_text(encoding="utf-8"))
         ok = [c for c in data["cotes"] if c["res"] in (0, 1)]
         jours += bool(ok)
         for c in ok:
             par[(c["sport"], _famille(c["market"]), c["book"])].append(c)
+            ligues[(c["sport"], c["league"], _famille(c["market"]), c["book"])].append(c)
     lignes = []
     for (sp, m, book), L in sorted(par.items()):
         un = {}   # la règle joue un seul pari par match et par marché : le meilleur écart
@@ -110,7 +113,9 @@ def bilan(today: dt.date) -> dict:
             if c["regle"] and (k not in un or c["p"] - 1 / c["cote"] > un[k]["p"] - 1 / un[k]["cote"]):
                 un[k] = c
         lignes.append({"sport": sp, "marche": m, "bookmaker": book, "tout": _resume(L), "regle": _resume(list(un.values())) if un else None})
-    data = {"maj": today.isoformat(), "jours": jours, "preuve_n": PREUVE_N, "marches": lignes}
+    # par championnat : c'est là qu'on verra si les petits (AHL, KHL) rapportent plus que les grands
+    par_ligue = [{"sport": sp, "league": lg, "marche": m, "bookmaker": book, "tout": _resume(L)} for (sp, lg, m, book), L in sorted(ligues.items())]
+    data = {"maj": today.isoformat(), "jours": jours, "preuve_n": PREUVE_N, "marches": lignes, "ligues": par_ligue}
     if DIR.exists():
         BILAN.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     return data

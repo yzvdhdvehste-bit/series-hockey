@@ -2,7 +2,8 @@
 
 Foot   : les deux équipes marquent, gagnant ou nul, gagnant remboursé si nul, plus de 1,5 but en 1re mi-temps,
          plus de X tirs / tirs cadrés par équipe, buteur (pari fun).
-Hockey : point, passe, but d'un joueur ; équipe qui marque au 1er tiers-temps. Jamais le nombre de buts.
+Hockey : point, passe, but d'un joueur ; équipe qui marque au 1er tiers-temps ; les deux équipes marquent au 1er
+         tiers-temps (seul marché de ce type avec une cote Winamax en NHL et en AHL). Jamais le nombre de buts.
 NBA    : total de points par quart-temps et par mi-temps, points d'un joueur, gagnant.
 
 Correction par la série : proba = (réussites + PRIOR x proba du modèle) / (matchs + PRIOR), sur les 20 derniers matchs.
@@ -50,7 +51,11 @@ def calibre(sport: str, market: str, p: float) -> float:
 
 # Quand la vraie cote est connue : le bookmaker en sait plus que le modèle (compositions, argent joué). Sur les matchs
 # passés, les paris où le modèle voyait une « value » ont gagné au rythme annoncé par la cote, pas par le modèle.
-POIDS_COTE, MARGE_COTE = 0.9, 0.95   # sur les deux saisons, la cote seule prévoit mieux que tout mélange
+POIDS_COTE = 0.9   # sur les deux saisons, la cote seule prévoit mieux que tout mélange
+# Marge du bookmaker : somme des 1/cote d'un marché, moins 1. Lue dans les cotes du jour quand toutes les issues sont là ;
+# sinon cette valeur, moyenne relevée le 24/12/2026 chez Winamax et Unibet (12 à 18 % selon le marché : NBA 16 %,
+# hockey 15 %, foot 13 %). Les cotes du test sur les saisons passées (Bet365, ESPN) n'en avaient que 5 %.
+MARGE_COTE = 0.15
 # Marchés sans cotes passées (joueurs, tirs, périodes…) : on ne sait pas encore qui prévoit le mieux, moitié-moitié en
 # attendant les relevés quotidiens (carnet.py).
 POIDS_COTE_INCONNU = 0.5
@@ -58,9 +63,14 @@ POIDS_COTE_INCONNU = 0.5
 PERDANTS = {"Vainqueur", "Gagnant ou nul", "Gagnant, remboursé si nul"}
 
 
-def avec_cote(p: float, cote: float, poids: float = POIDS_COTE) -> float:
+def chances_cote(cote: float, marge: float | None = None) -> float:
+    """Chances que le bookmaker donne vraiment au pari, une fois sa marge enlevée."""
+    return min(0.97, 1 / (cote * (1 + (MARGE_COTE if marge is None else marge))))
+
+
+def avec_cote(p: float, cote: float, poids: float = POIDS_COTE, marge: float | None = None) -> float:
     lg = lambda x: math.log(x / (1 - x))
-    b = min(0.97, MARGE_COTE / cote)
+    b = chances_cote(cote, marge)
     q = min(0.995, max(0.005, p))
     return 1 / (1 + math.exp(-((1 - poids) * lg(q) + poids * lg(b))))
 
@@ -181,6 +191,13 @@ def hockey(add, hist, fx, eq, mk):
         return
     part = sum(sum(g["p1"].values()) for g in m) / max(1, sum(g["hs"] + g["as"] for g in m))
     lh, la = mk["lambda"]
+    deux = (1 - math.exp(-lh * part)) * (1 - math.exp(-la * part))
+    s = {k: [int(min(g["p1"].values()) >= 1) for g in m if k in (g["home"], g["away"])] for k in (fx["home"], fx["away"])}
+    pour = [f"{lh + la:.1f} buts attendus dans le match", *(f"{k} : {texte(s[k], 'les deux ont marqué au 1er tiers')}" for k in s)]
+    for oui, mot in ((True, "oui"), (False, "non")):
+        add(f"Les deux équipes marquent au 1er tiers ({mot})", f"{fx['home']}–{fx['away']}",
+            f"{fx['home']}–{fx['away']}, les deux équipes marquent au 1er tiers-temps : {mot}", deux if oui else 1 - deux,
+            {"type": "btts_t1", "oui": oui}, pour, [])
     for k, lam in ((fx["home"], lh), (fx["away"], la)):
         s = [int(g["p1"].get(k, 0) >= 1) for g in m if k in (g["home"], g["away"])]
         add("Équipe marque au 1er tiers", k, f"{k} marque au 1er tiers-temps", modele_seul(1 - math.exp(-lam * part), s),

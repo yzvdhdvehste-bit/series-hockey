@@ -205,6 +205,9 @@ def evaluate(pick: dict, game: dict):
     if t == "but_t1":   # l'équipe marque au 1er tiers-temps
         p1 = game.get("p1")
         return None if not p1 or ck.get("team") not in p1 else p1[ck["team"]] >= 1
+    if t == "btts_t1":   # les deux équipes marquent au 1er tiers-temps, oui ou non
+        p1 = game.get("p1")
+        return None if not p1 or len(p1) < 2 else (min(p1.values()) >= 1) == bool(ck.get("oui", True))
     if t == "btts_no":
         return None if "hs" not in game else not (game["hs"] > 0 and game["as"] > 0)
     if t == "btts":
