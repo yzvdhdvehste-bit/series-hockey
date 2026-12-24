@@ -10,7 +10,9 @@ Une série de 9/10 fait donc monter la proba, sans la porter à 90 % (une série
 """
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 
 import modele
 
@@ -24,6 +26,53 @@ def ncdf(x: float) -> float:
 def corrige(p: float, suite: list, n: int = 20) -> float:
     s = suite[-n:]
     return (sum(s) + PRIOR * p) / (len(s) + PRIOR)
+
+
+def modele_seul(p: float, suite: list) -> float:
+    """Marchés où la série n'aide pas à prévoir (test sur 2025-26 et 2026-27, backtest/marches_test.py) : foot par équipe,
+    équipe qui marque au 1er tiers, vainqueur NBA. La série reste affichée, elle ne change plus la proba."""
+    return p
+
+
+# Correction des probas trop optimistes : logit(p') = a + b.logit(p), réglée sur 2025-26 et contrôlée sur 2026-27.
+# Seuls les marchés où elle améliore le contrôle y sont.
+_CAL = Path(__file__).resolve().parent / "calibration.json"
+CALIB = json.loads(_CAL.read_text(encoding="utf-8")) if _CAL.exists() else {}
+
+
+def calibre(sport: str, market: str, p: float) -> float:
+    ab = CALIB.get(f"{sport}|{market}")
+    if not ab:
+        return p
+    q = min(0.995, max(0.005, p))
+    return 1 / (1 + math.exp(-(ab[0] + ab[1] * math.log(q / (1 - q)))))
+
+
+# Quand la vraie cote est connue : le bookmaker en sait plus que le modèle (compositions, argent joué). Sur les matchs
+# passés, les paris où le modèle voyait une « value » ont gagné au rythme annoncé par la cote, pas par le modèle.
+POIDS_COTE, MARGE_COTE = 0.7, 0.95
+
+
+def avec_cote(p: float, cote: float) -> float:
+    lg = lambda x: math.log(x / (1 - x))
+    b = min(0.97, MARGE_COTE / cote)
+    q = min(0.995, max(0.005, p))
+    return 1 / (1 + math.exp(-((1 - POIDS_COTE) * lg(q) + POIDS_COTE * lg(b))))
+
+
+def suite10(gs: list, k, val, ok) -> list:
+    """Les 10 derniers matchs, du plus ancien au plus récent, pour l'appli : {"d", "adv", "v", "ok"}.
+    gs : matchs ; k : équipe suivie ; val(g) : valeur obtenue (None = match ignoré) ; ok(v) : pari réussi ?"""
+    out = []
+    for g in reversed(gs):
+        v = val(g)
+        if v is None:
+            continue
+        dom = k in (g.get("home_id"), g["home"])
+        out.append({"d": str(g["date"])[:10], "adv": g["away"] if dom else g["home"], "v": v, "ok": bool(ok(v))})
+        if len(out) == 10:
+            break
+    return out[::-1]
 
 
 def texte(suite: list, quoi: str = "Série") -> str:
@@ -75,29 +124,34 @@ def foot(add, hist, fx, eq, mk, tirs: dict, mt: tuple):
     vus = {k: [g for g in hist if k in (g["home_id"], g["away_id"])] for k in (kh, ka)}
     diff = lambda g, k: (g["hs"] - g["as"]) * (1 if g["home_id"] == k else -1)
     aff = f"{fx['home']}–{fx['away']}"
+    duo = lambda val, ok: {"suite": suite10(vus[kh], kh, val, ok), "suite_ext": suite10(vus[ka], ka, val, ok)}
     attendu = f"Buts attendus {lh:.1f}–{la:.1f}"
 
     s = {k: [int(g["hs"] > 0 and g["as"] > 0) for g in vus[k]] for k in (kh, ka)}
     add("Les deux équipes marquent", f"LDEM {aff}", f"{aff} : les deux équipes marquent",
-        corrige(mk["btts"], s[kh][-10:] + s[ka][-10:]), {"type": "btts"},
-        [attendu] + [texte(s[k], f"Matchs de {nom[k]}") for k in (kh, ka)], [])
+        modele_seul(mk["btts"], s[kh][-10:] + s[ka][-10:]), {"type": "btts"},
+        [attendu] + [texte(s[k], f"Matchs de {nom[k]}") for k in (kh, ka)], [],
+        **duo(lambda g: min(g["hs"], g["as"]), lambda v: v > 0))
 
     part, base = mt
     lam = (lh + la) * part
     p = modele._shrink(1 - math.exp(-lam) * (1 + lam), base, 0.5)
     s = {k: [int(sum(g["mt"]) > 1.5) for g in vus[k] if g.get("mt")] for k in (kh, ka)}
     add("+1,5 but en 1re mi-temps", f"MT {aff}", f"{aff} : plus de 1,5 but en 1re mi-temps",
-        corrige(p, s[kh][-10:] + s[ka][-10:]), {"type": "mt_total", "line": 1.5, "op": "over"},
-        [f"{lam:.1f} but attendu avant la pause"] + [texte(s[k], f"Matchs de {nom[k]}") for k in (kh, ka)], [])
+        modele_seul(p, s[kh][-10:] + s[ka][-10:]), {"type": "mt_total", "line": 1.5, "op": "over"},
+        [f"{lam:.1f} but attendu avant la pause"] + [texte(s[k], f"Matchs de {nom[k]}") for k in (kh, ka)], [],
+        **duo(lambda g: sum(g["mt"]) if g.get("mt") else None, lambda v: v > 1.5))
 
     for side, k, adv in (("H", kh, ka), ("A", ka, kh)):
         nn = [int(diff(g, k) >= 0) for g in vus[k]]
-        add("Gagnant ou nul", nom[k], f"{nom[k]} gagne ou nul (90 min)", corrige(mk["nolose"][side], nn),
-            {"type": "team_not_lose", "team": nom[k]}, [attendu, texte(nn, "Sans défaite")], [], equipe=k)
+        add("Gagnant ou nul", nom[k], f"{nom[k]} gagne ou nul (90 min)", modele_seul(mk["nolose"][side], nn),
+            {"type": "team_not_lose", "team": nom[k]}, [attendu, texte(nn, "Sans défaite")], [], equipe=k,
+            suite=suite10(vus[k], k, lambda g, k=k: diff(g, k), lambda v: v >= 0))
         w, l = mk["win"][side], mk["win"]["A" if side == "H" else "H"]
         sn = [int(diff(g, k) > 0) for g in vus[k] if diff(g, k) != 0]
-        add("Gagnant, remboursé si nul", nom[k], f"{nom[k]} gagne, remboursé si nul (90 min)", corrige(w / max(0.01, w + l), sn),
-            {"type": "dnb", "team": nom[k]}, [attendu, texte(sn, "Victoires hors nuls")], [], equipe=k)
+        add("Gagnant, remboursé si nul", nom[k], f"{nom[k]} gagne, remboursé si nul (90 min)", modele_seul(w / max(0.01, w + l), sn),
+            {"type": "dnb", "team": nom[k]}, [attendu, texte(sn, "Victoires hors nuls")], [], equipe=k,
+            suite=suite10(vus[k], k, lambda g, k=k: diff(g, k) or None, lambda v: v > 0))
         for cle, t in tirs.items():
             if not t.sd:
                 continue
@@ -108,8 +162,9 @@ def foot(add, hist, fx, eq, mk, tirs: dict, mt: tuple):
             for ln in [x + 0.5 for x in range(max(1, int(mu - 1.3 * t.sd)), int(mu + 0.3 * t.sd) + 1)]:
                 su = [int(v > ln) for v in val]
                 add(f"{lib.capitalize()} de l'équipe", f"{lib} {nom[k]}", f"{nom[k]} : plus de {ln} {lib}".replace(".", ","),
-                    corrige(1 - ncdf((ln - mu) / t.sd), su), {"type": "team_stat", "team": nom[k], "stat": cle, "op": "over", "line": ln},
-                    [f"{mu:.1f} {lib} attendus".replace(".", ","), texte(su)], [], equipe=k)
+                    modele_seul(1 - ncdf((ln - mu) / t.sd), su), {"type": "team_stat", "team": nom[k], "stat": cle, "op": "over", "line": ln},
+                    [f"{mu:.1f} {lib} attendus".replace(".", ","), texte(su)], [], equipe=k,
+                    suite=suite10(vus[k], k, lambda g, k=k, cle=cle: g[cle].get("h" if g["home_id"] == k else "a"), lambda v, ln=ln: v > ln))
 
 
 # --------------------------------------------------------------------------- #
@@ -123,8 +178,9 @@ def hockey(add, hist, fx, eq, mk):
     lh, la = mk["lambda"]
     for k, lam in ((fx["home"], lh), (fx["away"], la)):
         s = [int(g["p1"].get(k, 0) >= 1) for g in m if k in (g["home"], g["away"])]
-        add("Équipe marque au 1er tiers", k, f"{k} marque au 1er tiers-temps", corrige(1 - math.exp(-lam * part), s),
-            {"type": "but_t1", "team": k}, [f"{lam:.1f} buts attendus dans le match", texte(s)], [], equipe=k)
+        add("Équipe marque au 1er tiers", k, f"{k} marque au 1er tiers-temps", modele_seul(1 - math.exp(-lam * part), s),
+            {"type": "but_t1", "team": k}, [f"{lam:.1f} buts attendus dans le match", texte(s)], [], equipe=k,
+            suite=suite10([g for g in m if k in (g["home"], g["away"])], k, lambda g, k=k: g["p1"].get(k, 0), lambda v: v >= 1))
 
 
 # --------------------------------------------------------------------------- #
@@ -174,7 +230,9 @@ def basket(add, hist, fx, eq, mk, per: dict, statut):
                 s = {k: [int(v > ln) if op == "over" else int(v < ln) for v in val[k]] for k in (kh, ka)}
                 add(f"Points {lib} ({mot})", f"{lib} {aff}", f"{aff}, {lib} : {mot} {ln} points".replace(".", ","),
                     corrige(p, s[kh][-10:] + s[ka][-10:]), {"type": "periode_total", "quarts": qs, "op": op, "line": ln},
-                    [f"{mu:.0f} points attendus"] + [texte(s[k], f"Matchs de {nom[k]}") for k in (kh, ka)], [])
+                    [f"{mu:.0f} points attendus"] + [texte(s[k], f"Matchs de {nom[k]}") for k in (kh, ka)], [],
+                    suite=suite10(vus[kh], kh, lambda g, qs=qs: total_q(g, qs), lambda v, ln=ln, op=op: v > ln if op == "over" else v < ln),
+                    suite_ext=suite10(vus[ka], ka, lambda g, qs=qs: total_q(g, qs), lambda v, ln=ln, op=op: v > ln if op == "over" else v < ln))
     # points d'un joueur
     for k, adv, lam in ((kh, ka, lh), (ka, kh, la)):
         tg = [g for g in vus[k] if g.get("players")]
@@ -202,4 +260,5 @@ def basket(add, hist, fx, eq, mk, per: dict, statut):
                     corrige(1 - ncdf((ln - mu) / sd), s),
                     {"type": "player", "player_id": pid, "name": name, "team": nom[k], "stats": ["pts"], "min": int(ln + 0.5), "line": ln},
                     [f"Moyenne {moy:.1f} points, {sum(seq[-5:]) / 5:.1f} sur les 5 derniers".replace(".", ","), texte(s)],
-                    [f"Statut blessure : {st}"] if st else [], equipe=k, team=nom[k], player_id=pid, kind="player")
+                    [f"Statut blessure : {st}"] if st else [], equipe=k, team=nom[k], player_id=pid, kind="player",
+                    suite=suite10(tg, k, lambda g, pid=pid: next((p["pts"] for p in g["players"] if p["id"] == pid), None), lambda v, ln=ln: v > ln))

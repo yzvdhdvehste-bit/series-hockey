@@ -287,9 +287,11 @@ def candidats(adapter, day: dt.date):
         unit = "pts" if sport == "basket" else "buts"
         base = {"league": label, "fixture": fx, "lambda": (round(lh, 2), round(la, 2))}
 
-        def add(market, subject, detail, p, check, pour, contre, team=None, player_id=None, kind="team"):
+        def add(market, subject, detail, p, check, pour, contre, team=None, player_id=None, kind="team",
+                suite=None, suite_ext=None):
+            p = marches.calibre(sport_of(label), market, p)
             out.append({**base, "market": market, "subject": subject, "detail": detail, "real": p, "check": check,
-                        "team": team, "player_id": player_id, "pour": pour, "contre": contre, "kind": kind,
+                        "team": team, "player_id": player_id, "suite": suite, "suite_ext": suite_ext, "pour": pour, "contre": contre, "kind": kind,
                         "k": 0, "n": 0, "window": "modèle", "rate": p, "season": p, "streak": 0, "all": []})
 
         n_out = {}
@@ -318,9 +320,10 @@ def candidats(adapter, day: dt.date):
             marches.basket(ajoute, brut, fx, eq, mk, periodes, statut)
             for side, team in (("H", kh), ("A", ka)):
                 v = [int(((g["hs"] > g["as"]) == (g["home"] == team))) for g in games if team in (g["home"], g["away"])]
-                ajoute("Vainqueur", ab[team], f"{ab[team]} gagne (prolongation incluse)", marches.corrige(mk["win"][side], v),
-                       {"type": "team_win", "team": ab[team]}, [f"Score attendu {lh:.0f}–{la:.0f}", marches.texte(v, "Victoires")], [],
-                       equipe=team)
+                ajoute("Vainqueur", ab[team], f"{ab[team]} gagne (prolongation incluse)", marches.modele_seul(mk["win"][side], v),
+                       {"type": "team_win", "team": ab[team]}, [f"Score attendu {lh:.0f}–{la:.0f}", marches.texte(v, "Victoires")], [], equipe=team,
+                       suite=marches.suite10([g for g in brut if team in (g["home_id"], g["away_id"])], team,
+                                             lambda g, t=team: (g["hs"] - g["as"]) * (1 if g["home_id"] == t else -1), lambda x: x > 0))
 
         # ---- joueurs (hockey : buteur, passeur, point ; foot : buteur, décisif)
         if J is None:
@@ -370,7 +373,9 @@ def candidats(adapter, day: dt.date):
                             pour.append(f"Gardien adverse fragile : " + gardien_txt(go))
                     add(market, name, f"{name} ({ab[team]}) {verb}", p,
                         {"type": "player", "player_id": pid, "name": name, "team": ab[team], "stats": stats, "min": 1},
-                        pour, contre, team=ab[team], player_id=pid, kind="player")
+                        pour, contre, team=ab[team], player_id=pid, kind="player",
+                        suite=marches.suite10([g for g in brut if g.get("players")], team, lambda g, pid=pid, stats=stats: next(
+                            (sum(q[x] for x in stats) for q in g["players"] if q["id"] == pid), None), lambda v: v >= 1))
     return out, {"games": len(fixtures), "patterns_tested": len(out), "history": len(games)}
 
 
@@ -389,6 +394,9 @@ def selection(cands: list, sel: dict | None = None) -> list:
         f["cote_source"] = (f.get("bookmaker") or "Winamax") if cote else "estimée"
         if not cote:
             f["cote_est"] = round(1 / (f["real"] * (1 + s["marge_estimee"])), 2)
+        if cote and "real_modele" not in f:   # vraie cote connue : elle pèse plus que le modèle
+            f["real_modele"] = f["real"]
+            f["real"] = marches.avec_cote(f["real"], cote)
         c = cote or f["cote_est"]
         f["value"] = round(f["real"] * c, 3)
         # une vraie cote passe devant une cote estimée ; à proba proche, la value départage

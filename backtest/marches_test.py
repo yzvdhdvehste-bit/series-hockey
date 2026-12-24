@@ -180,6 +180,7 @@ def collecte(quoi):
     AM.gardiens = lambda: {}
     AM.fiche = lambda *a, **k: None
     marches.corrige = _corrige
+    marches.modele_seul = lambda p, s: _corrige(p, s)   # on garde les deux versions : avec et sans série
     if hasattr(marches, "CALIB"):   # on mesure le modèle brut
         marches.CALIB = {}
     gj = E.get_json
@@ -314,6 +315,24 @@ def analyse():
                 e[nom] = {"n": len(S), "roi": m_, "erreur": math.sqrt(moy([(x - m_) ** 2 for x in g]) / len(S)), "taux": moy([r[7] for r in S]),
                           "annonce": moy([r[5] for r in S]), "cote": moy([r[8] for r in S])}
         res.append(e)
+    # poids à donner à la cote : réglé sur la saison passée, contrôlé sur la saison en cours
+    poids = {}
+    for m in ("Gagnant ou nul", "Gagnant, remboursé si nul", "Vainqueur"):
+        for nom in ("2025-26", "2026-27"):
+            L = [r for r in R if r[4] == m and r[8] and r[0] == nom]
+            if L:
+                x = lambda r, w: sg((1 - w) * lg(r[6] or r[5]) + w * lg(min(.97, .95 / r[8])))
+                poids[f"{m}|{nom}"] = {str(w): round(ll([(x(r, w), r[7]) for r in L]), 4) for w in (0, .3, .5, .7, .85, 1)}
+    print("POIDS " + json.dumps(poids, ensure_ascii=False))
+    print("SANS_SERIE " + json.dumps({f"{k[0]}|{k[1]}": regle([(r[6] if r[6] is not None else r[5], r[7]) for r in L if r[0] == "2025-26"]) for k, L in grp.items()}, ensure_ascii=False))
+    sc = {}
+    for k, L in grp.items():   # contrôle de la correction appliquée au modèle sans série
+        A = [(r[6] if r[6] is not None else r[5], r[7]) for r in L if r[0] == "2025-26"]
+        B = [(r[6] if r[6] is not None else r[5], r[7]) for r in L if r[0] == "2026-27"]
+        if len(A) >= 1000 and B:
+            a, b = regle(A)
+            sc[f"{k[0]}|{k[1]}"] = [round(ll(B), 4), round(ll([(sg(a + b * lg(p)), y) for p, y in B]), 4)]
+    print("CONTROLE_SANS_SERIE " + json.dumps(sc, ensure_ascii=False))
     pal = [r for r in R if r[9] == 3]
     out = {"genere": dt.date.today().isoformat(), "paris": len(R), "marches": res,
            "palier": {"n": len(pal), "annonce": moy([r[5] for r in pal]), "reel": moy([r[7] for r in pal])}}

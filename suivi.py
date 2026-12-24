@@ -90,7 +90,8 @@ def enregistrer_paris(day: dt.date, all_res: list, cfg: dict | None = None) -> P
                       "player_id": f.get("player_id"), "detail": f["detail"], "real": round(f["real"], 4),
                       "serie": f.get("serie") or f"{f['k']}/{f['n']} ({f['window']})", "check": _check_for(f),
                       "cote_winamax": f.get("cote"), "pour": f.get("pour", []), "contre": f.get("contre", []),
-                      "value": f.get("value"), "fun": bool(f.get("fun")), "bookmaker": f.get("bookmaker"), "fiche": f.get("fiche"), "mise": f.get("mise")})
+                      "value": f.get("value"), "fun": bool(f.get("fun")), "bookmaker": f.get("bookmaker"), "fiche": f.get("fiche"), "mise": f.get("mise"),
+                      "real_modele": f.get("real_modele"), "suite": f.get("suite"), "suite_ext": f.get("suite_ext")})
     PARIS.mkdir(parents=True, exist_ok=True)
     out = PARIS / f"{day.isoformat()}.json"
     out.write_text(json.dumps({"date": day.isoformat(), "min_real": c["min_real"], "paris": picks},
@@ -662,7 +663,8 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: 
         L.append("")
         L.append(f"🗓 Résultats du {fr_date(last_day)} : {ya['w']} ✅ · {ya['l']} ❌ · {pct(ya['roi'], True, 1)}")
         L.append("")
-        L.append(f"📋 Bilan depuis le début : {tot['w']} ✅ · {tot['l']} ❌ ({pct(tot['hit'])}) · bénéfice {pct(tot['roi'], True, 1)}")
+        L.append(f"📋 Bilan depuis le début : {tot['w']} ✅ · {tot['l']} ❌ ({pct(tot['hit'])}) · bénéfice {pct(tot['roi'], True, 1)}"
+                 + (" (trop peu de paris pour conclure)" if tot["n"] < 50 else ""))
         lv = [r for r in hist if r.get("live")]
         if lv:
             la, lt = agg([r for r in lv if r["date"] == last_day]), agg(lv)
