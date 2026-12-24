@@ -1,0 +1,884 @@
+{
+ "date": "2026-12-24",
+ "min_real": 0,
+ "paris": [
+  {
+   "uid": "2026-12-24|KHL|id1500026872166872|Point|khl:Sprong Daniel",
+   "date": "2026-12-24",
+   "league": "KHL",
+   "sport": "Hockey",
+   "fixture_id": "id1500026872166872",
+   "fixture_date": "2026-12-24",
+   "home_name": "HC Lada Togliatti",
+   "away_name": "Avtomobilist Yekaterinburg",
+   "time_utc": "2026-12-24T15:00:00Z",
+   "home": "Lada",
+   "away": "Avtomobilist",
+   "market": "Point",
+   "subject": "Sprong Daniel",
+   "team": "Avtomobilist",
+   "player_id": "khl:Sprong Daniel",
+   "detail": "Sprong Daniel (Avtomobilist) fait au moins 1 point",
+   "real": 0.571,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "khl:Sprong Daniel",
+    "name": "Sprong Daniel",
+    "team": "Avtomobilist",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Série : 3/10 récents, 17/31 saison",
+    "Saison : 14 buts, 12 passes en 31 matchs",
+    "5 derniers : 4 buts, 2 passes",
+    "Avtomobilist attendu à 3.2 buts (défense adverse et lieu compris)"
+   ],
+   "contre": [],
+   "value": 0.936,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     1.67,
+     3.19
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 15D",
+     "away": "6V 13D"
+    },
+    "h2h": [
+     {
+      "date": "2026-09-30",
+      "home": "Avtomobilist",
+      "away": "Lada",
+      "score": "3-1"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": []
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Altybarmakyan Andrei",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 22,
+       "g": 5,
+       "a": 6
+      },
+      {
+       "nom": "Kudryavtsev Pavel",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 16,
+       "g": 1,
+       "a": 4
+      },
+      {
+       "nom": "Shakirov Rasim",
+       "g5": 1,
+       "a5": 1,
+       "matchs": 33,
+       "g": 4,
+       "a": 4
+      }
+     ],
+     "away": [
+      {
+       "nom": "Sharov Alexander A.",
+       "g5": 1,
+       "a5": 7,
+       "matchs": 36,
+       "g": 8,
+       "a": 19
+      },
+      {
+       "nom": "Kashtanov Artyom",
+       "g5": 5,
+       "a5": 2,
+       "matchs": 36,
+       "g": 8,
+       "a": 9
+      },
+      {
+       "nom": "Sprong Daniel",
+       "g5": 4,
+       "a5": 2,
+       "matchs": 31,
+       "g": 14,
+       "a": 12
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|KHL|id1500026872166876|Équipe marque au 1er tiers|Dynamo Msk",
+   "date": "2026-12-24",
+   "league": "KHL",
+   "sport": "Hockey",
+   "fixture_id": "id1500026872166876",
+   "fixture_date": "2026-12-24",
+   "home_name": "Shanghai Dragons",
+   "away_name": "HC Dynamo Moscow",
+   "time_utc": "2026-12-24T16:30:00Z",
+   "home": "Dragons",
+   "away": "Dynamo Msk",
+   "market": "Équipe marque au 1er tiers",
+   "subject": "Dynamo Msk",
+   "team": null,
+   "player_id": null,
+   "detail": "Dynamo Msk marque au 1er tiers-temps",
+   "real": 0.5422,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "but_t1",
+    "team": "Dynamo Msk"
+   },
+   "cote_winamax": null,
+   "pour": [
+    "2.7 buts attendus dans le match",
+    "Série : 6/10 récents, 20/38 saison, 2 de suite",
+    "Forme Dynamo Msk (5 derniers) : 4V 1D · Dragons : 1V 4D",
+    "Dynamo Msk à l'extérieur cette saison : 12V 8D",
+    "Face-à-face cette saison : 1V 1D"
+   ],
+   "contre": [],
+   "value": 0.933,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     2.19,
+     2.74
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "7V 12D",
+     "away": "12V 8D"
+    },
+    "h2h": [
+     {
+      "date": "2026-10-07",
+      "home": "Dynamo Msk",
+      "away": "Dragons",
+      "score": "2-3"
+     },
+     {
+      "date": "2026-11-05",
+      "home": "Dragons",
+      "away": "Dynamo Msk",
+      "score": "2-3"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": []
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Sucese Nate",
+       "g5": 3,
+       "a5": 3,
+       "matchs": 31,
+       "g": 6,
+       "a": 9
+      },
+      {
+       "nom": "Sutter Riley",
+       "g5": 1,
+       "a5": 3,
+       "matchs": 31,
+       "g": 9,
+       "a": 17
+      },
+      {
+       "nom": "Petan Nikolas",
+       "g5": 1,
+       "a5": 3,
+       "matchs": 30,
+       "g": 3,
+       "a": 19
+      }
+     ],
+     "away": [
+      {
+       "nom": "Weal Jordan",
+       "g5": 4,
+       "a5": 1,
+       "matchs": 21,
+       "g": 6,
+       "a": 10
+      },
+      {
+       "nom": "Pylenkov Daniil",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 38,
+       "g": 7,
+       "a": 17
+      },
+      {
+       "nom": "Sikura Dylan",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 38,
+       "g": 5,
+       "a": 14
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|KHL|id1500026872166874|Équipe marque au 1er tiers|Lokomotiv",
+   "date": "2026-12-24",
+   "league": "KHL",
+   "sport": "Hockey",
+   "fixture_id": "id1500026872166874",
+   "fixture_date": "2026-12-24",
+   "home_name": "Lokomotiv Yaroslavl",
+   "away_name": "CSKA Moscow",
+   "time_utc": "2026-12-24T16:30:00Z",
+   "home": "Lokomotiv",
+   "away": "CSKA",
+   "market": "Équipe marque au 1er tiers",
+   "subject": "Lokomotiv",
+   "team": null,
+   "player_id": null,
+   "detail": "Lokomotiv marque au 1er tiers-temps",
+   "real": 0.5346,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "but_t1",
+    "team": "Lokomotiv"
+   },
+   "cote_winamax": null,
+   "pour": [
+    "2.2 buts attendus dans le match",
+    "Série : 6/10 récents, 25/36 saison, 5 de suite",
+    "Forme Lokomotiv (5 derniers) : 3V 2D · CSKA : 3V 2D",
+    "Lokomotiv à domicile cette saison : 11V 5D",
+    "Face-à-face cette saison : 1V 1D"
+   ],
+   "contre": [],
+   "value": 0.935,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     2.17,
+     2.22
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "11V 5D",
+     "away": "14V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-09-13",
+      "home": "CSKA",
+      "away": "Lokomotiv",
+      "score": "2-3"
+     },
+     {
+      "date": "2026-11-18",
+      "home": "CSKA",
+      "away": "Lokomotiv",
+      "score": "4-2"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": []
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Pustovoi Andrei",
+       "g5": 1,
+       "a5": 4,
+       "matchs": 34,
+       "g": 6,
+       "a": 8
+      },
+      {
+       "nom": "Surin Yegor",
+       "g5": 2,
+       "a5": 2,
+       "matchs": 35,
+       "g": 10,
+       "a": 13
+      },
+      {
+       "nom": "Ivanov Georgy",
+       "g5": 3,
+       "a5": 1,
+       "matchs": 35,
+       "g": 7,
+       "a": 11
+      }
+     ],
+     "away": [
+      {
+       "nom": "Poltapov Prokhor",
+       "g5": 1,
+       "a5": 1,
+       "matchs": 36,
+       "g": 11,
+       "a": 19
+      },
+      {
+       "nom": "Sorkin Maxim",
+       "g5": 1,
+       "a5": 1,
+       "matchs": 36,
+       "g": 16,
+       "a": 8
+      },
+      {
+       "nom": "Nesterov Nikita D.",
+       "g5": 0,
+       "a5": 2,
+       "matchs": 33,
+       "g": 1,
+       "a": 21
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|KHL|id1500026872166876|Point|khl:Weal Jordan",
+   "date": "2026-12-24",
+   "league": "KHL",
+   "sport": "Hockey",
+   "fixture_id": "id1500026872166876",
+   "fixture_date": "2026-12-24",
+   "home_name": "Shanghai Dragons",
+   "away_name": "HC Dynamo Moscow",
+   "time_utc": "2026-12-24T16:30:00Z",
+   "home": "Dragons",
+   "away": "Dynamo Msk",
+   "market": "Point",
+   "subject": "Weal Jordan",
+   "team": "Dynamo Msk",
+   "player_id": "khl:Weal Jordan",
+   "detail": "🎲 Weal Jordan (Dynamo Msk) fait au moins 1 point",
+   "real": 0.5296,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "khl:Weal Jordan",
+    "name": "Weal Jordan",
+    "team": "Dynamo Msk",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Série : 7/10 récents, 12/21 saison, 2 de suite",
+    "Saison : 6 buts, 10 passes en 21 matchs",
+    "5 derniers : 4 buts, 1 passes",
+    "Dynamo Msk attendu à 2.7 buts (défense adverse et lieu compris)"
+   ],
+   "contre": [],
+   "value": 0.932,
+   "fun": true,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     2.19,
+     2.74
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "7V 12D",
+     "away": "12V 8D"
+    },
+    "h2h": [
+     {
+      "date": "2026-10-07",
+      "home": "Dynamo Msk",
+      "away": "Dragons",
+      "score": "2-3"
+     },
+     {
+      "date": "2026-11-05",
+      "home": "Dragons",
+      "away": "Dynamo Msk",
+      "score": "2-3"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": []
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Sucese Nate",
+       "g5": 3,
+       "a5": 3,
+       "matchs": 31,
+       "g": 6,
+       "a": 9
+      },
+      {
+       "nom": "Sutter Riley",
+       "g5": 1,
+       "a5": 3,
+       "matchs": 31,
+       "g": 9,
+       "a": 17
+      },
+      {
+       "nom": "Petan Nikolas",
+       "g5": 1,
+       "a5": 3,
+       "matchs": 30,
+       "g": 3,
+       "a": 19
+      }
+     ],
+     "away": [
+      {
+       "nom": "Weal Jordan",
+       "g5": 4,
+       "a5": 1,
+       "matchs": 21,
+       "g": 6,
+       "a": 10
+      },
+      {
+       "nom": "Pylenkov Daniil",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 38,
+       "g": 7,
+       "a": 17
+      },
+      {
+       "nom": "Sikura Dylan",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 38,
+       "g": 5,
+       "a": 14
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|KHL|id1500026872166872|Point|khl:Barabanov Alexander",
+   "date": "2026-12-24",
+   "league": "KHL",
+   "sport": "Hockey",
+   "fixture_id": "id1500026872166872",
+   "fixture_date": "2026-12-24",
+   "home_name": "HC Lada Togliatti",
+   "away_name": "Avtomobilist Yekaterinburg",
+   "time_utc": "2026-12-24T15:00:00Z",
+   "home": "Lada",
+   "away": "Avtomobilist",
+   "market": "Point",
+   "subject": "Barabanov Alexander",
+   "team": "Avtomobilist",
+   "player_id": "khl:Barabanov Alexander",
+   "detail": "🎲 Barabanov Alexander (Avtomobilist) fait au moins 1 point",
+   "real": 0.5111,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "khl:Barabanov Alexander",
+    "name": "Barabanov Alexander",
+    "team": "Avtomobilist",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Série : 7/10 récents, 17/36 saison",
+    "Saison : 8 buts, 16 passes en 36 matchs",
+    "5 derniers : 1 buts, 2 passes",
+    "Avtomobilist attendu à 3.2 buts (défense adverse et lieu compris)"
+   ],
+   "contre": [],
+   "value": 0.935,
+   "fun": true,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     1.67,
+     3.19
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 15D",
+     "away": "6V 13D"
+    },
+    "h2h": [
+     {
+      "date": "2026-09-30",
+      "home": "Avtomobilist",
+      "away": "Lada",
+      "score": "3-1"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": []
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Altybarmakyan Andrei",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 22,
+       "g": 5,
+       "a": 6
+      },
+      {
+       "nom": "Kudryavtsev Pavel",
+       "g5": 1,
+       "a5": 2,
+       "matchs": 16,
+       "g": 1,
+       "a": 4
+      },
+      {
+       "nom": "Shakirov Rasim",
+       "g5": 1,
+       "a5": 1,
+       "matchs": 33,
+       "g": 4,
+       "a": 4
+      }
+     ],
+     "away": [
+      {
+       "nom": "Sharov Alexander A.",
+       "g5": 1,
+       "a5": 7,
+       "matchs": 36,
+       "g": 8,
+       "a": 19
+      },
+      {
+       "nom": "Kashtanov Artyom",
+       "g5": 5,
+       "a5": 2,
+       "matchs": 36,
+       "g": 8,
+       "a": 9
+      },
+      {
+       "nom": "Sprong Daniel",
+       "g5": 4,
+       "a5": 2,
+       "matchs": 31,
+       "g": 14,
+       "a": 12
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|KHL|id1500026872166874|Point|khl:Poltapov Prokhor",
+   "date": "2026-12-24",
+   "league": "KHL",
+   "sport": "Hockey",
+   "fixture_id": "id1500026872166874",
+   "fixture_date": "2026-12-24",
+   "home_name": "Lokomotiv Yaroslavl",
+   "away_name": "CSKA Moscow",
+   "time_utc": "2026-12-24T16:30:00Z",
+   "home": "Lokomotiv",
+   "away": "CSKA",
+   "market": "Point",
+   "subject": "Poltapov Prokhor",
+   "team": "CSKA",
+   "player_id": "khl:Poltapov Prokhor",
+   "detail": "🎲 Poltapov Prokhor (CSKA) fait au moins 1 point",
+   "real": 0.4897,
+   "serie": "modèle · 1 contre",
+   "check": {
+    "type": "player",
+    "player_id": "khl:Poltapov Prokhor",
+    "name": "Poltapov Prokhor",
+    "team": "CSKA",
+    "stats": [
+     "g",
+     "a"
+    ],
+    "min": 1
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Série : 6/10 récents, 20/36 saison",
+    "Saison : 11 buts, 19 passes en 36 matchs",
+    "5 derniers : 1 buts, 1 passes",
+    "CSKA attendu à 2.2 buts (défense adverse et lieu compris)"
+   ],
+   "contre": [
+    "Lokomotiv a une des meilleures défenses (0.78× la moyenne)"
+   ],
+   "value": 0.935,
+   "fun": true,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     2.17,
+     2.22
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "11V 5D",
+     "away": "14V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-09-13",
+      "home": "CSKA",
+      "away": "Lokomotiv",
+      "score": "2-3"
+     },
+     {
+      "date": "2026-11-18",
+      "home": "CSKA",
+      "away": "Lokomotiv",
+      "score": "4-2"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": []
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Pustovoi Andrei",
+       "g5": 1,
+       "a5": 4,
+       "matchs": 34,
+       "g": 6,
+       "a": 8
+      },
+      {
+       "nom": "Surin Yegor",
+       "g5": 2,
+       "a5": 2,
+       "matchs": 35,
+       "g": 10,
+       "a": 13
+      },
+      {
+       "nom": "Ivanov Georgy",
+       "g5": 3,
+       "a5": 1,
+       "matchs": 35,
+       "g": 7,
+       "a": 11
+      }
+     ],
+     "away": [
+      {
+       "nom": "Poltapov Prokhor",
+       "g5": 1,
+       "a5": 1,
+       "matchs": 36,
+       "g": 11,
+       "a": 19
+      },
+      {
+       "nom": "Sorkin Maxim",
+       "g5": 1,
+       "a5": 1,
+       "matchs": 36,
+       "g": 16,
+       "a": 8
+      },
+      {
+       "nom": "Nesterov Nikita D.",
+       "g5": 0,
+       "a5": 2,
+       "matchs": 33,
+       "g": 1,
+       "a": 21
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  }
+ ]
+}
