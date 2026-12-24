@@ -231,13 +231,17 @@ def carte_pari(p: dict, ancre: str, i: int) -> str:
             f'<div style="display:flex;align-items:center">{anneau_mini(p["real"], i)}<span class="fleche">›</span></div></a>')
 
 
-def v_accueil(jour: str, paris: list, hist: list, ancres: dict, genere: str) -> str:
+def v_accueil(jour: str, paris: list, hist: list, ancres: dict, genere: str, montante: list | None = None) -> str:
     h = tete(jour)
     h += (f'<h1 class="titre rev" style="--i:1">Les paris <span class="or">du jour</span></h1><p class="sous rev" style="--i:2">'
           + (f"{len(paris)} paris sélectionnés, matchs de 8 h à 8 h le lendemain. Touche un match pour sa fiche complète."
              if paris else "Aucun pari retenu aujourd'hui : le modèle n'a rien trouvé d'assez solide.") + "</p>")
     if hist:
         h += heros(hist)
+    if montante:
+        h += section_titre('La <span class="or">montante</span>', i=2)
+        h += '<div class="carte or-bord rev" style="--i:3">' + "".join(
+            f'<div class="pr" style="margin:4px 0">{e(x)}</div>' for x in montante) + "</div>"
     if paris:
         top = max(paris, key=score)
         h += section_titre('Le pari <span class="or">vedette</span>', i=3)
@@ -502,7 +506,8 @@ def charger_live() -> list:
     return [a for a in A if a.get("statut") in ("gagné", "perdu") and a.get("joue") is not False]
 
 
-def rendre(hist: list, paris: list, today: dt.date, genere: dt.datetime | None = None) -> str:
+def rendre(hist: list, paris: list, today: dt.date, genere: dt.datetime | None = None,
+           montante: list | None = None) -> str:
     """Le rapport complet. hist : suivi/historique.json ; paris : les paris du jour (suivi/paris/<jour>.json)."""
     jour = today.isoformat()
     genere = genere or dt.datetime.now(TZ)
@@ -533,7 +538,7 @@ def rendre(hist: list, paris: list, today: dt.date, genere: dt.datetime | None =
     for s in sports:
         sections.append(f'<section class="vue" id="bilan-{e(s)}">{v_bilan(jour, hist, s, sports, gtxt)}{nav("bilan")}</section>')
     sections.append(f'<section class="vue" id="historique">{v_histo(jour, hist, ancres_h, gtxt)}{nav("historique")}</section>')
-    sections.append(f'<section class="vue" id="accueil">{v_accueil(jour, paris, hist, ancres, gtxt)}{nav("accueil")}</section>')
+    sections.append(f'<section class="vue" id="accueil">{v_accueil(jour, paris, hist, ancres, gtxt, montante)}{nav("accueil")}</section>')
 
     grains = "".join(f'<span class="grain" style="left:{(k * 37) % 100}%;animation-duration:{14 + (k * 7) % 13}s;'
                      f'animation-delay:-{(k * 3.7) % 14:.1f}s;transform:scale({.6 + (k % 4) * .25})"></span>' for k in range(18))

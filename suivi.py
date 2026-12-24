@@ -621,7 +621,8 @@ def montante_lignes(et: dict) -> list:
     if et["attente"]:
         L.append("Le palier précédent n'est pas encore réglé : pas de nouveau palier aujourd'hui.")
     elif not p:
-        L.append("Aucun pari assez sûr aujourd'hui : on ne joue pas, la montante reste au même palier.")
+        L.append("Pas de palier aujourd'hui : aucun pari assez sûr, on ne joue pas.")
+        L.append(f"Prochain palier : {et['palier']}/{MONTANTE['paliers']}, mise {eur(et['mise'])}")
     else:
         cote, src = stake_odds(p, cfg_suivi({}), {})
         L.append(f"Palier {et['palier']}/{MONTANTE['paliers']} : {p['detail']}")
@@ -709,7 +710,7 @@ def main():
     DIR.mkdir(parents=True, exist_ok=True)
     try:  # rapport « Paris pour le goat » (rapport_or.py) ; en cas de pépin, l'ancien tableau de bord part à la place
         import rapport_or
-        page = rapport_or.rendre(hist, load_today(today), today)
+        page = rapport_or.rendre(hist, load_today(today), today, montante=montante_lignes(montante))
     except Exception as ex:  # noqa: BLE001
         print(f"Rapport Paris pour le goat indisponible ({ex!r}) : ancien tableau de bord envoyé.")
         page = render_board(hist, today, c)
