@@ -50,7 +50,7 @@ def calibre(sport: str, market: str, p: float) -> float:
 
 # Quand la vraie cote est connue : le bookmaker en sait plus que le modèle (compositions, argent joué). Sur les matchs
 # passés, les paris où le modèle voyait une « value » ont gagné au rythme annoncé par la cote, pas par le modèle.
-POIDS_COTE, MARGE_COTE = 0.7, 0.95
+POIDS_COTE, MARGE_COTE = 0.9, 0.95   # sur les deux saisons, la cote seule prévoit mieux que tout mélange
 
 
 def avec_cote(p: float, cote: float) -> float:

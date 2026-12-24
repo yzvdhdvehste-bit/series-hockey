@@ -1,0 +1,167 @@
+[
+ {
+  "sport": "Basket",
+  "marche": "Points d'un joueur",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 245,
+  "annonce": 0.721,
+  "reussite": 0.718,
+  "roi": null,
+  "verdict": "tient",
+  "note": "La proba annoncée se réalise. Aucune cote passée gratuite : la rentabilité n'est pas mesurable."
+ },
+ {
+  "sport": "Basket",
+  "marche": "Points mi-temps",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 245,
+  "annonce": 0.72,
+  "reussite": 0.722,
+  "roi": null,
+  "verdict": "tient",
+  "note": "La proba annoncée se réalise, et les séries aident un peu. Aucune cote passée gratuite : la rentabilité n'est pas mesurable."
+ },
+ {
+  "sport": "Basket",
+  "marche": "Points quart-temps",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 333,
+  "annonce": 0.72,
+  "reussite": 0.745,
+  "roi": null,
+  "verdict": "tient",
+  "note": "La proba annoncée se réalise. Aucune cote passée gratuite : la rentabilité n'est pas mesurable."
+ },
+ {
+  "sport": "Basket",
+  "marche": "Vainqueur",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 705,
+  "annonce": 0.614,
+  "reussite": 0.604,
+  "roi": -0.066,
+  "verdict": "perd",
+  "note": "Le modèle ne bat pas le bookmaker : à la cote réelle, on perd."
+ },
+ {
+  "sport": "Foot",
+  "marche": "+1,5 but en 1re mi-temps",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 555,
+  "annonce": 0.394,
+  "reussite": 0.4,
+  "roi": null,
+  "verdict": "tient",
+  "note": "Proba à peu près juste, mais elle dépasse rarement 50 % : peu de paris proposés. Aucune cote passée gratuite : la rentabilité n'est pas mesurable."
+ },
+ {
+  "sport": "Foot",
+  "marche": "Buteur",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 452,
+  "annonce": 0.33,
+  "reussite": 0.296,
+  "roi": null,
+  "verdict": "tient",
+  "note": "L'ancienne proba était trop optimiste, elle est corrigée. Aucune cote passée gratuite : la rentabilité n'est pas mesurable."
+ },
+ {
+  "sport": "Foot",
+  "marche": "Gagnant ou nul",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 1784,
+  "annonce": 0.631,
+  "reussite": 0.624,
+  "roi": -0.047,
+  "verdict": "perd",
+  "note": "Proba juste, mais la marge du bookmaker fait perdre. La cote seule prévoit mieux que le modèle."
+ },
+ {
+  "sport": "Foot",
+  "marche": "Gagnant, remboursé si nul",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 725,
+  "annonce": 0.613,
+  "reussite": 0.615,
+  "roi": -0.058,
+  "verdict": "perd",
+  "note": "Proba juste, mais la marge du bookmaker fait perdre. La cote seule prévoit mieux que le modèle."
+ },
+ {
+  "sport": "Foot",
+  "marche": "Les deux équipes marquent",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 555,
+  "annonce": 0.579,
+  "reussite": 0.568,
+  "roi": null,
+  "verdict": "non testable",
+  "note": "Le modèle fait à peine mieux que la moyenne des championnats : à jouer avec prudence. Aucune cote passée gratuite : la rentabilité n'est pas mesurable."
+ },
+ {
+  "sport": "Foot",
+  "marche": "Tirs cadrés de l'équipe",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 242,
+  "annonce": 0.691,
+  "reussite": 0.694,
+  "roi": null,
+  "verdict": "tient",
+  "note": "La proba annoncée se réalise. Aucune cote passée gratuite : la rentabilité n'est pas mesurable."
+ },
+ {
+  "sport": "Foot",
+  "marche": "Tirs de l'équipe",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 366,
+  "annonce": 0.705,
+  "reussite": 0.749,
+  "roi": null,
+  "verdict": "tient",
+  "note": "La proba annoncée se réalise. Aucune cote passée gratuite : la rentabilité n'est pas mesurable."
+ },
+ {
+  "sport": "Hockey",
+  "marche": "Buteur",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 4627,
+  "annonce": 0.285,
+  "reussite": 0.267,
+  "roi": null,
+  "verdict": "tient",
+  "note": "L'ancienne proba était trop optimiste, elle est corrigée. Aucune cote passée gratuite : la rentabilité n'est pas mesurable."
+ },
+ {
+  "sport": "Hockey",
+  "marche": "Passeur",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 260,
+  "annonce": 0.571,
+  "reussite": 0.604,
+  "roi": null,
+  "verdict": "tient",
+  "note": "L'ancienne proba était un peu optimiste, elle est corrigée. Aucune cote passée gratuite : la rentabilité n'est pas mesurable."
+ },
+ {
+  "sport": "Hockey",
+  "marche": "Point",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 748,
+  "annonce": 0.655,
+  "reussite": 0.63,
+  "roi": null,
+  "verdict": "tient",
+  "note": "L'ancienne proba était un peu optimiste, elle est corrigée. Aucune cote passée gratuite : la rentabilité n'est pas mesurable."
+ },
+ {
+  "sport": "Hockey",
+  "marche": "Équipe marque au 1er tiers",
+  "saisons": "2025-26 et 2026-27",
+  "paris": 681,
+  "annonce": 0.637,
+  "reussite": 0.599,
+  "roi": null,
+  "verdict": "tient",
+  "note": "Un peu trop optimiste sur les paris choisis, faible pouvoir de prévision. Aucune cote passée gratuite : la rentabilité n'est pas mesurable."
+ }
+]

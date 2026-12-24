@@ -1,0 +1,51 @@
+{
+ "401910183": {
+  "accroche": "Phoenix enchaîne, mais avec quatre rotations à l'infirmerie.",
+  "lecture": "[FAIT] Les Suns restent sur 5 victoires, alors que Brooks, Gillespie, Peat et Mark Williams sont annoncés absents. En face, Haliburton manque toujours à Indiana. [ESTIM] Le calcul donne 115 à 114 : autant dire pile ou face. [FEELING] Ça sent le match qui court des deux côtés, les points sont plus lisibles que le vainqueur.",
+  "cle": "Le rythme de la 1re mi-temps : 27 des 29 matchs d'Indiana ont dépassé 104,5 points à la pause.",
+  "piege": "Phoenix n'est qu'à 7 victoires en 15 matchs à domicile. Le vainqueur est une loterie, et une soirée froide à 3 points casse aussi le pari sur la mi-temps.",
+  "avis": "petite mise"
+ },
+ "401910184": {
+  "accroche": "Les Lakers en feu à la maison, face à un Denver qui sait voyager.",
+  "lecture": "[FAIT] Les Lakers ont gagné leurs 5 derniers matchs et affichent 10 victoires en 13 réceptions. Ils ont déjà battu Denver 114-106 le 20 décembre, là-bas. [FAIT] Les Nuggets sont pourtant solides dehors, 10 victoires en 16 matchs. [FEELING] Une revanche quatre jours après, c'est rarement une promenade.",
+  "cle": "La réaction de Denver, battu chez lui par la même équipe quatre jours plus tôt.",
+  "piege": "Le calcul ne voit que 3 points d'écart. Un seul quart-temps raté suffit à renverser le match.",
+  "avis": "petite mise"
+ },
+ "401910185": {
+  "accroche": "Dallas est meilleur, mais il arrive fatigué et décimé.",
+  "lecture": "[FAIT] Sacramento n'a gagné que 2 de ses 15 matchs à domicile. Dallas, lui, en a gagné 4 sur 5, mais joue son 2e match en 2 soirs sans Irving, Lively ni P.J. Washington. [FAIT] Les Kings avaient gagné la première manche 115-100 à Dallas. [FEELING] Tout le monde voit Dallas, et c'est justement ce qui rend la cote peu généreuse.",
+  "cle": "Les jambes de Dallas au 4e quart-temps, avec un effectif raccourci.",
+  "piege": "À 1,32 sur Dallas, tu es mal payé pour prendre la fatigue et les absents à ta charge.",
+  "avis": "passer"
+ },
+ "401910186": {
+  "accroche": "Deux équipes malades : 5 défaites de suite contre 4 sur 5.",
+  "lecture": "[FAIT] Les Clippers ont perdu leurs 5 derniers matchs, Golden State 4 sur 5. [FAIT] Côté Warriors, Butler, Draymond Green, Porzingis, Moody et Melton sont absents, Curry est incertain, et l'équipe a joué la veille. [ESTIM] Le calcul donne 113 partout. [FEELING] Sans savoir si Curry joue, ce match se regarde plus qu'il ne se parie.",
+  "cle": "La présence ou non de Stephen Curry.",
+  "piege": "Miser avant l'annonce des joueurs. Avec ou sans Curry, ce n'est pas le même match.",
+  "avis": "passer"
+ },
+ "id1500026872166872": {
+  "accroche": "Lada coule, Ekaterinbourg n'a plus qu'à appuyer.",
+  "lecture": "[FAIT] Lada a perdu ses 5 derniers matchs et n'en a gagné que 4 sur 19 à domicile. Avtomobilist en a gagné 4 sur 5. [ESTIM] Le calcul attend 3,2 buts des visiteurs contre 1,7. [FEELING] L'attaque d'Avtomobilist devrait s'amuser, mais savoir qui marquera reste une autre histoire.",
+  "cle": "L'attaque d'Avtomobilist contre une équipe en pleine série noire.",
+  "piege": "Sprong n'a pointé que dans 3 de ses 10 derniers matchs. Et Avtomobilist a perdu 13 de ses 19 matchs à l'extérieur.",
+  "avis": "petite mise"
+ },
+ "id1500026872166876": {
+  "accroche": "Le Dynamo est lancé, mais Shanghai l'a déjà piégé.",
+  "lecture": "[FAIT] Le Dynamo Moscou a gagné 4 de ses 5 derniers matchs, les Dragons en ont perdu 4 sur 5. [FAIT] Les deux confrontations se sont finies sur le même score, 3-2, une victoire chacun. [FEELING] Sur le papier c'est clair, sur la glace ça se joue toujours à un but.",
+  "cle": "L'entame du Dynamo : il a marqué au 1er tiers dans 20 de ses 38 matchs.",
+  "piege": "20 sur 38, c'est à peine plus d'une fois sur deux. La cote doit vraiment valoir le coup.",
+  "avis": "petite mise"
+ },
+ "id1500026872166874": {
+  "accroche": "Le choc du jour, celui qu'on regarde sans miser.",
+  "lecture": "[FAIT] Le Lokomotiv a gagné 11 de ses 16 matchs à domicile, le CSKA 14 de ses 20 à l'extérieur. Ils se sont partagé les deux premières manches. [ESTIM] Le calcul est presque à égalité : 2,2 buts chacun. [FEELING] Deux équipes solides, peu d'espaces, du hockey fermé.",
+  "cle": "Le premier but, dans un match où il y en aura sans doute peu.",
+  "piege": "La défense du Lokomotiv est l'une des meilleures de la ligue : mauvais soir pour jouer un pointeur du CSKA.",
+  "avis": "passer"
+ }
+}

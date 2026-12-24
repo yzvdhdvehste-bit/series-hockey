@@ -1,9 +1,7 @@
 name: Test des marchés sur les matchs passés
-# Lancement à la main (ou à chaque envoi sur la branche backtest). N'envoie rien, n'écrit rien dans le dépôt.
+# Lancement à la main. N'envoie rien, n'écrit rien dans le dépôt.
 on:
   workflow_dispatch:
-  push:
-    branches: [backtest]
 jobs:
   collecte:
     runs-on: ubuntu-latest

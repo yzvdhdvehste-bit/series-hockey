@@ -25,3 +25,15 @@ Résultats : `resultats/resume.json`, `resultats/paris.csv` (chaque pari simulé
 
 Sources : panneau « The Closing Line » (github.com/ethanbell528-cmd/fda-project-1) : NHL Stats API, cotes
 SportsbookReviewsOnline (archive), football-data.co.uk.
+
+## Marchés du rapport (24 décembre 2026)
+
+`backtest/marches_test.py` (workflow « Test des marchés sur les matchs passés ») rejoue le vrai code du rapport sur 2025-26
+(réglage) et 2026-27 (contrôle) : 483 531 paris simulés, foot, NHL, AHL, KHL (saison en cours seulement) et NBA.
+Synthèse : `resultats/marches.json`, détail : `resultats/marches_detail.json`.
+
+- Les probas annoncées se réalisent à quelques points près. Exceptions corrigées par `calibration.json` : buteurs, passeurs, points (hockey), buteurs et tirs (foot).
+- Là où de vraies cotes existent, on perd : gagnant ou nul −4,7 %, remboursé si nul −5,8 %, vainqueur NBA −6,6 % ; les paris « value » perdent encore plus.
+- La cote seule prévoit mieux que le modèle : quand elle est connue, elle pèse 90 % dans la proba affichée.
+- Les séries aident un peu pour les joueurs et les périodes NBA ; pour les marchés d'équipe au foot, au 1er tiers et pour le vainqueur NBA, elles n'aident pas et ne changent plus la proba.
+- Palier de la montante : 821 paliers simulés, 70 % réussis (sans vraies cotes).

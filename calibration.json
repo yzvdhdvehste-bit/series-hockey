@@ -1,0 +1,26 @@
+{
+ "Hockey|Buteur": [
+  -0.3257,
+  0.7925
+ ],
+ "Hockey|Passeur": [
+  -0.1571,
+  0.8877
+ ],
+ "Hockey|Point": [
+  -0.052,
+  0.95
+ ],
+ "Foot|Buteur": [
+  -0.3726,
+  0.8787
+ ],
+ "Foot|Tirs cadrés de l'équipe": [
+  -0.1141,
+  1.0191
+ ],
+ "Foot|Tirs de l'équipe": [
+  -0.1409,
+  1.1044
+ ]
+}
