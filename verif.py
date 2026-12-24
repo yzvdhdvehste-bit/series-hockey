@@ -250,6 +250,8 @@ class Verif:
                 p["alerte"] = txt
             if v == "attente" and not soir and p.get("controle") != "final":
                 continue   # on réessaie dans 5 minutes, sans message
+            if p.get("partie") == "large" and v != "retire":
+                continue   # « tous les paris » : seulement les absents, pour ne pas noyer les messages
             R[v].append((p, txt))
         if soir:
             data["controle_soir"] = hm

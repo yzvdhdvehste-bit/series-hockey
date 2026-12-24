@@ -170,7 +170,7 @@ def puces(p: dict) -> str:
         h += '<span class="puce">estimée</span>'
     if ev is not None:
         h += f'<span class="puce {"p" if ev >= 0 else "n"} num">value {pc(ev, 1, True)}</span>'
-    if p.get("mise"):
+    if p.get("mise") and p.get("partie", "safe") == "safe":
         h += f'<span class="puce">mise {vir(p["mise"], 1)} u</span>'
     np_, nc = len(p.get("pour") or []), len(p.get("contre") or [])
     if np_:
@@ -244,11 +244,11 @@ def carte_pari(p: dict, ancre: str, i: int) -> str:
 
 def v_accueil(jour: str, paris: list, hist: list, ancres: dict, genere: str, montante: list | None = None) -> str:
     h = tete(jour)
-    G = grp(paris, statut)
-    n = len(G.get("conseil", []))
+    G = grp(paris, lambda p: "safe" if p.get("partie", "safe") == "safe" else "info" if statut(p) == "info" else "fun" if p.get("fun") else "large")
+    n = len(G.get("safe", []))
     h += (f'<h1 class="titre rev" style="--i:1">Les paris <span class="or">du jour</span></h1><p class="sous rev" style="--i:2">'
-          + (f"{n} pari{'s' if n > 1 else ''} conseillé{'s' if n > 1 else ''}, matchs de 8 h à 8 h le lendemain. Touche un match pour sa fiche complète."
-             if n else "Aucun pari conseillé aujourd'hui : aucune cote ne paie plus que ce que les chances justifient. Ne rien jouer est aussi une bonne décision.") + "</p>")
+          + (f"{n} pari{'s' if n > 1 else ''} safe, matchs de 8 h à 8 h le lendemain. Touche un match pour sa fiche complète."
+             if n else "Rien d'assez bon pour le safe aujourd'hui : aucune cote connue ne paie plus que ce que les chances justifient. Ne rien jouer est aussi une bonne décision.") + "</p>")
     if hist:
         h += heros(hist)
     if montante:
@@ -257,14 +257,15 @@ def v_accueil(jour: str, paris: list, hist: list, ancres: dict, genere: str, mon
             f'<div class="pr" style="margin:4px 0">{e(x)}</div>' for x in montante) + "</div>"
     i = 3
     if n:
-        top = max(G["conseil"], key=score)
+        top = max(G["safe"], key=score)
         h += section_titre('Le pari <span class="or">vedette</span>', i=i)
         h += (f'<a class="carte or-bord lux tap rev vedette" style="--i:4" href="#{ancres[cle_match(top)]}">'
               f'<span class="etiq">★ Plus solide du jour</span><div class="affiche">{e(top["home"])} <span class="or">×</span> '
               f'{e(top["away"])}</div><div class="pari">{e(top["detail"])}</div>{jauges(top)}<div class="puces">{puces(top)}</div></a>')
         i += 2
-    for st, titre, sous in (("conseil", "Conseillés", ""),
-                            ("si_cote", 'À <span class="or">vérifier</span>', "La cote Winamax n'est pas connue : joue seulement à partir de la cote indiquée."),
+    for st, titre, sous in (("safe", "Safe", "Ce qu'on joue vraiment."),
+                            ("large", 'Tous les <span class="or">paris</span>', "La meilleure idée de chaque match. L'avantage n'est pas prouvé : ce n'est pas un conseil."),
+                            ("fun", 'Paris <span class="or">fun</span>', "Buteurs et gros matchs de joueurs, pour le plaisir."),
                             ("info", 'Pour info, <span class="or">non conseillés</span>', "Ces marchés ont perdu sur les saisons passées, aux vraies cotes.")):
         if not G.get(st):
             continue
@@ -442,6 +443,10 @@ def ligne_arbre(nom_html, rows, cls, i) -> str:
 def v_bilan(jour: str, hist: list, filtre: str, sports: list, genere: str) -> str:
     if filtre == "Tout":
         rows = hist
+    elif filtre == "Safe":
+        rows = [r for r in hist if r.get("partie") == "safe"]
+    elif filtre == "Tous les paris":
+        rows = [r for r in hist if not r.get("live")]
     elif filtre == "Live":
         rows = [r for r in hist if r.get("live")]
     else:
@@ -450,7 +455,7 @@ def v_bilan(jour: str, hist: list, filtre: str, sports: list, genere: str) -> st
     h = tete(jour) + ('<h1 class="titre rev" style="--i:1">Le <span class="or">bilan</span></h1>'
                       '<p class="sous rev" style="--i:2">Bénéfice en % des mises (0,5 à 2 unités par pari, 1 pour les anciens), à la cote Winamax ou Betclic du jour ou estimée. Les alertes live (⚡) comptent dans le total : 1 unité, à la cote que tu as donnée, sinon à la cote minimale estimée.</p>')
     h += '<div class="chips-sp rev" style="--i:2">' + "".join(
-        f'<a href="#{"bilan" if s == "Tout" else "bilan-" + s}" class="{"on" if s == filtre else ""}">{SP.get(s, "")} {e(s)}</a>'
+        f'<a href="#{"bilan" if s == "Tout" else "bilan-" + s.replace(" ", "-")}" class="{"on" if s == filtre else ""}">{SP.get(s, "")} {e(s)}</a>'
         for s in ["Tout"] + sports) + "</div>"
     h += heros(rows).replace("Série en cours", "Unités").replace(
         h_serie(rows), f'<b class="{"pos" if a["profit"] >= 0 else "neg"} num">{"+" if a["profit"] >= 0 else ""}{vir(a["profit"])}</b>')
@@ -555,10 +560,10 @@ def rendre(hist: list, paris: list, today: dt.date, genere: dt.datetime | None =
     for k, (cm, M) in enumerate(grp(recents, cle_match).items()):
         ancres_h[cm] = f"h{k}"
         sections.append(f'<section class="vue" id="h{k}">{v_match(M, "historique")}{nav("historique")}</section>')
-    sports = sorted({r.get("sport") for r in hist if r.get("sport")}) + (["Live"] if any(r.get("live") for r in hist) else [])
+    sports = ["Safe", "Tous les paris"] + sorted({r.get("sport") for r in hist if r.get("sport")}) + (["Live"] if any(r.get("live") for r in hist) else [])
     sections.append(f'<section class="vue" id="bilan">{v_bilan(jour, hist, "Tout", sports, gtxt)}{nav("bilan")}</section>')
     for s in sports:
-        sections.append(f'<section class="vue" id="bilan-{e(s)}">{v_bilan(jour, hist, s, sports, gtxt)}{nav("bilan")}</section>')
+        sections.append(f'<section class="vue" id="bilan-{e(s.replace(chr(32), chr(45)))}">{v_bilan(jour, hist, s, sports, gtxt)}{nav("bilan")}</section>')
     sections.append(f'<section class="vue" id="historique">{v_histo(jour, hist, ancres_h, gtxt)}{nav("historique")}</section>')
     sections.append(f'<section class="vue" id="accueil">{v_accueil(jour, paris, hist, ancres, gtxt, montante)}{nav("accueil")}</section>')
 

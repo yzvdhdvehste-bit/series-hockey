@@ -721,7 +721,7 @@ def main():
     if os.environ.get("NUIT"):
         all_res = AM.carte_nba(cands, all_res)
     nb = lambda st: sum(f["statut_conseil"] == st for f in all_res)
-    print(f"Sélection : {nb('conseil')} conseillés, {nb('si_cote')} à vérifier, {nb('info')} pour info, sur {len(cands)} candidats")
+    print(f"Sélection : {nb('conseil')} conseillés, {nb('si_cote')} à vérifier, {nb('avis')} avis, {nb('info')} pour info, {sum(f.get('partie') == 'safe' for f in all_res)} safe, {sum(bool(f.get('fun')) for f in all_res)} fun, sur {len(cands)} candidats")
     try:  # carnet de cotes : toutes les vraies cotes du matin, réglées demain (quels marchés rapportent ?)
         import carnet
         carnet.enregistrer(day, cands, cotes_winamax.STATS["requests"])
@@ -748,7 +748,7 @@ def main():
     try:  # suivi des gains et pertes : sauvegarde des paris du jour (suivi/paris/)
         import suivi
         suivi.enregistrer_paris(day, all_res, {**cfg, "min_real": 0}, {
-            "matchs": sum(v.get("games") or 0 for v in stats.values()), "etudies": len(cands)})
+            "matchs": sum(v.get("games") or 0 for v in stats.values()), "etudies": len(cands), "carte": AM.carte_du_jour(cands)})
     except Exception as ex:
         print(f"Suivi : erreur à l'enregistrement {ex}")
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -770,7 +770,7 @@ def main():
               f"retenues {v.get('found', 0)}" + (f", ERREUR {v['error']}" if v.get("error") else ""))
     for f in all_res:
         print(f"  {f['league']} | {f['fixture']['home']}-{f['fixture']['away']} | {f['market']} | {f['detail']} | "
-              f"{f['statut_conseil']} | proba {f['real']*100:.0f}% (modèle {f['real_modele']*100:.0f}%) | cote {AM.cote_ref(f) or f.get('cote_est')} ({f['cote_source']}), mini {f['cote_mini']} | "
+              f"{f.get('partie')} {f['statut_conseil']} | proba {f['real']*100:.0f}% (modèle {f['real_modele']*100:.0f}%) | cote {AM.cote_ref(f) or f.get('cote_est')} ({f['cote_source']}), mini {f['cote_mini']} | "
               f"value {f['value']} | contre : {' / '.join(f['contre']) or '-'}")
     return out
 

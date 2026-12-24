@@ -24,7 +24,7 @@ import modele
 
 SORTIE = Path(__file__).resolve().parent / "suivi" / "demande" / "jour.json"
 MATCHS = 40        # derniers matchs gardés par équipe pour mesurer les liens
-STATS = {"Points d'un joueur": "pts", "Buteur": "g", "Passeur": "a", "Point": "p"}
+STATS = {"Points d'un joueur": "pts", "Buteur": "g", "Passeur": "a", "Point": "p", "2 points ou plus": "p2"}
 
 
 def _ligne(f):

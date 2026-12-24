@@ -34,7 +34,7 @@ BOARD = DIR / "paris_pour_le_goat.html"
 
 CFG_SUIVI = {
     "min_real": 0.65,       # seuls les paris à proba réaliste >= 65 % sont suivis
-    "marge": 0.07,          # marge bookmaker supposée pour la cote estimée
+    "marge": 0.15,          # marge bookmaker supposée pour la cote estimée
     "cote_mode": "estimee",  # "estimee" (par pari) ou "fixe"
     "cote_fixe": 1.50,
     "jours_max_attente": 3,
@@ -93,7 +93,7 @@ def enregistrer_paris(day: dt.date, all_res: list, cfg: dict | None = None, info
                       "cote_winamax": f.get("cote"), "pour": f.get("pour", []), "contre": f.get("contre", []),
                       "value": f.get("value"), "fun": bool(f.get("fun")), "bookmaker": f.get("bookmaker"), "fiche": f.get("fiche"), "mise": f.get("mise"),
                       "real_modele": f.get("real_modele"), "suite": f.get("suite"), "suite_ext": f.get("suite_ext"),
-                      "statut_conseil": f.get("statut_conseil"), "cote_mini": f.get("cote_mini"),
+                      "statut_conseil": f.get("statut_conseil"), "partie": f.get("partie") or "large", "cote_mini": f.get("cote_mini"),
                       "cote_repere": f.get("cote_repere"), "repere": f.get("repere")})
     PARIS.mkdir(parents=True, exist_ok=True)
     out = PARIS / f"{day.isoformat()}.json"
@@ -107,11 +107,11 @@ def enregistrer_paris(day: dt.date, all_res: list, cfg: dict | None = None, info
 # --------------------------------------------------------------------------- #
 # Bilan remis à zéro par Hugo : seuls les paris datés de ce jour ou après comptent (Telegram, rapport, montante, appli).
 # Les paris d'avant restent dans historique.json. Garder cette ligne telle quelle : l'appli lit la date ici.
-BILAN_DEBUT = "2026-12-25"
+BILAN_DEPUIS = "2026-12-25"
 
 
 def depuis_debut(hist: list) -> list:
-    return [h for h in hist if h["date"] >= BILAN_DEBUT]
+    return [h for h in hist if h["date"] >= BILAN_DEPUIS]
 
 
 def load_hist() -> list:
@@ -656,11 +656,11 @@ def montante_du_jour(hist: list, today: dt.date) -> dict:
     if et["pari"] is None:
         c = cfg_suivi({})
         ok = [p for p in paris if not p.get("fun") and p["real"] >= MONTANTE["proba_min"]
-              and (p.get("cote_winamax") or p.get("cote_repere")) and p.get("statut_conseil") != "info"
+              and (p.get("cote_winamax") or p.get("cote_repere")) and p.get("statut_conseil") in (None, "conseil", "si_cote")
               and MONTANTE["cote_min"] <= stake_odds(p, c, {})[0] <= MONTANTE["cote_max"]]
         if ok:   # une vraie cote d'abord, puis la plus forte proba, puis le moins d'arguments contre
             et["pari"] = max(ok, key=lambda p: (bool(p.get("cote_winamax")), p["real"], -len(p.get("contre") or [])))
-            et["pari"]["montante"] = True
+            et["pari"]["montante"], et["pari"]["partie"] = True, "safe"
             f.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     return et
 
@@ -700,11 +700,11 @@ def ligne_pari(p: dict) -> str:
         L.append(f"cote {fr(p['cote_winamax'])} {p.get('bookmaker') or ''}".strip())
     elif p.get("cote_repere"):
         L.append(f"repère {p.get('repere')} {fr(p['cote_repere'])}")
-    elif st is None:
-        L.append(f"cote estimée {fr(1 / (p['real'] * 1.07))}")
+    else:
+        L.append(f"cote estimée {fr(1 / (p['real'] * 1.15))}")
     if st in ("conseil", "si_cote") and p.get("cote_mini"):
         L.append(f"joue à {fr(p['cote_mini'])} ou plus")
-    if p.get("mise"):
+    if p.get("mise") and p.get("partie") == "safe":
         L.append(f"mise {p['mise']:g} u".replace(".", ",") + f" ({euros(p['mise'] * BANKROLL / 100)})")
     return " · ".join(L + [paris_hour(p)]) + (f" · ⚠️{len(p['contre'])}" if p.get("contre") else "")
 
@@ -717,17 +717,18 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: 
         return None
     G = defaultdict(list)
     for p in picks:
-        G[p.get("statut_conseil") or "conseil"].append(p)
+        st = p.get("statut_conseil") or "conseil"
+        G["safe" if p.get("partie") == "safe" else st if st == "info" else "fun" if p.get("fun") else "large"].append(p)
     vus = f" (sur {infos['matchs']} matchs étudiés)" if infos.get("matchs") else ""
-    n = len(G["conseil"])
-    L = [f"📊 Paris du {today.strftime('%d/%m')} : " + (f"{n} pari{'s' if n > 1 else ''} conseillé{'s' if n > 1 else ''}{vus}" if n
-                                                         else f"aucun pari conseillé{vus}")]
+    n = len(G["safe"])
+    L = [f"📊 Paris du {today.strftime('%d/%m')} : " + (f"{n} safe" if n else "aucun safe") + f", {len(G['large']) + len(G['fun'])} idées{vus}"]
     if not n:
-        L.append("Aucune cote Winamax ne paie plus que ce que les chances justifient. Ne rien jouer est aussi une bonne décision.")
+        L.append("Safe : rien d'assez bon aujourd'hui, aucune cote connue ne paie plus que ce que les chances justifient.")
     if montante:
         L += ["", "📈 MONTANTE", *montante_lignes(montante)]
-    for st, titre in (("conseil", "✅ CONSEILLÉS : la cote paie plus que les chances ne le justifient"),
-                      ("si_cote", "🔍 À VÉRIFIER : je n'ai pas la cote Winamax, joue seulement à partir de la cote indiquée"),
+    for st, titre in (("safe", "🛡 SAFE : la cote paie plus que les chances ne le justifient"),
+                      ("large", "📋 TOUS LES PARIS : ma meilleure idée par match. Avantage non prouvé, ce n'est pas un conseil"),
+                      ("fun", "🎲 FUN : buteurs et gros matchs de joueurs. Pour le plaisir"),
                       ("info", "👀 POUR INFO, NON CONSEILLÉS : ces marchés ont perdu sur les saisons passées")):
         if not G[st]:
             continue
@@ -743,27 +744,30 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: 
                     match = p["fixture_id"]
                     L.append(f"\n{p['home']}–{p['away']} · {paris_hour(p)}")
                 L.append(ligne_pari(p))
-    if G["conseil"] or G["si_cote"]:
+    if G["safe"] or G["large"]:
         L += ["", "🔎 Second contrôle avant les matchs : je te préviens ici si un joueur est absent ou si la cote est tombée trop bas."]
-        if any(p["league"] in ("AHL", "KHL") for p in G["conseil"] + G["si_cote"]):
+        if any(p["league"] in ("AHL", "KHL") for p in G["safe"] + G["large"]):
             L.append("(AHL et KHL : pas de source gratuite pour les absents, regarde la compo avant de jouer.)")
     if bilan_veille:
         import debrief
         L += ["", *debrief.lignes_telegram(bilan_veille)]
     if not hist:
-        L += ["", f"📋 Bilan remis à zéro : il compte les paris à partir du {fr_date(BILAN_DEBUT)}. Rien de réglé pour l'instant."]
+        L += ["", f"📋 Bilan remis à zéro : il compte les paris à partir du {fr_date(BILAN_DEPUIS)}. Rien de réglé pour l'instant."]
     else:
         last_day = daily(hist)[-1]["date"]
         ya, tot = agg([r for r in hist if r["date"] == last_day]), agg(hist)
         L.append("")
         L.append(f"🗓 Bénéfice du {fr_date(last_day)} : {pct(ya['roi'], True, 1)} ({ya['w']} ✅ · {ya['l']} ❌)")
         L.append("")
-        L.append(f"📋 Bilan depuis le {fr_date(BILAN_DEBUT)} : {tot['w']} ✅ · {tot['l']} ❌ ({pct(tot['hit'])}) · bénéfice {pct(tot['roi'], True, 1)}"
+        for nom, R in (("🛡 Safe", [r for r in hist if r.get("partie") == "safe"]), ("📋 Tous les paris, safe compris", [r for r in hist if not r.get("live")])):
+            b = agg(R)
+            L.append(f"{nom} : {b['w']} ✅ · {b['l']} ❌ · {pct(b['roi'], True, 1)} des mises" if b["n"] else f"{nom} : rien de réglé")
+        L.append(f"📋 Bilan complet, live compris, depuis le {fr_date(BILAN_DEPUIS)} : {tot['w']} ✅ · {tot['l']} ❌ ({pct(tot['hit'])}) · bénéfice {pct(tot['roi'], True, 1)}"
                  + (" (trop peu de paris pour conclure)" if tot["n"] < 50 else ""))
         lv = [r for r in hist if r.get("live")]
         if lv:
             la, lt = agg([r for r in lv if r["date"] == last_day]), agg(lv)
-            L.append(f"⚡ Live : hier {la['w']} ✅ · {la['l']} ❌ · depuis le {fr_date(BILAN_DEBUT)} {lt['w']} ✅ · {lt['l']} ❌ ({pct(lt['hit'])})"
+            L.append(f"⚡ Live : hier {la['w']} ✅ · {la['l']} ❌ · depuis le {fr_date(BILAN_DEPUIS)} {lt['w']} ✅ · {lt['l']} ❌ ({pct(lt['hit'])})"
                      f" · bénéfice {pct(lt['roi'], True, 1)}")
         clv = [r["clv"] for r in hist if r.get("clv") is not None]
         if clv:

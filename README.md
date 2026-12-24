@@ -68,11 +68,13 @@ Test de `backtest/tennis_test.py` (24/12/2026, 48 852 matchs ATP et WTA de 2022 
 
 ## Remise à zéro du bilan
 
-`BILAN_DEBUT` dans `suivi.py` : seuls les paris datés de ce jour ou après comptent dans le bilan (Telegram, rapport, montante, appli). `historique.json` garde tout.
+`BILAN_DEPUIS` dans `suivi.py` : seuls les paris datés de ce jour ou après comptent dans le bilan (Telegram, rapport, montante, appli). `historique.json` garde tout.
 
-## Trois paris par jour au plus
+## Deux parties
 
-`par_jour` dans `SEL` (`analyse_modele.py`) : 3 paris au plus, tous sports confondus, à vérifier et fun compris. Ceux qui ont une cote Winamax passent d'abord. Aucun pari n'est ajouté pour remplir.
+- `safe` : 3 paris au plus, tous sports confondus, cote connue (Winamax, sinon repère Unibet) au-dessus de la cote mini. Souvent vide.
+- `large` : la meilleure idée de chaque match (12 par compétition au plus), des paris fun (buteur, 2 points ou plus) et un marché perdant de chaque type pour information. Avantage non prouvé, pas un conseil. Comptés à 0,5 unité.
+- Bilan par partie ; « Tous les paris » comprend le safe. Les cotes estimées retirent 15 % de marge.
 
 ## Montante
 

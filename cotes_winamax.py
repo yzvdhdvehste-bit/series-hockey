@@ -185,6 +185,8 @@ def _want(sid: int, ck: dict, side: int):
 
 def _player_want(sid: int, ck: dict):
     st = tuple(sorted(ck.get("stats") or []))
+    if sid == 15 and ck.get("min", 1) == 2:
+        return [("players-points", "fulltime+overtime", 0.0, "2+"), ("playertotals-points", "result", 1.5, "Over")] if st == ("a", "g") else None
     if sid == 15:
         return HOCKEY_PLAYER.get(st)
     if sid == 11 and st == ("pts",):

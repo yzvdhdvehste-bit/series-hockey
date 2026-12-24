@@ -28,8 +28,9 @@ SEL = {"cote_min": 1.30, "cote_max": 2.00, "par_sport": 3, "proba_min": 0.50, "p
        "fun_min": 1.70, "fun_max": 4.00, "fun_sport": 2, "fun_proba": 0.27,
        "avantage_min": 0.03,   # règle de Hugo : chances >= 1 / cote + 3 points
        "ecart_max": 0.15,      # modèle plus de 15 points au-dessus de 1 / cote : il lui manque une info, on écarte
-       "par_jour": 3,          # tous sports confondus, à vérifier et fun compris (Hugo, 24/12/2026 : la qualité avant la quantité)
-       "si_cote_sport": 2, "info_marche": 1, "mise_max": 1.0, "mise_max_prouve": 3.0,
+       "par_jour": 3,          # partie « safe » : 3 paris au plus, tous sports confondus, aucun si rien n'est assez bon
+       "large_ligue": 12, "large_marche": 4, "large_fun": 4,   # partie « tous les paris » : un par match, plus les paris fun
+       "info_marche": 1, "mise_max": 1.0, "mise_max_prouve": 3.0,
        "penalite_contre": 0.03, "marge_estimee": marches.MARGE_COTE}
 SPORT_OF = {"NHL": "Hockey", "AHL": "Hockey", "Liiga": "Hockey", "DEL": "Hockey", "KHL": "Hockey", "NBA": "Basket"}
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
@@ -363,18 +364,22 @@ def candidats(adapter, day: dt.date):
                 g5 = sum(p["g"] for p in seq[-5:])
                 a5 = sum(p["a"] for p in seq[-5:])
                 gs, as_ = sum(p["g"] for p in seq), sum(p["a"] for p in seq)
-                markets = (("Buteur", "g", ["g"], "marque"), ("Passeur", "a", ["a"], "fait au moins 1 passe"),
-                           ("Point", "p", ["g", "a"], "fait au moins 1 point")) if sport == "hockey" else \
-                          (("Buteur", "g", ["g"], "marque"),)
-                for market, stat, stats, verb in markets:
-                    suite = [int(sum(x[q] for q in stats) >= 1) for x in seq]
-                    p = marches.corrige(J.proba(pid, stat, fac), suite)
+                markets = (("Buteur", "g", ["g"], 1, "marque"), ("Passeur", "a", ["a"], 1, "fait au moins 1 passe"),
+                           ("Point", "p", ["g", "a"], 1, "fait au moins 1 point"),
+                           ("2 points ou plus", "p", ["g", "a"], 2, "fait au moins 2 points")) if sport == "hockey" else \
+                          (("Buteur", "g", ["g"], 1, "marque"),)
+                for market, stat, stats, mini, verb in markets:
+                    suite = [int(sum(x[q] for q in stats) >= mini) for x in seq]
+                    p1 = J.proba(pid, stat, fac)
+                    if mini == 2:   # loi de Poisson : au moins 2, déduit de au moins 1
+                        p1 = p1 + (1 - p1) * math.log(1 - min(p1, 0.99))
+                    p = marches.corrige(p1, suite)
                     if p < 0.25:
                         continue
                     pour = [marches.texte(suite), f"Saison : {gs} buts, {as_} passes en {len(seq)} matchs", f"5 derniers : {g5} buts, {a5} passes",
                             f"{ab[team]} attendu à {lam:.1f} buts (défense adverse et lieu compris)"]
                     contre = []
-                    hit5 = sum(1 for x in seq[-5:] if sum(x[s] for s in stats) >= 1)
+                    hit5 = sum(1 for x in seq[-5:] if sum(x[s] for s in stats) >= mini)
                     if hit5 <= 1:
                         contre.append(f"Seulement {hit5} match réussi sur ses 5 derniers")
                     if eq.dfn[opp] < 0.9:
@@ -390,10 +395,10 @@ def candidats(adapter, day: dt.date):
                         elif go["sv"] < 0.895 or go["matchs"] < 5:
                             pour.append(f"Gardien adverse fragile : " + gardien_txt(go))
                     add(market, name, f"{name} ({ab[team]}) {verb}", p,
-                        {"type": "player", "player_id": pid, "name": name, "team": ab[team], "stats": stats, "min": 1},
+                        {"type": "player", "player_id": pid, "name": name, "team": ab[team], "stats": stats, "min": mini},
                         pour, contre, team=ab[team], player_id=pid, kind="player",
                         suite=marches.suite10([g for g in brut if g.get("players")], team, lambda g, pid=pid, stats=stats: next(
-                            (sum(q[x] for x in stats) for q in g["players"] if q["id"] == pid), None), lambda v: v >= 1))
+                            (sum(q[x] for x in stats) for q in g["players"] if q["id"] == pid), None), lambda v, mini=mini: v >= mini))
     return out, {"games": len(fixtures), "patterns_tested": len(out), "history": len(games)}
 
 
@@ -402,7 +407,8 @@ def candidats(adapter, day: dt.date):
 #   conseil : cote Winamax connue, et chances >= 1 / cote + 3 points (règle de son document) ;
 #   si_cote : pas de cote Winamax ; à jouer seulement à partir de "cote_mini" (repère Unibet quand il existe) ;
 #   info    : marchés perdants aux vraies cotes sur les saisons passées, montrés mais jamais conseillés.
-# Aucun pari ne passe ? Alors aucun pari ce jour-là.
+#   avis    : meilleure idée d'un match, sans avantage prouvé sur la cote.
+# Deux parties : « safe » (ce qu'on joue vraiment, souvent vide) et « large » (environ un pari par match, et les paris fun).
 # --------------------------------------------------------------------------- #
 def est_fun(f) -> bool:
     return (f["kind"] == "player" and sport_of(f["league"]) != "Basket") or f["market"].endswith("au 1er tiers (oui)")
@@ -453,41 +459,84 @@ def selection(cands: list, sel: dict | None = None) -> list:
     by_sport = defaultdict(list)
     for f in cands:
         by_sport[sport_of(f["league"])].append(f)
-    picked = []
+    safe = []
     for sp, fs in by_sport.items():
-        pris, familles = set(), defaultdict(int)
-        for statut, fun, nmax in (("conseil", False, s["par_sport"]), ("conseil", True, s["fun_sport"]),
-                                  ("si_cote", False, s["si_cote_sport"]), ("si_cote", True, 1)):
-            lo, hi, pmin = ((s["fun_min"], s["fun_max"], s["fun_proba"]) if fun
-                            else (s["cote_min"], s["cote_max"], s["proba_min"]))
-            n = 0
-            # à vérifier : ceux dont un repère montre déjà une cote suffisante passent devant
-            for f in sorted((f for f in fs if f["statut_conseil"] == statut), key=lambda f: (not cote_ref(f), -f["score"])):
-                c = cote_ref(f) or f["cote_est"]   # sans cote : le prix probable, pour ne montrer que des lignes jouables
-                key, fam = (f["league"], f["fixture"]["id"]), f["market"].split(" (")[0]
-                if n >= nmax or not (lo <= c <= hi) or f["real"] < pmin or (fun and not est_fun(f)) or key in pris:
-                    continue
-                if sp == "Foot" and f["market"] == "Buteur" and not fun:   # les buteurs foot sont toujours des paris fun
-                    continue
-                if not fun and familles[fam] >= s["par_marche"]:
-                    continue
-                pris.add(key)
-                familles[fam] += 1
-                f["fun"] = fun
-                picked.append(f)
-                n += 1
-        # pour information : les marchés perdants, 2 par marché
-        vus = defaultdict(set)
-        for f in sorted((f for f in fs if f["statut_conseil"] == "info"), key=lambda f: -f["score"]):
-            c, deja = cote_ref(f) or f["cote_est"], vus[f["market"]]
-            if len(deja) < s["info_marche"] and f["fixture"]["id"] not in deja and s["cote_min"] <= c <= s["cote_max"] and f["real"] >= s["proba_min"]:
-                deja.add(f["fixture"]["id"])
-                f["fun"] = False
-                picked.append(f)
-    # les meilleurs du jour seulement : cote Winamax d'abord, puis repère Unibet, puis sans cote ; jamais de pari pour remplir
-    jouables = sorted((f for f in picked if f["statut_conseil"] != "info"),
-                      key=lambda f: (f["statut_conseil"] != "conseil", not cote_ref(f), -f["score"]))[:s["par_jour"]]
-    return finir(jouables + [f for f in picked if f["statut_conseil"] == "info"])
+        pris, familles, n = set(), defaultdict(int), 0
+        # la cote connue (Winamax, sinon repère Unibet) doit dépasser la cote mini
+        for f in sorted((f for f in fs if f["statut_conseil"] in ("conseil", "si_cote") and cote_ref(f)),
+                        key=lambda f: (f["statut_conseil"] != "conseil", -f["score"])):
+            key, fam = (f["league"], f["fixture"]["id"]), f["market"].split(" (")[0]
+            if n >= s["par_sport"] or not (s["cote_min"] <= cote_ref(f) <= s["cote_max"]) or f["real"] < s["proba_min"] or key in pris \
+                    or familles[fam] >= s["par_marche"] or f["market"] in FUN:
+                continue
+            pris.add(key)
+            familles[fam] += 1
+            f["fun"], f["partie"] = False, "safe"
+            safe.append(f)
+            n += 1
+    safe = sorted(safe, key=lambda f: (f["statut_conseil"] != "conseil", -f["score"]))[:s["par_jour"]]
+    return finir(safe + large(cands, safe, s))
+
+
+FUN = {"2 points ou plus"}
+
+
+def large(cands: list, safe: list, s: dict) -> list:
+    """Partie « tous les paris » (Hugo, 24/12/2026) : la meilleure idée de chaque match, des paris fun, et les marchés perdants
+    pour information. Rien ici n'est un conseil : l'avantage sur la cote n'est pas prouvé."""
+    out = []
+    ligues = defaultdict(list)
+    for f in cands:
+        ligues[f["league"]].append(f)
+    deja = {(f["league"], f["fixture"]["id"]) for f in safe}
+    prix = lambda f: cote_ref(f) or f.get("cote_est") or 0
+
+    def prendre(f, fun):
+        f["fun"], f["partie"], f["statut_conseil"] = fun, "large", f["statut_conseil"] or "avis"
+        out.append(f)
+
+    for fs in ligues.values():
+        fs = sorted(fs, key=lambda f: -f["score"])
+        vus, fam = set(), defaultdict(int)
+        for f in fs:
+            k = (f["league"], f["fixture"]["id"])
+            m = f["market"].split(" (")[0]
+            if k in deja or k in vus or len(vus) >= s["large_ligue"] or fam[m] >= s["large_marche"] or f["statut_conseil"] == "info" \
+                    or m in FUN or (sport_of(f["league"]) == "Foot" and m == "Buteur") \
+                    or not (s["cote_min"] <= prix(f) <= s["cote_max"]) or f["real"] < s["proba_min"]:
+                continue
+            vus.add(k)
+            fam[m] += 1
+            prendre(f, False)
+        gardes = {id(f) for f in out + safe}
+        vus, fam = set(), defaultdict(int)
+        for f in fs:
+            k, m = f["fixture"]["id"], f["market"].split(" (")[0]
+            if id(f) in gardes or k in vus or len(vus) >= s["large_fun"] or fam[m] >= max(2, s["large_fun"] // 2) \
+                    or not (m in FUN or m == "Buteur" or f["market"].endswith("au 1er tiers (oui)")) \
+                    or not (s["fun_min"] <= prix(f) <= s["fun_max"]) or f["real"] < s["fun_proba"]:
+                continue
+            vus.add(k)
+            fam[m] += 1
+            prendre(f, True)
+        vus = defaultdict(int)
+        for f in fs:
+            if f["statut_conseil"] == "info" and vus[f["market"]] < s["info_marche"] and s["cote_min"] <= prix(f) <= s["cote_max"] \
+                    and f["real"] >= s["proba_min"]:
+                vus[f["market"]] += 1
+                prendre(f, False)
+    return out
+
+
+def carte_du_jour(cands: list) -> list:
+    """Tous les matchs étudiés avec leur fiche, même ceux sans pari (affichés par l'appli)."""
+    M = {}
+    for f in cands:
+        fx = f["fixture"]
+        M.setdefault((f["league"], fx["id"]), {"league": f["league"], "sport": sport_of(f["league"]), "fixture_id": fx["id"], "home": fx["home"],
+                     "away": fx["away"], "home_name": fx.get("home_name"), "away_name": fx.get("away_name"), "time_utc": fx.get("time_utc", ""),
+                     "fiche": f.get("fiche")})
+    return sorted(M.values(), key=lambda m: m["time_utc"])
 
 
 def carte_nba(cands: list, picked: list) -> list:
@@ -512,7 +561,7 @@ def carte_nba(cands: list, picked: list) -> list:
     return finir(out)
 
 
-ORDRE_STATUT = {"conseil": 0, "si_cote": 1, "info": 2}
+ORDRE_STATUT = {"conseil": 0, "si_cote": 1, "avis": 2, "info": 3}
 
 
 def finir(picked: list) -> list:
@@ -523,7 +572,7 @@ def finir(picked: list) -> list:
         c, st = cote_ref(f), f["statut_conseil"]
         if st == "info":
             f["mise"] = 0
-        elif st == "si_cote" or f["fun"]:
+        elif st in ("si_cote", "avis") or f["fun"] or f.get("partie") == "large":
             f["mise"] = 0.5
         else:   # quart de Kelly, plafonné à 1 u tant que le marché n'a pas fait ses preuves dans le carnet de cotes
             cap = SEL["mise_max_prouve"] if f"{sport_of(f['league'])}|{f['market'].split(' (')[0]}" in prouves else SEL["mise_max"]
@@ -531,4 +580,4 @@ def finir(picked: list) -> list:
         f["serie"] = "modèle · " + (f"{len(f['contre'])} contre" if f["contre"] else "rien contre")
         if f["fun"] and not f["detail"].startswith("🎲"):
             f["detail"] = "🎲 " + f["detail"]
-    return sorted(picked, key=lambda f: (ORDRE_STATUT[f["statut_conseil"]], sport_of(f["league"]), f["fun"], -f["score"]))
+    return sorted(picked, key=lambda f: (f.get("partie") != "safe", ORDRE_STATUT[f["statut_conseil"]], sport_of(f["league"]), f["fun"], -f["score"]))
