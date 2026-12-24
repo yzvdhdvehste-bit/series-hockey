@@ -89,7 +89,10 @@ def _paris_tz():
 def report_window(day: dt.date):
     tz = _paris_tz()
     start = dt.datetime(day.year, day.month, day.day, 8, 0, tzinfo=tz)
-    return start, start + dt.timedelta(days=1)
+    end = start + dt.timedelta(days=1)
+    if os.environ.get("NUIT"):   # rapport exceptionnel : dès maintenant, matchs de la nuit pas encore commencés inclus
+        start = min(start, dt.datetime.now(tz))
+    return start, end
 
 
 def in_report_window(iso: str, day: dt.date) -> bool:
@@ -714,6 +717,8 @@ def main():
         for f in cands:
             f.setdefault("cote", None)
     all_res = AM.selection(cands)
+    if os.environ.get("NUIT"):
+        all_res = AM.carte_nba(cands, all_res)
     print(f"Sélection : {len(all_res)} paris retenus sur {len(cands)} candidats "
           f"(cote {AM.SEL['cote_min']} à {AM.SEL['cote_max']}, {AM.SEL['par_sport']} max par sport, un par match)")
     try:  # suivi des gains et pertes : sauvegarde des paris du jour (suivi/paris/)

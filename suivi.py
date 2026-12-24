@@ -644,7 +644,14 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: 
     icons = {"Hockey": "🏒", "Foot": "⚽", "Basket": "🏀"}
     for sp, ps in sorted(by_sport_picks(picks).items()):
         L.append(f"{icons.get(sp, '•')} {sp}")
-        for p in ps[:top]:
+        complet = len(ps) > top   # carte complète : on groupe par match
+        if complet:
+            ps = sorted(ps, key=lambda p: (p.get("time_utc", ""), str(p["fixture_id"]), -p["real"]))
+        match = None
+        for p in ps:
+            if complet and p["fixture_id"] != match:
+                match = p["fixture_id"]
+                L.append(f"\n{p['home']}–{p['away']} · {paris_hour(p)}")
             cote = f"cote {p['cote_winamax']:.2f} {p.get('bookmaker') or ''}".strip().replace(".", ",") if p.get("cote_winamax") else "cote estimée " + f"{1 / (p['real'] * 1.07):.2f}".replace(".", ",")
             warn = f" · ⚠️{len(p['contre'])}" if p.get("contre") else ""
             mise = f" · mise {p['mise']:g} u".replace(".", ",") if p.get("mise") else ""
@@ -673,13 +680,19 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: 
                 L.append(f"   {lg} : {b['w']} ✅ · {b['l']} ❌")
     L.append("")
     L.append("👉 Fichier joint « Paris pour le goat » : paris du jour avec une fiche par match, bilan, historique jour par jour.")
-    return "\n".join(L)[:4000]
+    return "\n".join(L)
 
 
 def telegram_send(token: str, chat_id: str, text: str, file_path: Path | None = None):
     base = f"https://api.telegram.org/bot{token}"
-    data = urllib.parse.urlencode({"chat_id": chat_id, "text": text, "disable_web_page_preview": "true"}).encode()
-    urllib.request.urlopen(urllib.request.Request(f"{base}/sendMessage", data=data), timeout=30).read()
+    morceaux = [""]   # Telegram limite un message à 4096 caractères : on coupe entre deux lignes
+    for ligne in text.split("\n"):
+        if len(morceaux[-1]) + len(ligne) > 3800:
+            morceaux.append("")
+        morceaux[-1] += ligne + "\n"
+    for m in morceaux:
+        data = urllib.parse.urlencode({"chat_id": chat_id, "text": m, "disable_web_page_preview": "true"}).encode()
+        urllib.request.urlopen(urllib.request.Request(f"{base}/sendMessage", data=data), timeout=30).read()
     if file_path:
         boundary = uuid.uuid4().hex
         body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"chat_id\"\r\n\r\n{chat_id}\r\n"

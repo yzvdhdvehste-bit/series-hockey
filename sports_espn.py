@@ -111,7 +111,8 @@ class EspnAdapter:
         start, end = paris_window(day)
         out, seen = [], set()
         evs = []
-        for d in (day, day + dt.timedelta(days=1)):  # ESPN range par date américaine : on prend J et J+1
+        veille = [start.date() - dt.timedelta(days=1)] if start.hour < 8 else []   # nuit : encore la veille aux États-Unis
+        for d in (*veille, day, day + dt.timedelta(days=1)):  # ESPN range par date américaine : on prend J et J+1
             evs += self.scoreboard(d.strftime("%Y%m%d"), False)
         for e in evs:
             if e["id"] in seen or e.get("status", {}).get("type", {}).get("state") != "pre" or not self.keep(e):

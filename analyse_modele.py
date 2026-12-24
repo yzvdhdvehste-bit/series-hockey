@@ -428,12 +428,38 @@ def selection(cands: list, sel: dict | None = None) -> list:
                 f["fun"] = fun
                 chosen.append(f)
             picked += chosen
+    return finir(picked)
+
+
+def carte_nba(cands: list, picked: list) -> list:
+    """Rapport exceptionnel : tous les matchs NBA, avec pour chacun le gagnant, un quart-temps, une mi-temps
+    et 3 marqueurs (cote 1,30 à 2,00). Les autres sports gardent leur sélection."""
+    s, out = SEL, [f for f in picked if sport_of(f["league"]) != "Basket"]
+    matchs = defaultdict(list)
+    for f in cands:
+        if f["league"] == "NBA" and f["real"] >= s["proba_min"] and s["cote_min"] <= (f.get("cote") or f["cote_est"]) <= s["cote_max"]:
+            matchs[f["fixture"]["id"]].append(f)
+    for fs in matchs.values():
+        reste, sujets = {"gagnant": 1, "quart": 1, "mi-temps": 1, "joueur": 3}, set()
+        for f in sorted(fs, key=lambda f: -f["score"]):
+            m = f["market"]
+            fam = "joueur" if f["kind"] == "player" else "quart" if "quart" in m else "mi-temps" if "mi-temps" in m else "gagnant"
+            if reste[fam] and f["subject"] not in sujets:
+                reste[fam] -= 1
+                sujets.add(f["subject"])
+                f["fun"] = False
+                out.append(f)
+    return finir(out)
+
+
+def finir(picked: list) -> list:
+    """Mise, libellé et ordre d'affichage."""
     for f in picked:
         c = f.get("cote") or f["cote_est"]
         kelly = (f["real"] * c - 1) / (c - 1) if c > 1 else 0
         u = min(2.0, max(0.5, 25 * kelly)) - 0.25 * len(f["contre"])
         f["mise"] = 0.5 if f["fun"] or not f.get("cote") else max(0.5, round(u * 2) / 2)
         f["serie"] = "modèle · " + (f"{len(f['contre'])} contre" if f["contre"] else "rien contre")
-        if f["fun"]:
+        if f["fun"] and not f["detail"].startswith("🎲"):
             f["detail"] = "🎲 " + f["detail"]
     return sorted(picked, key=lambda f: (sport_of(f["league"]), f["fun"], -f["score"]))

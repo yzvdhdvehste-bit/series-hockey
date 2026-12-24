@@ -18,6 +18,10 @@ on:
         description: "Renvoyer même si le rapport du jour est déjà parti"
         type: boolean
         default: false
+      nuit:
+        description: "Exceptionnel : inclure les matchs de cette nuit pas encore commencés, toute la carte NBA"
+        type: boolean
+        default: false
       date:
         description: "Date AAAA-MM-JJ (essai seulement)"
         type: string
@@ -80,6 +84,7 @@ jobs:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           SUIVI_TELEGRAM: "1"   # un seul message court + un seul fichier, envoyés par suivi.py
           DATE_ESSAI: ${{ inputs.essai && inputs.date || '' }}
+          NUIT: ${{ inputs.nuit && '1' || '' }}
         run: python series_hockey.py ${DATE_ESSAI:+--date "$DATE_ESSAI"}
       - name: Séries joueurs NHL (point, passe, but)
         if: always() && steps.garde.outputs.skip != 'true'
