@@ -1,6 +1,7 @@
 name: Alertes live
 
 # Surveille les matchs en cours (foot, NHL, AHL, NBA) toutes les 30 s et envoie les alertes sur Telegram.
+# Fait aussi le second contrôle des paris avant les matchs (verif.py) : absents, compositions, cotes.
 # Lancée chaque matin par rapport.yml : elle attend le premier match, surveille, et s'arrête quand il n'y a plus
 # de match d'ici le lendemain 8 h. Au bout de 5 h 45 (limite GitHub) elle se passe le relais à elle-même.
 # La planification GitHub, peu fiable, sert de secours (une seule exécution à la fois).
@@ -35,6 +36,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Lecteur PDF (feuilles de match KHL)
+        run: pip install -q pypdf
+      - name: Listes OddsPapi du rapport (évite des requêtes au second contrôle)
+        uses: actions/cache/restore@v4
+        with:
+          path: cache
+          key: hockey-cache-${{ github.run_id }}
+          restore-keys: hockey-cache-
       - name: Cache des profils d'équipes
         uses: actions/cache@v4
         with:
@@ -56,6 +65,7 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}   # second contrôle : 2 requêtes par jour au plus
           PYTHONUNBUFFERED: "1"
         run: python live.py --git --minutes 345
       - name: Relais (il reste des matchs)

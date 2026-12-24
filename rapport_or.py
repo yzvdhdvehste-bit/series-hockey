@@ -84,7 +84,12 @@ def jour_match(p: dict) -> str:
 
 
 def cote(p: dict):
-    return p.get("cote_winamax") or p.get("cote") or None
+    return p.get("cote_winamax") or p.get("cote_repere") or p.get("cote") or None
+
+
+def statut(p: dict) -> str:
+    """conseil / si_cote / info ; les paris d'avant le 24/12/2026 n'ont pas de statut : tous conseillés."""
+    return p.get("statut_conseil") or "conseil"
 
 
 def estimee(p: dict) -> bool:
@@ -155,6 +160,12 @@ def puces(p: dict) -> str:
     c = cote(p)
     ev = p["real"] * c - 1 if c else None
     h = f'<span class="puce c num">{"@ " + vir(c) if c else "cote ?"}</span>'
+    if p.get("retire"):
+        h += '<span class="puce n">❌ retiré avant le match</span>'
+    if statut(p) == "si_cote":
+        h += '<span class="puce">' + ("repère Unibet" if p.get("cote_repere") else "cote inconnue") + "</span>"
+    if statut(p) in ("conseil", "si_cote") and p.get("cote_mini"):
+        h += f'<span class="puce c num">joue à {vir(p["cote_mini"])} ou plus</span>'
     if c and estimee(p):
         h += '<span class="puce">estimée</span>'
     if ev is not None:
@@ -233,25 +244,35 @@ def carte_pari(p: dict, ancre: str, i: int) -> str:
 
 def v_accueil(jour: str, paris: list, hist: list, ancres: dict, genere: str, montante: list | None = None) -> str:
     h = tete(jour)
+    G = grp(paris, statut)
+    n = len(G.get("conseil", []))
     h += (f'<h1 class="titre rev" style="--i:1">Les paris <span class="or">du jour</span></h1><p class="sous rev" style="--i:2">'
-          + (f"{len(paris)} paris sélectionnés, matchs de 8 h à 8 h le lendemain. Touche un match pour sa fiche complète."
-             if paris else "Aucun pari retenu aujourd'hui : le modèle n'a rien trouvé d'assez solide.") + "</p>")
+          + (f"{n} pari{'s' if n > 1 else ''} conseillé{'s' if n > 1 else ''}, matchs de 8 h à 8 h le lendemain. Touche un match pour sa fiche complète."
+             if n else "Aucun pari conseillé aujourd'hui : aucune cote ne paie plus que ce que les chances justifient. Ne rien jouer est aussi une bonne décision.") + "</p>")
     if hist:
         h += heros(hist)
     if montante:
         h += section_titre('La <span class="or">montante</span>', i=2)
         h += '<div class="carte or-bord rev" style="--i:3">' + "".join(
             f'<div class="pr" style="margin:4px 0">{e(x)}</div>' for x in montante) + "</div>"
-    if paris:
-        top = max(paris, key=score)
-        h += section_titre('Le pari <span class="or">vedette</span>', i=3)
+    i = 3
+    if n:
+        top = max(G["conseil"], key=score)
+        h += section_titre('Le pari <span class="or">vedette</span>', i=i)
         h += (f'<a class="carte or-bord lux tap rev vedette" style="--i:4" href="#{ancres[cle_match(top)]}">'
               f'<span class="etiq">★ Plus solide du jour</span><div class="affiche">{e(top["home"])} <span class="or">×</span> '
               f'{e(top["away"])}</div><div class="pari">{e(top["detail"])}</div>{jauges(top)}<div class="puces">{puces(top)}</div></a>')
-        i = 5
-        for sp, L in sorted(grp(paris, lambda p: p.get("sport") or "Autre").items()):
+        i += 2
+    for st, titre, sous in (("conseil", "Conseillés", ""),
+                            ("si_cote", 'À <span class="or">vérifier</span>', "La cote Winamax n'est pas connue : joue seulement à partir de la cote indiquée."),
+                            ("info", 'Pour info, <span class="or">non conseillés</span>', "Ces marchés ont perdu sur les saisons passées, aux vraies cotes.")):
+        if not G.get(st):
+            continue
+        if sous:
+            h += section_titre(titre, i=i) + f'<p class="sous rev" style="--i:{i}">{sous}</p>'
+        for sp, L in sorted(grp(G[st], lambda p: p.get("sport") or "Autre").items()):
             L = sorted(L, key=score, reverse=True)
-            h += section_titre(f'{SP.get(sp, "")} {e(sp)}', f"{len(L)} paris", i)
+            h += section_titre(f'{SP.get(sp, "")} {e(sp)}', f"{len(L)} pari{'s' if len(L) > 1 else ''}", i)
             i += 1
             h += '<div class="pile">' + "".join(carte_pari(p, ancres[cle_match(p)], i + k) for k, p in enumerate(L)) + "</div>"
             i += len(L)

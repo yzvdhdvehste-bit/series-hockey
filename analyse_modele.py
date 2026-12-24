@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import re
 import unicodedata
 from collections import defaultdict
@@ -23,8 +24,11 @@ from collections import defaultdict
 import marches
 import modele
 
-SEL = {"cote_min": 1.30, "cote_max": 2.00, "par_sport": 5, "proba_min": 0.50, "par_marche": 2,
-       "fun_min": 1.70, "fun_max": 4.00, "fun_sport": 3, "fun_proba": 0.27, "fun_value": 0.90,
+SEL = {"cote_min": 1.30, "cote_max": 2.00, "par_sport": 3, "proba_min": 0.50, "par_marche": 2,
+       "fun_min": 1.70, "fun_max": 4.00, "fun_sport": 2, "fun_proba": 0.27,
+       "avantage_min": 0.03,   # règle de Hugo : chances >= 1 / cote + 3 points
+       "ecart_max": 0.15,      # modèle plus de 15 points au-dessus du bookmaker : il lui manque une info, on écarte
+       "si_cote_sport": 2, "info_marche": 2, "mise_max": 1.0, "mise_max_prouve": 3.0,
        "penalite_contre": 0.03, "marge_estimee": 0.07}
 SPORT_OF = {"NHL": "Hockey", "AHL": "Hockey", "Liiga": "Hockey", "DEL": "Hockey", "KHL": "Hockey", "NBA": "Basket"}
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
@@ -301,6 +305,19 @@ def candidats(adapter, day: dt.date):
                               {k: [f"{full} ({st})" for _, full, st in inj.get(espn_ab[k], [])] for k in (kh, ka)},
                               {k: goal[ab[k]]["nom"] for k in (kh, ka) if ab[k] in goal})
 
+        if sport == "basket":   # meilleurs marqueurs : le second contrôle signale leur forfait de dernière minute
+            def marqueurs(k):
+                pts = defaultdict(list)
+                for g in [g for g in brut if k in (g["home_id"], g["away_id"]) and g.get("players")][-10:]:
+                    for q in g["players"]:
+                        if q["team_id"] == k:
+                            pts[q["name"]].append(q["pts"])
+                L = sorted(((sum(v) / len(v), n) for n, v in pts.items() if len(v) >= 3), reverse=True)[:3]
+                return [{"nom": n, "pts": round(m, 1)} for m, n in L]
+            base["fiche"]["cles"] = {"home": marqueurs(kh), "away": marqueurs(ka)}
+        elif sport == "hockey":
+            base["fiche"]["cles"] = {c: [{"nom": j["nom"]} for j in base["fiche"]["joueurs"][c][:2]] for c in ("home", "away")}
+
         cotes_eq = {kh: contexte_equipe(sport, kh, ka, ch, ca, ab, b2b, n_out, goal, True),
                     ka: contexte_equipe(sport, ka, kh, ca, ch, ab, b2b, n_out, goal, False)}
 
@@ -380,62 +397,92 @@ def candidats(adapter, day: dt.date):
 
 
 # --------------------------------------------------------------------------- #
-# Sélection (Hugo, 24/12/2026) : par sport, au plus 5 paris entre 1,30 et 2,00 (un par match), puis 3 paris fun
-# entre 1,70 et 4,00 (buteurs au foot, joueurs au hockey) même si la série est moins forte.
+# Sélection (Hugo, 24/12/2026) : peu de paris, seulement quand la cote paie plus que les chances ne le justifient.
+#   conseil : cote Winamax connue, et chances >= 1 / cote + 3 points (règle de son document) ;
+#   si_cote : pas de cote Winamax ; à jouer seulement à partir de "cote_mini" (repère Unibet quand il existe) ;
+#   info    : marchés perdants aux vraies cotes sur les saisons passées, montrés mais jamais conseillés.
+# Aucun pari ne passe ? Alors aucun pari ce jour-là.
 # --------------------------------------------------------------------------- #
 def est_fun(f) -> bool:
     return f["kind"] == "player" and sport_of(f["league"]) != "Basket"
 
 
+def cote_ref(f):
+    """La vraie cote connue : Winamax, sinon le repère Unibet."""
+    return f.get("cote") or f.get("cote_repere")
+
+
+def evaluer(f: dict, s: dict):
+    """Pose les chances retenues, la cote mini à accepter et le statut du pari (None = écarté)."""
+    f.setdefault("real_modele", f["real"])
+    c = cote_ref(f)
+    if c:   # une vraie cote est connue : elle pèse dans les chances (90 % sur les marchés testés, 50 % ailleurs)
+        f["real"] = marches.avec_cote(f["real_modele"], c, marches.POIDS_COTE if f["market"] in marches.PERDANTS
+                                      else marches.POIDS_COTE_INCONNU)
+    f["cote_source"] = (f.get("bookmaker") or "Winamax") if f.get("cote") else f"{f['repere']} (repère)" if c else "estimée"
+    if not c:
+        f["cote_est"] = c = round(1 / (f["real"] * (1 + s["marge_estimee"])), 2)
+    f["value"] = round(f["real"] * c, 3)
+    f["cote_mini"] = math.ceil(100 / max(0.05, f["real"] - s["avantage_min"]) - 1e-6) / 100
+    f["score"] = f["real"] - s["penalite_contre"] * len(f["contre"]) + 0.25 * min(0.15, max(-0.15, f["value"] - 1)) \
+        - (0 if f.get("cote") else 0.05 if cote_ref(f) else 0.10)
+    if f["market"] in marches.PERDANTS:
+        f["statut_conseil"] = "info"
+    elif not cote_ref(f):
+        f["statut_conseil"] = "si_cote"
+    elif c < f["cote_mini"] or f["real_modele"] - marches.MARGE_COTE / c > s["ecart_max"]:
+        f["statut_conseil"] = None   # cote trop basse, ou écart trop beau : le bookmaker sait sans doute quelque chose
+    else:
+        f["statut_conseil"] = "conseil" if f.get("cote") else "si_cote"
+
+
 def selection(cands: list, sel: dict | None = None) -> list:
     s = dict(SEL, **(sel or {}))
     for f in cands:
-        cote = f.get("cote")
-        f["cote_source"] = (f.get("bookmaker") or "Winamax") if cote else "estimée"
-        if not cote:
-            f["cote_est"] = round(1 / (f["real"] * (1 + s["marge_estimee"])), 2)
-        if cote and "real_modele" not in f:   # vraie cote connue : elle pèse plus que le modèle
-            f["real_modele"] = f["real"]
-            f["real"] = marches.avec_cote(f["real"], cote)
-        c = cote or f["cote_est"]
-        f["value"] = round(f["real"] * c, 3)
-        # une vraie cote passe devant une cote estimée ; à proba proche, la value départage
-        f["score"] = f["real"] - s["penalite_contre"] * len(f["contre"]) + 0.25 * min(0.15, max(-0.15, f["value"] - 1)) \
-            - (0 if cote else 0.10)
-    cov = defaultdict(lambda: [0, 0])
+        evaluer(f, s)
+    cov = defaultdict(lambda: [0, 0, 0, 0])
     for f in cands:
         c = cov[(f["league"], f["market"])]
-        c[0] += 1
-        c[1] += bool(f.get("cote"))
-    print("Cotes trouvées par marché : " + " · ".join(f"{lg}/{m} {b}/{a}" for (lg, m), (a, b) in sorted(cov.items())))
+        c[0] += bool(f.get("cote"))
+        c[1] += bool(f.get("cote_repere"))
+        c[2] += 1
+        c[3] += bool(cote_ref(f)) and f["statut_conseil"] in ("conseil", "si_cote")
+    print("Cotes par marché (Winamax, repère Unibet, paris étudiés, au-dessus de la cote mini) : "
+          + " · ".join(f"{lg}/{m} {w}+{u}/{n} ok {k}" for (lg, m), (w, u, n, k) in sorted(cov.items())))
     by_sport = defaultdict(list)
     for f in cands:
         by_sport[sport_of(f["league"])].append(f)
     picked = []
     for sp, fs in by_sport.items():
-        for fun in (False, True):
-            lo, hi, pmin, nmax = ((s["fun_min"], s["fun_max"], s["fun_proba"], s["fun_sport"]) if fun
-                                  else (s["cote_min"], s["cote_max"], s["proba_min"], s["par_sport"]))
-            pris = {(c["league"], c["fixture"]["id"], c["subject"]) for c in picked}
-            chosen, used = [], set()
-            for f in sorted(fs, key=lambda f: -(f["score"] + (0.6 * (f["value"] - 1) if fun else 0))):
-                c = f.get("cote") or f["cote_est"]
-                if not (lo <= c <= hi) or f["real"] < pmin or (fun and not est_fun(f)):
-                    continue
-                if fun and f["value"] < s["fun_value"]:
+        pris, familles = set(), defaultdict(int)
+        for statut, fun, nmax in (("conseil", False, s["par_sport"]), ("conseil", True, s["fun_sport"]),
+                                  ("si_cote", False, s["si_cote_sport"]), ("si_cote", True, 1)):
+            lo, hi, pmin = ((s["fun_min"], s["fun_max"], s["fun_proba"]) if fun
+                            else (s["cote_min"], s["cote_max"], s["proba_min"]))
+            n = 0
+            # à vérifier : ceux dont un repère montre déjà une cote suffisante passent devant
+            for f in sorted((f for f in fs if f["statut_conseil"] == statut), key=lambda f: (not cote_ref(f), -f["score"])):
+                c = cote_ref(f) or f["cote_mini"]
+                key, fam = (f["league"], f["fixture"]["id"]), f["market"].split(" (")[0]
+                if n >= nmax or not (lo <= c <= hi) or f["real"] < pmin or (fun and not est_fun(f)) or key in pris:
                     continue
                 if sp == "Foot" and f["market"] == "Buteur" and not fun:   # les buteurs foot sont toujours des paris fun
                     continue
-                key = (f["league"], f["fixture"]["id"])
-                fam = f["market"].split(" (")[0]
-                if key in used or key + (f["subject"],) in pris or len(chosen) >= nmax:
+                if not fun and familles[fam] >= s["par_marche"]:
                     continue
-                if not fun and sum(1 for x in chosen if x["market"].split(" (")[0] == fam) >= s["par_marche"]:
-                    continue
-                used.add(key)
+                pris.add(key)
+                familles[fam] += 1
                 f["fun"] = fun
-                chosen.append(f)
-            picked += chosen
+                picked.append(f)
+                n += 1
+        # pour information : les marchés perdants, 2 par marché
+        vus = defaultdict(set)
+        for f in sorted((f for f in fs if f["statut_conseil"] == "info"), key=lambda f: -f["score"]):
+            c, deja = cote_ref(f) or f["cote_est"], vus[f["market"]]
+            if len(deja) < s["info_marche"] and f["fixture"]["id"] not in deja and s["cote_min"] <= c <= s["cote_max"] and f["real"] >= s["proba_min"]:
+                deja.add(f["fixture"]["id"])
+                f["fun"] = False
+                picked.append(f)
     return finir(picked)
 
 
@@ -445,7 +492,7 @@ def carte_nba(cands: list, picked: list) -> list:
     s, out = SEL, [f for f in picked if sport_of(f["league"]) != "Basket"]
     matchs = defaultdict(list)
     for f in cands:
-        if f["league"] == "NBA" and f["real"] >= s["proba_min"] and s["cote_min"] <= (f.get("cote") or f["cote_est"]) <= s["cote_max"]:
+        if f["league"] == "NBA" and f["real"] >= s["proba_min"] and s["cote_min"] <= (cote_ref(f) or f["cote_est"]) <= s["cote_max"]:
             matchs[f["fixture"]["id"]].append(f)
     for fs in matchs.values():
         reste, sujets = {"gagnant": 1, "quart": 1, "mi-temps": 1, "joueur": 3}, set()
@@ -456,18 +503,28 @@ def carte_nba(cands: list, picked: list) -> list:
                 reste[fam] -= 1
                 sujets.add(f["subject"])
                 f["fun"] = False
+                f["statut_conseil"] = f["statut_conseil"] or "info"   # cote trop basse : montré, pas conseillé
                 out.append(f)
     return finir(out)
 
 
+ORDRE_STATUT = {"conseil": 0, "si_cote": 1, "info": 2}
+
+
 def finir(picked: list) -> list:
-    """Mise, libellé et ordre d'affichage."""
+    """Mise (1 u = 1 % de la bankroll), libellé et ordre d'affichage."""
+    import carnet
+    prouves = carnet.marches_prouves()
     for f in picked:
-        c = f.get("cote") or f["cote_est"]
-        kelly = (f["real"] * c - 1) / (c - 1) if c > 1 else 0
-        u = min(2.0, max(0.5, 25 * kelly)) - 0.25 * len(f["contre"])
-        f["mise"] = 0.5 if f["fun"] or not f.get("cote") else max(0.5, round(u * 2) / 2)
+        c, st = cote_ref(f), f["statut_conseil"]
+        if st == "info":
+            f["mise"] = 0
+        elif st == "si_cote" or f["fun"]:
+            f["mise"] = 0.5
+        else:   # quart de Kelly, plafonné à 1 u tant que le marché n'a pas fait ses preuves dans le carnet de cotes
+            cap = SEL["mise_max_prouve"] if f"{sport_of(f['league'])}|{f['market'].split(' (')[0]}" in prouves else SEL["mise_max"]
+            f["mise"] = min(cap, max(0.5, round(2 * 25 * (f["real"] * c - 1) / (c - 1)) / 2))
         f["serie"] = "modèle · " + (f"{len(f['contre'])} contre" if f["contre"] else "rien contre")
         if f["fun"] and not f["detail"].startswith("🎲"):
             f["detail"] = "🎲 " + f["detail"]
-    return sorted(picked, key=lambda f: (sport_of(f["league"]), f["fun"], -f["score"]))
+    return sorted(picked, key=lambda f: (ORDRE_STATUT[f["statut_conseil"]], sport_of(f["league"]), f["fun"], -f["score"]))

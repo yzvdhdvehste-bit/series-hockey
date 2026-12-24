@@ -22,7 +22,7 @@ Chaque série affiche sa taille d'échantillon et une « proba réaliste » rame
 
 - Chaque jour, les paris du rapport sont enregistrés dans `suivi/paris/`, avec la cote Winamax du moment.
 - Le lendemain à midi, `suivi.py` les règle avec les vrais scores, met à jour `suivi/historique.json` et envoie sur Telegram le récap de la veille + le CRM (`suivi/paris_pour_le_goat.html`, rapport « Paris pour le goat » : fiche par match, Tout › Sport › Ligue, bénéfice en % de la mise).
-- Cotes : `cotes_winamax.py` via OddsPapi (secret `ODDSPAPI_KEY`, formule gratuite, 250 requêtes/mois), cote Winamax (Betclic est refusé par la formule gratuite). Sans cote disponible, cote estimée = 1 ÷ (proba × 1,07), marquée « estimée ».
+- Cotes : `cotes_winamax.py` via OddsPapi (secret `ODDSPAPI_KEY`, formule gratuite, 250 requêtes/mois), cote Winamax (Betclic est refusé par la formule gratuite). Sans aucune cote, cote estimée = 1 ÷ (proba × 1,07), marquée « estimée ».
 
 ## Modèle de proba (depuis décembre 2026)
 
@@ -32,21 +32,33 @@ Les séries ont été remplacées par un modèle (`modele.py`, `analyse_modele.p
 - Joueurs : buts, passes, points par match (récents pondérés) × défense adverse. Blessures ESPN (NHL, NBA) : absent retiré, incertain signalé. Gardiens partants NHL : DailyFaceoff.
 - Les probas sont calibrées sur les saisons passées (ramenées vers la fréquence de la ligue quand le modèle est trop sûr de lui).
 - Chaque pari liste ses arguments pour (✅) et ce qui le contredit (⚠️) : forme, bilan domicile/extérieur, face-à-face, séries en cours, fatigue, absents, gardien.
-- Sélection : cote entre 1,30 et 2,00, 5 paris au plus par sport, un seul par match, 2 du même type au plus ; puis 3 paris 🎲 fun au plus par sport, cote 1,70 à 4,00 (buteurs au foot, joueurs au hockey). La value (proba × cote) est affichée à titre indicatif, elle ne filtre pas.
-- Mise : quart de Kelly en unités (1 u = 1 % de la bankroll), entre 0,5 et 2 u, moins 0,25 u par contre-indication. Le CRM calcule le bénéfice avec ces mises.
-- CLV : `clv.py` (workflow « Cote de clôture », 20 h 15 Paris, 1 requête OddsPapi) relève la cote une seconde fois ; CLV positive = la cote a baissé après le pari.
+- Sélection (24/12/2026) : un pari n'est **conseillé** que si la vraie cote Winamax paie plus que les chances ne le justifient (chances ≥ 1 ÷ cote + 3 points, `avantage_min`). Cote de 1,30 à 2,00, 3 paris au plus par sport, un par match, plus 2 paris 🎲 fun (1,70 à 4,00). Rien ne passe : aucun pari ce jour-là.
+  - Chances retenues : moitié modèle, moitié bookmaker (90 % bookmaker sur les marchés testés). Modèle plus de 15 points au-dessus du bookmaker : pari écarté, il lui manque sans doute une info.
+  - **À vérifier** : pas de cote Winamax. Le rapport donne la cote à partir de laquelle jouer, avec un repère Unibet quand il existe.
+  - **Pour info** : vainqueur NBA, gagnant ou nul et remboursé si nul ont perdu aux vraies cotes sur les saisons passées. Montrés, jamais conseillés, hors bilan, hors montante, plus d'alerte live.
+- Mise : quart de Kelly en unités (1 u = 1 % de la bankroll, `BANKROLL` dans `suivi.py`), 1 u au plus tant que le marché n'a pas fait ses preuves, 3 u ensuite.
+
+## Carnet de cotes
+
+`carnet.py` garde chaque matin toutes les vraies cotes lues (`suivi/cotes/<jour>.json`), les règle le lendemain et tient le rendement de chaque marché (`suivi/cotes/bilan.json`). Il faut au moins 100 paris réglés et un rendement positif pour dire qu'un marché rapporte.
+
+Quota OddsPapi (250 requêtes par mois) : 2 requêtes Winamax et 1 repère Unibet le matin, 2 au plus pour le second contrôle. Le compte du mois est dans ces fichiers ; à partir de 210, seules les cotes Winamax du matin continuent.
+
+## Second contrôle
+
+`verif.py`, appelé par `live.py`, revoit chaque pari environ 55 min avant le match, et à 22 h 30 pour les matchs de la nuit : compositions officielles (foot), blessures ESPN (NBA, NHL), match reporté, cote relue une fois. Joueur absent ou remplaçant : pari retiré et message Telegram. Rien pour les absents en AHL et KHL (pas de source gratuite).
 
 ## Montante
 
-Chaque jour, `suivi.py` choisit un palier parmi les paris du jour (cote 1,30 à 1,60, la plus forte proba, vraie cote Winamax en priorité). Départ 10 €, 5 paliers, la mise suivante = mise + gains ; palier perdu = retour à 10 €. Réglages : `MONTANTE` dans `suivi.py`.
+Chaque jour, `suivi.py` choisit un palier parmi les paris du jour (cote 1,30 à 1,60, la plus forte proba, vraie cote Winamax en priorité). Départ 5 €, 5 paliers, la mise suivante = mise + gains ; palier perdu = retour au départ, palier retiré avant le match = même palier le lendemain. Réglages : `MONTANTE` dans `suivi.py`.
 
 ## Alertes live (depuis le 9 décembre 2026)
 
 `live.py` (workflow « Alertes live ») surveille **tous** les matchs en cours toutes les 30 s et envoie une alerte Telegram quand il voit une occasion. Aucun appel à une IA : c'est un script, donc zéro token.
 
 - Compétitions : les 5 grands championnats de foot, NHL, AHL et NBA. KHL : pas de stats live gratuites, donc pas d'alertes.
-- Foot : une équipe domine mais est menée ou à égalité → les deux équipes marquent, gagnant ou nul, ou remboursé si nul ; match très ouvert avec 1 but → plus de 1,5 but en 1re mi-temps.
-- Hockey : une équipe domine aux tirs → elle marque encore. NBA : favori mené de 3 à 10 points → gagnant.
+- Foot : une équipe domine mais est menée sans avoir marqué → les deux équipes marquent ; match très ouvert avec 1 but → plus de 1,5 but en 1re mi-temps.
+- Hockey : une équipe domine aux tirs → elle marque encore. NBA : plus d'alerte depuis le 24/12/2026 (la seule portait sur le vainqueur, marché perdant).
 - Anti-spam : la situation doit tenir 2 lectures de suite, 2 alertes au plus par match, 15 min de jeu entre deux alertes d'un même match, 40 par jour au plus. Tous les seuils sont dans `CFG` en haut de `live.py`.
 - Cote : réponds à l'alerte sur Telegram avec la cote (« 2,10 ») ou « non » si tu ne joues pas. Sans réponse, l'alerte compte avec la cote minimale estimée.
 - Suivi : `suivi/live/alertes.json`, réglé à la fin du match. Le rapport de midi a une rubrique « ⚡ Live » et les lives comptent dans le bilan global (1 unité par alerte).

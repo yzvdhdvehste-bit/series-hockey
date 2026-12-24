@@ -712,6 +712,7 @@ def main():
     try:  # cotes Winamax (OddsPapi) : f["cote"]. Une requête par groupe de 5 compétitions, quel que soit le nombre de paris
         import cotes_winamax
         cotes_winamax.ajouter_cotes(cands)
+        cotes_winamax.ajouter_reperes(cands)
     except Exception as ex:
         print(f"Cotes Winamax : erreur {ex}")
         for f in cands:
@@ -719,11 +720,17 @@ def main():
     all_res = AM.selection(cands)
     if os.environ.get("NUIT"):
         all_res = AM.carte_nba(cands, all_res)
-    print(f"Sélection : {len(all_res)} paris retenus sur {len(cands)} candidats "
-          f"(cote {AM.SEL['cote_min']} à {AM.SEL['cote_max']}, {AM.SEL['par_sport']} max par sport, un par match)")
+    nb = lambda st: sum(f["statut_conseil"] == st for f in all_res)
+    print(f"Sélection : {nb('conseil')} conseillés, {nb('si_cote')} à vérifier, {nb('info')} pour info, sur {len(cands)} candidats")
+    try:  # carnet de cotes : toutes les vraies cotes du matin, réglées demain (quels marchés rapportent ?)
+        import carnet
+        carnet.enregistrer(day, cands, cotes_winamax.STATS["requests"])
+    except Exception as ex:
+        print(f"Carnet de cotes : erreur à l'enregistrement {ex!r}")
     try:  # suivi des gains et pertes : sauvegarde des paris du jour (suivi/paris/)
         import suivi
-        suivi.enregistrer_paris(day, all_res, {**cfg, "min_real": 0})
+        suivi.enregistrer_paris(day, all_res, {**cfg, "min_real": 0}, {
+            "matchs": sum(v.get("games") or 0 for v in stats.values()), "etudies": len(cands)})
     except Exception as ex:
         print(f"Suivi : erreur à l'enregistrement {ex}")
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -745,7 +752,7 @@ def main():
               f"retenues {v.get('found', 0)}" + (f", ERREUR {v['error']}" if v.get("error") else ""))
     for f in all_res:
         print(f"  {f['league']} | {f['fixture']['home']}-{f['fixture']['away']} | {f['market']} | {f['detail']} | "
-              f"proba {f['real']*100:.0f}% | cote {f.get('cote') or f.get('cote_est')} ({f['cote_source']}) | "
+              f"{f['statut_conseil']} | proba {f['real']*100:.0f}% (modèle {f['real_modele']*100:.0f}%) | cote {AM.cote_ref(f) or f.get('cote_est')} ({f['cote_source']}), mini {f['cote_mini']} | "
               f"value {f['value']} | contre : {' / '.join(f['contre']) or '-'}")
     return out
 

@@ -51,13 +51,18 @@ def calibre(sport: str, market: str, p: float) -> float:
 # Quand la vraie cote est connue : le bookmaker en sait plus que le modèle (compositions, argent joué). Sur les matchs
 # passés, les paris où le modèle voyait une « value » ont gagné au rythme annoncé par la cote, pas par le modèle.
 POIDS_COTE, MARGE_COTE = 0.9, 0.95   # sur les deux saisons, la cote seule prévoit mieux que tout mélange
+# Marchés sans cotes passées (joueurs, tirs, périodes…) : on ne sait pas encore qui prévoit le mieux, moitié-moitié en
+# attendant les relevés quotidiens (carnet.py).
+POIDS_COTE_INCONNU = 0.5
+# Marchés perdants aux vraies cotes sur les deux saisons testées : montrés, jamais conseillés (Hugo, 24/12/2026).
+PERDANTS = {"Vainqueur", "Gagnant ou nul", "Gagnant, remboursé si nul"}
 
 
-def avec_cote(p: float, cote: float) -> float:
+def avec_cote(p: float, cote: float, poids: float = POIDS_COTE) -> float:
     lg = lambda x: math.log(x / (1 - x))
     b = min(0.97, MARGE_COTE / cote)
     q = min(0.995, max(0.005, p))
-    return 1 / (1 + math.exp(-((1 - POIDS_COTE) * lg(q) + POIDS_COTE * lg(b))))
+    return 1 / (1 + math.exp(-((1 - poids) * lg(q) + poids * lg(b))))
 
 
 def suite10(gs: list, k, val, ok) -> list:

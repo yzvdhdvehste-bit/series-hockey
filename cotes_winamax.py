@@ -1,9 +1,12 @@
-"""Cotes Winamax et Betclic via l'API OddsPapi (formule gratuite : 250 requêtes / mois).
+"""Cotes Winamax (et Unibet comme repère) via l'API OddsPapi (formule gratuite : 250 requêtes / mois).
 
 ajouter_cotes(all_res) pose f["cote"] (float, ou None si introuvable) sur chaque série.
 Coût par jour : 1 requête par bookmaker et par groupe de 5 compétitions qui jouent (4 au maximum),
 plus les listes d'équipes et de marchés, gardées en cache (cache/odds/) une semaine / un mois.
 Sans clé ODDSPAPI_KEY, ne fait rien.
+
+ajouter_reperes(cands) pose f["cote_repere"] (Unibet) là où Winamax n'a rien : points des joueurs NBA, KHL, AHL…
+Elle sert à mesurer ces marchés et à dire à partir de quelle cote jouer ; ce n'est pas une cote Winamax.
 """
 from __future__ import annotations
 
@@ -23,6 +26,8 @@ CACHE = HERE / "cache" / "odds"
 BASE = "https://api.oddspapi.io/v4"
 BOOK = "winamax.fr"
 BOOKS = {"winamax.fr": "Winamax"}   # la meilleure cote est gardée. Betclic ("betclic.fr") est refusé par la formule gratuite OddsPapi (erreur 403).
+REPERE = "unibet.fr"                # bookmaker de repère quand Winamax n'a pas de cote (constat du 24/12/2026)
+QUOTA_MOIS, QUOTA_RESERVE = 250, 40   # au-delà de 210 requêtes dans le mois : plus que les cotes Winamax du matin
 
 # compétition du rapport -> (sportId OddsPapi, tournamentId OddsPapi)
 TOURNAMENTS = {
@@ -229,8 +234,45 @@ def _prix(f, m, sid, idx):
     return None
 
 
+def quota_ok(jour: dt.date | None = None) -> bool:
+    """Reste-t-il assez de requêtes ce mois-ci pour les relevés facultatifs ? Compte tenu dans suivi/cotes/<jour>.json."""
+    jour = jour or dt.date.today()
+    n = 0
+    for f in (HERE / "suivi" / "cotes").glob(f"{jour:%Y-%m}-*.json"):
+        try:
+            n += int(json.loads(f.read_text(encoding="utf-8")).get("requetes") or 0)
+        except (ValueError, OSError):
+            continue
+    n += STATS["requests"]
+    if n >= QUOTA_MOIS - QUOTA_RESERVE:
+        print(f"Quota OddsPapi : {n} requêtes ce mois-ci, relevés facultatifs suspendus")
+        return False
+    return True
+
+
+def ajouter_reperes(cands: list, max_ligues: int = 5) -> int:
+    """Pose f["cote_repere"] et f["repere"] (Unibet) sur les paris sans cote Winamax. UNE requête (5 compétitions)."""
+    sans = [f for f in cands if not f.get("cote") and f["league"] in TOURNAMENTS]
+    if not sans or not _key() or not quota_ok():
+        return 0
+    manque = {}
+    for f in sans:
+        manque[f["league"]] = manque.get(f["league"], 0) + 1
+    # les petits marchés d'abord (points NBA, KHL, AHL, NHL), puis le foot (tirs) s'il reste de la place
+    ordre = sorted(manque, key=lambda l: (TOURNAMENTS[l][0] == 10, -manque[l]))[:max_ligues]
+    copies = [{**f, "cote": None, "_f": f} for f in sans if f["league"] in ordre]
+    ajouter_cotes(copies, [REPERE])
+    n = 0
+    for c in copies:
+        if c.get("cote"):
+            c["_f"]["cote_repere"], c["_f"]["repere"] = c["cote"], "Unibet"
+            n += 1
+    print(f"Repère Unibet : {n} cotes sur {len(copies)} paris sans cote Winamax ({', '.join(ordre)})")
+    return n
+
+
 def ajouter_cotes(all_res: list, books=None) -> dict:
-    """Pose f["cote"] (la meilleure entre Winamax et Betclic) et f["bookmaker"]. books : bookmakers à interroger."""
+    """Pose f["cote"] et f["bookmaker"]. books : bookmakers à interroger (Winamax par défaut)."""
     for f in all_res:
         f.setdefault("cote", None)
     if not _key() or not all_res:
@@ -240,7 +282,7 @@ def ajouter_cotes(all_res: list, books=None) -> dict:
         return STATS
     try:
         sids = sorted({TOURNAMENTS[l][0] for l in leagues})
-        parts = {sid: _cached(f"participants_{sid}.json", 7, lambda sid=sid: _get("participants", sportId=sid)) for sid in sids}
+        parts = {sid: _cached(f"participants_{sid}.json", 14, lambda sid=sid: _get("participants", sportId=sid)) for sid in sids}
         cats = {sid: _cached(f"markets_{sid}.json", 30, lambda sid=sid: _get("markets", sportId=sid)) for sid in sids}
         mkts = {sid: _index_markets(cats[sid]) for sid in sids}
     except Exception as ex:  # noqa: BLE001

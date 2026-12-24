@@ -77,6 +77,8 @@ CFG = {
     "nba_retard": (3, 10), "nba_fav_proba": 0.62,
     # foot, +1,5 but en 1re mi-temps
     "mt_minute": (12, 32), "mt_cadres_90": 10, "mt_tirs_90": 26,
+    # marchés perdants aux vraies cotes sur les saisons passées : plus d'alerte (Hugo, 24/12/2026)
+    "sans_alerte": {"dc", "dnb", "win"},
     "proba_min": 0.50, "cote_plancher": 1.30,   # cote mini annoncée entre 1,30 et 2,00
     # profils (remontadas)
     "profil_min_n": 5, "profil_foot_taux": 0.55, "profil_nhl_taux": 0.40, "profil_nba_taux": 0.35,
@@ -153,11 +155,13 @@ class Telegram:
         with urllib.request.urlopen(urllib.request.Request(f"{self.base}/{method}", data=data), timeout=timeout) as r:
             return json.loads(r.read().decode("utf-8"))
 
-    def send(self, text: str, reply_to: int | None = None) -> int | None:
+    def send(self, text: str, reply_to: int | None = None, silencieux: bool = False) -> int | None:
         if not self.ok:
             print("[telegram désactivé]\n" + text)
             return None
         p = {"chat_id": self.chat, "text": text, "disable_web_page_preview": "true"}
+        if silencieux:
+            p["disable_notification"] = "true"
         if reply_to:
             p["reply_to_message_id"] = reply_to
         for i in range(3):
@@ -959,7 +963,7 @@ class Live:
         return self.alertes_du_jour() < CFG["max_par_jour"]
 
     def examiner(self, g):
-        cands = REGLES[g["sport"]](g, self.H, self.P)
+        cands = [c for c in REGLES[g["sport"]](g, self.H, self.P) if c["market"] not in CFG["sans_alerte"]]
         vus = set()
         for c in cands:
             k = (g["key"], c["market"], c["side"])
@@ -1120,9 +1124,9 @@ def demander_relais():
 
 
 def git_push():
-    cmds = [["git", "add", "suivi/live"],
+    cmds = [["git", "add", "suivi/live", "suivi/paris", "suivi/cotes"],
             ["git", "-c", "user.name=live-bot", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-             "commit", "-q", "-m", f"Alertes live : {dt.datetime.now(TZ):%Y-%m-%d %H:%M}"]]
+             "commit", "-q", "-m", f"Alertes live et second contrôle : {dt.datetime.now(TZ):%Y-%m-%d %H:%M}"]]
     try:
         for c in cmds:
             subprocess.run(c, cwd=HERE, check=False, capture_output=True, timeout=60)
@@ -1183,10 +1187,20 @@ def main():
         resume(games, L)
         return
 
+    from verif import Verif   # second contrôle avant les matchs : absents, compositions, cotes
+    V = Verif(lambda txt, silence: L.tg.send(txt, silencieux=silence) if L.envoyer else print(txt), git=args.git, essai=args.sans_envoi)
+
+    def controle():
+        try:
+            V.tour()
+        except Exception as ex:  # noqa: BLE001
+            print(f"Second contrôle raté : {ex!r}")
+
     fin = time.time() + args.minutes * 60
     vide, dernier_git = 0, 0.0
     while time.time() < fin:
         t0 = time.time()
+        controle()
         try:
             games = L.tour()
         except Exception as ex:  # noqa: BLE001
@@ -1202,16 +1216,19 @@ def main():
             L.sauver(git=args.git)
             dernier_git = time.time()
         if vide >= 3 and not (attente and vide < 20):   # plus rien en cours : attendre le prochain match, ou finir
-            debut = prochain_match(games)
-            if debut is None:
+            debut, ctrl = prochain_match(games), V.prochain(now_utc())
+            if debut is None and ctrl is None:
                 print("Plus aucun match suivi d'ici demain 8 h : arrêt.")
                 L.sauver(git=args.git)
                 return
-            reveil = min(fin, debut.timestamp() - 600)
-            print(f"Prochain match à {debut.astimezone(TZ):%H:%M} : pause.")
+            suite = [debut - dt.timedelta(minutes=10)] if debut else []
+            suite += [ctrl] if ctrl else []
+            reveil = min(fin, max(time.time() + 60, min(suite).timestamp()))
+            print(f"Rien avant {min(suite).astimezone(TZ):%H:%M} : pause.")
             while time.time() < reveil:
                 time.sleep(min(300, max(1, reveil - time.time())))
                 L.reponses()   # les réponses de Hugo sur Telegram restent lues pendant la pause
+                controle()
             vide = 0
             continue
         time.sleep(max(1.0, CFG["intervalle_s"] - (time.time() - t0)))

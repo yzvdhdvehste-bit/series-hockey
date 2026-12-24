@@ -74,7 +74,8 @@ def _check_for(f: dict):
     return None
 
 
-def enregistrer_paris(day: dt.date, all_res: list, cfg: dict | None = None) -> Path:
+def enregistrer_paris(day: dt.date, all_res: list, cfg: dict | None = None, infos: dict | None = None) -> Path:
+    """infos : clés de plus en tête du fichier (matchs étudiés…)."""
     c = cfg_suivi(cfg)
     picks = []
     for f in all_res:
@@ -91,10 +92,12 @@ def enregistrer_paris(day: dt.date, all_res: list, cfg: dict | None = None) -> P
                       "serie": f.get("serie") or f"{f['k']}/{f['n']} ({f['window']})", "check": _check_for(f),
                       "cote_winamax": f.get("cote"), "pour": f.get("pour", []), "contre": f.get("contre", []),
                       "value": f.get("value"), "fun": bool(f.get("fun")), "bookmaker": f.get("bookmaker"), "fiche": f.get("fiche"), "mise": f.get("mise"),
-                      "real_modele": f.get("real_modele"), "suite": f.get("suite"), "suite_ext": f.get("suite_ext")})
+                      "real_modele": f.get("real_modele"), "suite": f.get("suite"), "suite_ext": f.get("suite_ext"),
+                      "statut_conseil": f.get("statut_conseil"), "cote_mini": f.get("cote_mini"),
+                      "cote_repere": f.get("cote_repere"), "repere": f.get("repere")})
     PARIS.mkdir(parents=True, exist_ok=True)
     out = PARIS / f"{day.isoformat()}.json"
-    out.write_text(json.dumps({"date": day.isoformat(), "min_real": c["min_real"], "paris": picks},
+    out.write_text(json.dumps({"date": day.isoformat(), "min_real": c["min_real"], **(infos or {}), "paris": picks},
                               ensure_ascii=False, indent=1), encoding="utf-8")
     return out
 
@@ -239,12 +242,57 @@ def stake_odds(p: dict, c: dict, cotes: dict) -> tuple[float, str]:
         return cotes[p["uid"]], "saisie"
     if p.get("cote_winamax"):
         return float(p["cote_winamax"]), p.get("bookmaker") or "Winamax"
+    if p.get("cote_repere"):
+        return float(p["cote_repere"]), f"{p.get('repere') or 'Unibet'} (repère)"
     if c["cote_mode"] == "fixe":
         return c["cote_fixe"], "fixe"
     return max(1.01, round(1 / (p["real"] * (1 + c["marge"])), 2)), "estimée"
 
 
-def regler(today: dt.date, cfg: dict | None = None) -> list:
+class Resultats:
+    """Résultats des matchs finis, une seule lecture par compétition : sert au suivi des paris et au carnet de cotes."""
+
+    def __init__(self, today: dt.date):
+        self.today, self.ads, self.par_ligue, self.relus = today, None, {}, {}
+
+    def __call__(self, p: dict):
+        """(True / False / "void" / None si inconnu, match trouvé ou None)."""
+        if self.ads is None:
+            self.ads = adapters_by_label()
+        lg = p["league"]
+        a = self.ads.get(lg)
+        if lg not in self.par_ligue:
+            try:
+                self.par_ligue[lg] = a.history(self.today) if a else []
+            except Exception as ex:  # noqa: BLE001
+                print(f"Suivi : résultats {lg} indisponibles ({ex})")
+                self.par_ligue[lg] = None
+        games = self.par_ligue[lg]
+        g = find_game(p, games) if games else None
+        joueur = (p.get("check") or {}).get("type") == "player"
+        if hasattr(a, "settle") and (g is None or (joueur and not g.get("players"))):   # match relu une seule fois
+            k = (lg, str(p["fixture_id"]))
+            if k not in self.relus:
+                try:
+                    self.relus[k] = a.result(p["fixture_id"])
+                except Exception:  # noqa: BLE001
+                    self.relus[k] = None
+            g = self.relus[k] or g
+            if g is None or (joueur and not g.get("players")):
+                return None, g
+        res = None
+        if a is not None and hasattr(a, "settle"):
+            pf = {**p, "fixture": {"id": p["fixture_id"], "date": p["fixture_date"], "home": p["home"], "away": p["away"]}}
+            try:
+                res = a.settle(pf, g)
+            except Exception:  # noqa: BLE001
+                res = None
+        if res is None and g is not None:
+            res = evaluate(p, g)
+        return res, g
+
+
+def regler(today: dt.date, cfg: dict | None = None, resultats: Resultats | None = None) -> list:
     """Règle tous les paris non réglés antérieurs à aujourd'hui. Retourne l'historique complet."""
     c = cfg_suivi(cfg)
     hist = load_hist()
@@ -257,33 +305,18 @@ def regler(today: dt.date, cfg: dict | None = None) -> list:
         if f.stem >= today.isoformat():
             continue
         for p in json.loads(f.read_text(encoding="utf-8")).get("paris", []):
+            if p.get("statut_conseil") == "info":   # montré, pas conseillé : hors bilan (le carnet de cotes le suit)
+                continue
             if p["uid"] not in done and key(p) not in seen:
                 seen.add(key(p))
                 pending.append(p)
     if not pending:
         return hist
-    ads, games_by = adapters_by_label(), {}
+    resultats = resultats or Resultats(today)
     for p in pending:
-        lg = p["league"]
-        if lg not in games_by:
-            a = ads.get(lg)
-            try:
-                games_by[lg] = a.history(today) if a else []
-            except Exception as ex:  # noqa: BLE001
-                print(f"Suivi : résultats {lg} indisponibles ({ex})")
-                games_by[lg] = None
-        games = games_by[lg]
-        a = ads.get(lg)
-        g = find_game(p, games) if games else None
-        res = None
-        if a is not None and hasattr(a, "settle"):
-            pf = {**p, "fixture": {"id": p["fixture_id"], "date": p["fixture_date"], "home": p["home"], "away": p["away"]}}
-            try:
-                res = a.settle(pf, g)
-            except Exception:  # noqa: BLE001
-                res = None
-        if res is None and g is not None:
-            res = evaluate(p, g)
+        res, g = resultats(p)
+        if p.get("retire") and res is not None:   # retiré avant le match (second contrôle) : hors bilan
+            p["resultat_sans_retrait"], res = {True: "gagné", False: "perdu"}.get(res, "annulé"), "void"
         if g is not None and "hs" in g:
             p["score"] = f"{g['hs']}-{g['as']}"
         age = (today - dt.date.fromisoformat(p["date"])).days
@@ -565,8 +598,9 @@ def by_sport_picks(picks: list) -> dict:
 
 # --------------------------------------------------------------------------- #
 # Montante (Hugo, 24/12/2026) : un palier par jour, la mise du palier suivant = mise + gains du palier gagné.
-# Départ 10 €, encaissement après 5 paliers gagnés ; un palier perdu fait repartir à 10 €. L'état est recalculé
-# à chaque fois à partir des paris marqués "montante" dans l'historique.
+# Départ 5 € (5 % de la bankroll), encaissement après 5 paliers gagnés ; un palier perdu fait repartir au départ. L'état
+# est recalculé à chaque fois à partir des paris marqués "montante" dans l'historique. Un palier retiré avant le match
+# (second contrôle) est annulé : même palier et même mise le lendemain. Les marchés perdants n'y entrent jamais.
 # --------------------------------------------------------------------------- #
 BANKROLL = 100.0   # € ; 1 unité = 1 % de la bankroll
 MONTANTE = {"depart": 5.0, "paliers": 5, "cote_min": 1.30, "cote_max": 1.60, "proba_min": 0.60}
@@ -610,6 +644,7 @@ def montante_du_jour(hist: list, today: dt.date) -> dict:
     if et["pari"] is None:
         c = cfg_suivi({})
         ok = [p for p in paris if not p.get("fun") and p["real"] >= MONTANTE["proba_min"]
+              and (p.get("cote_winamax") or p.get("cote_repere")) and p.get("statut_conseil") != "info"
               and MONTANTE["cote_min"] <= stake_odds(p, c, {})[0] <= MONTANTE["cote_max"]]
         if ok:   # une vraie cote d'abord, puis la plus forte proba, puis le moins d'arguments contre
             et["pari"] = max(ok, key=lambda p: (bool(p.get("cote_winamax")), p["real"], -len(p.get("contre") or [])))
@@ -627,41 +662,79 @@ def montante_lignes(et: dict) -> list:
     if et["attente"]:
         L.append("Le palier précédent n'est pas encore réglé : pas de nouveau palier aujourd'hui.")
     elif not p:
-        L.append("Pas de palier aujourd'hui : aucun pari assez sûr, on ne joue pas.")
+        L.append("Pas de palier aujourd'hui : aucun pari assez sûr à une cote correcte, on ne joue pas.")
         L.append(f"Prochain palier : {et['palier']}/{MONTANTE['paliers']}, mise {eur(et['mise'])}")
     else:
         cote, src = stake_odds(p, cfg_suivi({}), {})
         L.append(f"Palier {et['palier']}/{MONTANTE['paliers']} : {p['detail']}")
         L.append(f"{p['home']}–{p['away']} · {paris_hour(p)} · proba {pct(p['real'])} · cote {cote:.2f}".replace(".", ",") + f" ({src})")
-        L.append(f"Mise {eur(et['mise'])} → {eur(et['mise'] * cote)} si gagné")
+        if p.get("retire"):
+            L.append(f"❌ Retiré avant le match : {p['retire']}. Ne joue pas, le palier est gardé pour demain.")
+        else:
+            mini = f", à jouer seulement à {p['cote_mini']:.2f} ou plus".replace(".", ",") if p.get("cote_mini") else ""
+            L.append(f"Mise {eur(et['mise'])} → {eur(et['mise'] * cote)} si gagné{mini}")
     if et["finies"] or et["cassees"]:
         L.append(f"Montantes : {et['finies']} réussie(s), {et['cassees']} perdue(s), net {eur(et['net'])}")
     return L
 
 
+ICONE_SPORT = {"Hockey": "🏒", "Foot": "⚽", "Basket": "🏀", "Tennis": "🎾"}
+
+
+def ligne_pari(p: dict) -> str:
+    fr = lambda x: f"{x:.2f}".replace(".", ",")
+    st, L = p.get("statut_conseil"), [f"• {p['detail']} – {pct(p['real'])}"]
+    if p.get("cote_winamax"):
+        L.append(f"cote {fr(p['cote_winamax'])} {p.get('bookmaker') or ''}".strip())
+    elif p.get("cote_repere"):
+        L.append(f"repère {p.get('repere')} {fr(p['cote_repere'])}")
+    elif st is None:
+        L.append(f"cote estimée {fr(1 / (p['real'] * 1.07))}")
+    if st in ("conseil", "si_cote") and p.get("cote_mini"):
+        L.append(f"joue à {fr(p['cote_mini'])} ou plus")
+    if p.get("mise"):
+        L.append(f"mise {p['mise']:g} u".replace(".", ",") + f" ({euros(p['mise'] * BANKROLL / 100)})")
+    return " · ".join(L + [paris_hour(p)]) + (f" · ⚠️{len(p['contre'])}" if p.get("contre") else "")
+
+
 def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: dict | None = None) -> str | None:
-    picks = sorted(load_today(today), key=lambda p: (bool(p.get("fun")), -p["real"]))
-    if not hist and not picks:
+    f = PARIS / f"{today.isoformat()}.json"
+    infos = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    picks = sorted(infos.get("paris", []), key=lambda p: (bool(p.get("fun")), -p["real"]))
+    if not hist and not picks and not infos:
         return None
-    L = [f"📊 Paris du {today.strftime('%d/%m')} : {len(picks)} paris",
-         "(séries + modèle de proba, cote 1,30 à 2,00 ; 🎲 fun : 1,70 à 4,00)"]
+    G = defaultdict(list)
+    for p in picks:
+        G[p.get("statut_conseil") or "conseil"].append(p)
+    vus = f" (sur {infos['matchs']} matchs étudiés)" if infos.get("matchs") else ""
+    n = len(G["conseil"])
+    L = [f"📊 Paris du {today.strftime('%d/%m')} : " + (f"{n} pari{'s' if n > 1 else ''} conseillé{'s' if n > 1 else ''}{vus}" if n
+                                                         else f"aucun pari conseillé{vus}")]
+    if not n:
+        L.append("Aucune cote Winamax ne paie plus que ce que les chances justifient. Ne rien jouer est aussi une bonne décision.")
     if montante:
-        L += ["", "📈 MONTANTE", *montante_lignes(montante), ""]
-    icons = {"Hockey": "🏒", "Foot": "⚽", "Basket": "🏀"}
-    for sp, ps in sorted(by_sport_picks(picks).items()):
-        L.append(f"{icons.get(sp, '•')} {sp}")
-        complet = len(ps) > top   # carte complète : on groupe par match
-        if complet:
-            ps = sorted(ps, key=lambda p: (p.get("time_utc", ""), str(p["fixture_id"]), -p["real"]))
-        match = None
-        for p in ps:
-            if complet and p["fixture_id"] != match:
-                match = p["fixture_id"]
-                L.append(f"\n{p['home']}–{p['away']} · {paris_hour(p)}")
-            cote = f"cote {p['cote_winamax']:.2f} {p.get('bookmaker') or ''}".strip().replace(".", ",") if p.get("cote_winamax") else "cote estimée " + f"{1 / (p['real'] * 1.07):.2f}".replace(".", ",")
-            warn = f" · ⚠️{len(p['contre'])}" if p.get("contre") else ""
-            mise = f" · mise {p['mise']:g} u ({euros(p['mise'] * BANKROLL / 100)})".replace(".", ",") if p.get("mise") else ""
-            L.append(f"• {p['detail']} – {pct(p['real'])} · {cote}{mise} · {paris_hour(p)}{warn}")
+        L += ["", "📈 MONTANTE", *montante_lignes(montante)]
+    for st, titre in (("conseil", "✅ CONSEILLÉS : la cote paie plus que les chances ne le justifient"),
+                      ("si_cote", "🔍 À VÉRIFIER : je n'ai pas la cote Winamax, joue seulement à partir de la cote indiquée"),
+                      ("info", "👀 POUR INFO, NON CONSEILLÉS : ces marchés ont perdu sur les saisons passées")):
+        if not G[st]:
+            continue
+        L += ["", titre]
+        for sp, ps in sorted(by_sport_picks(G[st]).items()):
+            L.append(f"{ICONE_SPORT.get(sp, '•')} {sp}")
+            complet = len(ps) > top   # carte complète : on groupe par match
+            if complet:
+                ps = sorted(ps, key=lambda p: (p.get("time_utc", ""), str(p["fixture_id"]), -p["real"]))
+            match = None
+            for p in ps:
+                if complet and p["fixture_id"] != match:
+                    match = p["fixture_id"]
+                    L.append(f"\n{p['home']}–{p['away']} · {paris_hour(p)}")
+                L.append(ligne_pari(p))
+    if G["conseil"] or G["si_cote"]:
+        L += ["", "🔎 Second contrôle avant les matchs : je te préviens ici si un joueur est absent ou si la cote est tombée trop bas."]
+        if any(p["league"] in ("AHL", "KHL") for p in G["conseil"] + G["si_cote"]):
+            L.append("(AHL et KHL : pas de source gratuite pour les absents, regarde la compo avant de jouer.)")
     if hist:
         last_day = daily(hist)[-1]["date"]
         ya, tot = agg([r for r in hist if r["date"] == last_day]), agg(hist)
@@ -679,12 +752,13 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: 
         if clv:
             L.append(f"📈 Qualité des cotes (CLV) : {pct(sum(clv) / len(clv), True, 1)} sur {len(clv)} paris"
                      " (positif = la cote a baissé après ton pari : bon signe)")
-        icons = {"Hockey": "🏒", "Foot": "⚽", "Basket": "🏀"}
         played = [r for r in hist if r["statut"] in ("gagné", "perdu")]
         for sp, a in sorted(by(played, lambda r: r["sport"]).items()):
-            L.append(f"{icons.get(sp, '•')} {sp} : {a['w']} ✅ · {a['l']} ❌")
+            L.append(f"{ICONE_SPORT.get(sp, '•')} {sp} : {a['w']} ✅ · {a['l']} ❌")
             for lg, b in sorted(by([r for r in played if r["sport"] == sp], lambda r: r["league"]).items(), key=lambda kv: -kv[1]["n"]):
                 L.append(f"   {lg} : {b['w']} ✅ · {b['l']} ❌")
+    import carnet
+    L += ["", *carnet.lignes_bilan()] if carnet.lignes_bilan() else []
     L.append("")
     L.append("👉 Fichier joint « Paris pour le goat » : paris du jour avec une fiche par match, bilan, historique jour par jour.")
     return "\n".join(L)
@@ -719,7 +793,13 @@ def main():
     cfg = json.loads(Path(args.config).read_text(encoding="utf-8")) if Path(args.config).exists() else {}
     c = cfg_suivi(cfg)
     today = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
-    hist = regler(today, cfg)
+    resultats = Resultats(today)
+    hist = regler(today, cfg, resultats)
+    try:   # carnet de cotes : toutes les vraies cotes des jours passés
+        import carnet
+        carnet.regler(today, lambda c: resultats(c)[0])
+    except Exception as ex:  # noqa: BLE001
+        print(f"Carnet de cotes non réglé ({ex!r})")
     montante = montante_du_jour(hist, today)
     print("MONTANTE | " + " | ".join(montante_lignes(montante)))
     try:  # alertes live réglées (live.py) : rubrique Live + bilan global
