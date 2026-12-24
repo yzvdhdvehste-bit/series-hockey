@@ -80,6 +80,9 @@ def expliquer(p: dict, g: dict | None, games: list | None = None) -> tuple[str, 
         j = _joueur(g, ck)
         buts = g.get("hs") if ck.get("team") == g["home"] else g.get("as")
         txt = f"{ck.get('team')} a marqué {buts} but{'s' if (buts or 0) > 1 else ''}"
+        if ck.get("min", 1) == 2:
+            k = sum((j or {}).get(s, 0) for s in ck["stats"])
+            return ("solide" if k > 2 else "de justesse") if ok else (court if k == 1 else dur), txt + f", il a participé à {k}."
         if ok:
             k = sum((j or {}).get(s, 0) for s in ck["stats"])
             return ("solide" if k >= 2 or (buts or 0) <= 2 else "de justesse"), txt + (", il a participé." if k < 2 else f", il a participé à {k} d'entre eux.")
