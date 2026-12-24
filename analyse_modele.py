@@ -462,7 +462,7 @@ def selection(cands: list, sel: dict | None = None) -> list:
             n = 0
             # à vérifier : ceux dont un repère montre déjà une cote suffisante passent devant
             for f in sorted((f for f in fs if f["statut_conseil"] == statut), key=lambda f: (not cote_ref(f), -f["score"])):
-                c = cote_ref(f) or f["cote_mini"]
+                c = cote_ref(f) or f["cote_est"]   # sans cote : le prix probable, pour ne montrer que des lignes jouables
                 key, fam = (f["league"], f["fixture"]["id"]), f["market"].split(" (")[0]
                 if n >= nmax or not (lo <= c <= hi) or f["real"] < pmin or (fun and not est_fun(f)) or key in pris:
                     continue
