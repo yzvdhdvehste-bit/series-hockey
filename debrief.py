@@ -33,6 +33,26 @@ def _minutes_habituelles(p: dict, games: list) -> float | None:
     return sum(v) / len(v) if len(v) >= 4 else None
 
 
+def valeur(ck: dict, g: dict | None):
+    """Valeur obtenue, à comparer à la ligne : points, tirs, buts… None si le marché n'a pas de valeur simple."""
+    t = ck.get("type")
+    try:
+        if t == "periode_total":
+            return sum(c[i - 1] for c in g["q"] for i in ck["quarts"])
+        if t == "player":
+            j = _joueur(g, ck)
+            return None if j is None else sum(j.get(s) or 0 for s in ck["stats"])
+        if t == "team_stat":
+            return g["stats"][ck["team"]][ck["stat"]]
+        if t == "mt_total":
+            return sum(g["mt"])
+        if t == "but_t1":
+            return g["p1"][ck["team"]]
+    except (KeyError, IndexError, TypeError):
+        pass
+    return None
+
+
 def expliquer(p: dict, g: dict | None, games: list | None = None) -> tuple[str, str]:
     """(verdict, explication) d'un pari gagné ou perdu."""
     ck, ok = p.get("check") or {}, p["statut"] == "gagné"
@@ -109,6 +129,9 @@ def ecrire(today: dt.date, hist: list, resultats) -> dict | None:
             try:
                 _, g = resultats(h)
                 x["verdict"], x["explication"] = expliquer(h, g, resultats.par_ligue.get(h["league"]))
+                ck = h.get("check") or {}
+                x["valeur"] = valeur(ck, g)
+                x["ligne"] = ck.get("line", ck["min"] - 0.5 if ck.get("type") == "player" else 0.5 if ck.get("type") == "but_t1" else None)
             except Exception as ex:  # noqa: BLE001  (un détail manquant ne bloque pas le débrief)
                 print(f"Débrief : {h['uid']} non expliqué ({ex!r})")
                 x["verdict"], x["explication"] = ("solide" if h["statut"] == "gagné" else "mauvaise analyse"), ""
