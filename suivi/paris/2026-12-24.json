@@ -3,6 +3,10015 @@
  "min_real": 0,
  "paris": [
   {
+   "uid": "2026-12-24|NBA|401910183|Points 1re mi-temps (plus de)|1re mi-temps PHX–IND",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910183",
+   "fixture_date": "2026-12-24",
+   "home_name": "Phoenix Suns",
+   "away_name": "Indiana Pacers",
+   "time_utc": "2026-12-24T02:00Z",
+   "home": "PHX",
+   "away": "IND",
+   "market": "Points 1re mi-temps (plus de)",
+   "subject": "1re mi-temps PHX–IND",
+   "team": null,
+   "player_id": null,
+   "detail": "PHX–IND, 1re mi-temps : plus de 104,5 points",
+   "real": 0.8429,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1,
+     2
+    ],
+    "op": "over",
+    "line": 104.5
+   },
+   "cote_winamax": 1.33,
+   "pour": [
+    "115 points attendus",
+    "Matchs de PHX : 8/10 récents, 26/29 saison",
+    "Matchs de IND : 10/10 récents, 27/29 saison, 10 de suite"
+   ],
+   "contre": [],
+   "value": 1.121,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     114.64,
+     114.48
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "7V 8D",
+     "away": "6V 9D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Miles Bridges (Day-To-Day)",
+      "Dillon Brooks (Out)",
+      "Koa Peat (Out)",
+      "Collin Gillespie (Out)",
+      "Mark Williams (Out)"
+     ],
+     "away": [
+      "Kelly Oubre Jr. (Day-To-Day)",
+      "T.J. McConnell (Day-To-Day)",
+      "Johnny Furphy (Day-To-Day)",
+      "Braden Smith (Day-To-Day)",
+      "Ivica Zubac (Day-To-Day)",
+      "Tyrese Haliburton (Out)",
+      "Quenton Jackson (Out)",
+      "Ben Sheppard (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Miles Bridges",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Ryan Dunn",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Khaman Maluach",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Pascal Siakam",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jalen Slawson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Ivica Zubac",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 2.0,
+   "montante": true
+  },
+  {
+   "uid": "2026-12-24|NBA|401910179|Points 1re mi-temps (plus de)|1re mi-temps PHI–HOU",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910179",
+   "fixture_date": "2026-12-24",
+   "home_name": "Philadelphia 76ers",
+   "away_name": "Houston Rockets",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "PHI",
+   "away": "HOU",
+   "market": "Points 1re mi-temps (plus de)",
+   "subject": "1re mi-temps PHI–HOU",
+   "team": null,
+   "player_id": null,
+   "detail": "PHI–HOU, 1re mi-temps : plus de 104,5 points",
+   "real": 0.8369,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1,
+     2
+    ],
+    "op": "over",
+    "line": 104.5
+   },
+   "cote_winamax": 1.34,
+   "pour": [
+    "113 points attendus",
+    "Matchs de PHI : 9/10 récents, 25/29 saison, 9 de suite",
+    "Matchs de HOU : 10/10 récents, 24/29 saison, 11 de suite"
+   ],
+   "contre": [],
+   "value": 1.121,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     109.82,
+     115.83
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "V",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "11V 5D",
+     "away": "7V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-29",
+      "home": "HOU",
+      "away": "PHI",
+      "score": "131-93"
+     }
+    ],
+    "absents": {
+     "home": [
+      "LeBron James (Out)",
+      "Joel Embiid (Out)",
+      "Ariel Hukporti (Out)"
+     ],
+     "away": [
+      "Jabari Smith Jr. (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "LeBron James",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Adem Bona",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 21,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaylen Brown",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 18,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Kevin Durant",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jabari Smith Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Alperen Sengun",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 2.0
+  },
+  {
+   "uid": "2026-12-24|NBA|401910180|Points 1re mi-temps (plus de)|1re mi-temps MEM–TOR",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910180",
+   "fixture_date": "2026-12-24",
+   "home_name": "Memphis Grizzlies",
+   "away_name": "Toronto Raptors",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "MEM",
+   "away": "TOR",
+   "market": "Points 1re mi-temps (plus de)",
+   "subject": "1re mi-temps MEM–TOR",
+   "team": null,
+   "player_id": null,
+   "detail": "MEM–TOR, 1re mi-temps : plus de 100,5 points",
+   "real": 0.8104,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1,
+     2
+    ],
+    "op": "over",
+    "line": 100.5
+   },
+   "cote_winamax": 1.31,
+   "pour": [
+    "111 points attendus",
+    "Matchs de MEM : 6/10 récents, 25/31 saison",
+    "Matchs de TOR : 10/10 récents, 27/29 saison, 14 de suite"
+   ],
+   "contre": [],
+   "value": 1.062,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     114.48,
+     107.74
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "8V 8D",
+     "away": "5V 9D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-10",
+      "home": "TOR",
+      "away": "MEM",
+      "score": "102-118"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Quinten Post (Out)",
+      "Karim Lopez (Out)",
+      "Lawson Lovering (Day-To-Day)",
+      "Ty Jerome (Out)",
+      "GG Jackson (Out)",
+      "Richie Saunders (Out)"
+     ],
+     "away": [
+      "Jamison Battle (Out)",
+      "Jakob Poeltl (Out)",
+      "Trayce Jackson-Davis (Out)",
+      "Scottie Barnes (Out)",
+      "Kawhi Leonard (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Kris Murray",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Cedric Coward",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 30,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaylen Wells",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "RJ Barrett",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 20,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Collin Murray-Boyles",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Allen Graves",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 2.0
+  },
+  {
+   "uid": "2026-12-24|NBA|401910176|Points 1re mi-temps (moins de)|1re mi-temps BKN–SA",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910176",
+   "fixture_date": "2026-12-24",
+   "home_name": "Brooklyn Nets",
+   "away_name": "San Antonio Spurs",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "BKN",
+   "away": "SA",
+   "market": "Points 1re mi-temps (moins de)",
+   "subject": "1re mi-temps BKN–SA",
+   "team": null,
+   "player_id": null,
+   "detail": "BKN–SA, 1re mi-temps : moins de 116,5 points",
+   "real": 0.7833,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1,
+     2
+    ],
+    "op": "under",
+    "line": 116.5
+   },
+   "cote_winamax": 1.35,
+   "pour": [
+    "110 points attendus",
+    "Matchs de BKN : 9/10 récents, 16/29 saison, 3 de suite",
+    "Matchs de SA : 9/10 récents, 21/32 saison, 4 de suite"
+   ],
+   "contre": [],
+   "value": 1.057,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     106.31,
+     113.98
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "D",
+      "D",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "4V 10D",
+     "away": "13V 3D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Nolan Traore (Out)"
+     ],
+     "away": [
+      "Maliq Brown (Day-To-Day)",
+      "Jayden Quaintance (Out)",
+      "De'Aaron Fox (Out)",
+      "Keldon Johnson (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Julius Randle",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Grant Nelson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 13,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Danny Wolf",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Julian Champagnie",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 32,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Carter Bryant",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Luke Kornet",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 2.0
+  },
+  {
+   "uid": "2026-12-24|NBA|401910182|Points 1re mi-temps (plus de)|1re mi-temps NO–OKC",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910182",
+   "fixture_date": "2026-12-24",
+   "home_name": "New Orleans Pelicans",
+   "away_name": "Oklahoma City Thunder",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "NO",
+   "away": "OKC",
+   "market": "Points 1re mi-temps (plus de)",
+   "subject": "1re mi-temps NO–OKC",
+   "team": null,
+   "player_id": null,
+   "detail": "NO–OKC, 1re mi-temps : plus de 105,5 points",
+   "real": 0.7713,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1,
+     2
+    ],
+    "op": "over",
+    "line": 105.5
+   },
+   "cote_winamax": 1.35,
+   "pour": [
+    "115 points attendus",
+    "Matchs de NO : 6/10 récents, 22/31 saison",
+    "Matchs de OKC : 9/10 récents, 22/29 saison, 3 de suite"
+   ],
+   "contre": [],
+   "value": 1.041,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     113.43,
+     116.08
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 14D",
+     "away": "7V 9D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-21",
+      "home": "OKC",
+      "away": "NO",
+      "score": "126-120"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Zion Williamson (Out)",
+      "Karlo Matkovic (Out)",
+      "Bennedict Mathurin (Out)"
+     ],
+     "away": [
+      "Jaylin Williams (Out)",
+      "Alex Caruso (Out)",
+      "Ajay Mitchell (Out)",
+      "Jalen Williams (Out)",
+      "Thomas Sorber (Out)",
+      "Cason Wallace (Out)",
+      "Chet Holmgren (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Michael Porter Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 8,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Zion Williamson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Yves Missi",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 19,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Isaiah Hartenstein",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Kenrich Williams",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Shai Gilgeous-Alexander",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 2.0
+  },
+  {
+   "uid": "2026-12-24|NBA|401910178|Points 1re mi-temps (plus de)|1re mi-temps NY–UTAH",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910178",
+   "fixture_date": "2026-12-24",
+   "home_name": "New York Knicks",
+   "away_name": "Utah Jazz",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "NY",
+   "away": "UTAH",
+   "market": "Points 1re mi-temps (plus de)",
+   "subject": "1re mi-temps NY–UTAH",
+   "team": null,
+   "player_id": null,
+   "detail": "NY–UTAH, 1re mi-temps : plus de 103,5 points",
+   "real": 0.7716,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1,
+     2
+    ],
+    "op": "over",
+    "line": 103.5
+   },
+   "cote_winamax": 1.32,
+   "pour": [
+    "110 points attendus",
+    "Matchs de NY : 8/10 récents, 20/29 saison",
+    "Matchs de UTAH : 9/10 récents, 26/30 saison, 3 de suite"
+   ],
+   "contre": [],
+   "value": 1.018,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     113.29,
+     107.3
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "7V 6D",
+     "away": "4V 11D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Miles McBride (Out)",
+      "Landry Shamet (Out)",
+      "Mohamed Diawara (Out)",
+      "Jordan Clarkson (Out)"
+     ],
+     "away": [
+      "Josh Green (Out)",
+      "Darryn Peterson (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "OG Anunoby",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Karl-Anthony Towns",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Josh Hart",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Lauri Markkanen",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaren Jackson Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 8,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jusuf Nurkic",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 11,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 1.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910179|Points 1er quart-temps (plus de)|1er quart-temps PHI–HOU",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910179",
+   "fixture_date": "2026-12-24",
+   "home_name": "Philadelphia 76ers",
+   "away_name": "Houston Rockets",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "PHI",
+   "away": "HOU",
+   "market": "Points 1er quart-temps (plus de)",
+   "subject": "1er quart-temps PHI–HOU",
+   "team": null,
+   "player_id": null,
+   "detail": "PHI–HOU, 1er quart-temps : plus de 52,5 points",
+   "real": 0.7475,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1
+    ],
+    "op": "over",
+    "line": 52.5
+   },
+   "cote_winamax": 1.43,
+   "pour": [
+    "56 points attendus",
+    "Matchs de PHI : 8/10 récents, 23/29 saison",
+    "Matchs de HOU : 9/10 récents, 24/29 saison, 8 de suite"
+   ],
+   "contre": [],
+   "value": 1.069,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     109.82,
+     115.83
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "V",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "11V 5D",
+     "away": "7V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-29",
+      "home": "HOU",
+      "away": "PHI",
+      "score": "131-93"
+     }
+    ],
+    "absents": {
+     "home": [
+      "LeBron James (Out)",
+      "Joel Embiid (Out)",
+      "Ariel Hukporti (Out)"
+     ],
+     "away": [
+      "Jabari Smith Jr. (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "LeBron James",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Adem Bona",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 21,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaylen Brown",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 18,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Kevin Durant",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jabari Smith Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Alperen Sengun",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 2.0
+  },
+  {
+   "uid": "2026-12-24|NBA|401910177|Points 1re mi-temps (plus de)|1re mi-temps MIA–CHI",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910177",
+   "fixture_date": "2026-12-24",
+   "home_name": "Miami Heat",
+   "away_name": "Chicago Bulls",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "MIA",
+   "away": "CHI",
+   "market": "Points 1re mi-temps (plus de)",
+   "subject": "1re mi-temps MIA–CHI",
+   "team": null,
+   "player_id": null,
+   "detail": "MIA–CHI, 1re mi-temps : plus de 110,5 points",
+   "real": 0.7363,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1,
+     2
+    ],
+    "op": "over",
+    "line": 110.5
+   },
+   "cote_winamax": 1.33,
+   "pour": [
+    "119 points attendus",
+    "Matchs de MIA : 8/10 récents, 23/29 saison, 5 de suite",
+    "Matchs de CHI : 6/10 récents, 21/29 saison"
+   ],
+   "contre": [],
+   "value": 0.979,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     122.12,
+     115.46
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "D",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "13V 3D",
+     "away": "6V 8D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-15",
+      "home": "CHI",
+      "away": "MIA",
+      "score": "120-125"
+     },
+     {
+      "date": "2026-12-22",
+      "home": "MIA",
+      "away": "CHI",
+      "score": "128-122"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": [
+      "Patrick Williams (Out)",
+      "Noa Essengue (Out)",
+      "Caleb Wilson (Out)",
+      "Jalen Smith (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Giannis Antetokounmpo",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Bam Adebayo",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Klay Thompson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Isaac Okoro",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Matas Buzelis",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Nic Claxton",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 19,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910178|Points 1er quart-temps (plus de)|1er quart-temps NY–UTAH",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910178",
+   "fixture_date": "2026-12-24",
+   "home_name": "New York Knicks",
+   "away_name": "Utah Jazz",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "NY",
+   "away": "UTAH",
+   "market": "Points 1er quart-temps (plus de)",
+   "subject": "1er quart-temps NY–UTAH",
+   "team": null,
+   "player_id": null,
+   "detail": "NY–UTAH, 1er quart-temps : plus de 52,5 points",
+   "real": 0.6927,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1
+    ],
+    "op": "over",
+    "line": 52.5
+   },
+   "cote_winamax": 1.47,
+   "pour": [
+    "55 points attendus",
+    "Matchs de NY : 9/10 récents, 19/29 saison, 4 de suite",
+    "Matchs de UTAH : 7/10 récents, 20/30 saison"
+   ],
+   "contre": [],
+   "value": 1.018,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     113.29,
+     107.3
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "7V 6D",
+     "away": "4V 11D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Miles McBride (Out)",
+      "Landry Shamet (Out)",
+      "Mohamed Diawara (Out)",
+      "Jordan Clarkson (Out)"
+     ],
+     "away": [
+      "Josh Green (Out)",
+      "Darryn Peterson (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "OG Anunoby",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Karl-Anthony Towns",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Josh Hart",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Lauri Markkanen",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaren Jackson Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 8,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jusuf Nurkic",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 11,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 1.0
+  },
+  {
+   "uid": "2026-12-24|NBA|401910184|Vainqueur|LAL",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910184",
+   "fixture_date": "2026-12-24",
+   "home_name": "Los Angeles Lakers",
+   "away_name": "Denver Nuggets",
+   "time_utc": "2026-12-24T03:00Z",
+   "home": "LAL",
+   "away": "DEN",
+   "market": "Vainqueur",
+   "subject": "LAL",
+   "team": null,
+   "player_id": null,
+   "detail": "LAL gagne (prolongation incluse)",
+   "real": 0.68,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "team_win",
+    "team": "LAL"
+   },
+   "cote_winamax": 1.56,
+   "pour": [
+    "Score attendu 117–114",
+    "Victoires : 8/10 récents, 23/29 saison, 5 de suite",
+    "Forme LAL (5 derniers) : 5V 0D · DEN : 3V 2D",
+    "LAL à domicile cette saison : 10V 3D",
+    "Face-à-face cette saison : 1V 0D"
+   ],
+   "contre": [],
+   "value": 1.061,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     116.95,
+     113.78
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "10V 3D",
+     "away": "10V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-20",
+      "home": "DEN",
+      "away": "LAL",
+      "score": "106-114"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Adou Thiero (Day-To-Day)"
+     ],
+     "away": [
+      "Trevon Brazile (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Jake LaRavia",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Walker Kessler",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Matisse Thybulle",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Cameron Johnson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Rui Hachimura",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 2,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Nikola Jokic",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 2.0
+  },
+  {
+   "uid": "2026-12-24|NBA|401910182|Points 1er quart-temps (plus de)|1er quart-temps NO–OKC",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910182",
+   "fixture_date": "2026-12-24",
+   "home_name": "New Orleans Pelicans",
+   "away_name": "Oklahoma City Thunder",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "NO",
+   "away": "OKC",
+   "market": "Points 1er quart-temps (plus de)",
+   "subject": "1er quart-temps NO–OKC",
+   "team": null,
+   "player_id": null,
+   "detail": "NO–OKC, 1er quart-temps : plus de 53,5 points",
+   "real": 0.6866,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1
+    ],
+    "op": "over",
+    "line": 53.5
+   },
+   "cote_winamax": 1.48,
+   "pour": [
+    "57 points attendus",
+    "Matchs de NO : 8/10 récents, 24/31 saison, 7 de suite",
+    "Matchs de OKC : 6/10 récents, 20/29 saison"
+   ],
+   "contre": [],
+   "value": 1.016,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     113.43,
+     116.08
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 14D",
+     "away": "7V 9D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-21",
+      "home": "OKC",
+      "away": "NO",
+      "score": "126-120"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Zion Williamson (Out)",
+      "Karlo Matkovic (Out)",
+      "Bennedict Mathurin (Out)"
+     ],
+     "away": [
+      "Jaylin Williams (Out)",
+      "Alex Caruso (Out)",
+      "Ajay Mitchell (Out)",
+      "Jalen Williams (Out)",
+      "Thomas Sorber (Out)",
+      "Cason Wallace (Out)",
+      "Chet Holmgren (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Michael Porter Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 8,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Zion Williamson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Yves Missi",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 19,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Isaiah Hartenstein",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Kenrich Williams",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Shai Gilgeous-Alexander",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 1.0
+  },
+  {
+   "uid": "2026-12-24|NBA|401910179|Vainqueur|HOU",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910179",
+   "fixture_date": "2026-12-24",
+   "home_name": "Philadelphia 76ers",
+   "away_name": "Houston Rockets",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "PHI",
+   "away": "HOU",
+   "market": "Vainqueur",
+   "subject": "HOU",
+   "team": null,
+   "player_id": null,
+   "detail": "HOU gagne (prolongation incluse)",
+   "real": 0.6909,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "team_win",
+    "team": "HOU"
+   },
+   "cote_winamax": 1.38,
+   "pour": [
+    "Score attendu 110–116",
+    "Victoires : 7/10 récents, 21/29 saison",
+    "Forme HOU (5 derniers) : 2V 3D · PHI : 1V 4D",
+    "HOU à l'extérieur cette saison : 7V 6D",
+    "Face-à-face cette saison : 1V 0D",
+    "Absents PHI : LeBron James, Joel Embiid, Ariel Hukporti"
+   ],
+   "contre": [],
+   "value": 0.953,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     109.82,
+     115.83
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "V",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "11V 5D",
+     "away": "7V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-29",
+      "home": "HOU",
+      "away": "PHI",
+      "score": "131-93"
+     }
+    ],
+    "absents": {
+     "home": [
+      "LeBron James (Out)",
+      "Joel Embiid (Out)",
+      "Ariel Hukporti (Out)"
+     ],
+     "away": [
+      "Jabari Smith Jr. (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "LeBron James",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Adem Bona",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 21,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaylen Brown",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 18,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Kevin Durant",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jabari Smith Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Alperen Sengun",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910175|Points 1re mi-temps (moins de)|1re mi-temps BOS–POR",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910175",
+   "fixture_date": "2026-12-24",
+   "home_name": "Boston Celtics",
+   "away_name": "Portland Trail Blazers",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "BOS",
+   "away": "POR",
+   "market": "Points 1re mi-temps (moins de)",
+   "subject": "1re mi-temps BOS–POR",
+   "team": null,
+   "player_id": null,
+   "detail": "BOS–POR, 1re mi-temps : moins de 116,5 points",
+   "real": 0.6898,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1,
+     2
+    ],
+    "op": "under",
+    "line": 116.5
+   },
+   "cote_winamax": 1.35,
+   "pour": [
+    "110 points attendus",
+    "Matchs de BOS : 6/10 récents, 21/30 saison",
+    "Matchs de POR : 7/10 récents, 17/29 saison, 4 de suite"
+   ],
+   "contre": [],
+   "value": 0.931,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     113.28,
+     106.26
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "12V 2D",
+     "away": "10V 6D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Amari Williams (Out)"
+     ],
+     "away": [
+      "Ja Morant (Out)",
+      "Damian Lillard (Out)",
+      "Vit Krejci (Out)",
+      "Shaedon Sharpe (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Paul George",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jayson Tatum",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Luka Garza",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Toumani Camara",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Deni Avdija",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Donovan Clingan",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910186|Points 1re mi-temps (moins de)|1re mi-temps LAC–GS",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910186",
+   "fixture_date": "2026-12-24",
+   "home_name": "LA Clippers",
+   "away_name": "Golden State Warriors",
+   "time_utc": "2026-12-24T03:30Z",
+   "home": "LAC",
+   "away": "GS",
+   "market": "Points 1re mi-temps (moins de)",
+   "subject": "1re mi-temps LAC–GS",
+   "team": null,
+   "player_id": null,
+   "detail": "LAC–GS, 1re mi-temps : moins de 117,5 points",
+   "real": 0.686,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1,
+     2
+    ],
+    "op": "under",
+    "line": 117.5
+   },
+   "cote_winamax": 1.33,
+   "pour": [
+    "113 points attendus",
+    "Matchs de LAC : 7/10 récents, 19/28 saison",
+    "Matchs de GS : 8/10 récents, 24/29 saison"
+   ],
+   "contre": [],
+   "value": 0.912,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     112.86,
+     113.49
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 9D",
+     "away": "5V 11D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-02",
+      "home": "GS",
+      "away": "LAC",
+      "score": "124-112"
+     },
+     {
+      "date": "2026-11-30",
+      "home": "GS",
+      "away": "LAC",
+      "score": "105-103"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Isaiah Jackson (Out)",
+      "Keaton Wagler (Out)",
+      "Bradley Beal (Out)",
+      "Jordan Miller (Out)"
+     ],
+     "away": [
+      "Charles Bassey (Day-To-Day)",
+      "De'Anthony Melton (Out)",
+      "Draymond Green (Out)",
+      "Stephen Curry (Day-To-Day)",
+      "Moses Moody (Out)",
+      "Jimmy Butler III (Out)",
+      "Kristaps Porzingis (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Aaron Gordon",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 1,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Brandon Ingram",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 12,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Brook Lopez",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Malevy Leons",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Gui Santos",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Yaxel Lendeborg",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910175|Points 1er quart-temps (moins de)|1er quart-temps BOS–POR",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910175",
+   "fixture_date": "2026-12-24",
+   "home_name": "Boston Celtics",
+   "away_name": "Portland Trail Blazers",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "BOS",
+   "away": "POR",
+   "market": "Points 1er quart-temps (moins de)",
+   "subject": "1er quart-temps BOS–POR",
+   "team": null,
+   "player_id": null,
+   "detail": "BOS–POR, 1er quart-temps : moins de 57,5 points",
+   "real": 0.6615,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1
+    ],
+    "op": "under",
+    "line": 57.5
+   },
+   "cote_winamax": 1.5,
+   "pour": [
+    "55 points attendus",
+    "Matchs de BOS : 7/10 récents, 22/30 saison",
+    "Matchs de POR : 7/10 récents, 18/29 saison"
+   ],
+   "contre": [],
+   "value": 0.992,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     113.28,
+     106.26
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "12V 2D",
+     "away": "10V 6D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Amari Williams (Out)"
+     ],
+     "away": [
+      "Ja Morant (Out)",
+      "Damian Lillard (Out)",
+      "Vit Krejci (Out)",
+      "Shaedon Sharpe (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Paul George",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jayson Tatum",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Luka Garza",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Toumani Camara",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Deni Avdija",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Donovan Clingan",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910180|Vainqueur|MEM",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910180",
+   "fixture_date": "2026-12-24",
+   "home_name": "Memphis Grizzlies",
+   "away_name": "Toronto Raptors",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "MEM",
+   "away": "TOR",
+   "market": "Vainqueur",
+   "subject": "MEM",
+   "team": null,
+   "player_id": null,
+   "detail": "MEM gagne (prolongation incluse)",
+   "real": 0.6831,
+   "serie": "modèle · 1 contre",
+   "check": {
+    "type": "team_win",
+    "team": "MEM"
+   },
+   "cote_winamax": 1.36,
+   "pour": [
+    "Score attendu 114–108",
+    "Victoires : 5/10 récents, 20/31 saison",
+    "Forme MEM (5 derniers) : 3V 2D · TOR : 2V 3D",
+    "MEM à domicile cette saison : 8V 8D",
+    "Face-à-face cette saison : 1V 0D",
+    "TOR joue son 2e match en 2 soirs (fatigue)",
+    "Absents TOR : Jamison Battle, Jakob Poeltl, Trayce Jackson-Davis, Scottie Barnes"
+   ],
+   "contre": [
+    "Absents MEM : Quinten Post, Karim Lopez, Ty Jerome, GG Jackson"
+   ],
+   "value": 0.929,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     114.48,
+     107.74
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "8V 8D",
+     "away": "5V 9D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-10",
+      "home": "TOR",
+      "away": "MEM",
+      "score": "102-118"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Quinten Post (Out)",
+      "Karim Lopez (Out)",
+      "Lawson Lovering (Day-To-Day)",
+      "Ty Jerome (Out)",
+      "GG Jackson (Out)",
+      "Richie Saunders (Out)"
+     ],
+     "away": [
+      "Jamison Battle (Out)",
+      "Jakob Poeltl (Out)",
+      "Trayce Jackson-Davis (Out)",
+      "Scottie Barnes (Out)",
+      "Kawhi Leonard (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Kris Murray",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Cedric Coward",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 30,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaylen Wells",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "RJ Barrett",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 20,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Collin Murray-Boyles",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Allen Graves",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910184|Points 1re mi-temps (moins de)|1re mi-temps LAL–DEN",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910184",
+   "fixture_date": "2026-12-24",
+   "home_name": "Los Angeles Lakers",
+   "away_name": "Denver Nuggets",
+   "time_utc": "2026-12-24T03:00Z",
+   "home": "LAL",
+   "away": "DEN",
+   "market": "Points 1re mi-temps (moins de)",
+   "subject": "1re mi-temps LAL–DEN",
+   "team": null,
+   "player_id": null,
+   "detail": "LAL–DEN, 1re mi-temps : moins de 120,5 points",
+   "real": 0.6411,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1,
+     2
+    ],
+    "op": "under",
+    "line": 120.5
+   },
+   "cote_winamax": 1.35,
+   "pour": [
+    "115 points attendus",
+    "Matchs de LAL : 5/10 récents, 18/29 saison",
+    "Matchs de DEN : 7/10 récents, 18/27 saison"
+   ],
+   "contre": [],
+   "value": 0.865,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     116.95,
+     113.78
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "10V 3D",
+     "away": "10V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-20",
+      "home": "DEN",
+      "away": "LAL",
+      "score": "106-114"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Adou Thiero (Day-To-Day)"
+     ],
+     "away": [
+      "Trevon Brazile (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Jake LaRavia",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Walker Kessler",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Matisse Thybulle",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Cameron Johnson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Rui Hachimura",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 2,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Nikola Jokic",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910178|Points d'un joueur|4433627",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910178",
+   "fixture_date": "2026-12-24",
+   "home_name": "New York Knicks",
+   "away_name": "Utah Jazz",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "NY",
+   "away": "UTAH",
+   "market": "Points d'un joueur",
+   "subject": "Keyonte George",
+   "team": "UTAH",
+   "player_id": "4433627",
+   "detail": "Keyonte George (UTAH) : plus de 14,5 points",
+   "real": 0.7211,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4433627",
+    "name": "Keyonte George",
+    "team": "UTAH",
+    "stats": [
+     "pts"
+    ],
+    "min": 15,
+    "line": 14.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 20,4 points, 16,8 sur les 5 derniers",
+    "Série : 8/10 récents, 21/29 saison"
+   ],
+   "contre": [],
+   "value": 0.937,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     113.29,
+     107.3
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "7V 6D",
+     "away": "4V 11D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Miles McBride (Out)",
+      "Landry Shamet (Out)",
+      "Mohamed Diawara (Out)",
+      "Jordan Clarkson (Out)"
+     ],
+     "away": [
+      "Josh Green (Out)",
+      "Darryn Peterson (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "OG Anunoby",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Karl-Anthony Towns",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Josh Hart",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Lauri Markkanen",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaren Jackson Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 8,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jusuf Nurkic",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 11,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910175|Points d'un joueur|4683021",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910175",
+   "fixture_date": "2026-12-24",
+   "home_name": "Boston Celtics",
+   "away_name": "Portland Trail Blazers",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "BOS",
+   "away": "POR",
+   "market": "Points d'un joueur",
+   "subject": "Deni Avdija",
+   "team": "POR",
+   "player_id": "4683021",
+   "detail": "Deni Avdija (POR) : plus de 19,5 points",
+   "real": 0.7211,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4683021",
+    "name": "Deni Avdija",
+    "team": "POR",
+    "stats": [
+     "pts"
+    ],
+    "min": 20,
+    "line": 19.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 23,3 points, 20,0 sur les 5 derniers",
+    "Série : 7/10 récents, 22/27 saison"
+   ],
+   "contre": [],
+   "value": 0.937,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     113.28,
+     106.26
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "12V 2D",
+     "away": "10V 6D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Amari Williams (Out)"
+     ],
+     "away": [
+      "Ja Morant (Out)",
+      "Damian Lillard (Out)",
+      "Vit Krejci (Out)",
+      "Shaedon Sharpe (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Paul George",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jayson Tatum",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Luka Garza",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Toumani Camara",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Deni Avdija",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Donovan Clingan",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910177|Points 3e quart-temps (moins de)|3e quart-temps MIA–CHI",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910177",
+   "fixture_date": "2026-12-24",
+   "home_name": "Miami Heat",
+   "away_name": "Chicago Bulls",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "MIA",
+   "away": "CHI",
+   "market": "Points 3e quart-temps (moins de)",
+   "subject": "3e quart-temps MIA–CHI",
+   "team": null,
+   "player_id": null,
+   "detail": "MIA–CHI, 3e quart-temps : moins de 62,5 points",
+   "real": 0.721,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     3
+    ],
+    "op": "under",
+    "line": 62.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "60 points attendus",
+    "Matchs de MIA : 9/10 récents, 24/29 saison, 7 de suite",
+    "Matchs de CHI : 9/10 récents, 24/29 saison, 5 de suite"
+   ],
+   "contre": [],
+   "value": 0.937,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     122.12,
+     115.46
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "D",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "13V 3D",
+     "away": "6V 8D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-15",
+      "home": "CHI",
+      "away": "MIA",
+      "score": "120-125"
+     },
+     {
+      "date": "2026-12-22",
+      "home": "MIA",
+      "away": "CHI",
+      "score": "128-122"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": [
+      "Patrick Williams (Out)",
+      "Noa Essengue (Out)",
+      "Caleb Wilson (Out)",
+      "Jalen Smith (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Giannis Antetokounmpo",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Bam Adebayo",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Klay Thompson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Isaac Okoro",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Matas Buzelis",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Nic Claxton",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 19,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910184|Points 2e quart-temps (moins de)|2e quart-temps LAL–DEN",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910184",
+   "fixture_date": "2026-12-24",
+   "home_name": "Los Angeles Lakers",
+   "away_name": "Denver Nuggets",
+   "time_utc": "2026-12-24T03:00Z",
+   "home": "LAL",
+   "away": "DEN",
+   "market": "Points 2e quart-temps (moins de)",
+   "subject": "2e quart-temps LAL–DEN",
+   "team": null,
+   "player_id": null,
+   "detail": "LAL–DEN, 2e quart-temps : moins de 61,5 points",
+   "real": 0.7208,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     2
+    ],
+    "op": "under",
+    "line": 61.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "58 points attendus",
+    "Matchs de LAL : 8/10 récents, 21/29 saison, 2 de suite",
+    "Matchs de DEN : 8/10 récents, 19/27 saison, 2 de suite"
+   ],
+   "contre": [],
+   "value": 0.937,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     116.95,
+     113.78
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "10V 3D",
+     "away": "10V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-20",
+      "home": "DEN",
+      "away": "LAL",
+      "score": "106-114"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Adou Thiero (Day-To-Day)"
+     ],
+     "away": [
+      "Trevon Brazile (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Jake LaRavia",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Walker Kessler",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Matisse Thybulle",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Cameron Johnson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Rui Hachimura",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 2,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Nikola Jokic",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910180|Points d'un joueur|4903027",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910180",
+   "fixture_date": "2026-12-24",
+   "home_name": "Memphis Grizzlies",
+   "away_name": "Toronto Raptors",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "MEM",
+   "away": "TOR",
+   "market": "Points d'un joueur",
+   "subject": "Cedric Coward",
+   "team": "MEM",
+   "player_id": "4903027",
+   "detail": "Cedric Coward (MEM) : plus de 14,5 points",
+   "real": 0.7203,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4903027",
+    "name": "Cedric Coward",
+    "team": "MEM",
+    "stats": [
+     "pts"
+    ],
+    "min": 15,
+    "line": 14.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 17,7 points, 26,2 sur les 5 derniers",
+    "Série : 7/10 récents, 20/30 saison, 2 de suite"
+   ],
+   "contre": [],
+   "value": 0.936,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     114.48,
+     107.74
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "8V 8D",
+     "away": "5V 9D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-10",
+      "home": "TOR",
+      "away": "MEM",
+      "score": "102-118"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Quinten Post (Out)",
+      "Karim Lopez (Out)",
+      "Lawson Lovering (Day-To-Day)",
+      "Ty Jerome (Out)",
+      "GG Jackson (Out)",
+      "Richie Saunders (Out)"
+     ],
+     "away": [
+      "Jamison Battle (Out)",
+      "Jakob Poeltl (Out)",
+      "Trayce Jackson-Davis (Out)",
+      "Scottie Barnes (Out)",
+      "Kawhi Leonard (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Kris Murray",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Cedric Coward",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 30,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaylen Wells",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "RJ Barrett",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 20,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Collin Murray-Boyles",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Allen Graves",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910177|Points d'un joueur|4395626",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910177",
+   "fixture_date": "2026-12-24",
+   "home_name": "Miami Heat",
+   "away_name": "Chicago Bulls",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "MIA",
+   "away": "CHI",
+   "market": "Points d'un joueur",
+   "subject": "Tre Jones",
+   "team": "CHI",
+   "player_id": "4395626",
+   "detail": "Tre Jones (CHI) : plus de 10,5 points",
+   "real": 0.7196,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4395626",
+    "name": "Tre Jones",
+    "team": "CHI",
+    "stats": [
+     "pts"
+    ],
+    "min": 11,
+    "line": 10.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 12,4 points, 15,2 sur les 5 derniers",
+    "Série : 9/10 récents, 20/29 saison, 7 de suite"
+   ],
+   "contre": [],
+   "value": 0.935,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     122.12,
+     115.46
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "D",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "13V 3D",
+     "away": "6V 8D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-15",
+      "home": "CHI",
+      "away": "MIA",
+      "score": "120-125"
+     },
+     {
+      "date": "2026-12-22",
+      "home": "MIA",
+      "away": "CHI",
+      "score": "128-122"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": [
+      "Patrick Williams (Out)",
+      "Noa Essengue (Out)",
+      "Caleb Wilson (Out)",
+      "Jalen Smith (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Giannis Antetokounmpo",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Bam Adebayo",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Klay Thompson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Isaac Okoro",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Matas Buzelis",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Nic Claxton",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 19,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910182|Points d'un joueur|4397136",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910182",
+   "fixture_date": "2026-12-24",
+   "home_name": "New Orleans Pelicans",
+   "away_name": "Oklahoma City Thunder",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "NO",
+   "away": "OKC",
+   "market": "Points d'un joueur",
+   "subject": "Saddiq Bey",
+   "team": "NO",
+   "player_id": "4397136",
+   "detail": "Saddiq Bey (NO) : plus de 8,5 points",
+   "real": 0.7195,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4397136",
+    "name": "Saddiq Bey",
+    "team": "NO",
+    "stats": [
+     "pts"
+    ],
+    "min": 9,
+    "line": 8.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 14,1 points, 11,4 sur les 5 derniers",
+    "Série : 6/10 récents, 24/31 saison"
+   ],
+   "contre": [],
+   "value": 0.935,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     113.43,
+     116.08
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 14D",
+     "away": "7V 9D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-21",
+      "home": "OKC",
+      "away": "NO",
+      "score": "126-120"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Zion Williamson (Out)",
+      "Karlo Matkovic (Out)",
+      "Bennedict Mathurin (Out)"
+     ],
+     "away": [
+      "Jaylin Williams (Out)",
+      "Alex Caruso (Out)",
+      "Ajay Mitchell (Out)",
+      "Jalen Williams (Out)",
+      "Thomas Sorber (Out)",
+      "Cason Wallace (Out)",
+      "Chet Holmgren (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Michael Porter Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 8,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Zion Williamson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Yves Missi",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 19,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Isaiah Hartenstein",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Kenrich Williams",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Shai Gilgeous-Alexander",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910176|Points 3e quart-temps (plus de)|3e quart-temps BKN–SA",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910176",
+   "fixture_date": "2026-12-24",
+   "home_name": "Brooklyn Nets",
+   "away_name": "San Antonio Spurs",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "BKN",
+   "away": "SA",
+   "market": "Points 3e quart-temps (plus de)",
+   "subject": "3e quart-temps BKN–SA",
+   "team": null,
+   "player_id": null,
+   "detail": "BKN–SA, 3e quart-temps : plus de 50,5 points",
+   "real": 0.7189,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     3
+    ],
+    "op": "over",
+    "line": 50.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "56 points attendus",
+    "Matchs de BKN : 8/10 récents, 23/29 saison, 2 de suite",
+    "Matchs de SA : 6/10 récents, 22/32 saison"
+   ],
+   "contre": [],
+   "value": 0.935,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     106.31,
+     113.98
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "D",
+      "D",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "4V 10D",
+     "away": "13V 3D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Nolan Traore (Out)"
+     ],
+     "away": [
+      "Maliq Brown (Day-To-Day)",
+      "Jayden Quaintance (Out)",
+      "De'Aaron Fox (Out)",
+      "Keldon Johnson (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Julius Randle",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Grant Nelson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 13,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Danny Wolf",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Julian Champagnie",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 32,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Carter Bryant",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Luke Kornet",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910175|Points d'un joueur|4431736",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910175",
+   "fixture_date": "2026-12-24",
+   "home_name": "Boston Celtics",
+   "away_name": "Portland Trail Blazers",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "BOS",
+   "away": "POR",
+   "market": "Points d'un joueur",
+   "subject": "Toumani Camara",
+   "team": "POR",
+   "player_id": "4431736",
+   "detail": "Toumani Camara (POR) : plus de 9,5 points",
+   "real": 0.7184,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4431736",
+    "name": "Toumani Camara",
+    "team": "POR",
+    "stats": [
+     "pts"
+    ],
+    "min": 10,
+    "line": 9.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 13,3 points, 17,4 sur les 5 derniers",
+    "Série : 8/10 récents, 21/29 saison, 6 de suite"
+   ],
+   "contre": [],
+   "value": 0.934,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     113.28,
+     106.26
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "12V 2D",
+     "away": "10V 6D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Amari Williams (Out)"
+     ],
+     "away": [
+      "Ja Morant (Out)",
+      "Damian Lillard (Out)",
+      "Vit Krejci (Out)",
+      "Shaedon Sharpe (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Paul George",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jayson Tatum",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Luka Garza",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Toumani Camara",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Deni Avdija",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Donovan Clingan",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910176|Points d'un joueur|4395630",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910176",
+   "fixture_date": "2026-12-24",
+   "home_name": "Brooklyn Nets",
+   "away_name": "San Antonio Spurs",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "BKN",
+   "away": "SA",
+   "market": "Points d'un joueur",
+   "subject": "Devin Vassell",
+   "team": "SA",
+   "player_id": "4395630",
+   "detail": "Devin Vassell (SA) : plus de 9,5 points",
+   "real": 0.7181,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4395630",
+    "name": "Devin Vassell",
+    "team": "SA",
+    "stats": [
+     "pts"
+    ],
+    "min": 10,
+    "line": 9.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 12,3 points, 14,0 sur les 5 derniers",
+    "Série : 8/10 récents, 20/29 saison"
+   ],
+   "contre": [],
+   "value": 0.934,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     106.31,
+     113.98
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "D",
+      "D",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "4V 10D",
+     "away": "13V 3D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Nolan Traore (Out)"
+     ],
+     "away": [
+      "Maliq Brown (Day-To-Day)",
+      "Jayden Quaintance (Out)",
+      "De'Aaron Fox (Out)",
+      "Keldon Johnson (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Julius Randle",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Grant Nelson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 13,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Danny Wolf",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Julian Champagnie",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 32,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Carter Bryant",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Luke Kornet",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910175|Points d'un joueur|3078576",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910175",
+   "fixture_date": "2026-12-24",
+   "home_name": "Boston Celtics",
+   "away_name": "Portland Trail Blazers",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "BOS",
+   "away": "POR",
+   "market": "Points d'un joueur",
+   "subject": "Derrick White",
+   "team": "BOS",
+   "player_id": "3078576",
+   "detail": "Derrick White (BOS) : plus de 11,5 points",
+   "real": 0.718,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "3078576",
+    "name": "Derrick White",
+    "team": "BOS",
+    "stats": [
+     "pts"
+    ],
+    "min": 12,
+    "line": 11.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 13,8 points, 18,2 sur les 5 derniers",
+    "Série : 9/10 récents, 20/28 saison"
+   ],
+   "contre": [],
+   "value": 0.933,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     113.28,
+     106.26
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "12V 2D",
+     "away": "10V 6D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Amari Williams (Out)"
+     ],
+     "away": [
+      "Ja Morant (Out)",
+      "Damian Lillard (Out)",
+      "Vit Krejci (Out)",
+      "Shaedon Sharpe (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Paul George",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jayson Tatum",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Luka Garza",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Toumani Camara",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Deni Avdija",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Donovan Clingan",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910186|Points 2e quart-temps (plus de)|2e quart-temps LAC–GS",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910186",
+   "fixture_date": "2026-12-24",
+   "home_name": "LA Clippers",
+   "away_name": "Golden State Warriors",
+   "time_utc": "2026-12-24T03:30Z",
+   "home": "LAC",
+   "away": "GS",
+   "market": "Points 2e quart-temps (plus de)",
+   "subject": "2e quart-temps LAC–GS",
+   "team": null,
+   "player_id": null,
+   "detail": "LAC–GS, 2e quart-temps : plus de 52,5 points",
+   "real": 0.7179,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     2
+    ],
+    "op": "over",
+    "line": 52.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "57 points attendus",
+    "Matchs de LAC : 6/10 récents, 16/28 saison, 2 de suite",
+    "Matchs de GS : 9/10 récents, 18/29 saison, 2 de suite"
+   ],
+   "contre": [],
+   "value": 0.933,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     112.86,
+     113.49
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 9D",
+     "away": "5V 11D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-02",
+      "home": "GS",
+      "away": "LAC",
+      "score": "124-112"
+     },
+     {
+      "date": "2026-11-30",
+      "home": "GS",
+      "away": "LAC",
+      "score": "105-103"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Isaiah Jackson (Out)",
+      "Keaton Wagler (Out)",
+      "Bradley Beal (Out)",
+      "Jordan Miller (Out)"
+     ],
+     "away": [
+      "Charles Bassey (Day-To-Day)",
+      "De'Anthony Melton (Out)",
+      "Draymond Green (Out)",
+      "Stephen Curry (Day-To-Day)",
+      "Moses Moody (Out)",
+      "Jimmy Butler III (Out)",
+      "Kristaps Porzingis (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Aaron Gordon",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 1,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Brandon Ingram",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 12,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Brook Lopez",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Malevy Leons",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Gui Santos",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Yaxel Lendeborg",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910181|Points 2e quart-temps (plus de)|2e quart-temps MIL–MIN",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910181",
+   "fixture_date": "2026-12-24",
+   "home_name": "Milwaukee Bucks",
+   "away_name": "Minnesota Timberwolves",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "MIL",
+   "away": "MIN",
+   "market": "Points 2e quart-temps (plus de)",
+   "subject": "2e quart-temps MIL–MIN",
+   "team": null,
+   "player_id": null,
+   "detail": "MIL–MIN, 2e quart-temps : plus de 53,5 points",
+   "real": 0.7176,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     2
+    ],
+    "op": "over",
+    "line": 53.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "58 points attendus",
+    "Matchs de MIL : 8/10 récents, 18/31 saison",
+    "Matchs de MIN : 7/10 récents, 21/30 saison, 2 de suite"
+   ],
+   "contre": [],
+   "value": 0.933,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     110.44,
+     119.84
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 12D",
+     "away": "10V 3D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-03",
+      "home": "MIN",
+      "away": "MIL",
+      "score": "112-100"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Nate Ament (Out)",
+      "Tyler Herro (Out)",
+      "Caris LeVert (Out)",
+      "Jaime Jaquez Jr. (Out)",
+      "Myles Turner (Out)"
+     ],
+     "away": [
+      "Terrence Shannon Jr. (Out)",
+      "Anthony Edwards (Out)",
+      "Donte DiVincenzo (Out)",
+      "Joan Beringer (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Pete Nance",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Kel'el Ware",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "AJ Green",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Jaden McDaniels",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jonathan Kuminga",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Rudy Gobert",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910181|Points d'un joueur|5082206",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910181",
+   "fixture_date": "2026-12-24",
+   "home_name": "Milwaukee Bucks",
+   "away_name": "Minnesota Timberwolves",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "MIL",
+   "away": "MIN",
+   "market": "Points d'un joueur",
+   "subject": "Brayden Burries",
+   "team": "MIL",
+   "player_id": "5082206",
+   "detail": "Brayden Burries (MIL) : plus de 8,5 points",
+   "real": 0.7175,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "5082206",
+    "name": "Brayden Burries",
+    "team": "MIL",
+    "stats": [
+     "pts"
+    ],
+    "min": 9,
+    "line": 8.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 12,3 points, 15,4 sur les 5 derniers",
+    "Série : 7/10 récents, 22/31 saison"
+   ],
+   "contre": [],
+   "value": 0.933,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     110.44,
+     119.84
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 12D",
+     "away": "10V 3D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-03",
+      "home": "MIN",
+      "away": "MIL",
+      "score": "112-100"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Nate Ament (Out)",
+      "Tyler Herro (Out)",
+      "Caris LeVert (Out)",
+      "Jaime Jaquez Jr. (Out)",
+      "Myles Turner (Out)"
+     ],
+     "away": [
+      "Terrence Shannon Jr. (Out)",
+      "Anthony Edwards (Out)",
+      "Donte DiVincenzo (Out)",
+      "Joan Beringer (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Pete Nance",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Kel'el Ware",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "AJ Green",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Jaden McDaniels",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jonathan Kuminga",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Rudy Gobert",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910183|Points 3e quart-temps (moins de)|3e quart-temps PHX–IND",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910183",
+   "fixture_date": "2026-12-24",
+   "home_name": "Phoenix Suns",
+   "away_name": "Indiana Pacers",
+   "time_utc": "2026-12-24T02:00Z",
+   "home": "PHX",
+   "away": "IND",
+   "market": "Points 3e quart-temps (moins de)",
+   "subject": "3e quart-temps PHX–IND",
+   "team": null,
+   "player_id": null,
+   "detail": "PHX–IND, 3e quart-temps : moins de 62,5 points",
+   "real": 0.7158,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     3
+    ],
+    "op": "under",
+    "line": 62.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "58 points attendus",
+    "Matchs de PHX : 9/10 récents, 23/29 saison, 5 de suite",
+    "Matchs de IND : 6/10 récents, 21/29 saison"
+   ],
+   "contre": [],
+   "value": 0.938,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     114.64,
+     114.48
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "7V 8D",
+     "away": "6V 9D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Miles Bridges (Day-To-Day)",
+      "Dillon Brooks (Out)",
+      "Koa Peat (Out)",
+      "Collin Gillespie (Out)",
+      "Mark Williams (Out)"
+     ],
+     "away": [
+      "Kelly Oubre Jr. (Day-To-Day)",
+      "T.J. McConnell (Day-To-Day)",
+      "Johnny Furphy (Day-To-Day)",
+      "Braden Smith (Day-To-Day)",
+      "Ivica Zubac (Day-To-Day)",
+      "Tyrese Haliburton (Out)",
+      "Quenton Jackson (Out)",
+      "Ben Sheppard (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Miles Bridges",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Ryan Dunn",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Khaman Maluach",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Pascal Siakam",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jalen Slawson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Ivica Zubac",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910185|Points 4e quart-temps (plus de)|4e quart-temps SAC–DAL",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910185",
+   "fixture_date": "2026-12-24",
+   "home_name": "Sacramento Kings",
+   "away_name": "Dallas Mavericks",
+   "time_utc": "2026-12-24T03:00Z",
+   "home": "SAC",
+   "away": "DAL",
+   "market": "Points 4e quart-temps (plus de)",
+   "subject": "4e quart-temps SAC–DAL",
+   "team": null,
+   "player_id": null,
+   "detail": "SAC–DAL, 4e quart-temps : plus de 49,5 points",
+   "real": 0.7171,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     4
+    ],
+    "op": "over",
+    "line": 49.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "55 points attendus",
+    "Matchs de SAC : 8/10 récents, 21/28 saison",
+    "Matchs de DAL : 6/10 récents, 19/28 saison, 2 de suite"
+   ],
+   "contre": [],
+   "value": 0.932,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     109.73,
+     116.25
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "2V 13D",
+     "away": "7V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-03",
+      "home": "DAL",
+      "away": "SAC",
+      "score": "100-115"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Leaky Black (Out)",
+      "Keegan Murray (Out)",
+      "Ben Simmons (Out)"
+     ],
+     "away": [
+      "Tobi Lawal (Out)",
+      "Tarik Biberovic (Out)",
+      "Jett Howard (Out)",
+      "Naji Marshall (Day-To-Day)",
+      "Kyrie Irving (Out)",
+      "Dereck Lively II (Out)",
+      "P.J. Washington (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Domantas Sabonis",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "De'Andre Hunter",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Precious Achiuwa",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 25,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Caleb Martin",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 21,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Daniel Gafford",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Morez Johnson Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910178|Points d'un joueur|4873138",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910178",
+   "fixture_date": "2026-12-24",
+   "home_name": "New York Knicks",
+   "away_name": "Utah Jazz",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "NY",
+   "away": "UTAH",
+   "market": "Points d'un joueur",
+   "subject": "Ace Bailey",
+   "team": "UTAH",
+   "player_id": "4873138",
+   "detail": "Ace Bailey (UTAH) : plus de 11,5 points",
+   "real": 0.7156,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4873138",
+    "name": "Ace Bailey",
+    "team": "UTAH",
+    "stats": [
+     "pts"
+    ],
+    "min": 12,
+    "line": 11.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 14,5 points, 16,2 sur les 5 derniers",
+    "Série : 9/10 récents, 21/30 saison, 4 de suite"
+   ],
+   "contre": [],
+   "value": 0.937,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     113.29,
+     107.3
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "7V 6D",
+     "away": "4V 11D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Miles McBride (Out)",
+      "Landry Shamet (Out)",
+      "Mohamed Diawara (Out)",
+      "Jordan Clarkson (Out)"
+     ],
+     "away": [
+      "Josh Green (Out)",
+      "Darryn Peterson (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "OG Anunoby",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Karl-Anthony Towns",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Josh Hart",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Lauri Markkanen",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaren Jackson Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 8,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jusuf Nurkic",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 11,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910177|Points d'un joueur|2990984",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910177",
+   "fixture_date": "2026-12-24",
+   "home_name": "Miami Heat",
+   "away_name": "Chicago Bulls",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "MIA",
+   "away": "CHI",
+   "market": "Points d'un joueur",
+   "subject": "Buddy Hield",
+   "team": "CHI",
+   "player_id": "2990984",
+   "detail": "Buddy Hield (CHI) : plus de 6,5 points",
+   "real": 0.7156,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "2990984",
+    "name": "Buddy Hield",
+    "team": "CHI",
+    "stats": [
+     "pts"
+    ],
+    "min": 7,
+    "line": 6.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 10,1 points, 6,4 sur les 5 derniers",
+    "Série : 6/10 récents, 17/27 saison"
+   ],
+   "contre": [],
+   "value": 0.937,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     122.12,
+     115.46
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "D",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "13V 3D",
+     "away": "6V 8D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-15",
+      "home": "CHI",
+      "away": "MIA",
+      "score": "120-125"
+     },
+     {
+      "date": "2026-12-22",
+      "home": "MIA",
+      "away": "CHI",
+      "score": "128-122"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": [
+      "Patrick Williams (Out)",
+      "Noa Essengue (Out)",
+      "Caleb Wilson (Out)",
+      "Jalen Smith (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Giannis Antetokounmpo",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Bam Adebayo",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Klay Thompson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Isaac Okoro",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Matas Buzelis",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Nic Claxton",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 19,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910180|Points 4e quart-temps (plus de)|4e quart-temps MEM–TOR",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910180",
+   "fixture_date": "2026-12-24",
+   "home_name": "Memphis Grizzlies",
+   "away_name": "Toronto Raptors",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "MEM",
+   "away": "TOR",
+   "market": "Points 4e quart-temps (plus de)",
+   "subject": "4e quart-temps MEM–TOR",
+   "team": null,
+   "player_id": null,
+   "detail": "MEM–TOR, 4e quart-temps : plus de 49,5 points",
+   "real": 0.7155,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     4
+    ],
+    "op": "over",
+    "line": 49.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "54 points attendus",
+    "Matchs de MEM : 7/10 récents, 23/31 saison",
+    "Matchs de TOR : 8/10 récents, 21/29 saison, 3 de suite"
+   ],
+   "contre": [],
+   "value": 0.937,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     114.48,
+     107.74
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "8V 8D",
+     "away": "5V 9D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-10",
+      "home": "TOR",
+      "away": "MEM",
+      "score": "102-118"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Quinten Post (Out)",
+      "Karim Lopez (Out)",
+      "Lawson Lovering (Day-To-Day)",
+      "Ty Jerome (Out)",
+      "GG Jackson (Out)",
+      "Richie Saunders (Out)"
+     ],
+     "away": [
+      "Jamison Battle (Out)",
+      "Jakob Poeltl (Out)",
+      "Trayce Jackson-Davis (Out)",
+      "Scottie Barnes (Out)",
+      "Kawhi Leonard (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Kris Murray",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Cedric Coward",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 30,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaylen Wells",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "RJ Barrett",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 20,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Collin Murray-Boyles",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Allen Graves",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910186|Points d'un joueur|3913176",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910186",
+   "fixture_date": "2026-12-24",
+   "home_name": "LA Clippers",
+   "away_name": "Golden State Warriors",
+   "time_utc": "2026-12-24T03:30Z",
+   "home": "LAC",
+   "away": "GS",
+   "market": "Points d'un joueur",
+   "subject": "Brandon Ingram",
+   "team": "LAC",
+   "player_id": "3913176",
+   "detail": "Brandon Ingram (LAC) : plus de 11,5 points",
+   "real": 0.7152,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "3913176",
+    "name": "Brandon Ingram",
+    "team": "LAC",
+    "stats": [
+     "pts"
+    ],
+    "min": 12,
+    "line": 11.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 16,2 points, 13,4 sur les 5 derniers",
+    "Série : 7/10 récents, 9/12 saison"
+   ],
+   "contre": [],
+   "value": 0.937,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     112.86,
+     113.49
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 9D",
+     "away": "5V 11D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-02",
+      "home": "GS",
+      "away": "LAC",
+      "score": "124-112"
+     },
+     {
+      "date": "2026-11-30",
+      "home": "GS",
+      "away": "LAC",
+      "score": "105-103"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Isaiah Jackson (Out)",
+      "Keaton Wagler (Out)",
+      "Bradley Beal (Out)",
+      "Jordan Miller (Out)"
+     ],
+     "away": [
+      "Charles Bassey (Day-To-Day)",
+      "De'Anthony Melton (Out)",
+      "Draymond Green (Out)",
+      "Stephen Curry (Day-To-Day)",
+      "Moses Moody (Out)",
+      "Jimmy Butler III (Out)",
+      "Kristaps Porzingis (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Aaron Gordon",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 1,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Brandon Ingram",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 12,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Brook Lopez",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Malevy Leons",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Gui Santos",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Yaxel Lendeborg",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910183|Points d'un joueur|4395712",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910183",
+   "fixture_date": "2026-12-24",
+   "home_name": "Phoenix Suns",
+   "away_name": "Indiana Pacers",
+   "time_utc": "2026-12-24T02:00Z",
+   "home": "PHX",
+   "away": "IND",
+   "market": "Points d'un joueur",
+   "subject": "Andrew Nembhard",
+   "team": "IND",
+   "player_id": "4395712",
+   "detail": "Andrew Nembhard (IND) : plus de 9,5 points",
+   "real": 0.715,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4395712",
+    "name": "Andrew Nembhard",
+    "team": "IND",
+    "stats": [
+     "pts"
+    ],
+    "min": 10,
+    "line": 9.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 13,4 points, 12,4 sur les 5 derniers",
+    "Série : 5/10 récents, 19/25 saison, 3 de suite"
+   ],
+   "contre": [],
+   "value": 0.937,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     114.64,
+     114.48
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "7V 8D",
+     "away": "6V 9D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Miles Bridges (Day-To-Day)",
+      "Dillon Brooks (Out)",
+      "Koa Peat (Out)",
+      "Collin Gillespie (Out)",
+      "Mark Williams (Out)"
+     ],
+     "away": [
+      "Kelly Oubre Jr. (Day-To-Day)",
+      "T.J. McConnell (Day-To-Day)",
+      "Johnny Furphy (Day-To-Day)",
+      "Braden Smith (Day-To-Day)",
+      "Ivica Zubac (Day-To-Day)",
+      "Tyrese Haliburton (Out)",
+      "Quenton Jackson (Out)",
+      "Ben Sheppard (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Miles Bridges",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Ryan Dunn",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Khaman Maluach",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Pascal Siakam",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jalen Slawson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Ivica Zubac",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910180|Points d'un joueur|4395724",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910180",
+   "fixture_date": "2026-12-24",
+   "home_name": "Memphis Grizzlies",
+   "away_name": "Toronto Raptors",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "MEM",
+   "away": "TOR",
+   "market": "Points d'un joueur",
+   "subject": "Immanuel Quickley",
+   "team": "TOR",
+   "player_id": "4395724",
+   "detail": "Immanuel Quickley (TOR) : plus de 13,5 points",
+   "real": 0.7164,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4395724",
+    "name": "Immanuel Quickley",
+    "team": "TOR",
+    "stats": [
+     "pts"
+    ],
+    "min": 14,
+    "line": 13.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 18,0 points, 22,8 sur les 5 derniers",
+    "Série : 7/10 récents, 18/26 saison, 3 de suite"
+   ],
+   "contre": [],
+   "value": 0.931,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     114.48,
+     107.74
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "8V 8D",
+     "away": "5V 9D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-10",
+      "home": "TOR",
+      "away": "MEM",
+      "score": "102-118"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Quinten Post (Out)",
+      "Karim Lopez (Out)",
+      "Lawson Lovering (Day-To-Day)",
+      "Ty Jerome (Out)",
+      "GG Jackson (Out)",
+      "Richie Saunders (Out)"
+     ],
+     "away": [
+      "Jamison Battle (Out)",
+      "Jakob Poeltl (Out)",
+      "Trayce Jackson-Davis (Out)",
+      "Scottie Barnes (Out)",
+      "Kawhi Leonard (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Kris Murray",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Cedric Coward",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 30,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaylen Wells",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "RJ Barrett",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 20,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Collin Murray-Boyles",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Allen Graves",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910177|Points d'un joueur|4711294",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910177",
+   "fixture_date": "2026-12-24",
+   "home_name": "Miami Heat",
+   "away_name": "Chicago Bulls",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "MIA",
+   "away": "CHI",
+   "market": "Points d'un joueur",
+   "subject": "Matas Buzelis",
+   "team": "CHI",
+   "player_id": "4711294",
+   "detail": "Matas Buzelis (CHI) : plus de 12,5 points",
+   "real": 0.7162,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4711294",
+    "name": "Matas Buzelis",
+    "team": "CHI",
+    "stats": [
+     "pts"
+    ],
+    "min": 13,
+    "line": 12.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 15,8 points, 15,2 sur les 5 derniers",
+    "Série : 6/10 récents, 19/29 saison, 2 de suite"
+   ],
+   "contre": [],
+   "value": 0.931,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     122.12,
+     115.46
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "D",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "13V 3D",
+     "away": "6V 8D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-15",
+      "home": "CHI",
+      "away": "MIA",
+      "score": "120-125"
+     },
+     {
+      "date": "2026-12-22",
+      "home": "MIA",
+      "away": "CHI",
+      "score": "128-122"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": [
+      "Patrick Williams (Out)",
+      "Noa Essengue (Out)",
+      "Caleb Wilson (Out)",
+      "Jalen Smith (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Giannis Antetokounmpo",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Bam Adebayo",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Klay Thompson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Isaac Okoro",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Matas Buzelis",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Nic Claxton",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 19,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910182|Points d'un joueur|5144091",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910182",
+   "fixture_date": "2026-12-24",
+   "home_name": "New Orleans Pelicans",
+   "away_name": "Oklahoma City Thunder",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "NO",
+   "away": "OKC",
+   "market": "Points d'un joueur",
+   "subject": "Jeremiah Fears",
+   "team": "NO",
+   "player_id": "5144091",
+   "detail": "Jeremiah Fears (NO) : plus de 11,5 points",
+   "real": 0.7148,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "5144091",
+    "name": "Jeremiah Fears",
+    "team": "NO",
+    "stats": [
+     "pts"
+    ],
+    "min": 12,
+    "line": 11.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 14,9 points, 12,4 sur les 5 derniers",
+    "Série : 8/10 récents, 21/31 saison, 2 de suite"
+   ],
+   "contre": [],
+   "value": 0.936,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     113.43,
+     116.08
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 14D",
+     "away": "7V 9D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-21",
+      "home": "OKC",
+      "away": "NO",
+      "score": "126-120"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Zion Williamson (Out)",
+      "Karlo Matkovic (Out)",
+      "Bennedict Mathurin (Out)"
+     ],
+     "away": [
+      "Jaylin Williams (Out)",
+      "Alex Caruso (Out)",
+      "Ajay Mitchell (Out)",
+      "Jalen Williams (Out)",
+      "Thomas Sorber (Out)",
+      "Cason Wallace (Out)",
+      "Chet Holmgren (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Michael Porter Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 8,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Zion Williamson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Yves Missi",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 19,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Isaiah Hartenstein",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Kenrich Williams",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Shai Gilgeous-Alexander",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910180|Points d'un joueur|4433083",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910180",
+   "fixture_date": "2026-12-24",
+   "home_name": "Memphis Grizzlies",
+   "away_name": "Toronto Raptors",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "MEM",
+   "away": "TOR",
+   "market": "Points d'un joueur",
+   "subject": "Cam Spencer",
+   "team": "MEM",
+   "player_id": "4433083",
+   "detail": "Cam Spencer (MEM) : plus de 11,5 points",
+   "real": 0.7144,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4433083",
+    "name": "Cam Spencer",
+    "team": "MEM",
+    "stats": [
+     "pts"
+    ],
+    "min": 12,
+    "line": 11.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 13,8 points, 16,4 sur les 5 derniers",
+    "Série : 8/10 récents, 18/31 saison"
+   ],
+   "contre": [],
+   "value": 0.936,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     114.48,
+     107.74
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "8V 8D",
+     "away": "5V 9D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-10",
+      "home": "TOR",
+      "away": "MEM",
+      "score": "102-118"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Quinten Post (Out)",
+      "Karim Lopez (Out)",
+      "Lawson Lovering (Day-To-Day)",
+      "Ty Jerome (Out)",
+      "GG Jackson (Out)",
+      "Richie Saunders (Out)"
+     ],
+     "away": [
+      "Jamison Battle (Out)",
+      "Jakob Poeltl (Out)",
+      "Trayce Jackson-Davis (Out)",
+      "Scottie Barnes (Out)",
+      "Kawhi Leonard (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Kris Murray",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Cedric Coward",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 30,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaylen Wells",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "RJ Barrett",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 20,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Collin Murray-Boyles",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Allen Graves",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910179|Points d'un joueur|4684740",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910179",
+   "fixture_date": "2026-12-24",
+   "home_name": "Philadelphia 76ers",
+   "away_name": "Houston Rockets",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "PHI",
+   "away": "HOU",
+   "market": "Points d'un joueur",
+   "subject": "Amen Thompson",
+   "team": "HOU",
+   "player_id": "4684740",
+   "detail": "Amen Thompson (HOU) : plus de 12,5 points",
+   "real": 0.7121,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4684740",
+    "name": "Amen Thompson",
+    "team": "HOU",
+    "stats": [
+     "pts"
+    ],
+    "min": 13,
+    "line": 12.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 16,6 points, 17,4 sur les 5 derniers",
+    "Série : 6/10 récents, 20/28 saison"
+   ],
+   "contre": [],
+   "value": 0.933,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     109.82,
+     115.83
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "V",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "11V 5D",
+     "away": "7V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-29",
+      "home": "HOU",
+      "away": "PHI",
+      "score": "131-93"
+     }
+    ],
+    "absents": {
+     "home": [
+      "LeBron James (Out)",
+      "Joel Embiid (Out)",
+      "Ariel Hukporti (Out)"
+     ],
+     "away": [
+      "Jabari Smith Jr. (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "LeBron James",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Adem Bona",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 21,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaylen Brown",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 18,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Kevin Durant",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jabari Smith Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Alperen Sengun",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910181|Points d'un joueur|4592492",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910181",
+   "fixture_date": "2026-12-24",
+   "home_name": "Milwaukee Bucks",
+   "away_name": "Minnesota Timberwolves",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "MIL",
+   "away": "MIN",
+   "market": "Points d'un joueur",
+   "subject": "Bones Hyland",
+   "team": "MIN",
+   "player_id": "4592492",
+   "detail": "Bones Hyland (MIN) : plus de 9,5 points",
+   "real": 0.7114,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4592492",
+    "name": "Bones Hyland",
+    "team": "MIN",
+    "stats": [
+     "pts"
+    ],
+    "min": 10,
+    "line": 9.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 12,8 points, 18,8 sur les 5 derniers",
+    "Série : 8/10 récents, 17/28 saison"
+   ],
+   "contre": [],
+   "value": 0.932,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     110.44,
+     119.84
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 12D",
+     "away": "10V 3D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-03",
+      "home": "MIN",
+      "away": "MIL",
+      "score": "112-100"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Nate Ament (Out)",
+      "Tyler Herro (Out)",
+      "Caris LeVert (Out)",
+      "Jaime Jaquez Jr. (Out)",
+      "Myles Turner (Out)"
+     ],
+     "away": [
+      "Terrence Shannon Jr. (Out)",
+      "Anthony Edwards (Out)",
+      "Donte DiVincenzo (Out)",
+      "Joan Beringer (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Pete Nance",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Kel'el Ware",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "AJ Green",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Jaden McDaniels",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jonathan Kuminga",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Rudy Gobert",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910184|Points d'un joueur|4397014",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910184",
+   "fixture_date": "2026-12-24",
+   "home_name": "Los Angeles Lakers",
+   "away_name": "Denver Nuggets",
+   "time_utc": "2026-12-24T03:00Z",
+   "home": "LAL",
+   "away": "DEN",
+   "market": "Points d'un joueur",
+   "subject": "Quentin Grimes",
+   "team": "LAL",
+   "player_id": "4397014",
+   "detail": "Quentin Grimes (LAL) : plus de 7,5 points",
+   "real": 0.7099,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4397014",
+    "name": "Quentin Grimes",
+    "team": "LAL",
+    "stats": [
+     "pts"
+    ],
+    "min": 8,
+    "line": 7.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 12,7 points, 14,0 sur les 5 derniers",
+    "Série : 7/10 récents, 17/27 saison"
+   ],
+   "contre": [],
+   "value": 0.937,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     116.95,
+     113.78
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "10V 3D",
+     "away": "10V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-20",
+      "home": "DEN",
+      "away": "LAL",
+      "score": "106-114"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Adou Thiero (Day-To-Day)"
+     ],
+     "away": [
+      "Trevon Brazile (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Jake LaRavia",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Walker Kessler",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Matisse Thybulle",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Cameron Johnson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Rui Hachimura",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 2,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Nikola Jokic",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910181|Points d'un joueur|4433247",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910181",
+   "fixture_date": "2026-12-24",
+   "home_name": "Milwaukee Bucks",
+   "away_name": "Minnesota Timberwolves",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "MIL",
+   "away": "MIN",
+   "market": "Points d'un joueur",
+   "subject": "Jonathan Kuminga",
+   "team": "MIN",
+   "player_id": "4433247",
+   "detail": "Jonathan Kuminga (MIN) : plus de 11,5 points",
+   "real": 0.7111,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4433247",
+    "name": "Jonathan Kuminga",
+    "team": "MIN",
+    "stats": [
+     "pts"
+    ],
+    "min": 12,
+    "line": 11.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 14,1 points, 15,4 sur les 5 derniers",
+    "Série : 7/10 récents, 19/29 saison"
+   ],
+   "contre": [],
+   "value": 0.932,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     110.44,
+     119.84
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 12D",
+     "away": "10V 3D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-03",
+      "home": "MIN",
+      "away": "MIL",
+      "score": "112-100"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Nate Ament (Out)",
+      "Tyler Herro (Out)",
+      "Caris LeVert (Out)",
+      "Jaime Jaquez Jr. (Out)",
+      "Myles Turner (Out)"
+     ],
+     "away": [
+      "Terrence Shannon Jr. (Out)",
+      "Anthony Edwards (Out)",
+      "Donte DiVincenzo (Out)",
+      "Joan Beringer (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Pete Nance",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Kel'el Ware",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "AJ Green",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Jaden McDaniels",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jonathan Kuminga",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Rudy Gobert",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910178|Points d'un joueur|5105839",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910178",
+   "fixture_date": "2026-12-24",
+   "home_name": "New York Knicks",
+   "away_name": "Utah Jazz",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "NY",
+   "away": "UTAH",
+   "market": "Points d'un joueur",
+   "subject": "Brice Sensabaugh",
+   "team": "UTAH",
+   "player_id": "5105839",
+   "detail": "Brice Sensabaugh (UTAH) : plus de 8,5 points",
+   "real": 0.7086,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "5105839",
+    "name": "Brice Sensabaugh",
+    "team": "UTAH",
+    "stats": [
+     "pts"
+    ],
+    "min": 9,
+    "line": 8.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 12,3 points, 16,6 sur les 5 derniers",
+    "Série : 9/10 récents, 19/30 saison, 3 de suite"
+   ],
+   "contre": [],
+   "value": 0.935,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     113.29,
+     107.3
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "7V 6D",
+     "away": "4V 11D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Miles McBride (Out)",
+      "Landry Shamet (Out)",
+      "Mohamed Diawara (Out)",
+      "Jordan Clarkson (Out)"
+     ],
+     "away": [
+      "Josh Green (Out)",
+      "Darryn Peterson (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "OG Anunoby",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Karl-Anthony Towns",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Josh Hart",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Lauri Markkanen",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaren Jackson Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 8,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jusuf Nurkic",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 11,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910183|Points d'un joueur|4278355",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910183",
+   "fixture_date": "2026-12-24",
+   "home_name": "Phoenix Suns",
+   "away_name": "Indiana Pacers",
+   "time_utc": "2026-12-24T02:00Z",
+   "home": "PHX",
+   "away": "IND",
+   "market": "Points d'un joueur",
+   "subject": "Obi Toppin",
+   "team": "IND",
+   "player_id": "4278355",
+   "detail": "Obi Toppin (IND) : plus de 8,5 points",
+   "real": 0.7081,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4278355",
+    "name": "Obi Toppin",
+    "team": "IND",
+    "stats": [
+     "pts"
+    ],
+    "min": 9,
+    "line": 8.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 11,3 points, 12,2 sur les 5 derniers",
+    "Série : 8/10 récents, 20/26 saison, 7 de suite"
+   ],
+   "contre": [],
+   "value": 0.935,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     114.64,
+     114.48
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "7V 8D",
+     "away": "6V 9D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Miles Bridges (Day-To-Day)",
+      "Dillon Brooks (Out)",
+      "Koa Peat (Out)",
+      "Collin Gillespie (Out)",
+      "Mark Williams (Out)"
+     ],
+     "away": [
+      "Kelly Oubre Jr. (Day-To-Day)",
+      "T.J. McConnell (Day-To-Day)",
+      "Johnny Furphy (Day-To-Day)",
+      "Braden Smith (Day-To-Day)",
+      "Ivica Zubac (Day-To-Day)",
+      "Tyrese Haliburton (Out)",
+      "Quenton Jackson (Out)",
+      "Ben Sheppard (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Miles Bridges",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Ryan Dunn",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Khaman Maluach",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Pascal Siakam",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jalen Slawson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Ivica Zubac",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910185|Points d'un joueur|3064440",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910185",
+   "fixture_date": "2026-12-24",
+   "home_name": "Sacramento Kings",
+   "away_name": "Dallas Mavericks",
+   "time_utc": "2026-12-24T03:00Z",
+   "home": "SAC",
+   "away": "DAL",
+   "market": "Points d'un joueur",
+   "subject": "Zach LaVine",
+   "team": "SAC",
+   "player_id": "3064440",
+   "detail": "Zach LaVine (SAC) : plus de 14,5 points",
+   "real": 0.7079,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "3064440",
+    "name": "Zach LaVine",
+    "team": "SAC",
+    "stats": [
+     "pts"
+    ],
+    "min": 15,
+    "line": 14.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 19,5 points, 16,8 sur les 5 derniers",
+    "Série : 6/10 récents, 15/21 saison"
+   ],
+   "contre": [],
+   "value": 0.934,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     109.73,
+     116.25
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "2V 13D",
+     "away": "7V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-03",
+      "home": "DAL",
+      "away": "SAC",
+      "score": "100-115"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Leaky Black (Out)",
+      "Keegan Murray (Out)",
+      "Ben Simmons (Out)"
+     ],
+     "away": [
+      "Tobi Lawal (Out)",
+      "Tarik Biberovic (Out)",
+      "Jett Howard (Out)",
+      "Naji Marshall (Day-To-Day)",
+      "Kyrie Irving (Out)",
+      "Dereck Lively II (Out)",
+      "P.J. Washington (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Domantas Sabonis",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "De'Andre Hunter",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Precious Achiuwa",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 25,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Caleb Martin",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 21,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Daniel Gafford",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Morez Johnson Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910185|Points d'un joueur|4065732",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910185",
+   "fixture_date": "2026-12-24",
+   "home_name": "Sacramento Kings",
+   "away_name": "Dallas Mavericks",
+   "time_utc": "2026-12-24T03:00Z",
+   "home": "SAC",
+   "away": "DAL",
+   "market": "Points d'un joueur",
+   "subject": "De'Andre Hunter",
+   "team": "SAC",
+   "player_id": "4065732",
+   "detail": "De'Andre Hunter (SAC) : plus de 11,5 points",
+   "real": 0.7069,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4065732",
+    "name": "De'Andre Hunter",
+    "team": "SAC",
+    "stats": [
+     "pts"
+    ],
+    "min": 12,
+    "line": 11.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 15,0 points, 15,2 sur les 5 derniers",
+    "Série : 7/10 récents, 18/26 saison, 7 de suite"
+   ],
+   "contre": [],
+   "value": 0.933,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     109.73,
+     116.25
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "2V 13D",
+     "away": "7V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-03",
+      "home": "DAL",
+      "away": "SAC",
+      "score": "100-115"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Leaky Black (Out)",
+      "Keegan Murray (Out)",
+      "Ben Simmons (Out)"
+     ],
+     "away": [
+      "Tobi Lawal (Out)",
+      "Tarik Biberovic (Out)",
+      "Jett Howard (Out)",
+      "Naji Marshall (Day-To-Day)",
+      "Kyrie Irving (Out)",
+      "Dereck Lively II (Out)",
+      "P.J. Washington (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Domantas Sabonis",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "De'Andre Hunter",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Precious Achiuwa",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 25,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Caleb Martin",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 21,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Daniel Gafford",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Morez Johnson Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910185|Points 2e mi-temps (moins de)|2e mi-temps SAC–DAL",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910185",
+   "fixture_date": "2026-12-24",
+   "home_name": "Sacramento Kings",
+   "away_name": "Dallas Mavericks",
+   "time_utc": "2026-12-24T03:00Z",
+   "home": "SAC",
+   "away": "DAL",
+   "market": "Points 2e mi-temps (moins de)",
+   "subject": "2e mi-temps SAC–DAL",
+   "team": null,
+   "player_id": null,
+   "detail": "SAC–DAL, 2e mi-temps : moins de 120,5 points",
+   "real": 0.7062,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     3,
+     4
+    ],
+    "op": "under",
+    "line": 120.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "112 points attendus",
+    "Matchs de SAC : 8/10 récents, 24/28 saison, 6 de suite",
+    "Matchs de DAL : 5/10 récents, 18/28 saison"
+   ],
+   "contre": [],
+   "value": 0.932,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     109.73,
+     116.25
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "2V 13D",
+     "away": "7V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-03",
+      "home": "DAL",
+      "away": "SAC",
+      "score": "100-115"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Leaky Black (Out)",
+      "Keegan Murray (Out)",
+      "Ben Simmons (Out)"
+     ],
+     "away": [
+      "Tobi Lawal (Out)",
+      "Tarik Biberovic (Out)",
+      "Jett Howard (Out)",
+      "Naji Marshall (Day-To-Day)",
+      "Kyrie Irving (Out)",
+      "Dereck Lively II (Out)",
+      "P.J. Washington (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Domantas Sabonis",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "De'Andre Hunter",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Precious Achiuwa",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 25,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Caleb Martin",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 21,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Daniel Gafford",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Morez Johnson Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910182|Points d'un joueur|5174983",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910182",
+   "fixture_date": "2026-12-24",
+   "home_name": "New Orleans Pelicans",
+   "away_name": "Oklahoma City Thunder",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "NO",
+   "away": "OKC",
+   "market": "Points d'un joueur",
+   "subject": "Aday Mara",
+   "team": "OKC",
+   "player_id": "5174983",
+   "detail": "Aday Mara (OKC) : plus de 9,5 points",
+   "real": 0.7059,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "5174983",
+    "name": "Aday Mara",
+    "team": "OKC",
+    "stats": [
+     "pts"
+    ],
+    "min": 10,
+    "line": 9.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 11,2 points, 14,4 sur les 5 derniers",
+    "Série : 9/10 récents, 16/24 saison, 2 de suite"
+   ],
+   "contre": [],
+   "value": 0.932,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     113.43,
+     116.08
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 14D",
+     "away": "7V 9D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-21",
+      "home": "OKC",
+      "away": "NO",
+      "score": "126-120"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Zion Williamson (Out)",
+      "Karlo Matkovic (Out)",
+      "Bennedict Mathurin (Out)"
+     ],
+     "away": [
+      "Jaylin Williams (Out)",
+      "Alex Caruso (Out)",
+      "Ajay Mitchell (Out)",
+      "Jalen Williams (Out)",
+      "Thomas Sorber (Out)",
+      "Cason Wallace (Out)",
+      "Chet Holmgren (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Michael Porter Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 8,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Zion Williamson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Yves Missi",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 19,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Isaiah Hartenstein",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Kenrich Williams",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Shai Gilgeous-Alexander",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910184|Points d'un joueur|3936299",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910184",
+   "fixture_date": "2026-12-24",
+   "home_name": "Los Angeles Lakers",
+   "away_name": "Denver Nuggets",
+   "time_utc": "2026-12-24T03:00Z",
+   "home": "LAL",
+   "away": "DEN",
+   "market": "Points d'un joueur",
+   "subject": "Jamal Murray",
+   "team": "DEN",
+   "player_id": "3936299",
+   "detail": "Jamal Murray (DEN) : plus de 18,5 points",
+   "real": 0.7059,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "3936299",
+    "name": "Jamal Murray",
+    "team": "DEN",
+    "stats": [
+     "pts"
+    ],
+    "min": 19,
+    "line": 18.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 25,6 points, 25,6 sur les 5 derniers",
+    "Série : 6/10 récents, 18/26 saison"
+   ],
+   "contre": [],
+   "value": 0.932,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     116.95,
+     113.78
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "10V 3D",
+     "away": "10V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-20",
+      "home": "DEN",
+      "away": "LAL",
+      "score": "106-114"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Adou Thiero (Day-To-Day)"
+     ],
+     "away": [
+      "Trevon Brazile (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Jake LaRavia",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Walker Kessler",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Matisse Thybulle",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Cameron Johnson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Rui Hachimura",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 2,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Nikola Jokic",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910181|Points 1re mi-temps (plus de)|1re mi-temps MIL–MIN",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910181",
+   "fixture_date": "2026-12-24",
+   "home_name": "Milwaukee Bucks",
+   "away_name": "Minnesota Timberwolves",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "MIL",
+   "away": "MIN",
+   "market": "Points 1re mi-temps (plus de)",
+   "subject": "1re mi-temps MIL–MIN",
+   "team": null,
+   "player_id": null,
+   "detail": "MIL–MIN, 1re mi-temps : plus de 107,5 points",
+   "real": 0.7058,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "periode_total",
+    "quarts": [
+     1,
+     2
+    ],
+    "op": "over",
+    "line": 107.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "115 points attendus",
+    "Matchs de MIL : 6/10 récents, 17/31 saison",
+    "Matchs de MIN : 7/10 récents, 20/30 saison, 3 de suite"
+   ],
+   "contre": [],
+   "value": 0.932,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     110.44,
+     119.84
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 12D",
+     "away": "10V 3D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-03",
+      "home": "MIN",
+      "away": "MIL",
+      "score": "112-100"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Nate Ament (Out)",
+      "Tyler Herro (Out)",
+      "Caris LeVert (Out)",
+      "Jaime Jaquez Jr. (Out)",
+      "Myles Turner (Out)"
+     ],
+     "away": [
+      "Terrence Shannon Jr. (Out)",
+      "Anthony Edwards (Out)",
+      "Donte DiVincenzo (Out)",
+      "Joan Beringer (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Pete Nance",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Kel'el Ware",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "AJ Green",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Jaden McDaniels",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jonathan Kuminga",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Rudy Gobert",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910184|Points d'un joueur|4431767",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910184",
+   "fixture_date": "2026-12-24",
+   "home_name": "Los Angeles Lakers",
+   "away_name": "Denver Nuggets",
+   "time_utc": "2026-12-24T03:00Z",
+   "home": "LAL",
+   "away": "DEN",
+   "market": "Points d'un joueur",
+   "subject": "Christian Braun",
+   "team": "DEN",
+   "player_id": "4431767",
+   "detail": "Christian Braun (DEN) : plus de 8,5 points",
+   "real": 0.7036,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4431767",
+    "name": "Christian Braun",
+    "team": "DEN",
+    "stats": [
+     "pts"
+    ],
+    "min": 9,
+    "line": 8.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 12,4 points, 9,4 sur les 5 derniers",
+    "Série : 6/10 récents, 19/26 saison"
+   ],
+   "contre": [],
+   "value": 0.936,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     116.95,
+     113.78
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "10V 3D",
+     "away": "10V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-20",
+      "home": "DEN",
+      "away": "LAL",
+      "score": "106-114"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Adou Thiero (Day-To-Day)"
+     ],
+     "away": [
+      "Trevon Brazile (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Jake LaRavia",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Walker Kessler",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Matisse Thybulle",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Cameron Johnson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Rui Hachimura",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 2,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Nikola Jokic",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910176|Points d'un joueur|4845367",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910176",
+   "fixture_date": "2026-12-24",
+   "home_name": "Brooklyn Nets",
+   "away_name": "San Antonio Spurs",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "BKN",
+   "away": "SA",
+   "market": "Points d'un joueur",
+   "subject": "Stephon Castle",
+   "team": "SA",
+   "player_id": "4845367",
+   "detail": "Stephon Castle (SA) : plus de 15,5 points",
+   "real": 0.7002,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4845367",
+    "name": "Stephon Castle",
+    "team": "SA",
+    "stats": [
+     "pts"
+    ],
+    "min": 16,
+    "line": 15.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 17,9 points, 20,0 sur les 5 derniers",
+    "Série : 7/10 récents, 20/31 saison, 2 de suite"
+   ],
+   "contre": [],
+   "value": 0.931,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     106.31,
+     113.98
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "D",
+      "D",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "4V 10D",
+     "away": "13V 3D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Nolan Traore (Out)"
+     ],
+     "away": [
+      "Maliq Brown (Day-To-Day)",
+      "Jayden Quaintance (Out)",
+      "De'Aaron Fox (Out)",
+      "Keldon Johnson (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Julius Randle",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Grant Nelson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 13,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Danny Wolf",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Julian Champagnie",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 32,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Carter Bryant",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Luke Kornet",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910179|Points d'un joueur|3202",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910179",
+   "fixture_date": "2026-12-24",
+   "home_name": "Philadelphia 76ers",
+   "away_name": "Houston Rockets",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "PHI",
+   "away": "HOU",
+   "market": "Points d'un joueur",
+   "subject": "Kevin Durant",
+   "team": "HOU",
+   "player_id": "3202",
+   "detail": "Kevin Durant (HOU) : plus de 19,5 points",
+   "real": 0.6983,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "3202",
+    "name": "Kevin Durant",
+    "team": "HOU",
+    "stats": [
+     "pts"
+    ],
+    "min": 20,
+    "line": 19.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 21,4 points, 22,2 sur les 5 derniers",
+    "Série : 6/10 récents, 21/29 saison"
+   ],
+   "contre": [],
+   "value": 0.936,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     109.82,
+     115.83
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "V",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "11V 5D",
+     "away": "7V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-29",
+      "home": "HOU",
+      "away": "PHI",
+      "score": "131-93"
+     }
+    ],
+    "absents": {
+     "home": [
+      "LeBron James (Out)",
+      "Joel Embiid (Out)",
+      "Ariel Hukporti (Out)"
+     ],
+     "away": [
+      "Jabari Smith Jr. (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "LeBron James",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Adem Bona",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 21,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaylen Brown",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 18,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Kevin Durant",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jabari Smith Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Alperen Sengun",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910176|Points d'un joueur|5037871",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910176",
+   "fixture_date": "2026-12-24",
+   "home_name": "Brooklyn Nets",
+   "away_name": "San Antonio Spurs",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "BKN",
+   "away": "SA",
+   "market": "Points d'un joueur",
+   "subject": "Dylan Harper",
+   "team": "SA",
+   "player_id": "5037871",
+   "detail": "Dylan Harper (SA) : plus de 15,5 points",
+   "real": 0.698,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "5037871",
+    "name": "Dylan Harper",
+    "team": "SA",
+    "stats": [
+     "pts"
+    ],
+    "min": 16,
+    "line": 15.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 19,0 points, 19,2 sur les 5 derniers",
+    "Série : 6/10 récents, 17/25 saison"
+   ],
+   "contre": [],
+   "value": 0.935,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     106.31,
+     113.98
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "D",
+      "D",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "4V 10D",
+     "away": "13V 3D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Nolan Traore (Out)"
+     ],
+     "away": [
+      "Maliq Brown (Day-To-Day)",
+      "Jayden Quaintance (Out)",
+      "De'Aaron Fox (Out)",
+      "Keldon Johnson (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Julius Randle",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Grant Nelson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 13,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Danny Wolf",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Julian Champagnie",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 32,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Carter Bryant",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 31,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Luke Kornet",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910185|Points d'un joueur|3155942",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910185",
+   "fixture_date": "2026-12-24",
+   "home_name": "Sacramento Kings",
+   "away_name": "Dallas Mavericks",
+   "time_utc": "2026-12-24T03:00Z",
+   "home": "SAC",
+   "away": "DAL",
+   "market": "Points d'un joueur",
+   "subject": "Domantas Sabonis",
+   "team": "SAC",
+   "player_id": "3155942",
+   "detail": "Domantas Sabonis (SAC) : plus de 9,5 points",
+   "real": 0.6952,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "3155942",
+    "name": "Domantas Sabonis",
+    "team": "SAC",
+    "stats": [
+     "pts"
+    ],
+    "min": 10,
+    "line": 9.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 14,1 points, 13,8 sur les 5 derniers",
+    "Série : 5/10 récents, 18/27 saison"
+   ],
+   "contre": [],
+   "value": 0.932,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     109.73,
+     116.25
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "2V 13D",
+     "away": "7V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-03",
+      "home": "DAL",
+      "away": "SAC",
+      "score": "100-115"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Leaky Black (Out)",
+      "Keegan Murray (Out)",
+      "Ben Simmons (Out)"
+     ],
+     "away": [
+      "Tobi Lawal (Out)",
+      "Tarik Biberovic (Out)",
+      "Jett Howard (Out)",
+      "Naji Marshall (Day-To-Day)",
+      "Kyrie Irving (Out)",
+      "Dereck Lively II (Out)",
+      "P.J. Washington (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Domantas Sabonis",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "De'Andre Hunter",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Precious Achiuwa",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 25,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Caleb Martin",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 21,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Daniel Gafford",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Morez Johnson Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910183|Points d'un joueur|4396909",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910183",
+   "fixture_date": "2026-12-24",
+   "home_name": "Phoenix Suns",
+   "away_name": "Indiana Pacers",
+   "time_utc": "2026-12-24T02:00Z",
+   "home": "PHX",
+   "away": "IND",
+   "market": "Points d'un joueur",
+   "subject": "Aaron Nesmith",
+   "team": "IND",
+   "player_id": "4396909",
+   "detail": "Aaron Nesmith (IND) : plus de 9,5 points",
+   "real": 0.6952,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4396909",
+    "name": "Aaron Nesmith",
+    "team": "IND",
+    "stats": [
+     "pts"
+    ],
+    "min": 10,
+    "line": 9.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 13,1 points, 21,2 sur les 5 derniers",
+    "Série : 9/10 récents, 17/26 saison, 8 de suite"
+   ],
+   "contre": [],
+   "value": 0.932,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     114.64,
+     114.48
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "7V 8D",
+     "away": "6V 9D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Miles Bridges (Day-To-Day)",
+      "Dillon Brooks (Out)",
+      "Koa Peat (Out)",
+      "Collin Gillespie (Out)",
+      "Mark Williams (Out)"
+     ],
+     "away": [
+      "Kelly Oubre Jr. (Day-To-Day)",
+      "T.J. McConnell (Day-To-Day)",
+      "Johnny Furphy (Day-To-Day)",
+      "Braden Smith (Day-To-Day)",
+      "Ivica Zubac (Day-To-Day)",
+      "Tyrese Haliburton (Out)",
+      "Quenton Jackson (Out)",
+      "Ben Sheppard (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Miles Bridges",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Ryan Dunn",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Khaman Maluach",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Pascal Siakam",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jalen Slawson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Ivica Zubac",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910179|Points d'un joueur|3917376",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910179",
+   "fixture_date": "2026-12-24",
+   "home_name": "Philadelphia 76ers",
+   "away_name": "Houston Rockets",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "PHI",
+   "away": "HOU",
+   "market": "Points d'un joueur",
+   "subject": "Jaylen Brown",
+   "team": "PHI",
+   "player_id": "3917376",
+   "detail": "Jaylen Brown (PHI) : plus de 16,5 points",
+   "real": 0.6951,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "3917376",
+    "name": "Jaylen Brown",
+    "team": "PHI",
+    "stats": [
+     "pts"
+    ],
+    "min": 17,
+    "line": 16.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 20,7 points, 17,6 sur les 5 derniers",
+    "Série : 7/10 récents, 13/18 saison"
+   ],
+   "contre": [],
+   "value": 0.931,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     109.82,
+     115.83
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "V",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "11V 5D",
+     "away": "7V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-29",
+      "home": "HOU",
+      "away": "PHI",
+      "score": "131-93"
+     }
+    ],
+    "absents": {
+     "home": [
+      "LeBron James (Out)",
+      "Joel Embiid (Out)",
+      "Ariel Hukporti (Out)"
+     ],
+     "away": [
+      "Jabari Smith Jr. (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "LeBron James",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Adem Bona",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 21,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaylen Brown",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 18,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Kevin Durant",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jabari Smith Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Alperen Sengun",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910186|Points d'un joueur|4397040",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910186",
+   "fixture_date": "2026-12-24",
+   "home_name": "LA Clippers",
+   "away_name": "Golden State Warriors",
+   "time_utc": "2026-12-24T03:30Z",
+   "home": "LAC",
+   "away": "GS",
+   "market": "Points d'un joueur",
+   "subject": "Brandon Williams",
+   "team": "GS",
+   "player_id": "4397040",
+   "detail": "Brandon Williams (GS) : plus de 8,5 points",
+   "real": 0.6932,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4397040",
+    "name": "Brandon Williams",
+    "team": "GS",
+    "stats": [
+     "pts"
+    ],
+    "min": 9,
+    "line": 8.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 10,7 points, 12,0 sur les 5 derniers",
+    "Série : 8/10 récents, 16/22 saison"
+   ],
+   "contre": [],
+   "value": 0.936,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     112.86,
+     113.49
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 9D",
+     "away": "5V 11D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-02",
+      "home": "GS",
+      "away": "LAC",
+      "score": "124-112"
+     },
+     {
+      "date": "2026-11-30",
+      "home": "GS",
+      "away": "LAC",
+      "score": "105-103"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Isaiah Jackson (Out)",
+      "Keaton Wagler (Out)",
+      "Bradley Beal (Out)",
+      "Jordan Miller (Out)"
+     ],
+     "away": [
+      "Charles Bassey (Day-To-Day)",
+      "De'Anthony Melton (Out)",
+      "Draymond Green (Out)",
+      "Stephen Curry (Day-To-Day)",
+      "Moses Moody (Out)",
+      "Jimmy Butler III (Out)",
+      "Kristaps Porzingis (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Aaron Gordon",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 1,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Brandon Ingram",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 12,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Brook Lopez",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Malevy Leons",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Gui Santos",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Yaxel Lendeborg",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910186|Points d'un joueur|4709138",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910186",
+   "fixture_date": "2026-12-24",
+   "home_name": "LA Clippers",
+   "away_name": "Golden State Warriors",
+   "time_utc": "2026-12-24T03:30Z",
+   "home": "LAC",
+   "away": "GS",
+   "market": "Points d'un joueur",
+   "subject": "Brandin Podziemski",
+   "team": "GS",
+   "player_id": "4709138",
+   "detail": "Brandin Podziemski (GS) : plus de 14,5 points",
+   "real": 0.6851,
+   "serie": "modèle · rien contre",
+   "check": {
+    "type": "player",
+    "player_id": "4709138",
+    "name": "Brandin Podziemski",
+    "team": "GS",
+    "stats": [
+     "pts"
+    ],
+    "min": 15,
+    "line": 14.5
+   },
+   "cote_winamax": null,
+   "pour": [
+    "Moyenne 17,0 points, 17,6 sur les 5 derniers",
+    "Série : 7/10 récents, 19/27 saison, 2 de suite"
+   ],
+   "contre": [],
+   "value": 0.932,
+   "fun": false,
+   "bookmaker": null,
+   "fiche": {
+    "attendu": [
+     112.86,
+     113.49
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 9D",
+     "away": "5V 11D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-02",
+      "home": "GS",
+      "away": "LAC",
+      "score": "124-112"
+     },
+     {
+      "date": "2026-11-30",
+      "home": "GS",
+      "away": "LAC",
+      "score": "105-103"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Isaiah Jackson (Out)",
+      "Keaton Wagler (Out)",
+      "Bradley Beal (Out)",
+      "Jordan Miller (Out)"
+     ],
+     "away": [
+      "Charles Bassey (Day-To-Day)",
+      "De'Anthony Melton (Out)",
+      "Draymond Green (Out)",
+      "Stephen Curry (Day-To-Day)",
+      "Moses Moody (Out)",
+      "Jimmy Butler III (Out)",
+      "Kristaps Porzingis (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Aaron Gordon",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 1,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Brandon Ingram",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 12,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Brook Lopez",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Malevy Leons",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Gui Santos",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Yaxel Lendeborg",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910185|Vainqueur|DAL",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910185",
+   "fixture_date": "2026-12-24",
+   "home_name": "Sacramento Kings",
+   "away_name": "Dallas Mavericks",
+   "time_utc": "2026-12-24T03:00Z",
+   "home": "SAC",
+   "away": "DAL",
+   "market": "Vainqueur",
+   "subject": "DAL",
+   "team": null,
+   "player_id": null,
+   "detail": "DAL gagne (prolongation incluse)",
+   "real": 0.6794,
+   "serie": "modèle · 3 contre",
+   "check": {
+    "type": "team_win",
+    "team": "DAL"
+   },
+   "cote_winamax": 1.32,
+   "pour": [
+    "Score attendu 110–116",
+    "Victoires : 6/10 récents, 17/28 saison, 2 de suite",
+    "Forme DAL (5 derniers) : 4V 1D · SAC : 1V 4D",
+    "DAL à l'extérieur cette saison : 7V 6D",
+    "Absents SAC : Leaky Black, Keegan Murray, Ben Simmons"
+   ],
+   "contre": [
+    "Face-à-face cette saison : 0V 1D",
+    "DAL joue son 2e match en 2 soirs (fatigue)",
+    "Absents DAL : Tobi Lawal, Tarik Biberovic, Jett Howard, Kyrie Irving"
+   ],
+   "value": 0.897,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     109.73,
+     116.25
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "2V 13D",
+     "away": "7V 6D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-03",
+      "home": "DAL",
+      "away": "SAC",
+      "score": "100-115"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Leaky Black (Out)",
+      "Keegan Murray (Out)",
+      "Ben Simmons (Out)"
+     ],
+     "away": [
+      "Tobi Lawal (Out)",
+      "Tarik Biberovic (Out)",
+      "Jett Howard (Out)",
+      "Naji Marshall (Day-To-Day)",
+      "Kyrie Irving (Out)",
+      "Dereck Lively II (Out)",
+      "P.J. Washington (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Domantas Sabonis",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "De'Andre Hunter",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Precious Achiuwa",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 25,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Caleb Martin",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 21,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Daniel Gafford",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Morez Johnson Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910178|Vainqueur|NY",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910178",
+   "fixture_date": "2026-12-24",
+   "home_name": "New York Knicks",
+   "away_name": "Utah Jazz",
+   "time_utc": "2026-12-24T00:30Z",
+   "home": "NY",
+   "away": "UTAH",
+   "market": "Vainqueur",
+   "subject": "NY",
+   "team": null,
+   "player_id": null,
+   "detail": "NY gagne (prolongation incluse)",
+   "real": 0.6103,
+   "serie": "modèle · 1 contre",
+   "check": {
+    "type": "team_win",
+    "team": "NY"
+   },
+   "cote_winamax": 1.36,
+   "pour": [
+    "Score attendu 113–107",
+    "Victoires : 3/10 récents, 15/29 saison",
+    "Forme NY (5 derniers) : 2V 3D · UTAH : 0V 5D",
+    "NY à domicile cette saison : 7V 6D",
+    "Absents UTAH : Josh Green, Darryn Peterson"
+   ],
+   "contre": [
+    "Absents NY : Miles McBride, Landry Shamet, Mohamed Diawara, Jordan Clarkson"
+   ],
+   "value": 0.83,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     113.29,
+     107.3
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "7V 6D",
+     "away": "4V 11D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Miles McBride (Out)",
+      "Landry Shamet (Out)",
+      "Mohamed Diawara (Out)",
+      "Jordan Clarkson (Out)"
+     ],
+     "away": [
+      "Josh Green (Out)",
+      "Darryn Peterson (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "OG Anunoby",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 23,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Karl-Anthony Towns",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Josh Hart",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Lauri Markkanen",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 14,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jaren Jackson Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 8,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jusuf Nurkic",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 11,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910183|Vainqueur|PHX",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910183",
+   "fixture_date": "2026-12-24",
+   "home_name": "Phoenix Suns",
+   "away_name": "Indiana Pacers",
+   "time_utc": "2026-12-24T02:00Z",
+   "home": "PHX",
+   "away": "IND",
+   "market": "Vainqueur",
+   "subject": "PHX",
+   "team": null,
+   "player_id": null,
+   "detail": "PHX gagne (prolongation incluse)",
+   "real": 0.543,
+   "serie": "modèle · 2 contre",
+   "check": {
+    "type": "team_win",
+    "team": "PHX"
+   },
+   "cote_winamax": 1.76,
+   "pour": [
+    "Score attendu 115–114",
+    "Victoires : 6/10 récents, 15/29 saison, 5 de suite",
+    "Forme PHX (5 derniers) : 5V 0D · IND : 3V 2D",
+    "Absents IND : Tyrese Haliburton, Quenton Jackson, Ben Sheppard"
+   ],
+   "contre": [
+    "PHX à domicile cette saison : 7V 8D",
+    "Absents PHX : Dillon Brooks, Koa Peat, Collin Gillespie, Mark Williams"
+   ],
+   "value": 0.956,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     114.64,
+     114.48
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "V",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "7V 8D",
+     "away": "6V 9D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Miles Bridges (Day-To-Day)",
+      "Dillon Brooks (Out)",
+      "Koa Peat (Out)",
+      "Collin Gillespie (Out)",
+      "Mark Williams (Out)"
+     ],
+     "away": [
+      "Kelly Oubre Jr. (Day-To-Day)",
+      "T.J. McConnell (Day-To-Day)",
+      "Johnny Furphy (Day-To-Day)",
+      "Braden Smith (Day-To-Day)",
+      "Ivica Zubac (Day-To-Day)",
+      "Tyrese Haliburton (Out)",
+      "Quenton Jackson (Out)",
+      "Ben Sheppard (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Miles Bridges",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Ryan Dunn",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Khaman Maluach",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Pascal Siakam",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Jalen Slawson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 26,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Ivica Zubac",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 24,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
+   "uid": "2026-12-24|NBA|401910182|Vainqueur|OKC",
+   "date": "2026-12-24",
+   "league": "NBA",
+   "sport": "Basket",
+   "fixture_id": "401910182",
+   "fixture_date": "2026-12-24",
+   "home_name": "New Orleans Pelicans",
+   "away_name": "Oklahoma City Thunder",
+   "time_utc": "2026-12-24T01:00Z",
+   "home": "NO",
+   "away": "OKC",
+   "market": "Vainqueur",
+   "subject": "OKC",
+   "team": null,
+   "player_id": null,
+   "detail": "OKC gagne (prolongation incluse)",
+   "real": 0.5104,
+   "serie": "modèle · 3 contre",
+   "check": {
+    "type": "team_win",
+    "team": "OKC"
+   },
+   "cote_winamax": 1.72,
+   "pour": [
+    "Score attendu 113–116",
+    "Victoires : 5/10 récents, 15/29 saison",
+    "Forme OKC (5 derniers) : 3V 2D · NO : 0V 5D",
+    "Face-à-face cette saison : 1V 0D",
+    "Absents NO : Zion Williamson, Karlo Matkovic, Bennedict Mathurin"
+   ],
+   "contre": [
+    "OKC à l'extérieur cette saison : 7V 9D",
+    "OKC joue son 2e match en 2 soirs (fatigue)",
+    "Absents OKC : Jaylin Williams, Alex Caruso, Ajay Mitchell, Jalen Williams"
+   ],
+   "value": 0.878,
+   "fun": false,
+   "bookmaker": "Winamax",
+   "fiche": {
+    "attendu": [
+     113.43,
+     116.08
+    ],
+    "unite": "pts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "4V 14D",
+     "away": "7V 9D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-21",
+      "home": "OKC",
+      "away": "NO",
+      "score": "126-120"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Zion Williamson (Out)",
+      "Karlo Matkovic (Out)",
+      "Bennedict Mathurin (Out)"
+     ],
+     "away": [
+      "Jaylin Williams (Out)",
+      "Alex Caruso (Out)",
+      "Ajay Mitchell (Out)",
+      "Jalen Williams (Out)",
+      "Thomas Sorber (Out)",
+      "Cason Wallace (Out)",
+      "Chet Holmgren (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "Michael Porter Jr.",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 8,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Zion Williamson",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Yves Missi",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 19,
+       "g": 0,
+       "a": 0
+      }
+     ],
+     "away": [
+      {
+       "nom": "Isaiah Hartenstein",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 27,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Kenrich Williams",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 29,
+       "g": 0,
+       "a": 0
+      },
+      {
+       "nom": "Shai Gilgeous-Alexander",
+       "g5": 0,
+       "a5": 0,
+       "matchs": 28,
+       "g": 0,
+       "a": 0
+      }
+     ]
+    },
+    "gardiens": {
+     "home": null,
+     "away": null
+    }
+   },
+   "mise": 0.5
+  },
+  {
    "uid": "2026-12-24|KHL|id1500026872166872|Point|khl:Sprong Daniel",
    "date": "2026-12-24",
    "league": "KHL",
