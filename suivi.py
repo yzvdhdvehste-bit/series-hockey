@@ -697,7 +697,7 @@ def ligne_pari(p: dict) -> str:
     return " · ".join(L + [paris_hour(p)]) + (f" · ⚠️{len(p['contre'])}" if p.get("contre") else "")
 
 
-def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: dict | None = None) -> str | None:
+def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: dict | None = None, bilan_veille: dict | None = None) -> str | None:
     f = PARIS / f"{today.isoformat()}.json"
     infos = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     picks = sorted(infos.get("paris", []), key=lambda p: (bool(p.get("fun")), -p["real"]))
@@ -738,8 +738,11 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: 
     if hist:
         last_day = daily(hist)[-1]["date"]
         ya, tot = agg([r for r in hist if r["date"] == last_day]), agg(hist)
+        if bilan_veille:
+            import debrief
+            L += ["", *debrief.lignes_telegram(bilan_veille)]
         L.append("")
-        L.append(f"🗓 Résultats du {fr_date(last_day)} : {ya['w']} ✅ · {ya['l']} ❌ · {pct(ya['roi'], True, 1)}")
+        L.append(f"🗓 Bénéfice du {fr_date(last_day)} : {pct(ya['roi'], True, 1)} ({ya['w']} ✅ · {ya['l']} ❌)")
         L.append("")
         L.append(f"📋 Bilan depuis le début : {tot['w']} ✅ · {tot['l']} ❌ ({pct(tot['hit'])}) · bénéfice {pct(tot['roi'], True, 1)}"
                  + (" (trop peu de paris pour conclure)" if tot["n"] < 50 else ""))
@@ -800,6 +803,12 @@ def main():
         carnet.regler(today, lambda c: resultats(c)[0])
     except Exception as ex:  # noqa: BLE001
         print(f"Carnet de cotes non réglé ({ex!r})")
+    try:   # débrief : ce qui est passé, ce qui a raté, et pourquoi
+        import debrief
+        bilan_veille = debrief.ecrire(today, hist, resultats)
+    except Exception as ex:  # noqa: BLE001
+        print(f"Débrief indisponible ({ex!r})")
+        bilan_veille = None
     montante = montante_du_jour(hist, today)
     print("MONTANTE | " + " | ".join(montante_lignes(montante)))
     try:  # alertes live réglées (live.py) : rubrique Live + bilan global
@@ -817,12 +826,20 @@ def main():
     BOARD.write_text(page, encoding="utf-8")
     a = agg(hist)
     print(f"Suivi : {len(hist)} paris réglés, réussite {pct(a['hit'])}, bénéfice {pct(a['roi'], True, 1)} → {BOARD}")
-    msg = telegram_recap(hist, today, c, montante=montante)
+    msg = telegram_recap(hist, today, c, montante=montante, bilan_veille=bilan_veille)
     tok = (os.environ.get("TELEGRAM_TOKEN") or "").strip()
     chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     if msg and tok and chat and not args.no_telegram:
         telegram_send(tok, chat, msg, BOARD)
         print("Récap envoyé sur Telegram.")
+        try:   # alertes sur mesure : message à part, jamais imprimé (liste privée)
+            import alertes_perso
+            perso = alertes_perso.texte(paris_hour)
+            if perso:
+                telegram_send(tok, chat, perso)
+                print("Alertes sur mesure envoyées.")
+        except Exception as ex:  # noqa: BLE001
+            print(f"Alertes sur mesure non envoyées ({type(ex).__name__})")
     elif msg:
         print(msg)
 

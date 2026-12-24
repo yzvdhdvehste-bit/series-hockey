@@ -48,6 +48,15 @@ Quota OddsPapi (250 requêtes par mois) : 2 requêtes Winamax et 1 repère Unibe
 
 `verif.py`, appelé par `live.py`, revoit chaque pari environ 55 min avant le match, et à 22 h 30 pour les matchs de la nuit : compositions officielles (foot), blessures ESPN (NBA, NHL), match reporté, cote relue une fois. Joueur absent ou remplaçant : pari retiré et message Telegram. Rien pour les absents en AHL et KHL (pas de source gratuite).
 
+## Débrief et alertes sur mesure
+
+- `debrief.py` : chaque matin, chaque pari de la veille reçoit un verdict (solide, de justesse, malchance, mauvaise analyse) d'après l'écart à la ligne et ce qui s'est passé dans le match. Fichier `suivi/debrief/<jour>.json`, résumé sur Telegram.
+- `alertes_perso.py` : un message « Alertes : nom ; nom ; nom » envoyé au bot est épinglé et sert de liste. Le matin, une belle série (8 sur 10 récents, 60 % de chances au moins) déclenche un message. La liste n'est ni dans le dépôt, ni dans les journaux.
+
+## Tennis
+
+Test de `backtest/tennis_test.py` (24/12/2026, 48 852 matchs ATP et WTA de 2022 à 2026, ESPN) : modèle Elo général + surface, face-à-face, fatigue, absence. Sur 2026, les chances annoncées pour le vainqueur se réalisent (64,2 % annoncés, 64,5 % réels chez les hommes ; 64,8 % et 65,2 % chez les femmes). La forme sur 10 matchs n'apporte rien de plus. Les marchés en sets sont trop optimistes : 36 % des matchs vont au 3e set, le calcul en attendait 47 %. Pas de cotes passées dans ce test : aucun pari tennis conseillé tant que la rentabilité n'est pas connue.
+
 ## Montante
 
 Chaque jour, `suivi.py` choisit un palier parmi les paris du jour (cote 1,30 à 1,60, la plus forte proba, vraie cote Winamax en priorité). Départ 5 €, 5 paliers, la mise suivante = mise + gains ; palier perdu = retour au départ, palier retiré avant le match = même palier le lendemain. Réglages : `MONTANTE` dans `suivi.py`.

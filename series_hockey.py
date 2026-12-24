@@ -171,7 +171,7 @@ class NHLAdapter:
                 for grp in ("forwards", "defense"):
                     for p in st.get(grp, []):
                         players.append({"id": p["playerId"], "name": p["name"]["default"], "team": team,
-                                        "g": p.get("goals", 0), "a": p.get("assists", 0)})
+                                        "g": p.get("goals", 0), "a": p.get("assists", 0), "sog": p.get("sog")})
             games.append({"id": gid, "date": b["gameDate"], "home": b["homeTeam"]["abbrev"],
                           "away": b["awayTeam"]["abbrev"], "hs": b["homeTeam"].get("score", 0),
                           "as": b["awayTeam"].get("score", 0), "p1": t1.get(gid), "players": players})
@@ -727,6 +727,12 @@ def main():
         carnet.enregistrer(day, cands, cotes_winamax.STATS["requests"])
     except Exception as ex:
         print(f"Carnet de cotes : erreur à l'enregistrement {ex!r}")
+    if not args.date:
+        try:  # alertes sur ses équipes et ses joueurs (liste privée, lue sur Telegram : ne rien imprimer d'elle)
+            import alertes_perso
+            alertes_perso.preparer(cands)
+        except Exception as ex:
+            print(f"Alertes sur mesure : erreur {type(ex).__name__}")
     try:  # « Demande au goat » (appli) : toutes les probas du jour, sans effet sur les paris
         import demande
         demande.ecrire(day, cands, adapters)

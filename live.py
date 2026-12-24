@@ -48,6 +48,8 @@ from pathlib import Path
 from statistics import NormalDist
 from zoneinfo import ZoneInfo
 
+import alertes_perso
+
 HERE = Path(__file__).resolve().parent
 LIVE_DIR = HERE / "suivi" / "live"
 ALERTES = LIVE_DIR / "alertes.json"
@@ -1008,6 +1010,14 @@ class Live:
             self.dirty = True
             m = u.get("message") or {}
             if str((m.get("chat") or {}).get("id")) != self.tg.chat:
+                continue
+            try:   # « Alertes : … » : sa liste d'équipes et de joueurs (privée, jamais imprimée)
+                rep_alertes = alertes_perso.enregistrer(m)
+            except Exception as ex:  # noqa: BLE001
+                print(f"Alertes sur mesure : message non enregistré ({type(ex).__name__})")
+                rep_alertes = "⚠️ Je n'ai pas pu enregistrer ta liste d'alertes, renvoie-la dans quelques minutes."
+            if rep_alertes:
+                self.tg.send(rep_alertes)
                 continue
             txt = (m.get("text") or "").strip().lower()
             rep = (m.get("reply_to_message") or {}).get("message_id")

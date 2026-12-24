@@ -163,5 +163,27 @@
   "roi": null,
   "verdict": "tient",
   "note": "Un peu trop optimiste sur les paris choisis, faible pouvoir de prévision. Aucune cote passée gratuite : la rentabilité n'est pas mesurable."
+ },
+ {
+  "sport": "Tennis",
+  "marche": "Vainqueur du match (hommes)",
+  "saisons": "2024 à 2026",
+  "paris": 2976,
+  "annonce": 0.642,
+  "reussite": 0.644,
+  "roi": null,
+  "verdict": "tient",
+  "note": "La proba annoncée se réalise sur tous les matchs de 2026. Pas de cotes passées dans ce test : la rentabilité n'est pas connue, donc aucun pari tennis conseillé pour l'instant."
+ },
+ {
+  "sport": "Tennis",
+  "marche": "Vainqueur du match (femmes)",
+  "saisons": "2024 à 2026",
+  "paris": 4658,
+  "annonce": 0.648,
+  "reussite": 0.652,
+  "roi": null,
+  "verdict": "tient",
+  "note": "La proba annoncée se réalise sur tous les matchs de 2026. Pas de cotes passées dans ce test : la rentabilité n'est pas connue, donc aucun pari tennis conseillé pour l'instant."
  }
 ]
