@@ -146,7 +146,7 @@ class NHLAdapter:
         return out
 
     def history(self, day: dt.date) -> list:
-        ids, t1 = [], {}
+        ids, t1, sup = [], {}, {}
         d = self.season_start(day)
         while d < day:
             # les journées passées ne changent plus : cache permanent (sauf la veille)
@@ -161,6 +161,14 @@ class NHLAdapter:
                             if b.get("period") == 1 and b.get("teamAbbrev") in p1:
                                 p1[b["teamAbbrev"]] += 1
                         t1[g["id"]] = p1
+                        eq, pts = {k: 0 for k in p1}, defaultdict(int)   # avantage numérique : buts par équipe, points par joueur
+                        for b in g["goals"]:
+                            if b.get("strength") == "pp":
+                                if b.get("teamAbbrev") in eq:
+                                    eq[b["teamAbbrev"]] += 1
+                                for i in [b.get("playerId"), *(x.get("playerId") for x in b.get("assists") or [])]:
+                                    pts[i] += 1
+                        sup[g["id"]] = (eq, pts)
             d += dt.timedelta(days=1)
         games = []
         for gid in dict.fromkeys(ids):
@@ -170,11 +178,14 @@ class NHLAdapter:
                 st = (b.get("playerByGameStats") or {}).get(side) or {}
                 for grp in ("forwards", "defense"):
                     for p in st.get(grp, []):
+                        mn, sc = (p.get("toi") or "0:0").split(":")
                         players.append({"id": p["playerId"], "name": p["name"]["default"], "team": team,
-                                        "g": p.get("goals", 0), "a": p.get("assists", 0), "sog": p.get("sog")})
+                                        "g": p.get("goals", 0), "a": p.get("assists", 0), "sog": p.get("sog"),
+                                        "toi": round(int(mn) + int(sc) / 60, 2), "pos": p.get("position"), "ppg": p.get("powerPlayGoals", 0),
+                                        "pim": p.get("pim", 0), "pp": sup[gid][1][p["playerId"]] if gid in sup else 0})
             games.append({"id": gid, "date": b["gameDate"], "home": b["homeTeam"]["abbrev"],
                           "away": b["awayTeam"]["abbrev"], "hs": b["homeTeam"].get("score", 0),
-                          "as": b["awayTeam"].get("score", 0), "p1": t1.get(gid), "players": players})
+                          "as": b["awayTeam"].get("score", 0), "p1": t1.get(gid), "ppb": sup[gid][0] if gid in sup else None, "players": players})
         games.sort(key=lambda g: (g["date"], g["id"]))
         return games
 

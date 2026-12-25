@@ -38,6 +38,17 @@ Les séries ont été remplacées par un modèle (`modele.py`, `analyse_modele.p
   - **Pour info** : vainqueur NBA, gagnant ou nul et remboursé si nul ont perdu aux vraies cotes sur les saisons passées. Montrés, jamais conseillés, hors bilan, hors montante, plus d'alerte live.
 - Mise : quart de Kelly en unités (1 u = 1 % de la bankroll, `BANKROLL` dans `suivi.py`), 1 u au plus tant que le marché n'a pas fait ses preuves, 3 u ensuite.
 
+## Joueurs NHL et NBA (25/12/2026)
+
+`joueurs_plus.py` calcule les chances des joueurs NHL et les points attendus des joueurs NBA avec des critères testés un par un par `backtest/joueurs_test.py` : 6 319 matchs de 2024-25 à 2026-27, réglage sur les saisons passées, contrôle sur 2026-27 (13 296 matchs de joueurs NHL, 2 428 NBA).
+
+- NHL, gardés : saison passée, force de l'équipe, temps de jeu, tirs, avantage numérique. Écartés car sans effet mesurable une fois le reste connu : gardien adverse, coéquipiers absents, fatigue (ils restent affichés).
+- NBA, gardés : tirs tentés, saison passée, coéquipiers absents, titulaire, adversaire et rythme, domicile et fatigue. Écartés : minutes récentes, cote du match.
+- Erreur de prévision (log-loss) en contrôle : point 0,6113 → 0,5998 ; buteur 0,4128 → 0,4011 ; passeur 0,5391 → 0,5275 ; 2 points 0,2820 → 0,2714 ; points NBA 0,6109 → 0,5973. Les chances annoncées se réalisent tranche par tranche. Rentabilité inconnue : pas de cotes passées sur ces marchés.
+- Vainqueur NBA : aucun critère ajouté ne fait mieux que la cote.
+- KHL et AHL gardent l'ancien calcul (pas de temps de jeu ni de saison passée dans nos données).
+- À refaire en début de saison : `feuilles NHL`, `feuilles NBA` (dans Actions), puis `regle`.
+
 ## Carnet de cotes
 
 `carnet.py` garde chaque matin toutes les vraies cotes lues (`suivi/cotes/<jour>.json`), les règle le lendemain et tient le rendement de chaque marché (`suivi/cotes/bilan.json`). Il faut au moins 100 paris réglés et un rendement positif pour dire qu'un marché rapporte.

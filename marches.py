@@ -11,6 +11,7 @@ Une série de 9/10 fait donc monter la proba, sans la porter à 90 % (une série
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import math
 from pathlib import Path
@@ -237,7 +238,7 @@ def stats_periodes(hist: list) -> dict:
     return out
 
 
-def basket(add, hist, fx, eq, mk, per: dict, statut):
+def basket(add, hist, fx, eq, mk, per: dict, statut, JP=None):
     kh, ka = fx["home_id"], fx["away_id"]
     nom = {kh: fx["home"], ka: fx["away"]}
     lh, la = mk["lambda"]
@@ -261,6 +262,11 @@ def basket(add, hist, fx, eq, mk, per: dict, statut):
                     suite=suite10(vus[kh], kh, lambda g, qs=qs: total_q(g, qs), lambda v, ln=ln, op=op: v > ln if op == "over" else v < ln),
                     suite_ext=suite10(vus[ka], ka, lambda g, qs=qs: total_q(g, qs), lambda v, ln=ln, op=op: v > ln if op == "over" else v < ln))
     # points d'un joueur
+    noms = {p["id"]: (p["team_id"], p["name"]) for g in hist for p in g.get("players") or []}
+    jour = str(fx.get("time_utc") or "")
+    jour = (dt.datetime.fromisoformat(jour.replace("Z", "+00:00")) - dt.timedelta(hours=5)).date().isoformat() if len(jour) > 10 else str(fx.get("date"))[:10]
+    # habitués annoncés absents ce soir (partis dans une autre équipe compris) : leurs points vont aux autres
+    mq = {k: JP.manque(k, lambda i, k=k: noms[i][0] != k or statut(k, noms[i][1]) == "absent") for k in (kh, ka)} if JP else {}
     for k, adv, lam in ((kh, ka, lh), (ka, kh, la)):
         tg = [g for g in vus[k] if g.get("players")]
         if len(tg) < 5:
@@ -281,11 +287,20 @@ def basket(add, hist, fx, eq, mk, per: dict, statut):
             moy = sum(seq) / len(seq)
             mu = (0.6 * m + 0.4 * moy) * fac
             sd = max(5.0, 1.05 * math.sqrt(sum((x - moy) ** 2 for x in seq) / (len(seq) - 1)))
+            pr = JP.prevision(pid, sd, k, adv, k == kh, jour, lam, lh + la - lam, eq.mu, mq[k], mq[adv]) if JP else None
+            if pr:
+                mu, sd = pr
+            plus = []
+            if pr:
+                x, f1 = JP.P[pid], lambda v: f"{v:.1f}".replace(".", ",")
+                plus = [f"{f1(mu)} points attendus ce soir", f"{f1(x['min'] / x['w'])} minutes et {f1(x['fga'] / x['w'])} tirs par match"]
+                if mq[k][0] >= 5:
+                    plus.append(f"Coéquipiers absents : {f1(mq[k][0])} points par match à compenser")
             for ln in [x + 0.5 for x in range(max(5, int(mu - 1.2 * sd)), int(mu + 1) + 1)]:
                 s = [int(x > ln) for x in seq]
                 add("Points d'un joueur", name, f"{name} ({nom[k]}) : plus de {ln} points".replace(".", ","),
-                    corrige(1 - ncdf((ln - mu) / sd), s),
+                    1 - ncdf((ln - mu) / sd) if pr else corrige(1 - ncdf((ln - mu) / sd), s),
                     {"type": "player", "player_id": pid, "name": name, "team": nom[k], "stats": ["pts"], "min": int(ln + 0.5), "line": ln},
-                    [f"Moyenne {moy:.1f} points, {sum(seq[-5:]) / 5:.1f} sur les 5 derniers".replace(".", ","), texte(s)],
+                    [f"Moyenne {moy:.1f} points, {sum(seq[-5:]) / 5:.1f} sur les 5 derniers".replace(".", ","), texte(s), *plus],
                     [f"Statut blessure : {st}"] if st else [], equipe=k, team=nom[k], player_id=pid, kind="player",
                     suite=suite10(tg, k, lambda g, pid=pid: next((p["pts"] for p in g["players"] if p["id"] == pid), None), lambda v, ln=ln: v > ln))

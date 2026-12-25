@@ -21,6 +21,7 @@ import re
 import unicodedata
 from collections import defaultdict
 
+import joueurs_plus
 import marches
 import modele
 
@@ -270,6 +271,10 @@ def candidats(adapter, day: dt.date):
     tirs = {c: marches.Tirs(brut, day, c) for c in ("shots", "sot")} if sport == "foot" else {}
     mt = marches.part_mi_temps(brut) if sport == "foot" else None
     periodes = marches.stats_periodes(brut) if sport == "basket" else {}
+    JP = joueurs_plus.NHL() if label == "NHL" else joueurs_plus.NBA() if label == "NBA" else None   # critères en plus par joueur
+    if JP:
+        for g in sorted(brut, key=lambda g: g["date"]):
+            JP.ajoute(g)
     inj, goal = {}, {}
     if label == "NHL":
         inj = blessures("hockey/nhl")
@@ -295,8 +300,9 @@ def candidats(adapter, day: dt.date):
         base = {"league": label, "fixture": fx, "lambda": (round(lh, 2), round(la, 2))}
 
         def add(market, subject, detail, p, check, pour, contre, team=None, player_id=None, kind="team",
-                suite=None, suite_ext=None):
-            p = marches.calibre(sport_of(label), market, p)
+                suite=None, suite_ext=None, final=False):
+            if not final:   # final : chances déjà réglées sur les matchs passés (joueurs_plus)
+                p = marches.calibre(sport_of(label), market, p)
             out.append({**base, "market": market, "subject": subject, "detail": detail, "real": p, "check": check,
                         "team": team, "player_id": player_id, "suite": suite, "suite_ext": suite_ext, "pour": pour, "contre": contre, "kind": kind,
                         "k": 0, "n": 0, "window": "modèle", "rate": p, "season": p, "streak": 0, "all": []})
@@ -337,7 +343,7 @@ def candidats(adapter, day: dt.date):
             def statut(k, name):
                 st = statut_joueur(inj, espn_ab[k], name)
                 return "absent" if absent(st) else st
-            marches.basket(ajoute, brut, fx, eq, mk, periodes, statut)
+            marches.basket(ajoute, brut, fx, eq, mk, periodes, statut, JP)
             for side, team in (("H", kh), ("A", ka)):
                 v = [int(((g["hs"] > g["as"]) == (g["home"] == team))) for g in games if team in (g["home"], g["away"])]
                 ajoute("Vainqueur", ab[team], f"{ab[team]} gagne (prolongation incluse)", marches.modele_seul(mk["win"][side], v),
@@ -374,11 +380,16 @@ def candidats(adapter, day: dt.date):
                     p1 = J.proba(pid, stat, fac)
                     if mini == 2:   # loi de Poisson : au moins 2, déduit de au moins 1
                         p1 = p1 + (1 - p1) * math.log(1 - min(p1, 0.99))
-                    p = marches.corrige(p1, suite)
+                    p = JP.chances(pid, opp, fac, market) if JP else None
+                    final = p is not None
+                    if not final:
+                        p = marches.corrige(p1, suite)
                     if p < 0.25:
                         continue
                     pour = [marches.texte(suite), f"Saison : {gs} buts, {as_} passes en {len(seq)} matchs", f"5 derniers : {g5} buts, {a5} passes",
                             f"{ab[team]} attendu à {lam:.1f} buts (défense adverse et lieu compris)"]
+                    if final:
+                        pour += JP.texte(pid, opp)
                     contre = []
                     hit5 = sum(1 for x in seq[-5:] if sum(x[s] for s in stats) >= mini)
                     if hit5 <= 1:
@@ -397,7 +408,7 @@ def candidats(adapter, day: dt.date):
                             pour.append(f"Gardien adverse fragile : " + gardien_txt(go))
                     add(market, name, f"{name} ({ab[team]}) {verb}", p,
                         {"type": "player", "player_id": pid, "name": name, "team": ab[team], "stats": stats, "min": mini},
-                        pour, contre, team=ab[team], player_id=pid, kind="player",
+                        pour, contre, team=ab[team], player_id=pid, kind="player", final=final,
                         suite=marches.suite10([g for g in brut if g.get("players")], team, lambda g, pid=pid, stats=stats: next(
                             (sum(q[x] for x in stats) for q in g["players"] if q["id"] == pid), None), lambda v, mini=mini: v >= mini))
     return out, {"games": len(fixtures), "patterns_tested": len(out), "history": len(games)}

@@ -388,6 +388,11 @@ TEAM_PTS_LINES = [95.5, 100.5, 105.5, 110.5, 115.5, 120.5, 125.5, 130.5, 135.5]
 TOTAL_PTS_LINES = [200.5, 205.5, 210.5, 215.5, 220.5, 225.5, 230.5, 235.5, 240.5, 245.5, 250.5]
 
 
+def jour_us(iso: str) -> str:
+    """Date américaine d'un match à partir de son heure UTC (un match du soir y a déjà changé de jour)."""
+    return (dt.datetime.fromisoformat(iso.replace("Z", "+00:00")) - dt.timedelta(hours=5)).date().isoformat()
+
+
 class NBAAdapter(EspnAdapter):
     sport = "basketball"
     slug = "nba"
@@ -405,7 +410,7 @@ class NBAAdapter(EspnAdapter):
             a = next(x for x in comp if x["homeAway"] == "away")
             q1 = lambda c: _num(((c.get("linescores") or [{}])[0]).get("value"), None)
             qs = lambda c: [_num(x.get("value", x.get("displayValue"))) for x in c.get("linescores") or []]
-            games.append({"id": e["id"], "date": e["date"][:10],
+            games.append({"id": e["id"], "date": e["date"][:10], "jour": jour_us(e["date"]),
                           "home": h["team"]["abbreviation"], "away": a["team"]["abbreviation"],
                           "home_id": h["team"]["id"], "away_id": a["team"]["id"],
                           "hs": int(_num(h.get("score"), 0)), "as": int(_num(a.get("score"), 0)),
@@ -419,7 +424,7 @@ class NBAAdapter(EspnAdapter):
         return games
 
     def _joueurs(self, eid, s=None) -> list:
-        cf = self.cache / "joueurs" / f"{eid}.json"
+        cf = self.cache / "joueurs2" / f"{eid}.json"
         if cf.exists():
             return json.loads(cf.read_text(encoding="utf-8"))
         try:
@@ -434,12 +439,14 @@ class NBAAdapter(EspnAdapter):
                 if "PTS" not in noms or "MIN" not in noms:
                     continue
                 ip, im = noms.index("PTS"), noms.index("MIN")
+                tentes = lambda st, k: int(_num(st[noms.index(k)].split("-")[-1], 0)) if k in noms and noms.index(k) < len(st) else 0
                 for a in bloc.get("athletes") or []:
                     st = a.get("stats") or []
                     if a.get("didNotPlay") or len(st) <= max(ip, im) or not _num(st[im]):
                         continue
                     out.append({"id": a["athlete"]["id"], "name": a["athlete"].get("displayName", "?"), "team_id": tid,
-                                "pts": int(_num(st[ip], 0)), "min": _num(st[im], 0), "g": 0, "a": 0})
+                                "pts": int(_num(st[ip], 0)), "min": _num(st[im], 0), "fga": tentes(st, "FG"), "tpa": tentes(st, "3PT"),
+                                "fta": tentes(st, "FT"), "tit": bool(a.get("starter")), "g": 0, "a": 0})
         if out:
             cf.parent.mkdir(parents=True, exist_ok=True)
             cf.write_text(json.dumps(out), encoding="utf-8")
