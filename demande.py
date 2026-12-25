@@ -53,7 +53,7 @@ def ecrire(day: dt.date, cands: list, adapters: list, sortie: Path = SORTIE) -> 
             if not fs:
                 continue
             kh, ka = fx["kh"], fx["ka"]
-            mk = eq.marches(kh, ka, fx.get("date"))
+            mk = eq.marches(kh, ka, fx.get("jour"))
             m = {"id": str(fx["id"]), "ligue": ad.label, "sport": AM.sport_of(ad.label), "t": fx.get("time_utc"),
                  "h": fx["home"], "a": fx["away"], "hn": fx.get("home_name") or fx["home"], "an": fx.get("away_name") or fx["away"],
                  "win": [round(mk["win"]["H"], 3), round(mk["win"]["A"], 3)], "eq": [], "joueurs": [], "autres": []}

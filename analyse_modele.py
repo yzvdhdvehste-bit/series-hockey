@@ -24,6 +24,7 @@ from collections import defaultdict
 import joueurs_plus
 import marches
 import modele
+from sports_espn import jour_us
 
 SEL = {"cote_min": 1.30, "cote_max": 2.00, "par_sport": 3, "proba_min": 0.50, "par_marche": 2,
        "fun_min": 1.70, "fun_max": 4.00, "fun_sport": 2, "fun_proba": 0.27,
@@ -148,14 +149,16 @@ def vue(adapter, day):
     if sp in ("soccer", "basketball"):
         games = []
         for g in hist:
-            gg = {"id": g["id"], "date": g["date"], "home": g["home_id"], "away": g["away_id"], "hs": g["hs"],
+            gg = {"id": g["id"], "date": g.get("jour") or g["date"],   # NBA : date américaine, sinon fausse fatigue
+                  "home": g["home_id"], "away": g["away_id"], "hs": g["hs"],
                   "as": g["as"], "comp": g.get("comp"), "ab": {g["home_id"]: g["home"], g["away_id"]: g["away"]},
                   "players": [{"id": p["id"], "name": p["name"], "team": p["team_id"], "g": p["g"], "a": p["a"]}
                               for p in g.get("players", []) if not p.get("gk")]}
             games.append(gg)
-        fx = [dict(f, kh=f["home_id"], ka=f["away_id"]) for f in fixtures]
+        fx = [dict(f, kh=f["home_id"], ka=f["away_id"], jour=jour_us(f["time_utc"]) if sp == "basketball" and len(f.get("time_utc") or "") > 10
+                   else f.get("date")) for f in fixtures]
         return ("foot" if sp == "soccer" else "basket"), fx, games
-    fx = [dict(f, kh=f["home"], ka=f["away"]) for f in fixtures]
+    fx = [dict(f, kh=f["home"], ka=f["away"], jour=f.get("date")) for f in fixtures]
     return "hockey", fx, hist
 
 
@@ -243,9 +246,9 @@ def contexte_equipe(sport, team, opp, ct, co, ab, b2b, n_out, goal, dom: bool):
         contre.append(f"{ab[team]} reste sur {ct['serie_d']} défaites de suite")
     if co["serie_v"] >= 4:
         contre.append(f"{ab[opp]} reste sur {co['serie_v']} victoires de suite")
-    if len(n_out[team]) >= 2:
+    if len(n_out[team]) >= 2 or any("(" in n for n in n_out[team]):
         contre.append(f"Absents {ab[team]} : " + ", ".join(n_out[team][:4]))
-    if len(n_out[opp]) >= 2:
+    if len(n_out[opp]) >= 2 or any("(" in n for n in n_out[opp]):
         pour.append(f"Absents {ab[opp]} : " + ", ".join(n_out[opp][:4]))
     go = goal.get(ab[opp])
     if go and go.get("sv"):
@@ -281,6 +284,13 @@ def candidats(adapter, day: dt.date):
         goal = gardiens()
     elif label == "NBA":
         inj = blessures("basketball/nba")
+    moy_pts = {}
+    if sport == "basket":
+        v = defaultdict(list)
+        for g in brut:
+            for q in g.get("players") or []:
+                v[q["name"]].append(q["pts"])
+        moy_pts = {n: sum(x) / len(x) for n, x in v.items() if len(x) >= 3}
     out = []
     for fx in fixtures:
         kh, ka = fx["kh"], fx["ka"]
@@ -291,11 +301,11 @@ def candidats(adapter, day: dt.date):
         ca = contexte(games, ka, kh, label if sport == "foot" else None)
         if ch["n"] < 3 or ca["n"] < 3:
             continue
-        mk = eq.marches(kh, ka, fx.get("date"))
+        mk = eq.marches(kh, ka, fx.get("jour"))
         lh, la = mk["lambda"]
         ab = {kh: fx["home"], ka: fx["away"]}
         espn_ab = {kh: NHL_TO_ESPN.get(fx["home"], fx["home"]), ka: NHL_TO_ESPN.get(fx["away"], fx["away"])}
-        b2b = {kh: eq.b2b(kh, fx.get("date")), ka: eq.b2b(ka, fx.get("date"))}
+        b2b = {kh: eq.b2b(kh, fx.get("jour")), ka: eq.b2b(ka, fx.get("jour"))}
         unit = "pts" if sport == "basket" else "buts"
         base = {"league": label, "fixture": fx, "lambda": (round(lh, 2), round(la, 2))}
 
@@ -309,7 +319,8 @@ def candidats(adapter, day: dt.date):
 
         n_out = {}
         for k in (kh, ka):
-            n_out[k] = [full for _, full, st in inj.get(espn_ab[k], []) if absent(st)]
+            L = [(moy_pts.get(full, 0), full) for _, full, st in inj.get(espn_ab[k], []) if absent(st)]   # NBA : les meilleurs marqueurs d'abord
+            n_out[k] = [f"{n} ({m:.0f} points par match)" if m >= 15 else n for m, n in sorted(L, key=lambda x: -x[0])]
         base["fiche"] = fiche(games, kh, ka, ab, ch, ca, (lh, la), "pts" if sport == "basket" else "buts", b2b,
                               {k: [f"{full} ({st})" for _, full, st in inj.get(espn_ab[k], [])] for k in (kh, ka)},
                               {k: goal[ab[k]]["nom"] for k in (kh, ka) if ab[k] in goal})

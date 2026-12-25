@@ -11,7 +11,6 @@ Une série de 9/10 fait donc monter la proba, sans la porter à 90 % (une série
 """
 from __future__ import annotations
 
-import datetime as dt
 import json
 import math
 from pathlib import Path
@@ -263,8 +262,7 @@ def basket(add, hist, fx, eq, mk, per: dict, statut, JP=None):
                     suite_ext=suite10(vus[ka], ka, lambda g, qs=qs: total_q(g, qs), lambda v, ln=ln, op=op: v > ln if op == "over" else v < ln))
     # points d'un joueur
     noms = {p["id"]: (p["team_id"], p["name"]) for g in hist for p in g.get("players") or []}
-    jour = str(fx.get("time_utc") or "")
-    jour = (dt.datetime.fromisoformat(jour.replace("Z", "+00:00")) - dt.timedelta(hours=5)).date().isoformat() if len(jour) > 10 else str(fx.get("date"))[:10]
+    jour = str(fx.get("jour") or fx.get("date"))[:10]
     # habitués annoncés absents ce soir (partis dans une autre équipe compris) : leurs points vont aux autres
     mq = {k: JP.manque(k, lambda i, k=k: noms[i][0] != k or statut(k, noms[i][1]) == "absent") for k in (kh, ka)} if JP else {}
     for k, adv, lam in ((kh, ka, lh), (ka, kh, la)):
