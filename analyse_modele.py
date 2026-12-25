@@ -29,7 +29,8 @@ SEL = {"cote_min": 1.30, "cote_max": 2.00, "par_sport": 3, "proba_min": 0.50, "p
        "avantage_min": 0.03,   # règle de Hugo : chances >= 1 / cote + 3 points
        "ecart_max": 0.15,      # modèle plus de 15 points au-dessus de 1 / cote : il lui manque une info, on écarte
        "par_jour": 3,          # partie « safe » : 3 paris au plus, tous sports confondus, aucun si rien n'est assez bon
-       "large_ligue": 12, "large_marche": 4, "large_fun": 4,   # partie « tous les paris » : un par match, plus les paris fun
+       "large_ligue": 12, "large_marche": 4, "large_fun": 6,   # partie « tous les paris » : un par match, plus les paris fun
+       "large_cote_min": 1.40,   # Hugo, 25/12/2026 : ne pas gratter des cotes à 1,30
        "info_marche": 1, "mise_max": 1.0, "mise_max_prouve": 3.0,
        "penalite_contre": 0.03, "marge_estimee": marches.MARGE_COTE}
 SPORT_OF = {"NHL": "Hockey", "AHL": "Hockey", "Liiga": "Hockey", "DEL": "Hockey", "KHL": "Hockey", "NBA": "Basket"}
@@ -433,7 +434,9 @@ def evaluer(f: dict, s: dict):
     f["cote_mini"] = math.ceil(100 / max(0.05, f["real"] - s["avantage_min"]) - 1e-6) / 100
     f["score"] = f["real"] - s["penalite_contre"] * len(f["contre"]) + 0.25 * min(0.15, max(-0.15, f["value"] - 1)) \
         - (0 if f.get("cote") else 0.05 if cote_ref(f) else 0.10)
-    if f["market"] in marches.PERDANTS:
+    if marches.est_total_nba(f["market"]):
+        f["statut_conseil"] = "exclu"   # plus de plus/moins de points (Hugo, 25/12/2026) : seulement suivi dans le carnet
+    elif f["market"] in marches.PERDANTS:
         f["statut_conseil"] = "info"
     elif not cote_ref(f):
         f["statut_conseil"] = "si_cote"
@@ -479,6 +482,8 @@ def selection(cands: list, sel: dict | None = None) -> list:
 
 
 FUN = {"2 points ou plus"}
+# marchés que Hugo veut en premier (25/12/2026) : points, buteurs et passeurs, points d'un joueur en NBA
+JOUEURS = {"Point": 0, "Points d'un joueur": 0, "Buteur": 0, "Passeur": 1}
 
 
 def large(cands: list, safe: list, s: dict) -> list:
@@ -487,7 +492,8 @@ def large(cands: list, safe: list, s: dict) -> list:
     out = []
     ligues = defaultdict(list)
     for f in cands:
-        ligues[f["league"]].append(f)
+        if f["statut_conseil"] != "exclu":
+            ligues[f["league"]].append(f)
     deja = {(f["league"], f["fixture"]["id"]) for f in safe}
     prix = lambda f: cote_ref(f) or f.get("cote_est") or 0
 
@@ -496,18 +502,28 @@ def large(cands: list, safe: list, s: dict) -> list:
         out.append(f)
 
     for fs in ligues.values():
-        fs = sorted(fs, key=lambda f: -f["score"])
+        foot = sport_of(fs[0]["league"]) == "Foot"
+        fs = sorted(fs, key=lambda f: (0 if foot else JOUEURS.get(f["market"], 2), -f["score"]))
         vus, fam = set(), defaultdict(int)
         for f in fs:
             k = (f["league"], f["fixture"]["id"])
             m = f["market"].split(" (")[0]
-            if k in deja or k in vus or len(vus) >= s["large_ligue"] or fam[m] >= s["large_marche"] or f["statut_conseil"] == "info" \
+            if k in deja or k in vus or len(vus) >= s["large_ligue"] or (fam[m] >= s["large_marche"] and (foot or m not in JOUEURS)) or f["statut_conseil"] == "info" \
                     or m in FUN or (sport_of(f["league"]) == "Foot" and m == "Buteur") \
-                    or not (s["cote_min"] <= prix(f) <= s["cote_max"]) or f["real"] < s["proba_min"]:
+                    or not (s["large_cote_min"] <= prix(f) <= s["cote_max"]) or f["real"] < s["proba_min"]:
                 continue
             vus.add(k)
             fam[m] += 1
             prendre(f, False)
+        vus = set()
+        for f in fs:   # NBA : en plus, le vainqueur le plus probable de chaque match
+            k = f["fixture"]["id"]
+            if f["league"] == "NBA" and f["market"] == "Vainqueur" and k not in vus and len(vus) < s["large_ligue"] \
+                    and s["large_cote_min"] <= prix(f) <= s["cote_max"] and f["real"] >= s["proba_min"]:
+                vus.add(k)
+                f["statut_conseil"] = "avis"
+                f["contre"] = [*f["contre"], "Sur les saisons passées, jouer le vainqueur NBA à chaque match a fait perdre de l'argent"]
+                prendre(f, False)
         gardes = {id(f) for f in out + safe}
         vus, fam = set(), defaultdict(int)
         for f in fs:
@@ -521,7 +537,7 @@ def large(cands: list, safe: list, s: dict) -> list:
             prendre(f, True)
         vus = defaultdict(int)
         for f in fs:
-            if f["statut_conseil"] == "info" and vus[f["market"]] < s["info_marche"] and s["cote_min"] <= prix(f) <= s["cote_max"] \
+            if f["statut_conseil"] == "info" and f["league"] != "NBA" and vus[f["market"]] < s["info_marche"] and s["cote_min"] <= prix(f) <= s["cote_max"] \
                     and f["real"] >= s["proba_min"]:
                 vus[f["market"]] += 1
                 prendre(f, False)

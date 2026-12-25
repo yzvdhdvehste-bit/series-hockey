@@ -63,6 +63,11 @@ POIDS_COTE_INCONNU = 0.5
 PERDANTS = {"Vainqueur", "Gagnant ou nul", "Gagnant, remboursé si nul"}
 
 
+def est_total_nba(market: str) -> bool:
+    """Plus ou moins de points dans un quart-temps ou une mi-temps."""
+    return market.startswith("Points ") and ("quart-temps" in market or "mi-temps" in market)
+
+
 def chances_cote(cote: float, marge: float | None = None) -> float:
     """Chances que le bookmaker donne vraiment au pari, une fois sa marge enlevée."""
     return min(0.97, 1 / (cote * (1 + (MARGE_COTE if marge is None else marge))))
