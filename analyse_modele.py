@@ -494,7 +494,7 @@ def selection(cands: list, sel: dict | None = None) -> list:
 
 FUN = {"2 points ou plus"}
 # marchés que Hugo veut en premier (25/12/2026) : points, buteurs et passeurs, points d'un joueur en NBA
-JOUEURS = {"Point": 0, "Points d'un joueur": 0, "Buteur": 0, "Passeur": 1}
+JOUEURS = {"Point": 0, "Points d'un joueur": 0, "Buteur": 0, "2 points ou plus": 0, "Passeur": 1}
 
 
 def large(cands: list, safe: list, s: dict) -> list:
