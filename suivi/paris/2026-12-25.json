@@ -601,8 +601,8 @@
      ]
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [
@@ -737,8 +737,8 @@
      "away": []
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [
@@ -878,8 +878,8 @@
      ]
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [
@@ -1033,8 +1033,8 @@
      ]
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [
@@ -1191,8 +1191,8 @@
      ]
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [
@@ -1361,8 +1361,8 @@
      "away": []
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [
@@ -3013,8 +3013,8 @@
      "away": []
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [
@@ -3256,8 +3256,8 @@
      ]
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [
@@ -3452,6 +3452,7 @@
     "Absents OKC : Jaylin Williams, Ajay Mitchell, Jalen Williams, Thomas Sorber"
    ],
    "contre": [
+    "Anthony Edwards aussi absent",
     "Absents MIN : Donte DiVincenzo, Terrence Shannon Jr., Bones Hyland, Joan Beringer",
     "Sur les saisons passées, jouer le vainqueur NBA à chaque match a fait perdre de l'argent"
    ],
@@ -3511,8 +3512,8 @@
      ]
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [
@@ -3772,8 +3773,8 @@
      ]
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [
@@ -4030,8 +4031,8 @@
      ]
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [
@@ -4288,8 +4289,8 @@
      ]
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [
@@ -4535,8 +4536,8 @@
      ]
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [
@@ -4730,6 +4731,7 @@
     "Absents PHI : Joel Embiid, Ariel Hukporti"
    ],
    "contre": [
+    "Absent LAL : Luka Doncic (35 points par match), nos chances n'en tiennent pas compte",
     "Sur les saisons passées, jouer le vainqueur NBA à chaque match a fait perdre de l'argent"
    ],
    "value": 0.985,
@@ -4774,8 +4776,8 @@
      ]
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [
@@ -5018,8 +5020,8 @@
      ]
     },
     "fatigue": {
-     "home": true,
-     "away": true
+     "home": false,
+     "away": false
     },
     "joueurs": {
      "home": [

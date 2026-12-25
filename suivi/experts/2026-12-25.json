@@ -1,0 +1,65 @@
+{
+ "id1500026872166878": {
+  "accroche": "Admiral n'a toujours pas battu Amur cette saison.",
+  "lecture": "[FAIT] Amur a gagné les trois face-à-face (3-0, 5-2, 2-0), et l'Admiral reste sur quatre défaites. À l'extérieur, les visiteurs sont à 7 victoires pour 15 défaites. [ESTIM] Le calcul donne 2,6 buts à 1,9 pour Amur, qui marque au 1er tiers un peu plus d'une fois sur deux. [FEELING] C'est le match de Noël à 10 h du matin que personne ne regarde, et Amur a l'air d'avoir trouvé sa victime préférée.",
+  "cle": "Le début de match : Amur a marqué au 1er tiers dans 5 de ses 10 derniers matchs.",
+  "piege": "Sur la saison, c'est seulement 15 fois sur 36. La cote repère de 1,52 est trop basse pour ça.",
+  "avis": "passer"
+ },
+ "id1500026872166882": {
+  "accroche": "Leivo a la main chaude, Magnitogorsk cherche ses jambes.",
+  "lecture": "[FAIT] Josh Leivo sort de 5 buts en 5 matchs et en compte 19 cette saison. En face, Metallurg n'a gagné qu'un de ses 5 derniers matchs, mais reste solide chez lui (13 victoires, 8 défaites). [ESTIM] Le calcul attend 3,1 buts à 2,8, donc un match ouvert et serré. [FEELING] Tolchinsky chez lui, je l'imagine bien poser une passe quelque part : 21 cette saison, le garçon est généreux, c'est de saison.",
+  "cle": "Tolchinsky a pointé dans 20 de ses 33 matchs, dont 6 des 10 derniers.",
+  "piege": "Avangard a gagné deux des trois face-à-face, et Metallurg sort d'une mauvaise passe. Aucune cote connue sur les joueurs.",
+  "avis": "petite mise"
+ },
+ "id1500026872166884": {
+  "accroche": "Legare plante un but par match en ce moment, Barys encaisse.",
+  "lecture": "[FAIT] Nathan Legare a marqué 6 buts sur ses 5 derniers matchs, 22 au total. Traktor reste sur quatre victoires, dont un 6-2 ici même le 17 décembre. [ESTIM] Avec 3,1 buts attendus pour Traktor, Legare marque environ 4 fois sur 10, et le défenseur Dronov pointe près de 6 fois sur 10. [FEELING] Barys revoit débarquer le même bonhomme huit jours plus tard : pas le cadeau qu'ils avaient commandé.",
+  "cle": "Dronov a pointé dans 8 de ses 10 derniers matchs, 23 passes cette saison.",
+  "piege": "À l'extérieur, Traktor n'est qu'à 11 victoires pour 10 défaites, et une série de buteur finit toujours par s'arrêter.",
+  "avis": "petite mise"
+ },
+ "id1500026872166880": {
+  "accroche": "Derby du Tatarstan : 2,5 buts partout, bon courage.",
+  "lecture": "[FAIT] Les deux équipes restent sur deux et trois victoires, et Ak Bars avait gagné 3-2 le 18 décembre. [ESTIM] Le calcul donne 2,51 buts à 2,52 : même la calculatrice hausse les épaules. Belozyorov pointe un peu plus d'une fois sur deux. [FEELING] Un derby fermé, avec un but moche qui décide de tout.",
+  "cle": "Belozyorov : 33 points en 38 matchs, et 7 matchs sur 10 avec un point récemment.",
+  "piege": "Peu de buts attendus, donc peu de points à distribuer. À 52 %, ça reste presque pile ou face.",
+  "avis": "passer"
+ },
+ "401909097": {
+  "accroche": "Wembanyama au Garden pour Noël, New York sans son banc.",
+  "lecture": "[FAIT] San Antonio a gagné 14 de ses 17 matchs à l'extérieur, et Wembanyama tourne à 33 points sur ses 10 derniers. New York reste sur trois défaites en cinq matchs, avec McBride, Shamet, Clarkson et Diawara absents. Les Spurs jouent sans Fox ni Keldon Johnson. [ESTIM] Score attendu 104 à 109, et environ 64 % de chances pour San Antonio. [FEELING] Noël au Garden, Brunson va vouloir en mettre partout, quitte à prendre les tirs de ses copains blessés.",
+  "cle": "Brunson tire 21 fois par match et il est attendu à 25 points.",
+  "piege": "À 1,47 les Spurs sont déjà favoris pour tout le monde. Et Brunson à 24 points ou plus, c'est 17 fois sur 29 seulement.",
+  "avis": "petite mise"
+ },
+ "401909098": {
+  "accroche": "Boston : 11 victoires de suite et 13-2 à la maison.",
+  "lecture": "[FAIT] Les Celtics restent sur 11 victoires et n'ont perdu que 2 fois à domicile en 15 matchs. Miami est correct dehors (7 victoires, 6 défaites) avec Antetokounmpo à 25 points de moyenne récente. [ESTIM] Score attendu 117 à 110, et 67 % de chances pour Boston en tenant compte de la cote. [FEELING] C'est le favori le plus propre de la soirée, le genre de match où le Heat s'accroche deux quart-temps puis regarde passer le train.",
+  "cle": "Derrick White sort de 17,4 points de moyenne sur ses 5 derniers matchs.",
+  "piege": "À 1,43, la cote de Boston ne paie pas le risque : il faudrait au moins 1,57. Et White est à 16 réussites sur 29 pour cette ligne.",
+  "avis": "petite mise"
+ },
+ "401909099": {
+  "accroche": "Lakers sans Doncic, Sixers sans Embiid : le Noël des absents.",
+  "lecture": "[FAIT] Luka Doncic est annoncé absent, et ce sont 35 points par match qui restent au vestiaire. Philadelphie perd Embiid, LeBron James est incertain, et l'équipe n'a gagné qu'un de ses cinq derniers matchs. [ESTIM] Le modèle voit 115 à 110 pour Los Angeles, mais il juge l'équipe au complet. La cote de 1,94 dit pile ou face, et je la crois plus que lui. [FEELING] Si LeBron joue à Los Angeles un soir de Noël avec le maillot d'en face, je sors le pop-corn, pas le portefeuille.",
+  "cle": "Austin Reaves, 26 points de moyenne récente, porte l'attaque des Lakers.",
+  "piege": "Tout dépend de la présence de LeBron. Edgecombe reste sur 9,2 points de moyenne en 5 matchs, sous sa ligne de 12,5.",
+  "avis": "passer"
+ },
+ "401909100": {
+  "accroche": "Une infirmerie contre une autre, avec deux équipes de basket au milieu.",
+  "lecture": "[FAIT] Minnesota joue sans Edwards, DiVincenzo ni Shannon. Oklahoma City perd Holmgren, Jalen Williams, Wallace et Mitchell. Les Wolves ont gagné le seul face-à-face, 113 à 106. [ESTIM] Score attendu 114 à 111 et 63 % de chances pour Minnesota, cote comprise. [FEELING] Sans Holmgren au cercle, Gobert peut se régaler de ballons faciles, ce qui n'arrive pas tous les Noëls.",
+  "cle": "Gobert reste sur 12,6 points de moyenne en 5 matchs, et trois matchs de suite au-dessus de sa ligne.",
+  "piege": "Sur la saison, il n'a passé 10,5 points que 10 fois sur 29. Et Gilgeous-Alexander peut gagner un match tout seul.",
+  "avis": "petite mise"
+ },
+ "401909101": {
+  "accroche": "Golden State en pièces détachées, Denver veut sa revanche.",
+  "lecture": "[FAIT] Les Warriors jouent sans Butler, Porzingis, Green, Moody ni Melton, et Curry est incertain. Ils ont pourtant battu Denver deux fois cette saison, dont un 142-117 chez eux. [ESTIM] Le modèle dit match nul ou presque (115 à 116), la cote penche nettement pour Denver. [FEELING] Jamal Murray à 27 points de moyenne sur 5 matchs, contre une équipe décimée, un soir de Noël : il a dû mettre une croix dans son calendrier.",
+  "cle": "Murray est attendu à 25 points, avec 17 tirs par match.",
+  "piege": "Murray n'a passé 21,5 points que 5 fois sur ses 10 derniers matchs. Et si Curry joue, tout change : 31 points de moyenne récente.",
+  "avis": "petite mise"
+ }
+}
