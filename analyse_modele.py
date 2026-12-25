@@ -30,7 +30,7 @@ SEL = {"cote_min": 1.30, "cote_max": 2.00, "par_sport": 3, "proba_min": 0.50, "p
        "avantage_min": 0.03,   # règle de Hugo : chances >= 1 / cote + 3 points
        "ecart_max": 0.15,      # modèle plus de 15 points au-dessus de 1 / cote : il lui manque une info, on écarte
        "par_jour": 3,          # partie « safe » : 3 paris au plus, tous sports confondus, aucun si rien n'est assez bon
-       "large_ligue": 12, "large_marche": 4, "large_fun": 6,   # partie « tous les paris » : un par match, plus les paris fun
+       "large_ligue": 12, "large_marche": 4, "large_fun": 8,   # partie « tous les paris » : un par match, plus les paris fun
        "large_cote_min": 1.40,   # Hugo, 25/12/2026 : ne pas gratter des cotes à 1,30
        "info_marche": 1, "mise_max": 1.0, "mise_max_prouve": 3.0,
        "penalite_contre": 0.03, "marge_estimee": marches.MARGE_COTE}
@@ -493,6 +493,7 @@ def selection(cands: list, sel: dict | None = None) -> list:
 
 
 FUN = {"2 points ou plus"}
+FUN_MAX = {"Buteur": 4, "2 points ou plus": 3}   # par compétition ; 1 pour les autres marchés
 # marchés que Hugo veut en premier (25/12/2026) : points, buteurs et passeurs, points d'un joueur en NBA
 JOUEURS = {"Point": 0, "Points d'un joueur": 0, "Buteur": 0, "2 points ou plus": 0, "Passeur": 1}
 
@@ -538,8 +539,9 @@ def large(cands: list, safe: list, s: dict) -> list:
         gardes = {id(f) for f in out + safe}
         vus, fam = set(), defaultdict(int)
         for f in fs:
-            k, m = f["fixture"]["id"], f["market"].split(" (")[0]
-            if id(f) in gardes or k in vus or len(vus) >= s["large_fun"] or fam[m] >= max(2, s["large_fun"] // 2) \
+            m = f["market"].split(" (")[0]
+            k = (f["fixture"]["id"], m)   # un buteur et un joueur à 2 points ou plus peuvent sortir sur le même match
+            if id(f) in gardes or k in vus or len(vus) >= s["large_fun"] or fam[m] >= FUN_MAX.get(m, 1) \
                     or not (m in FUN or m == "Buteur" or f["market"].endswith("au 1er tiers (oui)")) \
                     or not (s["fun_min"] <= prix(f) <= s["fun_max"]) or f["real"] < s["fun_proba"]:
                 continue
