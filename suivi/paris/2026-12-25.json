@@ -4949,7 +4949,9 @@
    "partie": "large",
    "cote_mini": 2.1,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-25T21:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-25|NBA|401909099|Points d'un joueur|5124612",
@@ -5193,7 +5195,9 @@
    "partie": "large",
    "cote_mini": 1.9,
    "cote_repere": 1.61,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-25T21:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-25|KHL|id1500026872166878|Équipe marque au 1er tiers|Amur",
