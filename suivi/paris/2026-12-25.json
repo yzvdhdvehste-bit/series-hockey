@@ -3417,7 +3417,13 @@
    "partie": "large",
    "cote_mini": 1.63,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 1.5,
+   "cote_cloture": 1.5,
+   "clv": -0.02,
+   "cote_tombee": true,
+   "verifie": "2026-12-25T16:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-25|NBA|401909100|Vainqueur|MIN",
@@ -4697,7 +4703,9 @@
    "partie": "large",
    "cote_mini": 1.75,
    "cote_repere": 1.4,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-25T16:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-25|NBA|401909099|Vainqueur|LAL",
@@ -5594,5 +5602,6 @@
    "cote_repere": 2.5,
    "repere": "Unibet"
   }
- ]
+ ],
+ "requetes_controle": 1
 }
