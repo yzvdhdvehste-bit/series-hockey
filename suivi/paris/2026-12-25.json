@@ -1522,7 +1522,9 @@
    "partie": "large",
    "cote_mini": 1.72,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-25T18:35Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-25|KHL|id1500026872166882|Point|khl:Tolchinsky Sergei",
@@ -3174,7 +3176,9 @@
    "partie": "large",
    "cote_mini": 1.57,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-25T18:35Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-25|NBA|401909097|Vainqueur|SA",
