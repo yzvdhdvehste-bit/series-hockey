@@ -3951,7 +3951,8 @@
    "cote_mini": 1.66,
    "cote_repere": 1.45,
    "repere": "Unibet",
-   "verifie": "2026-12-25T21:30Z"
+   "verifie": "2026-12-26T02:36Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-25|NBA|401909101|Vainqueur|DEN",
@@ -4214,7 +4215,9 @@
    "cote_cloture": 1.52,
    "clv": 0.0,
    "cote_tombee": true,
-   "verifie": "2026-12-25T21:30Z"
+   "verifie": "2026-12-26T02:36Z",
+   "controle": "final",
+   "alerte": "forfait depuis ce matin : Rui Hachimura"
   },
   {
    "uid": "2026-12-25|NBA|401909100|Points d'un joueur|3032976",
