@@ -1,0 +1,35 @@
+[
+ {
+  "uid": "live-foot:401878731-mt-t",
+  "live": true,
+  "key": "foot:401878731",
+  "fixture_id": "401878731",
+  "date": "2026-12-26",
+  "heure": "16:15",
+  "sport": "Foot",
+  "league": "Premier League",
+  "home": "Tottenham Hotspur",
+  "away": "AFC Bournemouth",
+  "side": "t",
+  "team": "",
+  "market": "mt",
+  "market_label": "Live · +1,5 but en 1re mi-temps",
+  "ligne": 1.5,
+  "detail": "Plus de 1,5 but en 1re mi-temps",
+  "pourquoi": "Match très ouvert, il manque 1 but avant la pause",
+  "raisons": [
+   "📊 Tirs 5-1 · cadrés 1-1"
+  ],
+  "score_alerte": "1-0",
+  "buts_alerte": 1,
+  "el": 14.0,
+  "minute": "14'",
+  "proba": 0.737,
+  "real": 0.737,
+  "cote_mini": 1.36,
+  "statut": "en cours",
+  "joue": null,
+  "cote_hugo": null,
+  "message_id": 205
+ }
+]
