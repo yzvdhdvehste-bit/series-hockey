@@ -10312,7 +10312,10 @@
    "partie": "large",
    "cote_mini": 1.83,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T16:39Z",
+   "controle": "final",
+   "alerte": "sans Florian Wirtz au coup d'envoi"
   },
   {
    "uid": "2026-12-26|Premier League|401878731|Les deux équipes marquent|LDEM TOT–BOU",
@@ -10987,7 +10990,9 @@
    "partie": "large",
    "cote_mini": 3.29,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T16:39Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|Premier League|401878737|Buteur|197717",
