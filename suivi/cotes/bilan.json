@@ -1,7 +1,217 @@
 {
- "maj": "2026-12-25",
- "jours": 0,
+ "maj": "2026-12-26",
+ "jours": 1,
  "preuve_n": 100,
- "marches": [],
- "ligues": []
+ "marches": [
+  {
+   "sport": "Basket",
+   "marche": "Points 1er quart-temps",
+   "bookmaker": "Winamax",
+   "tout": {
+    "n": 18,
+    "reussite": 0.3889,
+    "chances": 0.5581,
+    "attendu_cote": 0.5335,
+    "rendement": -0.3983
+   },
+   "regle": null
+  },
+  {
+   "sport": "Basket",
+   "marche": "Points 1re mi-temps",
+   "bookmaker": "Winamax",
+   "tout": {
+    "n": 55,
+    "reussite": 0.7455,
+    "chances": 0.6129,
+    "attendu_cote": 0.5475,
+    "rendement": 0.1949
+   },
+   "regle": null
+  },
+  {
+   "sport": "Basket",
+   "marche": "Points 2e quart-temps",
+   "bookmaker": "Unibet",
+   "tout": {
+    "n": 7,
+    "reussite": 0.5714,
+    "chances": 0.5527,
+    "attendu_cote": 0.506,
+    "rendement": -0.0214
+   },
+   "regle": null
+  },
+  {
+   "sport": "Basket",
+   "marche": "Points 3e quart-temps",
+   "bookmaker": "Unibet",
+   "tout": {
+    "n": 7,
+    "reussite": 0.4286,
+    "chances": 0.6322,
+    "attendu_cote": 0.5031,
+    "rendement": -0.2543
+   },
+   "regle": null
+  },
+  {
+   "sport": "Basket",
+   "marche": "Points d'un joueur",
+   "bookmaker": "Unibet",
+   "tout": {
+    "n": 66,
+    "reussite": 0.5,
+    "chances": 0.5269,
+    "attendu_cote": 0.5429,
+    "rendement": -0.1852
+   },
+   "regle": null
+  },
+  {
+   "sport": "Basket",
+   "marche": "Vainqueur",
+   "bookmaker": "Winamax",
+   "tout": {
+    "n": 10,
+    "reussite": 0.5,
+    "chances": 0.5,
+    "attendu_cote": 0.5,
+    "rendement": -0.112
+   },
+   "regle": null
+  },
+  {
+   "sport": "Hockey",
+   "marche": "Les deux équipes marquent au 1er tiers",
+   "bookmaker": "Unibet",
+   "tout": {
+    "n": 8,
+    "reussite": 0.5,
+    "chances": 0.5,
+    "attendu_cote": 0.5001,
+    "rendement": -0.375
+   },
+   "regle": null
+  },
+  {
+   "sport": "Hockey",
+   "marche": "Équipe marque au 1er tiers",
+   "bookmaker": "Unibet",
+   "tout": {
+    "n": 8,
+    "reussite": 0.25,
+    "chances": 0.5236,
+    "attendu_cote": 0.5271,
+    "rendement": -0.6
+   },
+   "regle": null
+  }
+ ],
+ "ligues": [
+  {
+   "sport": "Basket",
+   "league": "NBA",
+   "marche": "Points 1er quart-temps",
+   "bookmaker": "Winamax",
+   "tout": {
+    "n": 18,
+    "reussite": 0.3889,
+    "chances": 0.5581,
+    "attendu_cote": 0.5335,
+    "rendement": -0.3983
+   }
+  },
+  {
+   "sport": "Basket",
+   "league": "NBA",
+   "marche": "Points 1re mi-temps",
+   "bookmaker": "Winamax",
+   "tout": {
+    "n": 55,
+    "reussite": 0.7455,
+    "chances": 0.6129,
+    "attendu_cote": 0.5475,
+    "rendement": 0.1949
+   }
+  },
+  {
+   "sport": "Basket",
+   "league": "NBA",
+   "marche": "Points 2e quart-temps",
+   "bookmaker": "Unibet",
+   "tout": {
+    "n": 7,
+    "reussite": 0.5714,
+    "chances": 0.5527,
+    "attendu_cote": 0.506,
+    "rendement": -0.0214
+   }
+  },
+  {
+   "sport": "Basket",
+   "league": "NBA",
+   "marche": "Points 3e quart-temps",
+   "bookmaker": "Unibet",
+   "tout": {
+    "n": 7,
+    "reussite": 0.4286,
+    "chances": 0.6322,
+    "attendu_cote": 0.5031,
+    "rendement": -0.2543
+   }
+  },
+  {
+   "sport": "Basket",
+   "league": "NBA",
+   "marche": "Points d'un joueur",
+   "bookmaker": "Unibet",
+   "tout": {
+    "n": 66,
+    "reussite": 0.5,
+    "chances": 0.5269,
+    "attendu_cote": 0.5429,
+    "rendement": -0.1852
+   }
+  },
+  {
+   "sport": "Basket",
+   "league": "NBA",
+   "marche": "Vainqueur",
+   "bookmaker": "Winamax",
+   "tout": {
+    "n": 10,
+    "reussite": 0.5,
+    "chances": 0.5,
+    "attendu_cote": 0.5,
+    "rendement": -0.112
+   }
+  },
+  {
+   "sport": "Hockey",
+   "league": "KHL",
+   "marche": "Les deux équipes marquent au 1er tiers",
+   "bookmaker": "Unibet",
+   "tout": {
+    "n": 8,
+    "reussite": 0.5,
+    "chances": 0.5,
+    "attendu_cote": 0.5001,
+    "rendement": -0.375
+   }
+  },
+  {
+   "sport": "Hockey",
+   "league": "KHL",
+   "marche": "Équipe marque au 1er tiers",
+   "bookmaker": "Unibet",
+   "tout": {
+    "n": 8,
+    "reussite": 0.25,
+    "chances": 0.5236,
+    "attendu_cote": 0.5271,
+    "rendement": -0.6
+   }
+  }
+ ]
 }
