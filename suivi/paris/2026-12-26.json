@@ -4218,7 +4218,9 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T21:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NBA|401910194|Points d'un joueur|3448",
@@ -9542,7 +9544,9 @@
    "partie": "large",
    "cote_mini": 1.84,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T21:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|Premier League|401878732|Les deux équipes marquent|LDEM NEW–MNC",
