@@ -5246,7 +5246,8 @@
    "cote_mini": 1.73,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T23:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NBA|401910193|Points d'un joueur|5211175",
@@ -9329,7 +9330,8 @@
    "cote_cloture": 1.56,
    "clv": -0.0449,
    "cote_tombee": true,
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T23:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NBA|401910189|Vainqueur|IND",
@@ -11944,7 +11946,8 @@
    "cote_mini": 1.65,
    "cote_repere": 1.41,
    "repere": "Unibet",
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T23:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NHL|2026020601|Point|8477404",
@@ -12428,7 +12431,8 @@
    "cote_mini": 1.7,
    "cote_repere": 1.46,
    "repere": "Unibet",
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T23:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NHL|2026020602|Point|8485366",
@@ -12678,7 +12682,8 @@
    "cote_mini": 1.7,
    "cote_repere": 1.46,
    "repere": "Unibet",
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T23:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NHL|2026020603|Point|8480002",
@@ -12918,7 +12923,8 @@
    "cote_mini": 1.75,
    "cote_repere": 1.57,
    "repere": "Unibet",
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T23:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NHL|2026020607|Point|8474600",
@@ -13160,7 +13166,8 @@
    "cote_mini": 1.66,
    "cote_repere": 1.43,
    "repere": "Unibet",
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T23:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NHL|2026020605|Point|8484873",
@@ -13645,7 +13652,8 @@
    "cote_mini": 1.7,
    "cote_repere": 1.4,
    "repere": "Unibet",
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T23:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NHL|2026020611|Point|8476881",
@@ -14542,7 +14550,8 @@
    "cote_cloture": 2.25,
    "clv": 0.0,
    "cote_tombee": true,
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T23:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NHL|2026020603|Buteur|8481559",
@@ -14781,7 +14790,8 @@
    "cote_mini": 2.57,
    "cote_repere": 2.1,
    "repere": "Unibet",
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T23:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NHL|2026020608|Buteur|8478864",
@@ -15030,7 +15040,8 @@
    "cote_mini": 2.54,
    "cote_repere": 1.94,
    "repere": "Unibet",
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T23:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NHL|2026020611|2 points ou plus|8484801",
@@ -16023,7 +16034,8 @@
    "cote_mini": 2.88,
    "cote_repere": 2.55,
    "repere": "Unibet",
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T23:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NHL|2026020601|2 points ou plus|8476453",
