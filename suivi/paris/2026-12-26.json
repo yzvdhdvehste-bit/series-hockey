@@ -8029,7 +8029,9 @@
    "partie": "large",
    "cote_mini": 1.66,
    "cote_repere": 1.4,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T19:37Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NBA|401910188|Vainqueur|ATL",
@@ -8288,7 +8290,9 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T19:37Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NBA|401910193|Vainqueur|DAL",
