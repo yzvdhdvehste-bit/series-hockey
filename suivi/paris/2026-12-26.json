@@ -6350,7 +6350,9 @@
    "partie": "large",
    "cote_mini": 1.78,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T11:38Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|KHL|id1500026872166886|Point|khl:Seroukh Daniil",
@@ -11184,7 +11186,13 @@
    "partie": "large",
    "cote_mini": 3.7,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 2.5,
+   "cote_cloture": 2.5,
+   "clv": 0.0,
+   "cote_tombee": true,
+   "verifie": "2026-12-26T11:38Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|Premier League|401879197|Buteur|301166",
@@ -16743,5 +16751,6 @@
    "cote_repere": null,
    "repere": null
   }
- ]
+ ],
+ "requetes_controle": 1
 }
