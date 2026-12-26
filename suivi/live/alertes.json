@@ -28,7 +28,7 @@
   "real": 0.737,
   "cote_mini": 1.36,
   "statut": "perdu",
-  "joue": null,
+  "joue": false,
   "cote_hugo": null,
   "message_id": 205,
   "score": "1-0",
