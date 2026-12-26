@@ -4732,7 +4732,8 @@
    "cote_mini": 1.71,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T22:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NBA|401910187|Points d'un joueur|4277905",
@@ -9061,7 +9062,8 @@
    "cote_cloture": 1.7,
    "clv": -0.0706,
    "cote_tombee": true,
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T22:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NBA|401910191|Vainqueur|ORL",
@@ -12186,7 +12188,8 @@
    "cote_mini": 1.71,
    "cote_repere": 1.5,
    "repere": "Unibet",
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T22:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NHL|2026020606|Point|8482809",
@@ -15523,7 +15526,8 @@
    "cote_mini": 2.91,
    "cote_repere": 2.5,
    "repere": "Unibet",
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T22:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NHL|2026020611|Buteur|8484801",
@@ -16265,7 +16269,8 @@
    "cote_mini": 2.88,
    "cote_repere": 2.4,
    "repere": "Unibet",
-   "verifie": "2026-12-26T21:32Z"
+   "verifie": "2026-12-26T22:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|KHL|id1500026872166888|Les deux équipes marquent au 1er tiers (oui)|Salavat Yulaev–Avtomobilist",
