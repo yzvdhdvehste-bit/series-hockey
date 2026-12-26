@@ -4476,7 +4476,8 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NBA|401910190|Points d'un joueur|5101761",
@@ -4730,7 +4731,8 @@
    "partie": "large",
    "cote_mini": 1.71,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NBA|401910187|Points d'un joueur|4277905",
@@ -5242,7 +5244,8 @@
    "partie": "large",
    "cote_mini": 1.73,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NBA|401910193|Points d'un joueur|5211175",
@@ -5499,7 +5502,8 @@
    "partie": "large",
    "cote_mini": 1.74,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NBA|401910192|Points d'un joueur|2595516",
@@ -5745,7 +5749,8 @@
    "partie": "large",
    "cote_mini": 1.74,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|Premier League|401879197|Tirs de l'équipe|tirs EVE",
@@ -8548,7 +8553,12 @@
    "partie": "large",
    "cote_mini": 1.83,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 1.66,
+   "cote_cloture": 1.66,
+   "clv": -0.0964,
+   "cote_tombee": true,
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NBA|401910192|Vainqueur|DET",
@@ -8790,7 +8800,12 @@
    "partie": "large",
    "cote_mini": 1.84,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 1.52,
+   "cote_cloture": 1.52,
+   "clv": -0.0197,
+   "cote_tombee": true,
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NBA|401910190|Vainqueur|BKN",
@@ -9041,7 +9056,12 @@
    "partie": "large",
    "cote_mini": 1.92,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 1.7,
+   "cote_cloture": 1.7,
+   "clv": -0.0706,
+   "cote_tombee": true,
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NBA|401910191|Vainqueur|ORL",
@@ -9302,7 +9322,12 @@
    "partie": "large",
    "cote_mini": 1.82,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 1.56,
+   "cote_cloture": 1.56,
+   "clv": -0.0449,
+   "cote_tombee": true,
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NBA|401910189|Vainqueur|IND",
@@ -11666,7 +11691,8 @@
    "partie": "large",
    "cote_mini": 1.63,
    "cote_repere": 1.4,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020608|Point|8478398",
@@ -11915,7 +11941,8 @@
    "partie": "large",
    "cote_mini": 1.65,
    "cote_repere": 1.41,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020601|Point|8477404",
@@ -12158,7 +12185,8 @@
    "partie": "large",
    "cote_mini": 1.71,
    "cote_repere": 1.5,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020606|Point|8482809",
@@ -12396,7 +12424,8 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": 1.46,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020602|Point|8485366",
@@ -12645,7 +12674,8 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": 1.46,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020603|Point|8480002",
@@ -12884,7 +12914,8 @@
    "partie": "large",
    "cote_mini": 1.75,
    "cote_repere": 1.57,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020607|Point|8474600",
@@ -13125,7 +13156,8 @@
    "partie": "large",
    "cote_mini": 1.66,
    "cote_repere": 1.43,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020605|Point|8484873",
@@ -13360,7 +13392,8 @@
    "partie": "large",
    "cote_mini": 1.76,
    "cote_repere": 1.4,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020604|Point|8479318",
@@ -13608,7 +13641,8 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": 1.4,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020611|Point|8476881",
@@ -13860,7 +13894,8 @@
    "partie": "large",
    "cote_mini": 1.87,
    "cote_repere": 1.56,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020609|Point|8480797",
@@ -14108,7 +14143,8 @@
    "partie": "large",
    "cote_mini": 1.87,
    "cote_repere": 1.49,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|KHL|id1500026872166892|Équipe marque au 1er tiers|Lokomotiv",
@@ -14498,7 +14534,12 @@
    "partie": "large",
    "cote_mini": 2.75,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 2.25,
+   "cote_cloture": 2.25,
+   "clv": 0.0,
+   "cote_tombee": true,
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020603|Buteur|8481559",
@@ -14736,7 +14777,8 @@
    "partie": "large",
    "cote_mini": 2.57,
    "cote_repere": 2.1,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020608|Buteur|8478864",
@@ -14984,7 +15026,8 @@
    "partie": "large",
    "cote_mini": 2.54,
    "cote_repere": 1.94,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020611|2 points ou plus|8484801",
@@ -15236,7 +15279,8 @@
    "partie": "large",
    "cote_mini": 2.86,
    "cote_repere": 2.45,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020601|Buteur|8476453",
@@ -15478,7 +15522,8 @@
    "partie": "large",
    "cote_mini": 2.91,
    "cote_repere": 2.5,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020611|Buteur|8484801",
@@ -15731,7 +15776,8 @@
    "partie": "large",
    "cote_mini": 2.63,
    "cote_repere": 2.1,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020603|2 points ou plus|8481559",
@@ -15972,7 +16018,8 @@
    "partie": "large",
    "cote_mini": 2.88,
    "cote_repere": 2.55,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|NHL|2026020601|2 points ou plus|8476453",
@@ -16217,7 +16264,8 @@
    "partie": "large",
    "cote_mini": 2.88,
    "cote_repere": 2.4,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-26T21:32Z"
   },
   {
    "uid": "2026-12-26|KHL|id1500026872166888|Les deux équipes marquent au 1er tiers (oui)|Salavat Yulaev–Avtomobilist",
@@ -16781,5 +16829,6 @@
    "repere": null
   }
  ],
- "requetes_controle": 1
+ "requetes_controle": 2,
+ "controle_soir": "2026-12-26T21:32Z"
 }
