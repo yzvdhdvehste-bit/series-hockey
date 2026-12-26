@@ -5944,7 +5944,9 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T14:08Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|Premier League|401878734|Tirs de l'équipe|tirs BHA",
@@ -6147,7 +6149,9 @@
    "partie": "large",
    "cote_mini": 1.74,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T14:08Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|Premier League|401878737|Tirs de l'équipe|tirs AVL",
@@ -10048,7 +10052,9 @@
    "partie": "large",
    "cote_mini": 1.83,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T14:08Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|Premier League|401878733|Les deux équipes marquent|LDEM HUL–LIV",
@@ -10564,7 +10570,9 @@
    "partie": "large",
    "cote_mini": 1.89,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T14:08Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|Premier League|401878732|Buteur|253989",
@@ -11399,7 +11407,9 @@
    "partie": "large",
    "cote_mini": 3.98,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-26T14:08Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-26|NHL|2026020610|Point|8479343",
