@@ -3688,7 +3688,8 @@
    "cote_cloture": 1.52,
    "clv": -0.0132,
    "cote_tombee": true,
-   "verifie": "2026-12-25T21:30Z"
+   "verifie": "2026-12-26T00:06Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-25|NBA|401909101|Points d'un joueur|3936299",
@@ -4472,7 +4473,8 @@
    "cote_mini": 1.83,
    "cote_repere": 1.69,
    "repere": "Unibet",
-   "verifie": "2026-12-25T21:30Z"
+   "verifie": "2026-12-26T00:06Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-25|NBA|401909097|Points d'un joueur|3934672",
