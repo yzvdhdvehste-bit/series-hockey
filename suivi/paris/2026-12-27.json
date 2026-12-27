@@ -5354,7 +5354,8 @@
    "cote_mini": 1.69,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T22:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NBA|401910201|Points d'un joueur|4683678",
@@ -6361,7 +6362,8 @@
    "cote_mini": 1.7,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T22:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NBA|401910206|Points d'un joueur|4433083",
@@ -6861,7 +6863,8 @@
    "cote_mini": 1.71,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T22:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NBA|401910202|Points d'un joueur|5037871",
@@ -7372,7 +7375,8 @@
    "cote_mini": 1.72,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T22:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NBA|401910198|Points d'un joueur|5101761",
@@ -7622,7 +7626,8 @@
    "cote_mini": 1.72,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T22:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NBA|401910195|Points d'un joueur|3202",
@@ -12074,7 +12079,8 @@
    "cote_mini": 1.94,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T22:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NHL|2026020615|Point|8480036",
@@ -13547,7 +13553,8 @@
    "cote_mini": 2.18,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T22:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NHL|2026020613|2 points ou plus|8477934",
@@ -13786,7 +13793,8 @@
    "cote_mini": 2.25,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T22:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|AHL|1029564|Buteur|5961",
@@ -18503,7 +18511,8 @@
    "cote_cloture": 1.74,
    "clv": -0.1149,
    "cote_tombee": true,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T22:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|Premier League|401878736|Les deux équipes marquent|LDEM COV–CHE",
