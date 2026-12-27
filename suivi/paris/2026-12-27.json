@@ -19237,7 +19237,10 @@
    "partie": "large",
    "cote_mini": 1.92,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-27T18:07Z",
+   "controle": "final",
+   "alerte": "sans Jean-Philippe Mateta au coup d'envoi"
   },
   {
    "uid": "2026-12-27|Premier League|401878736|Buteur|284960",
@@ -19635,7 +19638,9 @@
    "partie": "large",
    "cote_mini": 3.29,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-27T18:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|Premier League|401879195|Buteur|124091",
