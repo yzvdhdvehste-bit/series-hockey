@@ -10340,7 +10340,9 @@
    "partie": "large",
    "cote_mini": 1.81,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-27T21:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|AHL|1029558|Point|5437",
