@@ -574,7 +574,7 @@ def carte_du_jour(cands: list) -> list:
     for f in cands:
         fx = f["fixture"]
         M.setdefault((f["league"], fx["id"]), {"league": f["league"], "sport": sport_of(f["league"]), "fixture_id": fx["id"], "home": fx["home"],
-                     "away": fx["away"], "home_name": fx.get("home_name"), "away_name": fx.get("away_name"), "time_utc": fx.get("time_utc", ""),
+                     "away": fx["away"], "home_name": fx.get("home_name") or fx["home"], "away_name": fx.get("away_name") or fx["away"], "time_utc": fx.get("time_utc", ""),
                      "fiche": f.get("fiche")})
     return sorted(M.values(), key=lambda m: m["time_utc"])
 

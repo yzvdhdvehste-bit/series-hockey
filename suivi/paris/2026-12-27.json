@@ -268,8 +268,8 @@
    "fixture_id": "1029562",
    "home": "Toronto Marlies",
    "away": "Belleville Senators",
-   "home_name": null,
-   "away_name": null,
+   "home_name": "Toronto Marlies",
+   "away_name": "Belleville Senators",
    "time_utc": "2026-12-27T14:00:00-05:00",
    "fiche": {
     "attendu": [
@@ -648,8 +648,8 @@
    "fixture_id": "1029563",
    "home": "Utica Comets",
    "away": "Laval Rocket",
-   "home_name": null,
-   "away_name": null,
+   "home_name": "Utica Comets",
+   "away_name": "Laval Rocket",
    "time_utc": "2026-12-27T15:00:00-05:00",
    "fiche": {
     "attendu": [
@@ -789,8 +789,8 @@
    "fixture_id": "1029555",
    "home": "Chicago Wolves",
    "away": "Grand Rapids Griffins",
-   "home_name": null,
-   "away_name": null,
+   "home_name": "Chicago Wolves",
+   "away_name": "Grand Rapids Griffins",
    "time_utc": "2026-12-27T15:00:00-06:00",
    "fiche": {
     "attendu": [
@@ -924,8 +924,8 @@
    "fixture_id": "1029556",
    "home": "Coachella Valley Firebirds",
    "away": "Ontario Reign",
-   "home_name": null,
-   "away_name": null,
+   "home_name": "Coachella Valley Firebirds",
+   "away_name": "Ontario Reign",
    "time_utc": "2026-12-27T15:00:00-08:00",
    "fiche": {
     "attendu": [
@@ -1071,8 +1071,8 @@
    "fixture_id": "1029557",
    "home": "Lehigh Valley Phantoms",
    "away": "Hartford Wolf Pack",
-   "home_name": null,
-   "away_name": null,
+   "home_name": "Lehigh Valley Phantoms",
+   "away_name": "Hartford Wolf Pack",
    "time_utc": "2026-12-27T15:05:00-05:00",
    "fiche": {
     "attendu": [
@@ -1206,8 +1206,8 @@
    "fixture_id": "1029564",
    "home": "Wilkes-Barre/Scranton Penguins",
    "away": "Hershey Bears",
-   "home_name": null,
-   "away_name": null,
+   "home_name": "Wilkes-Barre/Scranton Penguins",
+   "away_name": "Hershey Bears",
    "time_utc": "2026-12-27T15:05:00-05:00",
    "fiche": {
     "attendu": [
@@ -1365,8 +1365,8 @@
    "fixture_id": "1029561",
    "home": "Springfield Thunderbirds",
    "away": "Providence Bruins",
-   "home_name": null,
-   "away_name": null,
+   "home_name": "Springfield Thunderbirds",
+   "away_name": "Providence Bruins",
    "time_utc": "2026-12-27T15:05:00-05:00",
    "fiche": {
     "attendu": [
@@ -1524,8 +1524,8 @@
    "fixture_id": "1029558",
    "home": "Rochester Americans",
    "away": "Syracuse Crunch",
-   "home_name": null,
-   "away_name": null,
+   "home_name": "Rochester Americans",
+   "away_name": "Syracuse Crunch",
    "time_utc": "2026-12-27T15:05:00-05:00",
    "fiche": {
     "attendu": [
@@ -1683,8 +1683,8 @@
    "fixture_id": "1029559",
    "home": "Rockford IceHogs",
    "away": "Iowa Wild",
-   "home_name": null,
-   "away_name": null,
+   "home_name": "Rockford IceHogs",
+   "away_name": "Iowa Wild",
    "time_utc": "2026-12-27T16:00:00-06:00",
    "fiche": {
     "attendu": [
@@ -1940,8 +1940,8 @@
    "fixture_id": "1029560",
    "home": "San Diego Gulls",
    "away": "Tucson Roadrunners",
-   "home_name": null,
-   "away_name": null,
+   "home_name": "San Diego Gulls",
+   "away_name": "Tucson Roadrunners",
    "time_utc": "2026-12-27T17:00:00-08:00",
    "fiche": {
     "attendu": [
@@ -2087,8 +2087,8 @@
    "fixture_id": "1029554",
    "home": "Bakersfield Condors",
    "away": "San Jose Barracuda",
-   "home_name": null,
-   "away_name": null,
+   "home_name": "Bakersfield Condors",
+   "away_name": "San Jose Barracuda",
    "time_utc": "2026-12-27T17:10:00-08:00",
    "fiche": {
     "attendu": [
