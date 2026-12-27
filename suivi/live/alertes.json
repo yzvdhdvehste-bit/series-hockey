@@ -119,5 +119,40 @@
   "mise": 1.0,
   "profit": 0.67,
   "regle_le": "2026-12-27"
+ },
+ {
+  "uid": "live-nhl:2026020611-marque-h",
+  "live": true,
+  "key": "nhl:2026020611",
+  "fixture_id": "2026020611",
+  "date": "2026-12-27",
+  "heure": "05:09",
+  "sport": "Hockey",
+  "league": "NHL",
+  "home": "Sharks",
+  "away": "Golden Knights",
+  "side": "h",
+  "team": "Sharks",
+  "market": "marque",
+  "market_label": "Live · Équipe qui marque",
+  "ligne": null,
+  "detail": "Sharks marque encore au moins 1 but (temps réglementaire)",
+  "pourquoi": "Sharks domine mais est mené",
+  "raisons": [
+   "📊 Tirs au but 10-8",
+   "🔥 6 tirs à 2 sur les 10 dernières minutes",
+   "🔁 Sharks : 11/28 victoires quand elle encaisse le 1er but (saison)"
+  ],
+  "score_alerte": "1-2",
+  "buts_alerte": 3,
+  "el": 26.4,
+  "minute": "P2 13:39",
+  "proba": 0.877,
+  "real": 0.877,
+  "cote_mini": 1.3,
+  "statut": "en cours",
+  "joue": null,
+  "cote_hugo": null,
+  "message_id": 210
  }
 ]
