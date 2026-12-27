@@ -85,13 +85,13 @@
  },
  "401910198": {
   "accroche": "Derby de New York entre deux équipes qui toussent.",
-  "lecture": "[FAIT] Les Knicks restent sur 4 défaites, mais avaient gagné le premier derby 103-90. Brooklyn a joué hier. Mikel Brown Jr. a dépassé 13,5 points dans 8 de ses 10 derniers matchs. [ESTIM] 111 à 106 pour New York. [FEELING] Les Knicks en crise au Garden, c'est le meilleur spectacle de la ville, et c'est moins cher que Broadway. Non, je rigole, c'est plus cher.",
+  "lecture": "[FAIT] Les Knicks restent sur 4 défaites, mais avaient gagné le premier derby 103-90. Brooklyn a joué hier. Mikel Brown Jr. a dépassé 13,5 points dans 8 de ses 10 derniers matchs. [ESTIM] 111 à 106 pour New York. [FEELING] Les Knicks en crise au Garden, c'est le meilleur spectacle de la ville, sans même payer Broadway.",
   "cle": "Brown Jr. tourne à 19,2 points sur ses 5 derniers matchs.",
-  "piege": "Sur la saison, il n'est qu'à 15 sur 26, et New York défend mieux à la maison.",
+  "piege": "Sur la saison, il n'est qu'à 15 sur 26, et il n'a que 2 points de marge sur sa ligne.",
   "avis": "petite mise"
  },
  "401910199": {
-  "accroche": "Orlando et Milwaukee : dix joueurs à l'infirmerie, au moins.",
+  "accroche": "Orlando et Milwaukee : neuf absents annoncés, et trois incertains.",
   "lecture": "[FAIT] Milwaukee reste sur 5 défaites et n'a gagné qu'un de ses 15 matchs à l'extérieur. Orlando joue sans Wagner ni Banchero, avec un match hier. [ESTIM] 115 à 108 pour Orlando. Da Silva est attendu à 13 points. [FEELING] Il faut regarder la feuille de match pour savoir qui est sur le terrain, mais Da Silva y sera longtemps.",
   "cle": "Da Silva a dépassé 11,5 points dans 20 de ses 28 matchs.",
   "piege": "Orlando est mauvais chez lui, 4 victoires et 9 défaites, et ses titulaires ont joué la veille.",
@@ -115,12 +115,12 @@
   "accroche": "New Jersey est à 16-5 chez lui, Boston n'a plus de gardien numéro un.",
   "lecture": "[FAIT] Les Devils ont gagné 16 de leurs 21 matchs à domicile et les deux face-à-face, 5-3 et 5-2. Boston joue sans Swayman ni Lindholm, et prend 12,8 minutes de pénalité par match. Les deux équipes ont joué hier. [ESTIM] 4 buts à 3 pour New Jersey. [FEELING] Jack Hughes plus une équipe qui passe sa vie au banc des punis : je vois bien où ça va.",
   "cle": "Hughes a pointé dans 17 de ses 21 matchs à domicile.",
-  "piege": "Il n'a pas fait 2 points sur ses 5 derniers matchs, et New Jersey reste sur 3 défaites.",
+  "piege": "Il n'a pas fait 2 points sur ses 5 derniers matchs, New Jersey reste sur 3 défaites, et DiPietro, attendu au but (non confirmé), est en forme.",
   "avis": "petite mise"
  },
  "2026020617": {
   "accroche": "Les Islanders sans gardien titulaire ni attaque, Ottawa à l'affût.",
-  "lecture": "[FAIT] New York joue sans Sorokin, Horvat, Palmieri ni Duclair, et a joué hier. Ottawa est à 11 victoires et 7 défaites dehors, et avait gagné 2-1. [ESTIM] 3,2 buts à 2,6 pour les Senators, et 62 % pour le point de Stützle, la meilleure chance NHL du soir. [FEELING] À force de compter les absents, l'entraîneur des Islanders va chausser les patins.",
+  "lecture": "[FAIT] New York joue sans Sorokin, Horvat, Palmieri ni Duclair, et a joué hier. Ottawa est à 11 victoires et 7 défaites dehors, et avait gagné 2-1. [ESTIM] 3,2 buts à 2,6 pour les Senators, et 62 % pour le point de Stützle, la meilleure chance de nos idées NHL du soir. [FEELING] À force de compter les absents, l'entraîneur des Islanders va chausser les patins.",
   "cle": "Stützle a pointé dans 26 de ses 38 matchs.",
   "piege": "Il joue un peu moins en ce moment, 19,7 minutes contre 20,9, et Ottawa sort de 3 défaites en 5 matchs.",
   "avis": "petite mise"
@@ -129,7 +129,7 @@
   "accroche": "Detroit favori sans Cunningham ni Duren, il faut m'expliquer.",
   "lecture": "[FAIT] Les Pistons jouent sans Cunningham (24 points par match), Duren ni Prince. Portland reste sur 3 défaites. Les deux équipes ont joué hier. [ESTIM] 111 à 109 pour Detroit, sans compter les absents : ça ne tient donc pas à grand-chose. [FEELING] Je laisse ce favori à ceux qui n'ont pas lu l'infirmerie.",
   "cle": "Henderson est attendu à 11 points pour une ligne à 9,5.",
-  "piege": "Detroit à 1,50 sans ses deux meilleurs joueurs, c'est cher.",
+  "piege": "Detroit à 1,50 sans Cunningham ni Duren, c'est cher.",
   "avis": "passer"
  },
  "401910202": {
@@ -141,7 +141,7 @@
  },
  "2026020618": {
   "accroche": "Le match le plus fou de la nuit : 7,1 buts attendus.",
-  "lecture": "[FAIT] Les deux équipes ont marqué au 1er tiers dans 8 des 10 derniers matchs d'Anaheim. Gauthier a mis 4 buts sur 5 matchs, et joue 2 minutes de plus que d'habitude. Le Colorado est sans son gardien Blackwood. [ESTIM] 3,9 buts à 3,3 pour l'Avalanche. [FEELING] Deux équipes qui attaquent, des gardiens remplaçants : prévois du café, ça va durer jusqu'à 4 h 30 et tu ne regretteras pas.",
+  "lecture": "[FAIT] Les deux équipes ont marqué au 1er tiers dans 8 des 10 derniers matchs d'Anaheim. Gauthier a mis 4 buts sur 5 matchs, et joue 2 minutes de plus que d'habitude. Le Colorado est sans son gardien Blackwood. [ESTIM] 3,9 buts à 3,3 pour l'Avalanche. [FEELING] Deux équipes qui attaquent, un gardien remplaçant dans l'histoire : prévois du café, ça va durer jusqu'à 4 h 30 et tu ne regretteras pas.",
   "cle": "Gauthier marque un match sur deux : 20 sur 38, avec 4 tirs par match.",
   "piege": "Le Colorado avait gagné 4-0 à l'aller. À 1,93 en repère, il faudrait 2,29 pour Gauthier.",
   "avis": "petite mise"
