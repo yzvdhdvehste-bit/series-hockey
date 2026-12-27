@@ -5601,7 +5601,8 @@
    "cote_mini": 1.7,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T23:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NBA|401910204|Points d'un joueur|4431671",
@@ -7114,7 +7115,8 @@
    "cote_mini": 1.72,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T23:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NBA|401910199|Points d'un joueur|4702382",
@@ -8378,7 +8380,8 @@
    "cote_mini": 1.7,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T23:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|AHL|1029555|Point|10468",
@@ -12328,7 +12331,8 @@
    "cote_mini": 1.96,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T23:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NHL|2026020616|Point|8479987",
@@ -12582,7 +12586,8 @@
    "cote_mini": 1.86,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T23:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|AHL|1029563|Point|10978",
@@ -15025,7 +15030,8 @@
    "cote_mini": 2.83,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T23:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|AHL|1029561|Buteur|7079",
@@ -15779,7 +15785,8 @@
    "cote_mini": 2.56,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T23:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|AHL|1029564|2 points ou plus|5961",
@@ -16296,7 +16303,8 @@
    "cote_mini": 2.61,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T23:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|KHL|id1500026872166896|Buteur|khl:Aimurzin Danil",
@@ -17748,7 +17756,8 @@
    "cote_cloture": 1.5,
    "clv": 0.0,
    "cote_tombee": true,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-27T23:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NBA|401910206|Vainqueur|LAL",
