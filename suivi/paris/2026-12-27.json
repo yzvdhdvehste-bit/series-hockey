@@ -18713,7 +18713,13 @@
    "partie": "large",
    "cote_mini": 1.81,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 1.6,
+   "cote_cloture": 1.6,
+   "clv": 0.0125,
+   "cote_tombee": true,
+   "verifie": "2026-12-27T13:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|Premier League|401879195|Les deux équipes marquent|LDEM MAN–NFO",
@@ -19416,7 +19422,13 @@
    "partie": "large",
    "cote_mini": 3.15,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 2.0,
+   "cote_cloture": 2.0,
+   "clv": 0.0,
+   "cote_tombee": true,
+   "verifie": "2026-12-27T13:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|Premier League|401878735|Buteur|231182",
@@ -20999,5 +21011,6 @@
    "cote_repere": null,
    "repere": null
   }
- ]
+ ],
+ "requetes_controle": 1
 }
