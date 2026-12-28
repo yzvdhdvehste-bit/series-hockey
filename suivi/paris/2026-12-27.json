@@ -6114,7 +6114,8 @@
    "cote_mini": 1.7,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-28T00:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NBA|401910197|Points d'un joueur|3032977",
@@ -9125,7 +9126,8 @@
    "cote_mini": 1.72,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-28T00:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|AHL|1029554|Point|9251",
@@ -14783,7 +14785,8 @@
    "cote_mini": 2.83,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-28T00:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NHL|2026020615|Buteur|8482740",
@@ -20160,7 +20163,8 @@
    "cote_mini": 2.29,
    "cote_repere": 1.93,
    "repere": "Unibet",
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-28T00:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NHL|2026020618|Les deux équipes marquent au 1er tiers (oui)|ANA–COL",
@@ -20336,7 +20340,8 @@
    "cote_cloture": 2.15,
    "clv": 0.0,
    "cote_tombee": true,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-28T00:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|AHL|1029554|Les deux équipes marquent au 1er tiers (oui)|Bakersfield Condors–San Jose Barracuda",
@@ -20533,7 +20538,8 @@
    "cote_cloture": 2.35,
    "clv": 0.0,
    "cote_tombee": true,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-28T00:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|KHL|id1500026872166896|Les deux équipes marquent au 1er tiers (oui)|SKA–Dragons",
