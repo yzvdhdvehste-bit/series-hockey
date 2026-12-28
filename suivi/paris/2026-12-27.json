@@ -5861,7 +5861,8 @@
    "cote_mini": 1.7,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-28T00:37Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NBA|401910203|Points d'un joueur|3133603",
@@ -18276,7 +18277,8 @@
    "cote_cloture": 1.78,
    "clv": -0.0787,
    "cote_tombee": true,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-28T00:37Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NBA|401910200|Vainqueur|UTAH",
