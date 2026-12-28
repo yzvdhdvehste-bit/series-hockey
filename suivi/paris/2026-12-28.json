@@ -3004,7 +3004,8 @@
    "partie": "large",
    "cote_mini": 1.69,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|NBA|401910210|Points d'un joueur|4431767",
@@ -3254,7 +3255,8 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|NBA|401910208|Points d'un joueur|4066354",
@@ -3493,7 +3495,8 @@
    "partie": "large",
    "cote_mini": 1.71,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|NBA|401910209|Points d'un joueur|4397040",
@@ -3755,7 +3758,8 @@
    "partie": "large",
    "cote_mini": 1.71,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|KHL|id1500026872166906|Point|khl:Morozov Ivan D.",
@@ -4476,7 +4480,8 @@
    "partie": "large",
    "cote_mini": 1.74,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|NHL|2026020623|Point|8480830",
@@ -4716,7 +4721,8 @@
    "partie": "large",
    "cote_mini": 1.76,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|NHL|2026020620|Point|8484145",
@@ -4958,7 +4964,8 @@
    "partie": "large",
    "cote_mini": 1.75,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|NHL|2026020624|Point|8484227",
@@ -5196,7 +5203,8 @@
    "partie": "large",
    "cote_mini": 1.85,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|NHL|2026020625|Point|8482124",
@@ -5445,7 +5453,8 @@
    "partie": "large",
    "cote_mini": 1.86,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|AHL|1029565|Point|8711",
@@ -6421,7 +6430,8 @@
    "partie": "large",
    "cote_mini": 1.9,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|KHL|id1500026872166902|Point|khl:Polunin Alexander",
@@ -7610,7 +7620,8 @@
    "partie": "large",
    "cote_mini": 2.22,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|NHL|2026020624|2 points ou plus|8484801",
@@ -7848,7 +7859,8 @@
    "partie": "large",
    "cote_mini": 2.59,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|NHL|2026020625|2 points ou plus|8478550",
@@ -8097,7 +8109,8 @@
    "partie": "large",
    "cote_mini": 2.92,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|KHL|id1500026872166906|Buteur|khl:Todd Nathan",
@@ -9756,7 +9769,12 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 1.52,
+   "cote_cloture": 1.52,
+   "clv": -0.0789,
+   "cote_tombee": true,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|NHL|2026020624|Buteur|8478398",
@@ -9994,7 +10012,8 @@
    "partie": "large",
    "cote_mini": 2.4,
    "cote_repere": 1.94,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|NHL|2026020622|Buteur|8477934",
@@ -10241,7 +10260,8 @@
    "partie": "large",
    "cote_mini": 2.37,
    "cote_repere": 2.05,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|NHL|2026020624|Les deux équipes marquent au 1er tiers (oui)|WPG–SJS",
@@ -10406,7 +10426,12 @@
    "partie": "large",
    "cote_mini": 2.84,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 2.25,
+   "cote_cloture": 2.25,
+   "clv": 0.0,
+   "cote_tombee": true,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|NHL|2026020619|Buteur|8478864",
@@ -10898,7 +10923,8 @@
    "partie": "large",
    "cote_mini": 2.73,
    "cote_repere": 2.1,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|AHL|1029566|Les deux équipes marquent au 1er tiers (oui)|Cleveland Monsters–Charlotte Checkers",
@@ -11053,7 +11079,12 @@
    "partie": "large",
    "cote_mini": 3.36,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 2.55,
+   "cote_cloture": 2.55,
+   "clv": 0.0,
+   "cote_tombee": true,
+   "verifie": "2026-12-28T21:31Z"
   },
   {
    "uid": "2026-12-28|KHL|id1500026872166906|Les deux équipes marquent au 1er tiers (oui)|Salavat Yulaev–Metallurg Mg",
@@ -11229,5 +11260,7 @@
    "cote_repere": 2.35,
    "repere": "Unibet"
   }
- ]
+ ],
+ "requetes_controle": 1,
+ "controle_soir": "2026-12-28T21:31Z"
 }
