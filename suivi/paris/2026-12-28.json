@@ -4242,7 +4242,9 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-28T18:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-28|NHL|2026020621|Point|8477495",
@@ -10646,7 +10648,9 @@
    "partie": "large",
    "cote_mini": 2.65,
    "cote_repere": 2.05,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-28T18:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-28|NHL|2026020625|Buteur|8477960",
