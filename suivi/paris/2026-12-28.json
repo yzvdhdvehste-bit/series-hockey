@@ -3005,7 +3005,8 @@
    "cote_mini": 1.69,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-28T21:31Z"
+   "verifie": "2026-12-28T23:38Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-28|NBA|401910210|Points d'un joueur|4431767",
@@ -9781,7 +9782,8 @@
    "cote_cloture": 1.52,
    "clv": -0.0789,
    "cote_tombee": true,
-   "verifie": "2026-12-28T21:31Z"
+   "verifie": "2026-12-28T23:38Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-28|NHL|2026020624|Buteur|8478398",
