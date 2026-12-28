@@ -383,10 +383,16 @@
   "proba": 0.632,
   "real": 0.632,
   "cote_mini": 1.58,
-  "statut": "en cours",
+  "statut": "gagné",
   "joue": null,
   "cote_hugo": null,
-  "message_id": 221
+  "message_id": 221,
+  "score": "3-2",
+  "cote": 1.58,
+  "cote_source": "estimée",
+  "mise": 1.0,
+  "profit": 0.58,
+  "regle_le": "2026-12-28"
  },
  {
   "uid": "live-nhl:2026020617-marque-a",
