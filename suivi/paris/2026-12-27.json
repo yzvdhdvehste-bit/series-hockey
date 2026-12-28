@@ -6620,7 +6620,8 @@
    "cote_mini": 1.7,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-28T01:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NBA|401910200|Points d'un joueur|4397077",
@@ -8134,7 +8135,8 @@
    "cote_mini": 1.73,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-28T01:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-27|NHL|2026020617|Point|8482116",
@@ -18017,7 +18019,9 @@
    "cote_cloture": 1.58,
    "clv": 0.0,
    "cote_tombee": true,
-   "verifie": "2026-12-27T21:30Z"
+   "verifie": "2026-12-28T01:07Z",
+   "controle": "final",
+   "alerte": "forfait depuis ce matin : Luka Doncic"
   },
   {
    "uid": "2026-12-27|NBA|401910204|Vainqueur|MIN",
