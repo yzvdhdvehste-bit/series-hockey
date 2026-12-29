@@ -591,5 +591,40 @@
   "joue": null,
   "cote_hugo": null,
   "message_id": 229
+ },
+ {
+  "uid": "live-nhl:2026020621-marque-h",
+  "live": true,
+  "key": "nhl:2026020621",
+  "fixture_id": "2026020621",
+  "date": "2026-12-29",
+  "heure": "03:10",
+  "sport": "Hockey",
+  "league": "NHL",
+  "home": "Panthers",
+  "away": "Predators",
+  "side": "h",
+  "team": "Panthers",
+  "market": "marque",
+  "market_label": "Live · Équipe qui marque",
+  "ligne": null,
+  "detail": "Panthers marque encore au moins 1 but (temps réglementaire)",
+  "pourquoi": "Panthers pousse à égalité",
+  "raisons": [
+   "📊 Tirs au but 27-22",
+   "🔥 11 tirs à 7 sur les 10 dernières minutes",
+   "🔁 Panthers : 6/18 victoires quand elle encaisse le 1er but (saison)"
+  ],
+  "score_alerte": "1-1",
+  "buts_alerte": 2,
+  "el": 40.9,
+  "minute": "P3 19:05",
+  "proba": 0.665,
+  "real": 0.665,
+  "cote_mini": 1.5,
+  "statut": "en cours",
+  "joue": null,
+  "cote_hugo": null,
+  "message_id": 230
  }
 ]
