@@ -5680,7 +5680,8 @@
    "cote_mini": 1.7,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-29T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NBA|401910216|Points d'un joueur|4683778",
@@ -6701,7 +6702,8 @@
    "cote_mini": 1.76,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-29T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|Premier League|401879190|Tirs de l'équipe|tirs LEE",
@@ -8352,7 +8354,8 @@
    "cote_mini": 1.74,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-29T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NHL|2026020634|Point|8483431",
@@ -8840,7 +8843,8 @@
    "cote_mini": 1.7,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-29T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NHL|2026020629|Point|8482109",
@@ -9096,7 +9100,8 @@
    "cote_mini": 1.7,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-29T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NHL|2026020631|Point|8474141",
@@ -9832,7 +9837,8 @@
    "cote_mini": 1.85,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-29T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NHL|2026020633|Point|8475754",
@@ -12001,7 +12007,8 @@
    "cote_mini": 1.98,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-29T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NHL|2026020636|Buteur|8483445",
@@ -16387,7 +16394,8 @@
    "cote_mini": 1.7,
    "cote_repere": 1.6,
    "repere": "Unibet",
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-29T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NBA|401910219|Vainqueur|HOU",
@@ -16886,7 +16894,8 @@
    "cote_mini": 1.67,
    "cote_repere": 1.46,
    "repere": "Unibet",
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-29T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NBA|401910214|Vainqueur|DAL",
@@ -17396,7 +17405,8 @@
    "cote_cloture": 1.82,
    "clv": 0.0,
    "cote_tombee": true,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-29T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|Premier League|401879192|Les deux équipes marquent|LDEM EVE–MNC",
@@ -18722,7 +18732,8 @@
    "cote_cloture": 2.55,
    "clv": 0.0,
    "cote_tombee": true,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-29T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|KHL|id1500026872166914|Les deux équipes marquent au 1er tiers (oui)|SKA–Dragons",
