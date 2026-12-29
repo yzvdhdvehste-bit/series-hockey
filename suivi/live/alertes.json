@@ -517,10 +517,16 @@
   "proba": 0.864,
   "real": 0.864,
   "cote_mini": 1.3,
-  "statut": "en cours",
+  "statut": "gagné",
   "joue": null,
   "cote_hugo": null,
-  "message_id": 227
+  "message_id": 227,
+  "score": "3-2",
+  "cote": 1.3,
+  "cote_source": "estimée",
+  "mise": 1.0,
+  "profit": 0.3,
+  "regle_le": "2026-12-29"
  },
  {
   "uid": "live-nhl:2026020622-marque-h",
@@ -634,9 +640,15 @@
   "proba": 0.665,
   "real": 0.665,
   "cote_mini": 1.5,
-  "statut": "en cours",
+  "statut": "gagné",
   "joue": null,
   "cote_hugo": null,
-  "message_id": 230
+  "message_id": 230,
+  "score": "3-2",
+  "cote": 1.5,
+  "cote_source": "estimée",
+  "mise": 1.0,
+  "profit": 0.5,
+  "regle_le": "2026-12-29"
  }
 ]
