@@ -5461,7 +5461,8 @@
    "cote_mini": 1.86,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-28T21:31Z"
+   "verifie": "2026-12-29T01:35Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-28|AHL|1029565|Point|8711",
@@ -8120,7 +8121,8 @@
    "cote_mini": 2.92,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-28T21:31Z"
+   "verifie": "2026-12-29T01:35Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-28|KHL|id1500026872166906|Buteur|khl:Todd Nathan",
@@ -10938,7 +10940,8 @@
    "cote_mini": 2.73,
    "cote_repere": 2.1,
    "repere": "Unibet",
-   "verifie": "2026-12-28T21:31Z"
+   "verifie": "2026-12-29T01:35Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-28|AHL|1029566|Les deux équipes marquent au 1er tiers (oui)|Cleveland Monsters–Charlotte Checkers",
