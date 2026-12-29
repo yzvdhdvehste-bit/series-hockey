@@ -6896,7 +6896,9 @@
    "partie": "large",
    "cote_mini": 1.76,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-29T18:38Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|KHL|id1500026872166914|Point|khl:Glotov Vasily",
@@ -17866,7 +17868,10 @@
    "partie": "large",
    "cote_mini": 2.02,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-29T18:38Z",
+   "controle": "final",
+   "alerte": "sans James Maddison au coup d'envoi"
   },
   {
    "uid": "2026-12-29|Premier League|401879190|Buteur|197717",
@@ -18073,7 +18078,9 @@
    "partie": "large",
    "cote_mini": 3.31,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-29T18:38Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|KHL|id1500026872166918|Équipe marque au 1er tiers|CSKA",
@@ -19228,5 +19235,6 @@
    "cote_repere": null,
    "repere": null
   }
- ]
+ ],
+ "requetes_controle": 1
 }
