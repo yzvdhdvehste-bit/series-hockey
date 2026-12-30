@@ -5837,7 +5837,8 @@
    "cote_mini": 1.74,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-30T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|Premier League|401879194|Tirs de l'équipe|tirs AVL",
@@ -6944,7 +6945,8 @@
    "cote_mini": 1.75,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-30T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|AHL|1029580|Point|9251",
@@ -12346,7 +12348,8 @@
    "cote_mini": 3.5,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-30T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|NHL|2026020639|2 points ou plus|8480803",
@@ -16952,7 +16955,8 @@
    "cote_cloture": 2.5,
    "clv": 0.0,
    "cote_tombee": true,
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-30T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|NHL|2026020638|Buteur|8479420",
@@ -17201,7 +17205,8 @@
    "cote_mini": 2.71,
    "cote_repere": 2.1,
    "repere": "Unibet",
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-30T23:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|KHL|id1500026872166922|Les deux équipes marquent au 1er tiers (oui)|Avtomobilist–Metallurg Mg",
