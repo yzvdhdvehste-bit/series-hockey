@@ -6034,7 +6034,9 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T19:21Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|Premier League|401879187|Tirs de l'équipe|tirs NEW",
@@ -14028,7 +14030,10 @@
    "partie": "large",
    "cote_mini": 1.81,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T19:21Z",
+   "controle": "final",
+   "alerte": "sans João Pedro au coup d'envoi"
   },
   {
    "uid": "2026-12-30|Premier League|401879193|Les deux équipes marquent|LDEM CRY–BOU",
@@ -15013,7 +15018,10 @@
    "partie": "large",
    "cote_mini": 2.59,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T19:21Z",
+   "retire": "remplaçant",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|Premier League|401879194|Buteur|308524",
@@ -15220,7 +15228,9 @@
    "partie": "large",
    "cote_mini": 3.0,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T19:21Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|Premier League|401879191|Buteur|231182",
