@@ -5584,7 +5584,8 @@
    "cote_mini": 1.73,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-30T23:39Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|NBA|401910220|Points d'un joueur|4066372",
@@ -9427,7 +9428,8 @@
    "cote_mini": 1.86,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-30T23:39Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|AHL|1029575|Point|6489",
@@ -12591,7 +12593,8 @@
    "cote_mini": 3.34,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-30T23:39Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|KHL|id1500026872166928|Buteur|khl:Galimov Artyom",
@@ -16602,7 +16605,8 @@
    "cote_mini": 2.13,
    "cote_repere": 1.7,
    "repere": "Unibet",
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-30T23:39Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|NHL|2026020640|Les deux équipes marquent au 1er tiers (oui)|VAN–SEA",
