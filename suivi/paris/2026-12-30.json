@@ -6237,7 +6237,9 @@
    "partie": "large",
    "cote_mini": 1.74,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T18:35Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|Premier League|401879191|Tirs de l'équipe|tirs ARS",
@@ -6439,7 +6441,9 @@
    "partie": "large",
    "cote_mini": 1.92,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T18:35Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|AHL|1029578|Point|5927",
@@ -14282,7 +14286,13 @@
    "partie": "large",
    "cote_mini": 1.81,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 1.55,
+   "cote_cloture": 1.55,
+   "clv": -0.0065,
+   "cote_tombee": true,
+   "verifie": "2026-12-30T18:35Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|Premier League|401878730|Les deux équipes marquent|LDEM COV–BRE",
@@ -14540,7 +14550,13 @@
    "partie": "large",
    "cote_mini": 1.83,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 1.56,
+   "cote_cloture": 1.56,
+   "clv": -0.0449,
+   "cote_tombee": true,
+   "verifie": "2026-12-30T18:35Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|Premier League|401879188|Les deux équipes marquent|LDEM MAN–SUN",
@@ -14798,7 +14814,13 @@
    "partie": "large",
    "cote_mini": 1.92,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 1.76,
+   "cote_cloture": 1.76,
+   "clv": -0.0909,
+   "cote_tombee": true,
+   "verifie": "2026-12-30T18:35Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|Premier League|401879189|Buteur|284960",
@@ -15403,7 +15425,13 @@
    "partie": "large",
    "cote_mini": 3.42,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 2.15,
+   "cote_cloture": 2.15,
+   "clv": 0.0,
+   "cote_tombee": true,
+   "verifie": "2026-12-30T18:35Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|Premier League|401879188|Buteur|124091",
@@ -15608,7 +15636,13 @@
    "partie": "large",
    "cote_mini": 3.6,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 2.25,
+   "cote_cloture": 2.25,
+   "clv": 0.0222,
+   "cote_tombee": true,
+   "verifie": "2026-12-30T18:35Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|KHL|id1500026872166924|Équipe marque au 1er tiers|Amur",
@@ -17692,5 +17726,6 @@
    "cote_repere": null,
    "repere": null
   }
- ]
+ ],
+ "requetes_controle": 1
 }
