@@ -4560,7 +4560,8 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|NBA|401910225|Points d'un joueur|4432639",
@@ -4811,7 +4812,8 @@
    "partie": "large",
    "cote_mini": 1.71,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|NBA|401910223|Points d'un joueur|3136193",
@@ -5055,7 +5057,8 @@
    "partie": "large",
    "cote_mini": 1.72,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|NBA|401910224|Points d'un joueur|4433627",
@@ -5308,7 +5311,8 @@
    "partie": "large",
    "cote_mini": 1.73,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|NBA|401910221|Points d'un joueur|5093267",
@@ -5579,7 +5583,8 @@
    "partie": "large",
    "cote_mini": 1.73,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|NBA|401910220|Points d'un joueur|4066372",
@@ -5831,7 +5836,8 @@
    "partie": "large",
    "cote_mini": 1.74,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|Premier League|401879194|Tirs de l'équipe|tirs AVL",
@@ -6937,7 +6943,8 @@
    "partie": "large",
    "cote_mini": 1.75,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|AHL|1029580|Point|9251",
@@ -7441,7 +7448,8 @@
    "partie": "large",
    "cote_mini": 1.79,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|NHL|2026020641|Point|8479318",
@@ -7687,7 +7695,8 @@
    "partie": "large",
    "cote_mini": 1.76,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|AHL|1029577|Point|5437",
@@ -9415,7 +9424,8 @@
    "partie": "large",
    "cote_mini": 1.86,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|AHL|1029575|Point|6489",
@@ -10867,7 +10877,8 @@
    "partie": "large",
    "cote_mini": 2.96,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|AHL|1029578|Buteur|9189",
@@ -12083,7 +12094,8 @@
    "partie": "large",
    "cote_mini": 3.24,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|NHL|2026020638|2 points ou plus|8479314",
@@ -12333,7 +12345,8 @@
    "partie": "large",
    "cote_mini": 3.5,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|NHL|2026020639|2 points ou plus|8480803",
@@ -12574,7 +12587,8 @@
    "partie": "large",
    "cote_mini": 3.34,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|KHL|id1500026872166928|Buteur|khl:Galimov Artyom",
@@ -13534,7 +13548,8 @@
    "partie": "large",
    "cote_mini": 3.56,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|NBA|401910223|Vainqueur|PHX",
@@ -13774,7 +13789,12 @@
    "partie": "large",
    "cote_mini": 1.82,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 1.6,
+   "cote_cloture": 1.6,
+   "clv": -0.075,
+   "cote_tombee": true,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|Premier League|401879189|Les deux équipes marquent|LDEM IPS–CHE",
@@ -16578,7 +16598,8 @@
    "partie": "large",
    "cote_mini": 2.13,
    "cote_repere": 1.7,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|NHL|2026020640|Les deux équipes marquent au 1er tiers (oui)|VAN–SEA",
@@ -16753,7 +16774,12 @@
    "partie": "large",
    "cote_mini": 2.72,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 2.25,
+   "cote_cloture": 2.25,
+   "clv": -0.0222,
+   "cote_tombee": true,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|AHL|1029577|Les deux équipes marquent au 1er tiers (oui)|Hershey Bears–Rochester Americans",
@@ -16921,7 +16947,12 @@
    "partie": "large",
    "cote_mini": 3.17,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 2.5,
+   "cote_cloture": 2.5,
+   "clv": 0.0,
+   "cote_tombee": true,
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|NHL|2026020638|Buteur|8479420",
@@ -17169,7 +17200,8 @@
    "partie": "large",
    "cote_mini": 2.71,
    "cote_repere": 2.1,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-30T21:31Z"
   },
   {
    "uid": "2026-12-30|KHL|id1500026872166922|Les deux équipes marquent au 1er tiers (oui)|Avtomobilist–Metallurg Mg",
@@ -17739,5 +17771,6 @@
    "repere": null
   }
  ],
- "requetes_controle": 1
+ "requetes_controle": 2,
+ "controle_soir": "2026-12-30T21:31Z"
 }
