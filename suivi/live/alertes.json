@@ -885,10 +885,16 @@
   "proba": 0.825,
   "real": 0.825,
   "cote_mini": 1.3,
-  "statut": "en cours",
+  "statut": "gagné",
   "joue": null,
   "cote_hugo": null,
-  "message_id": 241
+  "message_id": 241,
+  "score": "5-3",
+  "cote": 1.3,
+  "cote_source": "estimée",
+  "mise": 1.0,
+  "profit": 0.3,
+  "regle_le": "2026-12-30"
  },
  {
   "uid": "live-nhl:2026020633-marque-a",
@@ -920,10 +926,16 @@
   "proba": 0.542,
   "real": 0.542,
   "cote_mini": 1.85,
-  "statut": "en cours",
+  "statut": "gagné",
   "joue": null,
   "cote_hugo": null,
-  "message_id": 242
+  "message_id": 242,
+  "score": "5-3",
+  "cote": 1.85,
+  "cote_source": "estimée",
+  "mise": 1.0,
+  "profit": 0.85,
+  "regle_le": "2026-12-30"
  },
  {
   "uid": "live-nhl:2026020636-marque-h",
