@@ -5171,7 +5171,8 @@
    "cote_mini": 1.7,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-30T02:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NBA|401910217|Points d'un joueur|3064514",
@@ -5422,7 +5423,8 @@
    "cote_mini": 1.7,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-30T02:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NBA|401910212|Points d'un joueur|4433287",
@@ -8118,7 +8120,8 @@
    "cote_mini": 1.72,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-30T02:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NHL|2026020627|Point|8482116",
@@ -12261,7 +12264,8 @@
    "cote_mini": 2.11,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-30T02:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NHL|2026020634|Buteur|8481559",
@@ -13496,7 +13500,8 @@
    "cote_mini": 2.83,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-30T02:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NHL|2026020633|Buteur|8477492",
@@ -18566,7 +18571,8 @@
    "cote_cloture": 2.2,
    "clv": 0.0,
    "cote_tombee": true,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-30T02:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|AHL|1029573|Les deux équipes marquent au 1er tiers (oui)|Toronto Marlies–Syracuse Crunch",
