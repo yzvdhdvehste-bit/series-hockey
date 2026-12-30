@@ -1,18 +1,44 @@
 {
- "maj": "2026-12-29",
- "jours": 4,
+ "maj": "2026-12-30",
+ "jours": 5,
  "preuve_n": 100,
  "marches": [
   {
    "sport": "Basket",
    "marche": "Points 1er quart-temps",
+   "bookmaker": "Unibet",
+   "tout": {
+    "n": 4,
+    "reussite": 0.75,
+    "chances": 0.6022,
+    "attendu_cote": 0.5002,
+    "rendement": 0.275
+   },
+   "regle": null
+  },
+  {
+   "sport": "Basket",
+   "marche": "Points 1er quart-temps",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 20,
-    "reussite": 0.4,
-    "chances": 0.5694,
-    "attendu_cote": 0.5306,
-    "rendement": -0.3705
+    "n": 24,
+    "reussite": 0.5,
+    "chances": 0.5628,
+    "attendu_cote": 0.5267,
+    "rendement": -0.1913
+   },
+   "regle": null
+  },
+  {
+   "sport": "Basket",
+   "marche": "Points 1re mi-temps",
+   "bookmaker": "Unibet",
+   "tout": {
+    "n": 9,
+    "reussite": 0.6667,
+    "chances": 0.6125,
+    "attendu_cote": 0.4976,
+    "rendement": 0.1544
    },
    "regle": null
   },
@@ -21,11 +47,11 @@
    "marche": "Points 1re mi-temps",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 75,
-    "reussite": 0.72,
-    "chances": 0.6286,
-    "attendu_cote": 0.5419,
-    "rendement": 0.1528
+    "n": 119,
+    "reussite": 0.6639,
+    "chances": 0.6224,
+    "attendu_cote": 0.546,
+    "rendement": 0.0504
    },
    "regle": null
   },
@@ -34,11 +60,11 @@
    "marche": "Points 2e quart-temps",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 9,
-    "reussite": 0.6667,
-    "chances": 0.574,
-    "attendu_cote": 0.507,
-    "rendement": 0.1356
+    "n": 16,
+    "reussite": 0.5625,
+    "chances": 0.583,
+    "attendu_cote": 0.5053,
+    "rendement": -0.0475
    },
    "regle": null
   },
@@ -47,11 +73,11 @@
    "marche": "Points 3e quart-temps",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 9,
-    "reussite": 0.4444,
-    "chances": 0.6153,
-    "attendu_cote": 0.5072,
-    "rendement": -0.2367
+    "n": 16,
+    "reussite": 0.5,
+    "chances": 0.5976,
+    "attendu_cote": 0.4999,
+    "rendement": -0.1256
    },
    "regle": null
   },
@@ -60,11 +86,11 @@
    "marche": "Points d'un joueur",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 109,
-    "reussite": 0.5413,
-    "chances": 0.5262,
-    "attendu_cote": 0.5581,
-    "rendement": -0.1369
+    "n": 140,
+    "reussite": 0.4857,
+    "chances": 0.5304,
+    "attendu_cote": 0.5631,
+    "rendement": -0.2365
    },
    "regle": null
   },
@@ -73,11 +99,11 @@
    "marche": "Vainqueur",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 2,
+    "n": 4,
     "reussite": 0.5,
     "chances": 0.5,
-    "attendu_cote": 0.5002,
-    "rendement": -0.41
+    "attendu_cote": 0.5001,
+    "rendement": -0.34
    },
    "regle": null
   },
@@ -86,11 +112,11 @@
    "marche": "Vainqueur",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 56,
+    "n": 72,
     "reussite": 0.5,
     "chances": 0.5,
     "attendu_cote": 0.5,
-    "rendement": -0.1298
+    "rendement": -0.1561
    },
    "regle": null
   },
@@ -99,11 +125,11 @@
    "marche": "+1,5 but en 1re mi-temps",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 10,
-    "reussite": 0.2,
-    "chances": 0.3783,
-    "attendu_cote": 0.4054,
-    "rendement": -0.575
+    "n": 13,
+    "reussite": 0.3077,
+    "chances": 0.3674,
+    "attendu_cote": 0.3994,
+    "rendement": -0.3
    },
    "regle": null
   },
@@ -112,11 +138,11 @@
    "marche": "Buteur",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 11,
-    "reussite": 0.3636,
-    "chances": 0.2718,
-    "attendu_cote": 0.3589,
-    "rendement": -0.2527
+    "n": 15,
+    "reussite": 0.4,
+    "chances": 0.2782,
+    "attendu_cote": 0.3688,
+    "rendement": -0.142
    },
    "regle": null
   },
@@ -125,11 +151,11 @@
    "marche": "Gagnant ou nul",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 20,
-    "reussite": 0.65,
-    "chances": 0.6293,
-    "attendu_cote": 0.6253,
-    "rendement": -0.0495
+    "n": 26,
+    "reussite": 0.6923,
+    "chances": 0.6333,
+    "attendu_cote": 0.627,
+    "rendement": 0.0027
    },
    "regle": null
   },
@@ -138,11 +164,11 @@
    "marche": "Gagnant, remboursé si nul",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 7,
-    "reussite": 0.5714,
-    "chances": 0.5273,
-    "attendu_cote": 0.515,
-    "rendement": -0.0429
+    "n": 8,
+    "reussite": 0.625,
+    "chances": 0.515,
+    "attendu_cote": 0.5369,
+    "rendement": 0.0025
    },
    "regle": null
   },
@@ -151,11 +177,11 @@
    "marche": "Gagnant, remboursé si nul",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 7,
-    "reussite": 0.4286,
-    "chances": 0.4727,
-    "attendu_cote": 0.4909,
-    "rendement": -0.3757
+    "n": 8,
+    "reussite": 0.375,
+    "chances": 0.485,
+    "attendu_cote": 0.4698,
+    "rendement": -0.4537
    },
    "regle": null
   },
@@ -164,11 +190,11 @@
    "marche": "Les deux équipes marquent",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 10,
-    "reussite": 0.4,
-    "chances": 0.567,
-    "attendu_cote": 0.5551,
-    "rendement": -0.383
+    "n": 13,
+    "reussite": 0.3846,
+    "chances": 0.5567,
+    "attendu_cote": 0.5512,
+    "rendement": -0.4085
    },
    "regle": null
   },
@@ -203,11 +229,11 @@
    "marche": "Les deux équipes marquent au 1er tiers",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 34,
+    "n": 42,
     "reussite": 0.5,
     "chances": 0.5,
     "attendu_cote": 0.5001,
-    "rendement": -0.2494
+    "rendement": -0.274
    },
    "regle": null
   },
@@ -216,11 +242,11 @@
    "marche": "Les deux équipes marquent au 1er tiers",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 78,
+    "n": 114,
     "reussite": 0.5,
     "chances": 0.5,
     "attendu_cote": 0.5,
-    "rendement": -0.111
+    "rendement": -0.0817
    },
    "regle": null
   },
@@ -255,11 +281,11 @@
    "marche": "Équipe marque au 1er tiers",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 112,
-    "reussite": 0.5357,
-    "chances": 0.5636,
-    "attendu_cote": 0.5554,
-    "rendement": -0.1818
+    "n": 156,
+    "reussite": 0.5705,
+    "chances": 0.5669,
+    "attendu_cote": 0.5569,
+    "rendement": -0.1315
    },
    "regle": null
   }
@@ -269,13 +295,39 @@
    "sport": "Basket",
    "league": "NBA",
    "marche": "Points 1er quart-temps",
+   "bookmaker": "Unibet",
+   "tout": {
+    "n": 4,
+    "reussite": 0.75,
+    "chances": 0.6022,
+    "attendu_cote": 0.5002,
+    "rendement": 0.275
+   }
+  },
+  {
+   "sport": "Basket",
+   "league": "NBA",
+   "marche": "Points 1er quart-temps",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 20,
-    "reussite": 0.4,
-    "chances": 0.5694,
-    "attendu_cote": 0.5306,
-    "rendement": -0.3705
+    "n": 24,
+    "reussite": 0.5,
+    "chances": 0.5628,
+    "attendu_cote": 0.5267,
+    "rendement": -0.1913
+   }
+  },
+  {
+   "sport": "Basket",
+   "league": "NBA",
+   "marche": "Points 1re mi-temps",
+   "bookmaker": "Unibet",
+   "tout": {
+    "n": 9,
+    "reussite": 0.6667,
+    "chances": 0.6125,
+    "attendu_cote": 0.4976,
+    "rendement": 0.1544
    }
   },
   {
@@ -284,11 +336,11 @@
    "marche": "Points 1re mi-temps",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 75,
-    "reussite": 0.72,
-    "chances": 0.6286,
-    "attendu_cote": 0.5419,
-    "rendement": 0.1528
+    "n": 119,
+    "reussite": 0.6639,
+    "chances": 0.6224,
+    "attendu_cote": 0.546,
+    "rendement": 0.0504
    }
   },
   {
@@ -297,11 +349,11 @@
    "marche": "Points 2e quart-temps",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 9,
-    "reussite": 0.6667,
-    "chances": 0.574,
-    "attendu_cote": 0.507,
-    "rendement": 0.1356
+    "n": 16,
+    "reussite": 0.5625,
+    "chances": 0.583,
+    "attendu_cote": 0.5053,
+    "rendement": -0.0475
    }
   },
   {
@@ -310,11 +362,11 @@
    "marche": "Points 3e quart-temps",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 9,
-    "reussite": 0.4444,
-    "chances": 0.6153,
-    "attendu_cote": 0.5072,
-    "rendement": -0.2367
+    "n": 16,
+    "reussite": 0.5,
+    "chances": 0.5976,
+    "attendu_cote": 0.4999,
+    "rendement": -0.1256
    }
   },
   {
@@ -323,11 +375,11 @@
    "marche": "Points d'un joueur",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 109,
-    "reussite": 0.5413,
-    "chances": 0.5262,
-    "attendu_cote": 0.5581,
-    "rendement": -0.1369
+    "n": 140,
+    "reussite": 0.4857,
+    "chances": 0.5304,
+    "attendu_cote": 0.5631,
+    "rendement": -0.2365
    }
   },
   {
@@ -336,11 +388,11 @@
    "marche": "Vainqueur",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 2,
+    "n": 4,
     "reussite": 0.5,
     "chances": 0.5,
-    "attendu_cote": 0.5002,
-    "rendement": -0.41
+    "attendu_cote": 0.5001,
+    "rendement": -0.34
    }
   },
   {
@@ -349,11 +401,11 @@
    "marche": "Vainqueur",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 56,
+    "n": 72,
     "reussite": 0.5,
     "chances": 0.5,
     "attendu_cote": 0.5,
-    "rendement": -0.1298
+    "rendement": -0.1561
    }
   },
   {
@@ -362,11 +414,11 @@
    "marche": "+1,5 but en 1re mi-temps",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 10,
-    "reussite": 0.2,
-    "chances": 0.3783,
-    "attendu_cote": 0.4054,
-    "rendement": -0.575
+    "n": 13,
+    "reussite": 0.3077,
+    "chances": 0.3674,
+    "attendu_cote": 0.3994,
+    "rendement": -0.3
    }
   },
   {
@@ -375,11 +427,11 @@
    "marche": "Buteur",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 11,
-    "reussite": 0.3636,
-    "chances": 0.2718,
-    "attendu_cote": 0.3589,
-    "rendement": -0.2527
+    "n": 15,
+    "reussite": 0.4,
+    "chances": 0.2782,
+    "attendu_cote": 0.3688,
+    "rendement": -0.142
    }
   },
   {
@@ -388,11 +440,11 @@
    "marche": "Gagnant ou nul",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 20,
-    "reussite": 0.65,
-    "chances": 0.6293,
-    "attendu_cote": 0.6253,
-    "rendement": -0.0495
+    "n": 26,
+    "reussite": 0.6923,
+    "chances": 0.6333,
+    "attendu_cote": 0.627,
+    "rendement": 0.0027
    }
   },
   {
@@ -401,11 +453,11 @@
    "marche": "Gagnant, remboursé si nul",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 7,
-    "reussite": 0.5714,
-    "chances": 0.5273,
-    "attendu_cote": 0.515,
-    "rendement": -0.0429
+    "n": 8,
+    "reussite": 0.625,
+    "chances": 0.515,
+    "attendu_cote": 0.5369,
+    "rendement": 0.0025
    }
   },
   {
@@ -414,11 +466,11 @@
    "marche": "Gagnant, remboursé si nul",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 7,
-    "reussite": 0.4286,
-    "chances": 0.4727,
-    "attendu_cote": 0.4909,
-    "rendement": -0.3757
+    "n": 8,
+    "reussite": 0.375,
+    "chances": 0.485,
+    "attendu_cote": 0.4698,
+    "rendement": -0.4537
    }
   },
   {
@@ -427,11 +479,11 @@
    "marche": "Les deux équipes marquent",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 10,
-    "reussite": 0.4,
-    "chances": 0.567,
-    "attendu_cote": 0.5551,
-    "rendement": -0.383
+    "n": 13,
+    "reussite": 0.3846,
+    "chances": 0.5567,
+    "attendu_cote": 0.5512,
+    "rendement": -0.4085
    }
   },
   {
@@ -440,11 +492,11 @@
    "marche": "Les deux équipes marquent au 1er tiers",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 28,
+    "n": 42,
     "reussite": 0.5,
     "chances": 0.5,
-    "attendu_cote": 0.5001,
-    "rendement": -0.0868
+    "attendu_cote": 0.5,
+    "rendement": -0.0795
    }
   },
   {
@@ -453,11 +505,11 @@
    "marche": "Équipe marque au 1er tiers",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 28,
-    "reussite": 0.6071,
-    "chances": 0.56,
-    "attendu_cote": 0.5601,
-    "rendement": -0.0786
+    "n": 42,
+    "reussite": 0.619,
+    "chances": 0.5611,
+    "attendu_cote": 0.5589,
+    "rendement": -0.0583
    }
   },
   {
@@ -466,11 +518,11 @@
    "marche": "Les deux équipes marquent au 1er tiers",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 34,
+    "n": 42,
     "reussite": 0.5,
     "chances": 0.5,
     "attendu_cote": 0.5001,
-    "rendement": -0.2494
+    "rendement": -0.274
    }
   },
   {
@@ -479,11 +531,11 @@
    "marche": "Équipe marque au 1er tiers",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 34,
-    "reussite": 0.4118,
-    "chances": 0.5093,
-    "attendu_cote": 0.5205,
-    "rendement": -0.3321
+    "n": 42,
+    "reussite": 0.4048,
+    "chances": 0.5122,
+    "attendu_cote": 0.5204,
+    "rendement": -0.3462
    }
   },
   {
@@ -518,11 +570,11 @@
    "marche": "Les deux équipes marquent au 1er tiers",
    "bookmaker": "Winamax",
    "tout": {
-    "n": 50,
+    "n": 72,
     "reussite": 0.5,
     "chances": 0.5,
     "attendu_cote": 0.5,
-    "rendement": -0.1246
+    "rendement": -0.0829
    }
   },
   {
@@ -557,11 +609,11 @@
    "marche": "Équipe marque au 1er tiers",
    "bookmaker": "Unibet",
    "tout": {
-    "n": 50,
-    "reussite": 0.58,
-    "chances": 0.6026,
-    "attendu_cote": 0.5766,
-    "rendement": -0.1374
+    "n": 72,
+    "reussite": 0.6389,
+    "chances": 0.6021,
+    "attendu_cote": 0.5771,
+    "rendement": -0.0489
    }
   }
  ]
