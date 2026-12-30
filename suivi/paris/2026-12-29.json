@@ -5937,7 +5937,8 @@
    "cote_mini": 1.71,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-30T00:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NBA|401910215|Points d'un joueur|4432810",
@@ -6196,7 +6197,8 @@
    "cote_mini": 1.71,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-30T00:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NBA|401910214|Points d'un joueur|4278053",
@@ -6446,7 +6448,8 @@
    "cote_mini": 1.74,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-30T00:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NBA|401910213|Points d'un joueur|4017837",
@@ -10811,7 +10814,8 @@
    "cote_mini": 1.89,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-30T00:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|AHL|1029568|Point|10615",
@@ -12988,7 +12992,8 @@
    "cote_mini": 2.56,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-30T00:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NHL|2026020632|Buteur|8484801",
@@ -13239,7 +13244,8 @@
    "cote_mini": 2.61,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-30T00:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NHL|2026020636|2 points ou plus|8483445",
@@ -17146,7 +17152,8 @@
    "cote_cloture": 1.8,
    "clv": 0.0,
    "cote_tombee": true,
-   "verifie": "2026-12-29T21:33Z"
+   "verifie": "2026-12-30T00:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-29|NBA|401910212|Vainqueur|CHA",
