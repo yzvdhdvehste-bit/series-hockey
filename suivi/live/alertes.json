@@ -883,5 +883,40 @@
   "joue": null,
   "cote_hugo": null,
   "message_id": 241
+ },
+ {
+  "uid": "live-nhl:2026020633-marque-a",
+  "live": true,
+  "key": "nhl:2026020633",
+  "fixture_id": "2026020633",
+  "date": "2026-12-30",
+  "heure": "05:15",
+  "sport": "Hockey",
+  "league": "NHL",
+  "home": "Avalanche",
+  "away": "Blues",
+  "side": "a",
+  "team": "Blues",
+  "market": "marque",
+  "market_label": "Live · Équipe qui marque",
+  "ligne": null,
+  "detail": "Blues marque encore au moins 1 but (temps réglementaire)",
+  "pourquoi": "Blues domine mais est mené",
+  "raisons": [
+   "📊 Tirs au but 21-24",
+   "🔥 8 tirs à 3 sur les 10 dernières minutes",
+   "🔁 Blues : 6/18 victoires quand elle encaisse le 1er but (saison)"
+  ],
+  "score_alerte": "3-2",
+  "buts_alerte": 5,
+  "el": 46.6,
+  "minute": "P3 13:26",
+  "proba": 0.542,
+  "real": 0.542,
+  "cote_mini": 1.85,
+  "statut": "en cours",
+  "joue": null,
+  "cote_hugo": null,
+  "message_id": 242
  }
 ]
