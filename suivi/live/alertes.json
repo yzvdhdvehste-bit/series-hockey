@@ -845,10 +845,16 @@
   "proba": 0.876,
   "real": 0.876,
   "cote_mini": 1.3,
-  "statut": "en cours",
+  "statut": "gagné",
   "joue": null,
   "cote_hugo": null,
-  "message_id": 240
+  "message_id": 240,
+  "score": "5-2",
+  "cote": 1.3,
+  "cote_source": "estimée",
+  "mise": 1.0,
+  "profit": 0.3,
+  "regle_le": "2026-12-30"
  },
  {
   "uid": "live-nhl:2026020633-marque-h",
