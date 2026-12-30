@@ -977,5 +977,38 @@
   "mise": 1.0,
   "profit": 0.3,
   "regle_le": "2026-12-30"
+ },
+ {
+  "uid": "live-foot:401878730-mt-t",
+  "live": true,
+  "key": "foot:401878730",
+  "fixture_id": "401878730",
+  "date": "2026-12-30",
+  "heure": "20:42",
+  "sport": "Foot",
+  "league": "Premier League",
+  "home": "Coventry City",
+  "away": "Brentford",
+  "side": "t",
+  "team": "",
+  "market": "mt",
+  "market_label": "Live · +1,5 but en 1re mi-temps",
+  "ligne": 1.5,
+  "detail": "Plus de 1,5 but en 1re mi-temps",
+  "pourquoi": "Match très ouvert, il manque 1 but avant la pause",
+  "raisons": [
+   "📊 Tirs 1-3 · cadrés 1-1"
+  ],
+  "score_alerte": "0-1",
+  "buts_alerte": 1,
+  "el": 12.0,
+  "minute": "12'",
+  "proba": 0.758,
+  "real": 0.758,
+  "cote_mini": 1.32,
+  "statut": "en cours",
+  "joue": null,
+  "cote_hugo": null,
+  "message_id": 249
  }
 ]
