@@ -1,0 +1,212 @@
+{
+ "id1500026872166924": {
+  "accroche": "Amur reçoit Sotchi, qui voyage très mal.",
+  "lecture": "[FAIT] Sotchi n'a gagné que 5 de ses 17 matchs à l'extérieur. Amur avait gagné 2-0 là-bas et est à 8 victoires et 8 défaites chez lui. [ESTIM] 2,7 buts à 1,5 pour Amur, et 55 % de chances qu'il marque au 1er tiers. [FEELING] Khabarovsk à 10 h, c'est du hockey de petit-déjeuner : on ne demande pas du spectacle, juste du café.",
+  "cle": "Amur a gagné 3 de ses 5 derniers matchs.",
+  "piege": "Amur n'a marqué au 1er tiers que dans 4 de ses 10 derniers matchs. À 1,47 en repère, il faudrait 1,92.",
+  "avis": "passer"
+ },
+ "id1500026872166926": {
+  "accroche": "Sibir a déjà battu deux fois l'Admiral.",
+  "lecture": "[FAIT] Sibir a gagné les deux face-à-face, 5-2 et 2-1, et ses 3 derniers matchs. L'Admiral sort de 4 défaites en 5 matchs. [ESTIM] 2,7 buts à 2,4 pour Sibir, et 52 % de chances qu'il marque au 1er tiers. [FEELING] Vladivostok, c'est tellement loin que Sibir a le temps de fêter la victoire dans l'avion avant de la gagner.",
+  "cle": "Sibir reste sur 3 victoires.",
+  "piege": "Sibir est à 8 victoires et 11 défaites dehors, et 1,65 en repère quand il faudrait 2,04.",
+  "avis": "passer"
+ },
+ "id1500026872166922": {
+  "accroche": "Daniel Sprong a mis cinq buts en cinq matchs.",
+  "lecture": "[FAIT] Sprong a 5 buts et 3 passes sur ses 5 derniers matchs. Avtomobilist est à 13 victoires et 4 défaites chez lui, et avait gagné 6-2 le dernier face-à-face. Magnitogorsk sort de 4 défaites en 5 matchs. [ESTIM] 3 buts à 2,8 pour Avtomobilist, et 55 % pour le point de Sprong. [FEELING] Sprong marque par paquets : soit c'est Noël, soit c'est le désert.",
+  "cle": "Avtomobilist gagne plus de 3 matchs sur 4 à domicile.",
+  "piege": "Ses 8 points tiennent dans 3 matchs sur les 10 derniers : très irrégulier.",
+  "avis": "petite mise"
+ },
+ "id1500026872166920": {
+  "accroche": "Severstal a déjà gagné deux fois contre Torpedo.",
+  "lecture": "[FAIT] Severstal a gagné les deux face-à-face, 3-2 et 4-1, et 4 de ses 5 derniers matchs. Torpedo est à 14 victoires et 9 défaites chez lui. [ESTIM] 2,6 buts à 2,4 pour Torpedo, et 53 % pour le point de Polyakov. [FEELING] Le calcul préfère la maison, l'historique préfère l'invité, et moi je préfère regarder.",
+  "cle": "Polyakov : 18 matchs avec un point sur 31.",
+  "piege": "À 53 %, l'avance est trop mince pour s'emballer.",
+  "avis": "passer"
+ },
+ "id1500026872166928": {
+  "accroche": "Ak Bars gagne cinq fois de suite, Galimov marque à chaque sortie ou presque.",
+  "lecture": "[FAIT] Ak Bars reste sur 5 victoires, et Galimov a mis 5 buts sur ses 5 derniers matchs. Lokomotiv avait gagné 2-0 à Kazan et est à 12 victoires et 7 défaites chez lui. [ESTIM] 2,5 buts à 2 pour Lokomotiv, et 33 % pour le but de Galimov. [FEELING] L'attaquant du moment contre un des coffres-forts du championnat : j'apporte le pop-corn.",
+  "cle": "Galimov a marqué dans ses 3 derniers matchs, et 8 fois sur 15.",
+  "piege": "Lokomotiv encaisse 19 % de moins que la moyenne.",
+  "avis": "petite mise"
+ },
+ "id1500026872166930": {
+  "accroche": "Sam Anas, six matchs de suite avec un point.",
+  "lecture": "[FAIT] Minsk a gagné ses 5 derniers matchs, et Anas a pointé dans 9 de ses 10 derniers. Lada n'a gagné que 3 de ses 19 matchs à l'extérieur. [ESTIM] 3 buts à 1,7 pour Minsk, et 56 % pour le point d'Anas. [FEELING] Minsk chez lui contre la pire valise du championnat, ça devrait sentir le bon match pour les pointeurs.",
+  "cle": "Lada est à 3 victoires et 16 défaites dehors.",
+  "piege": "Lada avait quand même gagné le premier face-à-face 4-2. Pas de cote connue sur Anas.",
+  "avis": "petite mise"
+ },
+ "1029575": {
+  "accroche": "Calgary avait gagné 4-0, Henderson revient quand même.",
+  "lecture": "[FAIT] Calgary est à 10 victoires et 5 défaites chez lui et a gagné le dernier face-à-face 4-0. Nylander a pointé dans 8 de ses 10 derniers matchs. [ESTIM] 2,5 buts partout, et 57 % pour le point de Nylander. [FEELING] Deux équipes qui se connaissent par cœur, jusqu'à la marque du dentifrice.",
+  "cle": "Nylander a 3 buts et 4 passes sur ses 5 derniers matchs.",
+  "piege": "Henderson encaisse 22 % de moins que la moyenne.",
+  "avis": "petite mise"
+ },
+ "1029579": {
+  "accroche": "Milwaukee est à 10-3 chez lui et a gagné les trois face-à-face.",
+  "lecture": "[FAIT] Les Admirals ont battu Chicago trois fois, 4-3, 2-1 et 5-3. O'Hara a pointé dans 7 de ses 10 derniers matchs. [ESTIM] 3,2 buts à 2,5 pour Milwaukee, et 55 % pour le point d'O'Hara. [FEELING] Chicago doit commencer à reconnaître le chemin du retour, et surtout le silence dans le bus.",
+  "cle": "O'Hara : 21 matchs avec un point sur 31.",
+  "piege": "Les trois face-à-face sont restés serrés. Pas de cote connue.",
+  "avis": "petite mise"
+ },
+ "1029582": {
+  "accroche": "Eyssimont n'a plus un point depuis cinq matchs.",
+  "lecture": "[FAIT] Eyssimont a 0 but et 0 passe sur ses 5 derniers matchs, et Providence reste sur 4 défaites. Wilkes-Barre a gagné ses 5 derniers matchs. [ESTIM] 3,2 buts à 3,1 pour Providence, et 55 % pour le point d'Eyssimont sur l'ensemble de sa saison. [FEELING] Le calcul se souvient du bel Eyssimont. Moi je regarde celui de cette semaine.",
+  "cle": "Wilkes-Barre arrive avec 5 victoires de suite.",
+  "piege": "La saison d'Eyssimont fait illusion : 10 matchs avec un point sur 17, mais plus rien depuis 5.",
+  "avis": "passer"
+ },
+ "1029577": {
+  "accroche": "Rochester gagne cinq fois de suite, mais a joué hier.",
+  "lecture": "[FAIT] Rochester reste sur 5 victoires et joue son 2e match en 2 soirs. Hershey est à 11 victoires et 6 défaites chez lui. Brodzinski a 5 buts et 3 passes sur ses 5 derniers matchs. [ESTIM] 3,2 buts à 3,1 pour Rochester, et 60 % pour le point de Sheary. [FEELING] Une équipe en feu avec les jambes en coton, contre un buteur en feu avec les jambes fraîches.",
+  "cle": "Brodzinski a marqué dans 6 de ses 10 derniers matchs.",
+  "piege": "Hershey reste sur 3 défaites.",
+  "avis": "petite mise"
+ },
+ "1029578": {
+  "accroche": "Laval et Belleville adorent les scores de baby-foot.",
+  "lecture": "[FAIT] Leurs trois derniers face-à-face ont fini 5-4, 8-4 et 2-1. Dauphin a 2 buts et 5 passes sur ses 5 derniers matchs. [ESTIM] 3,3 buts à 2,6 pour Laval, et 62 % pour le point de Dauphin, la meilleure chance de l'AHL ce soir. [FEELING] Si c'est la version 8-4, les gardiens vont demander à parler au directeur.",
+  "cle": "Dauphin a pointé dans 7 de ses 10 derniers matchs.",
+  "piege": "Laval n'est qu'à 5 victoires et 8 défaites chez lui.",
+  "avis": "petite mise"
+ },
+ "1029580": {
+  "accroche": "McQueen, six buts en onze matchs, et ça s'accélère.",
+  "lecture": "[FAIT] McQueen a marqué dans 6 de ses 11 matchs, et a 4 buts sur ses 5 derniers. Cardwell a pointé dans 8 de ses 10 derniers. San Diego avait gagné deux des trois face-à-face, 4-1 à chaque fois. [ESTIM] 3,7 buts à 3,2 pour San Diego, et 60 % pour le point de Cardwell. [FEELING] À 4 h du matin, ce match a deux spectateurs en France, et on se fera signe.",
+  "cle": "6,8 buts attendus, le match le plus ouvert de l'AHL.",
+  "piege": "11 matchs pour McQueen, c'est peu pour en faire une vérité.",
+  "avis": "petite mise"
+ },
+ "401878730": {
+  "accroche": "Brentford ne perd presque jamais dehors, mais ne gagne pas non plus.",
+  "lecture": "[FAIT] Brentford a fait 5 nuls et 2 victoires sur ses 8 déplacements. Coventry est à 4 victoires et 5 défaites chez lui. [ESTIM] 2,1 buts à 1,1 pour Brentford, et 58 % de chances que les deux marquent. [FEELING] Brentford en déplacement, c'est l'invité qui apporte une bouteille et repart avec.",
+  "cle": "Une seule défaite de Brentford à l'extérieur.",
+  "piege": "Les deux marquent à 1,49, il faudrait 1,83. Et ce n'est arrivé que dans 4 des 10 derniers matchs de Brentford.",
+  "avis": "passer"
+ },
+ "401879193": {
+  "accroche": "Onze matchs de suite avec un but de chaque côté pour Palace.",
+  "lecture": "[FAIT] Les deux équipes ont marqué dans les 11 derniers matchs de Crystal Palace. Bournemouth sort de 4 défaites en 5 matchs, mais est à 6 victoires dehors. [ESTIM] 1,9 but à 1,6 pour Bournemouth, et 59 % de chances que les deux marquent. [FEELING] À ce niveau, ce n'est plus une statistique, c'est un abonnement.",
+  "cle": "La plus longue série du jour en foot.",
+  "piege": "Le bookmaker l'a vue aussi : 1,54, quand il faudrait 1,81.",
+  "avis": "petite mise"
+ },
+ "401879191": {
+  "accroche": "Arsenal ne perd pas dehors, Fulham ne gagne pas chez lui.",
+  "lecture": "[FAIT] Arsenal n'a perdu qu'un de ses 12 déplacements. Fulham n'a gagné qu'un de ses 8 matchs à domicile et reste sur 3 défaites. Havertz a marqué dans ses 3 derniers matchs. [ESTIM] 1,8 but à 0,9 pour Arsenal, et 13,5 tirs attendus pour une ligne à 12,5. [FEELING] Un match où Arsenal garde le ballon jusqu'à ce que Fulham demande l'addition.",
+  "cle": "Arsenal a dépassé 12,5 tirs dans 7 de ses 10 derniers matchs.",
+  "piege": "Un but tôt et Arsenal se contente de gérer. Pas de cote connue sur les tirs.",
+  "avis": "petite mise"
+ },
+ "401879188": {
+  "accroche": "United un jour sur deux, Sunderland pas mieux dehors.",
+  "lecture": "[FAIT] United est à 5 victoires, 3 nuls et 3 défaites chez lui. Sunderland a perdu 6 de ses 12 déplacements. Les deux équipes ont marqué dans 7 des 10 derniers matchs de United. [ESTIM] 1,6 but à 1,2 pour United, et 55 % de chances que les deux marquent. [FEELING] Avec United, le plus dur n'est pas de prévoir le score, c'est de prévoir l'humeur.",
+  "cle": "Bruno Fernandes a 3 buts et 3 passes sur ses 5 derniers matchs.",
+  "piege": "Côté Sunderland, ce n'est que 4 sur 10. À 1,60, il faudrait 1,92.",
+  "avis": "passer"
+ },
+ "401879187": {
+  "accroche": "Newcastle tire beaucoup, Forest regarde passer.",
+  "lecture": "[FAIT] Newcastle a dépassé 11,5 tirs dans ses 5 derniers matchs, et 11 fois sur 17. Forest n'a gagné qu'un de ses 9 déplacements. [ESTIM] 13,1 tirs attendus pour Newcastle, et 1,6 but à 1. [FEELING] Newcastle va tirer de partout, y compris du parking.",
+  "cle": "61 % de chances de dépasser 11,5 tirs.",
+  "piege": "Newcastle n'a gagné que 2 de ses 9 matchs à domicile. Pas de cote connue.",
+  "avis": "petite mise"
+ },
+ "401879194": {
+  "accroche": "Villa contre Liverpool, l'affiche de la soirée.",
+  "lecture": "[FAIT] Villa reste sur 3 victoires et n'a perdu que 2 de ses 12 matchs à domicile. Liverpool n'a perdu que 2 de ses 11 déplacements. Nicolas Jackson a mis 4 buts sur ses 5 derniers matchs. [ESTIM] 1,8 but à 1,4 pour Villa, et 16,2 tirs attendus pour une ligne à 14,5. [FEELING] Villa Park un soir d'hiver, même les corners font du bruit.",
+  "cle": "62 % de chances que Villa dépasse 14,5 tirs, fait dans 13 de ses 23 matchs.",
+  "piege": "Liverpool encaisse 16 % de moins que la moyenne. Jackson à 2,15, il faudrait 3,00.",
+  "avis": "petite mise"
+ },
+ "401879189": {
+  "accroche": "João Pedro a mis six buts en cinq matchs.",
+  "lecture": "[FAIT] João Pedro a 6 buts et 1 passe sur ses 5 derniers matchs, et a marqué dans 5 de ses 8 sorties. Ipswich sort de 4 défaites en 5 matchs. [ESTIM] 2,1 buts à 1,5 pour Chelsea, et 42 % pour son but. [FEELING] En ce moment, le ballon lui obéit mieux que ses défenseurs ne le font avec leur entraîneur.",
+  "cle": "42 % pour son but, la plus forte chance de buteur en foot aujourd'hui.",
+  "piege": "À 2,00, il faudrait 2,59. Et 8 matchs, c'est court.",
+  "avis": "petite mise"
+ },
+ "2026020637": {
+  "accroche": "Un match à 22 h, presque un cadeau.",
+  "lecture": "[FAIT] New York a gagné 4 de ses 5 derniers matchs, Washington ses 3 derniers. Les Islanders jouent sans Horvat, Palmieri ni Duclair. Washington est à 10 victoires et 6 défaites dehors. [ESTIM] 3,2 buts à 3,1 pour les Capitals, et 54 % pour le point de Barzal. [FEELING] Barzal tout seul pour porter l'attaque, il va falloir lui prévoir un sac à dos.",
+  "cle": "Barzal joue 19,4 minutes en ce moment, une de plus que d'habitude.",
+  "piege": "Il n'a pointé que dans 11 de ses 21 matchs, et Thompson est attendu en face (non confirmé).",
+  "avis": "passer"
+ },
+ "2026020638": {
+  "accroche": "Barkov, dix matchs de suite avec un point.",
+  "lecture": "[FAIT] Barkov a pointé dans ses 10 derniers matchs. La Floride est à 12 victoires et 5 défaites chez elle. Chacun a gagné à domicile, 5-3 et 4-3. Thompson a 4 buts et 5 passes sur ses 5 derniers matchs. [ESTIM] 3,5 buts à 3,1 pour la Floride, et 60 % pour le point de Barkov. [FEELING] Barkov, c'est le collègue qui ne parle jamais en réunion et qui a déjà tout fini.",
+  "cle": "La Floride prend 13,7 minutes de pénalité par match : du travail pour Thompson.",
+  "piege": "Barkov n'a joué que 16 matchs cette saison. Le but de Thompson est à 2,10 en repère, il faudrait 2,71.",
+  "avis": "petite mise"
+ },
+ "401910220": {
+  "accroche": "New Orleans coule, Huerter en profite.",
+  "lecture": "[FAIT] New Orleans a perdu ses 5 derniers matchs et avait déjà pris 122-109 contre Detroit. Les Pistons jouent sans Cunningham, Duren, Collins ni Prince. Huerter tourne à 12,2 points sur 5 matchs. [ESTIM] 115 à 107 pour Detroit, et 10 points attendus pour Huerter, ligne à 8,5. [FEELING] Avec autant d'absents, Huerter a enfin le droit de tirer sans regarder derrière lui.",
+  "cle": "Huerter a dépassé 8,5 points dans 7 de ses 10 derniers matchs.",
+  "piege": "Il ne reste que 1,5 point de marge. Pas de cote connue.",
+  "avis": "petite mise"
+ },
+ "2026020639": {
+  "accroche": "McDavid à dix-sept de suite, et Boston aime le banc des punis.",
+  "lecture": "[FAIT] McDavid a pointé dans 39 de ses 40 matchs et marqué dans ses 6 derniers. Draisaitl a 13 points sur ses 5 derniers matchs. Edmonton est à 16 victoires et 6 défaites dehors. Boston prend 12,9 minutes de pénalité par match. [ESTIM] 3,4 buts à 3 pour Edmonton, et 50 % pour le but de Draisaitl. [FEELING] Donner des avantages numériques à ces gens-là, c'est laisser la porte ouverte avec la lumière allumée.",
+  "cle": "Edmonton a gagné 4 de ses 5 derniers matchs.",
+  "piege": "DiPietro, confirmé dans le but de Boston, arrête 92,4 % des tirs. Draisaitl est à 1,70 en repère, il faudrait 2,13.",
+  "avis": "petite mise"
+ },
+ "401910221": {
+  "accroche": "Washington a changé de visage, prudence sur ce match.",
+  "lecture": "[FAIT] La liste des blessés place Porzingis, Moody et Draymond Green chez les Wizards, alors qu'ils étaient à Golden State. Toronto joue sans Barnes ni Kawhi Leonard, avec Quickley incertain. Murray-Boyles tourne à 16,4 points sur 5 matchs. [ESTIM] 113 à 108 pour Toronto, calculé sur les anciens effectifs. [FEELING] Les Wizards vont faire les présentations pendant l'échauffement.",
+  "cle": "Environ 29 points par match à redistribuer chez les Raptors.",
+  "piege": "Washington a gagné deux des trois face-à-face. Murray-Boyles n'a passé 12,5 points que dans 13 de ses 26 matchs.",
+  "avis": "petite mise"
+ },
+ "401910222": {
+  "accroche": "Boston avait gagné de 35 points, Chicago a joué hier.",
+  "lecture": "[FAIT] Les Celtics ont gagné leurs 5 derniers matchs et les deux face-à-face, 134-99 et 125-111. Chicago joue son 2e match en 2 soirs. White a dépassé 12,5 points dans 7 de ses 10 derniers matchs. [ESTIM] 118 à 108 pour Boston, et 14,4 points attendus pour White. [FEELING] Si ça repart sur un 134-99, White finira le match en claquettes.",
+  "cle": "White tourne à 14,8 points sur ses 5 derniers matchs.",
+  "piege": "Un match plié trop tôt lui coûterait des minutes. Pas de cote connue.",
+  "avis": "petite mise"
+ },
+ "401910223": {
+  "accroche": "Booker a dépassé sa ligne huit fois de suite.",
+  "lecture": "[FAIT] Booker tourne à 32,8 points sur 5 matchs et a dépassé 25,5 points dans ses 8 derniers. Philadelphie reste sur 3 victoires mais a joué hier, avec Jaylen Brown incertain. Phoenix joue sans Dillon Brooks. [ESTIM] 112 à 111 pour Phoenix, et 27,9 points attendus pour Booker. [FEELING] Booker dans cet état, même le panier s'écarte un peu pour l'aider.",
+  "cle": "Il prend près de 20 tirs par match.",
+  "piege": "Sur la saison, c'est 18 sur 32. Phoenix à 1,48, il faudrait 1,82.",
+  "avis": "petite mise"
+ },
+ "401910224": {
+  "accroche": "Utah est à 3-13 chez lui, New York cherche ses jambes.",
+  "lecture": "[FAIT] Le Jazz n'a gagné que 3 de ses 16 matchs à domicile, mais avait battu les Knicks 127-114 à New York. Les Knicks sortent de 4 défaites en 5 matchs. [ESTIM] 112 à 110 pour New York, et 19,6 points attendus pour Keyonte George, ligne à 17,5. [FEELING] Les Knicks perdent partout en ce moment, Utah surtout chez lui : quelqu'un va devoir se dévouer.",
+  "cle": "George prend plus de 15 tirs par match, sans Peterson à côté.",
+  "piege": "Il tourne à 17 points sur ses 5 derniers matchs, sous sa ligne.",
+  "avis": "petite mise"
+ },
+ "2026020640": {
+  "accroche": "Vancouver, 3 victoires et 16 défaites chez lui.",
+  "lecture": "[FAIT] Les Canucks n'ont gagné que 3 de leurs 19 matchs à domicile. Seattle avait gagné 5-1, mais a joué hier. Eberle a pointé dans ses 4 derniers matchs. Boeser a pointé dans ses 3 derniers. [ESTIM] 3,6 buts à 3,2 pour Seattle, et 59 % pour le point de Boeser. [FEELING] À force, l'organiste de Vancouver connaît surtout les morceaux tristes.",
+  "cle": "Les deux ont marqué au 1er tiers dans 8 des 10 derniers matchs de Seattle.",
+  "piege": "Boeser n'a pointé que dans 4 de ses 10 derniers matchs. Et côté Vancouver, le 1er tiers donne 3 sur 10.",
+  "avis": "petite mise"
+ },
+ "2026020641": {
+  "accroche": "Kempe a onze points en cinq matchs, Toronto a joué hier.",
+  "lecture": "[FAIT] Kempe a 6 buts et 5 passes sur ses 5 derniers matchs, Panarin 2 buts et 9 passes. Los Angeles reste sur 3 victoires. Toronto est à 7 victoires et 12 défaites dehors et joue son 2e match en 2 soirs. [ESTIM] 3,6 buts à 2,6 pour les Kings. [FEELING] Panarin et Kempe se trouvent les yeux fermés, et Toronto les a déjà à moitié fermés.",
+  "cle": "Panarin a pointé dans 8 de ses 10 derniers matchs.",
+  "piege": "Matthews n'a pointé que dans 3 de ses 10 derniers matchs, malgré ses 60 %.",
+  "avis": "petite mise"
+ },
+ "401910225": {
+  "accroche": "Anthony Davis est à Golden State, mais à l'infirmerie.",
+  "lecture": "[FAIT] Davis figure maintenant sur la liste des absents des Warriors, avec Curry, Butler et Melton. Golden State est à 11 victoires et 4 défaites chez lui, Houston avait gagné 115-108. Les Rockets ont joué hier. [ESTIM] 115 à 113 pour Houston, sans compter les absents ni les échanges. Jabari Smith Jr. est attendu à 13,4 points. [FEELING] Les Warriors ont changé la moitié du vestiaire et gardé toute l'infirmerie.",
+  "cle": "Smith a dépassé 11,5 points dans 25 de ses 31 matchs.",
+  "piege": "Il ralentit, 11,8 points sur ses 5 derniers matchs, et a joué hier.",
+  "avis": "petite mise"
+ }
+}
