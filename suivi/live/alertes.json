@@ -1094,5 +1094,39 @@
   "mise": 1.0,
   "profit": 0.61,
   "regle_le": "2026-12-30"
+ },
+ {
+  "uid": "live-nhl:2026020637-marque-a",
+  "live": true,
+  "key": "nhl:2026020637",
+  "fixture_id": "2026020637",
+  "date": "2026-12-30",
+  "heure": "23:25",
+  "sport": "Hockey",
+  "league": "NHL",
+  "home": "Islanders",
+  "away": "Capitals",
+  "side": "a",
+  "team": "Capitals",
+  "market": "marque",
+  "market_label": "Live · Équipe qui marque",
+  "ligne": null,
+  "detail": "Capitals marque encore au moins 1 but (temps réglementaire)",
+  "pourquoi": "Capitals domine mais est mené",
+  "raisons": [
+   "📊 Tirs au but 21-13",
+   "🔁 Capitals : 9/19 victoires quand elle encaisse le 1er but (saison)"
+  ],
+  "score_alerte": "1-0",
+  "buts_alerte": 1,
+  "el": 32.1,
+  "minute": "P2 07:56",
+  "proba": 0.816,
+  "real": 0.816,
+  "cote_mini": 1.3,
+  "statut": "en cours",
+  "joue": null,
+  "cote_hugo": null,
+  "message_id": 252
  }
 ]
