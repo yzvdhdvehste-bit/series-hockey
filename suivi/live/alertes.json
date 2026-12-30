@@ -1043,5 +1043,38 @@
   "joue": null,
   "cote_hugo": null,
   "message_id": 250
+ },
+ {
+  "uid": "live-foot:401879194-mt-t",
+  "live": true,
+  "key": "foot:401879194",
+  "fixture_id": "401879194",
+  "date": "2026-12-30",
+  "heure": "21:39",
+  "sport": "Foot",
+  "league": "Premier League",
+  "home": "Aston Villa",
+  "away": "Liverpool",
+  "side": "t",
+  "team": "",
+  "market": "mt",
+  "market_label": "Live · +1,5 but en 1re mi-temps",
+  "ligne": 1.5,
+  "detail": "Plus de 1,5 but en 1re mi-temps",
+  "pourquoi": "Match très ouvert, il manque 1 but avant la pause",
+  "raisons": [
+   "📊 Tirs 5-3 · cadrés 3-0"
+  ],
+  "score_alerte": "1-0",
+  "buts_alerte": 1,
+  "el": 23.0,
+  "minute": "23'",
+  "proba": 0.622,
+  "real": 0.622,
+  "cote_mini": 1.61,
+  "statut": "en cours",
+  "joue": null,
+  "cote_hugo": null,
+  "message_id": 251
  }
 ]
