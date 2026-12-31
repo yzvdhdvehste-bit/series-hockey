@@ -67,7 +67,7 @@ def _get(path: str, **q):
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             if e.code == 429 and attempt < 2:
-                time.sleep(2)
+                time.sleep(5 if attempt == 0 else 20)   # limite de débit : 2 s ne suffisaient pas (31/12/2026)
                 continue
             raise
 
