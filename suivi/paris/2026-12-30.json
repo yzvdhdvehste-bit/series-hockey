@@ -7455,7 +7455,8 @@
    "cote_mini": 1.79,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-31T01:39Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|NHL|2026020641|Point|8479318",
@@ -13558,7 +13559,8 @@
    "cote_mini": 3.56,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-31T01:39Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|NBA|401910223|Vainqueur|PHX",
@@ -16791,7 +16793,8 @@
    "cote_cloture": 2.25,
    "clv": -0.0222,
    "cote_tombee": true,
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-31T01:39Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|AHL|1029577|Les deux équipes marquent au 1er tiers (oui)|Hershey Bears–Rochester Americans",
