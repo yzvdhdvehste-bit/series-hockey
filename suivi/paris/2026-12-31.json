@@ -4397,7 +4397,8 @@
    "partie": "large",
    "cote_mini": 1.71,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T21:30Z"
   },
   {
    "uid": "2026-12-31|NBA|401910232|Points d'un joueur|4066457",
@@ -4651,7 +4652,8 @@
    "partie": "large",
    "cote_mini": 1.71,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T21:30Z"
   },
   {
    "uid": "2026-12-31|NBA|401910226|Points d'un joueur|4433287",
@@ -5147,7 +5149,8 @@
    "partie": "large",
    "cote_mini": 1.73,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T21:30Z"
   },
   {
    "uid": "2026-12-31|NBA|401910228|Points d'un joueur|4576087",
@@ -5639,7 +5642,8 @@
    "partie": "large",
    "cote_mini": 1.74,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T21:30Z"
   },
   {
    "uid": "2026-12-31|NHL|2026020649|Point|8476468",
@@ -5881,7 +5885,8 @@
    "partie": "large",
    "cote_mini": 1.74,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T21:30Z"
   },
   {
    "uid": "2026-12-31|AHL|1029588|Point|9720",
@@ -9058,7 +9063,8 @@
    "partie": "large",
    "cote_mini": 3.19,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T21:30Z"
   },
   {
    "uid": "2026-12-31|AHL|1029586|Buteur|10908",
@@ -10267,7 +10273,9 @@
    "partie": "large",
    "cote_mini": 1.73,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T21:30Z",
+   "alerte": "forfait depuis ce matin : De'Andre Hunter"
   },
   {
    "uid": "2026-12-31|NBA|401910233|Vainqueur|OKC",
@@ -10513,7 +10521,8 @@
    "partie": "large",
    "cote_mini": 1.88,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T21:30Z"
   },
   {
    "uid": "2026-12-31|NBA|401910234|Vainqueur|NY",
@@ -10754,7 +10763,8 @@
    "partie": "large",
    "cote_mini": 1.95,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T21:30Z"
   },
   {
    "uid": "2026-12-31|NBA|401910229|Vainqueur|IND",
@@ -11500,7 +11510,8 @@
    "partie": "large",
    "cote_mini": 1.67,
    "cote_repere": 1.49,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-31T21:30Z"
   },
   {
    "uid": "2026-12-31|AHL|1029585|Équipe marque au 1er tiers|Iowa Wild",
@@ -11971,7 +11982,8 @@
    "partie": "large",
    "cote_mini": 2.05,
    "cote_repere": 1.61,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-31T21:30Z"
   },
   {
    "uid": "2026-12-31|NHL|2026020645|Les deux équipes marquent au 1er tiers (oui)|CBJ–WSH",
@@ -12380,7 +12392,8 @@
    "partie": "large",
    "cote_mini": 2.48,
    "cote_repere": 1.94,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-31T21:30Z"
   },
   {
    "uid": "2026-12-31|NHL|2026020648|Buteur|8478398",
@@ -12613,7 +12626,8 @@
    "partie": "large",
    "cote_mini": 2.59,
    "cote_repere": 2.15,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-31T21:30Z"
   },
   {
    "uid": "2026-12-31|NHL|2026020647|Buteur|8477492",
@@ -12857,7 +12871,8 @@
    "partie": "large",
    "cote_mini": 2.58,
    "cote_repere": 2.1,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-31T21:30Z"
   },
   {
    "uid": "2026-12-31|AHL|1029588|Les deux équipes marquent au 1er tiers (oui)|Rockford IceHogs–Chicago Wolves",
@@ -13272,7 +13287,8 @@
    "partie": "large",
    "cote_mini": 2.89,
    "cote_repere": 2.4,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-31T21:30Z"
   },
   {
    "uid": "2026-12-31|NHL|2026020642|Buteur|8482116",
@@ -13522,5 +13538,6 @@
    "controle": "final"
   }
  ],
- "requetes_controle": 3
+ "requetes_controle": 3,
+ "controle_soir": "2026-12-31T21:30Z"
 }
