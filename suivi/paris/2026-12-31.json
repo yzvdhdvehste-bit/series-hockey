@@ -4890,7 +4890,9 @@
    "partie": "large",
    "cote_mini": 1.72,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T17:07Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NBA|401910233|Points d'un joueur|3032977",
