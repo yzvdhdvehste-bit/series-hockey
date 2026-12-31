@@ -5059,7 +5059,8 @@
    "cote_mini": 1.72,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-31T01:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|NBA|401910224|Points d'un joueur|4433627",
@@ -5313,7 +5314,8 @@
    "cote_mini": 1.73,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-31T01:09Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-30|NBA|401910221|Points d'un joueur|5093267",
@@ -13801,7 +13803,9 @@
    "cote_cloture": 1.6,
    "clv": -0.075,
    "cote_tombee": true,
-   "verifie": "2026-12-30T21:31Z"
+   "verifie": "2026-12-31T01:09Z",
+   "controle": "final",
+   "alerte": "forfait depuis ce matin : Joel Embiid, LeBron James"
   },
   {
    "uid": "2026-12-30|Premier League|401879189|Les deux équipes marquent|LDEM IPS–CHE",
