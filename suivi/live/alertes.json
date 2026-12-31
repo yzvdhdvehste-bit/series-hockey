@@ -1247,9 +1247,15 @@
   "proba": 0.762,
   "real": 0.762,
   "cote_mini": 1.31,
-  "statut": "en cours",
+  "statut": "perdu",
   "joue": null,
   "cote_hugo": null,
-  "message_id": 255
+  "message_id": 255,
+  "score": "3-1",
+  "cote": 1.31,
+  "cote_source": "estimée",
+  "mise": 1.0,
+  "profit": -1.0,
+  "regle_le": "2026-12-31"
  }
 ]
