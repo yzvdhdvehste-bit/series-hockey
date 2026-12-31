@@ -13025,7 +13025,9 @@
    "partie": "large",
    "cote_mini": 3.0,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T21:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NHL|2026020647|2 points ou plus|8477492",
