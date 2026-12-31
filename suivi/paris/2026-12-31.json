@@ -4150,7 +4150,9 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T20:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NBA|401910231|Points d'un joueur|5142620",
@@ -11251,7 +11253,9 @@
    "partie": "large",
    "cote_mini": 1.95,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T20:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NHL|2026020647|Point|8480069",
