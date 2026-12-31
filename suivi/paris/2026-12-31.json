@@ -3635,7 +3635,9 @@
    "partie": "large",
    "cote_mini": 1.69,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T19:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NBA|401910227|Points d'un joueur|4395725",
@@ -3890,7 +3892,9 @@
    "partie": "large",
    "cote_mini": 1.69,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T19:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NBA|401910230|Points d'un joueur|4397002",
@@ -5386,7 +5390,9 @@
    "partie": "large",
    "cote_mini": 1.73,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T19:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NBA|401910234|Points d'un joueur|3136193",
@@ -7826,7 +7832,9 @@
    "partie": "large",
    "cote_mini": 1.86,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T19:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|AHL|1029586|Point|10908",
@@ -10988,7 +10996,9 @@
    "partie": "large",
    "cote_mini": 1.89,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T19:05Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NBA|401910230|Vainqueur|DEN",
