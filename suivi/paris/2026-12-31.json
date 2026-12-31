@@ -6344,7 +6344,9 @@
    "partie": "large",
    "cote_mini": 1.69,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T18:08Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NHL|2026020644|Point|8481540",
@@ -6595,7 +6597,9 @@
    "partie": "large",
    "cote_mini": 1.8,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T18:08Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NHL|2026020645|Point|8478460",
@@ -6835,7 +6839,9 @@
    "partie": "large",
    "cote_mini": 1.81,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T18:08Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|AHL|1029589|Point|8734",
@@ -8548,7 +8554,9 @@
    "partie": "large",
    "cote_mini": 1.98,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T18:08Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|AHL|1029584|Buteur|8511",
@@ -9769,7 +9777,9 @@
    "partie": "large",
    "cote_mini": 3.6,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T18:08Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|AHL|1029588|Buteur|10468",
@@ -12113,7 +12123,9 @@
    "partie": "large",
    "cote_mini": 2.73,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2026-12-31T18:08Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NHL|2026020649|Buteur|8482740",
@@ -13489,7 +13501,10 @@
    "partie": "large",
    "cote_mini": 2.93,
    "cote_repere": 2.1,
-   "repere": "Unibet"
+   "repere": "Unibet",
+   "verifie": "2026-12-31T18:08Z",
+   "controle": "final"
   }
- ]
+ ],
+ "requetes_controle": 3
 }
