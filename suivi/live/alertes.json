@@ -1462,5 +1462,40 @@
   "mise": 1.0,
   "profit": 0.3,
   "regle_le": "2026-12-31"
+ },
+ {
+  "uid": "live-nhl:2026020647-marque-h",
+  "live": true,
+  "key": "nhl:2026020647",
+  "fixture_id": "2026020647",
+  "date": "2027-01-01",
+  "heure": "01:59",
+  "sport": "Hockey",
+  "league": "NHL",
+  "home": "Mammoth",
+  "away": "Avalanche",
+  "side": "h",
+  "team": "Mammoth",
+  "market": "marque",
+  "market_label": "Live · Équipe qui marque",
+  "ligne": null,
+  "detail": "Mammoth marque encore au moins 1 but (temps réglementaire)",
+  "pourquoi": "Mammoth domine mais est mené",
+  "raisons": [
+   "📊 Tirs au but 18-22",
+   "🔥 8 tirs à 2 sur les 10 dernières minutes",
+   "🔁 Mammoth : 9/26 victoires quand elle encaisse le 1er but (saison)"
+  ],
+  "score_alerte": "0-1",
+  "buts_alerte": 1,
+  "el": 38.3,
+  "minute": "P2 01:40",
+  "proba": 0.729,
+  "real": 0.729,
+  "cote_mini": 1.37,
+  "statut": "en cours",
+  "joue": null,
+  "cote_hugo": null,
+  "message_id": 264
  }
 ]
