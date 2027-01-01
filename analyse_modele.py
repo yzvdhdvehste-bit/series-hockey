@@ -445,6 +445,7 @@ def candidats(adapter, day: dt.date):
                         contre, team=ab[team], player_id=pid, kind="player", final=True,
                         suite=marches.suite10([g for g in brut if g.get("players")], team, lambda g, pid=pid: next(
                             (q.get("sog") or 0 for q in g["players"] if q["id"] == pid), None), lambda x, mini=mini: x >= mini))
+                    out[-1]["resume"] = tirs_joueurs.resume(brut, pid, opp, fx.get("away_name" if team == kh else "home_name") or ab[opp], team == kh, mini)
     return out, {"games": len(fixtures), "patterns_tested": len(out), "history": len(games)}
 
 

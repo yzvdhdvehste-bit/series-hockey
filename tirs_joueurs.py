@@ -33,6 +33,47 @@ def fr(x: float, n: int = 2) -> str:
     return f"{x:.{n}f}".replace(".", ",")
 
 
+def _h2h() -> dict:
+    """Tirs cadrés par joueur et par adversaire sur les deux saisons passées (fichier figé, à refaire chaque été)."""
+    global _H2H
+    if _H2H is None:
+        _H2H = json.loads((FICHIER.parent.parent / "tirs_h2h.json").read_text(encoding="utf-8"))["joueurs"]
+    return _H2H
+
+
+_H2H = None
+
+
+def resume(games: list, pid, adv: str, nom_adv: str, dom: bool, mini: int) -> list:
+    """Petit résumé affiché à côté du pari (Hugo, 1/1/2027) : [{"t": titre, "v": valeur}]. Une donnée absente n'a pas de ligne."""
+    V, contre = [], []   # (à domicile ?, adversaire, tirs cadrés) du plus ancien au plus récent ; tirs concédés par l'adversaire
+    for g in games:
+        J = g.get("players") or []
+        p = next((q for q in J if q["id"] == pid), None)
+        if p and p.get("sog") is not None:
+            d = p["team"] == g["home"]
+            V.append((d, g["away"] if d else g["home"], p["sog"]))
+        if J and adv in (g["home"], g["away"]):
+            contre.append(sum(q.get("sog") or 0 for q in J if q["team"] != adv))
+    moy, ok = lambda v: fr(sum(v) / len(v), 1), lambda v: f"{sum(x >= mini for x in v)} sur {len(v)}"
+    v, lieu, c = [x[2] for x in V], [x[2] for x in V if x[0] == dom][-5:], contre[-10:]
+    face = (_h2h().get(str(pid), {}).get(adv, []) + [x[2] for x in V if x[1] == adv])[-5:]
+    L = []
+    if v:
+        L.append({"t": f"{len(v[-10:])} derniers matchs", "v": f"{ok(v[-10:])}, {moy(v[-10:])} tirs cadrés en moyenne (saison : {moy(v)})"})
+    if lieu:
+        L.append({"t": f"{len(lieu)} derniers à {'domicile' if dom else chr(39).join(('l', 'extérieur'))}", "v": f"{ok(lieu)}, {moy(lieu)} en moyenne"})
+    if c:
+        L.append({"t": f"Tirs concédés par {nom_adv}", "v": f"{moy(c)} cadrés par match sur {len(c)} matchs"})
+    if face:
+        L.append({"t": f"Contre {nom_adv}", "v": f"{moy(face)} en moyenne ({', '.join(map(str, face))})" if len(face) > 1 else f"{face[0]} la seule fois depuis 2024"})
+    return L
+
+
+def resume_telegram(L: list) -> str:
+    return "\n".join(f"   {x['t']} : {x['v']}" for x in L)
+
+
 def garder(day: dt.date, T: list):
     """Le matin : met de côté les paris étudiés, le marché n'est pas encore ouvert."""
     FICHIER.parent.mkdir(parents=True, exist_ok=True)
@@ -95,7 +136,7 @@ def lecture(data: dict, now: dt.datetime, tz, essai: bool = False) -> str | None
     return "\n".join([f"🎯 TIRS CADRÉS NHL du {day:%d/%m}, cotes bet365",
                       f"{len(bons)} pari{'s' if len(bons) > 1 else ''} au-dessus de la cote mini." if bons else
                       "Aucun n'atteint sa cote mini : bet365 paie trop peu aujourd'hui. Les voici pour info, sans conseil de jouer.", "",
-                      *(suivi.ligne_pari(p) for p in sorted(neufs, key=lambda p: ordre.index(p["etiquette"])))])
+                      *(suivi.ligne_pari(p) + ("\n" + resume_telegram(p["resume"]) + "\n" if p.get("resume") else "") for p in sorted(neufs, key=lambda p: ordre.index(p["etiquette"])))])
 
 
 def choisir(cands: list, safe: list, s: dict) -> list:
@@ -143,7 +184,7 @@ def combine(a: dict, b: dict, s: dict) -> dict:
     mini = math.ceil(100 / (p - s["avantage_min"]) - 1e-6) / 100
     jambe = lambda f: {"league": f["league"], "fixture_id": f["fixture"]["id"], "fixture_date": f["fixture"].get("date", ""),
                        "home": f["fixture"]["home"], "away": f["fixture"]["away"], "time_utc": f["fixture"].get("time_utc", ""),
-                       "subject": f["subject"], "team": f["team"], "cote": f["cote"], "real": round(f["real"], 4), "check": f["check"]}
+                       "subject": f["subject"], "team": f["team"], "cote": f["cote"], "real": round(f["real"], 4), "check": f["check"], "resume": f.get("resume")}
     juste = [] if c >= mini else [f"Cote un peu courte : il faudrait {fr(mini)} ou plus"]
     return {**{k: a.get(k) for k in ("league", "fixture", "lambda", "fiche")}, "market": COMBI, "subject": f"{a['subject']} + {b['subject']}",
             "detail": f"{a['detail']} + {b['detail']}", "real": p, "real_modele": a["real_modele"] * b["real_modele"],

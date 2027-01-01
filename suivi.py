@@ -91,7 +91,7 @@ def ligne_du_jour(day: dt.date, f: dict) -> dict:
             "value": f.get("value"), "fun": bool(f.get("fun")), "bookmaker": f.get("bookmaker"), "fiche": f.get("fiche"), "mise": f.get("mise"),
             "real_modele": f.get("real_modele"), "suite": f.get("suite"), "suite_ext": f.get("suite_ext"),
             "statut_conseil": f.get("statut_conseil"), "partie": f.get("partie") or "large", "cote_mini": f.get("cote_mini"),
-            "cote_repere": f.get("cote_repere"), "repere": f.get("repere"), **({"etiquette": f["etiquette"]} if f.get("etiquette") else {})}
+            "cote_repere": f.get("cote_repere"), "repere": f.get("repere"), **{k: f[k] for k in ("etiquette", "resume") if f.get(k)}}
 
 
 def enregistrer_paris(day: dt.date, all_res: list, cfg: dict | None = None, infos: dict | None = None) -> Path:
