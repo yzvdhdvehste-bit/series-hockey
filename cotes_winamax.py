@@ -25,7 +25,9 @@ HERE = Path(__file__).resolve().parent
 CACHE = HERE / "cache" / "odds"
 BASE = "https://api.oddspapi.io/v4"
 BOOK = "winamax.fr"
+NOMS = {"bet365.fr": "bet365", "unibet.fr": "Unibet"}
 BOOKS = {"winamax.fr": "Winamax"}   # la meilleure cote est gardée. Betclic ("betclic.fr") est refusé par la formule gratuite OddsPapi (erreur 403).
+TIRS = "bet365.fr"                  # tirs cadrés des joueurs NHL : absents chez Winamax et Unibet (constat du 1/1/2027)
 REPERE = "unibet.fr"                # bookmaker de repère quand Winamax n'a pas de cote (constat du 24/12/2026)
 QUOTA_MOIS, QUOTA_RESERVE = 250, 40   # au-delà de 210 requêtes dans le mois : plus que les cotes Winamax du matin
 
@@ -185,6 +187,8 @@ def _want(sid: int, ck: dict, side: int):
 
 def _player_want(sid: int, ck: dict):
     st = tuple(sorted(ck.get("stats") or []))
+    if sid == 15 and st == ("sog",):
+        return [("players-shotsongoal", "fulltime+overtime", 0.0, f"{ck['min']}+"), ("playertotals-shotsongoal", "result", ck["min"] - 0.5, "Over")]
     if sid == 15 and ck.get("min", 1) == 2:
         return [("players-points", "fulltime+overtime", 0.0, "2+"), ("playertotals-points", "result", 1.5, "Over")] if st == ("a", "g") else None
     if sid == 15:
@@ -266,9 +270,24 @@ def quota_ok(jour: dt.date | None = None) -> bool:
     return True
 
 
+def _est_tirs(f: dict) -> bool:
+    return (f.get("check") or {}).get("stats") == ["sog"]
+
+
+def ajouter_tirs(cands: list) -> int:
+    """Cotes bet365.fr des tirs cadrés par joueur (NHL). UNE requête."""
+    T = [f for f in cands if _est_tirs(f) and not f.get("cote")]
+    if not T or not _key() or not quota_ok():
+        return 0
+    ajouter_cotes(T, [TIRS])
+    n = sum(1 for f in T if f.get("cote"))
+    print(f"Tirs cadrés bet365 : {n} cotes sur {len(T)} paris étudiés")
+    return n
+
+
 def ajouter_reperes(cands: list, max_ligues: int = 5) -> int:
     """Pose f["cote_repere"] et f["repere"] (Unibet) sur les paris sans cote Winamax. UNE requête (5 compétitions)."""
-    sans = [f for f in cands if not f.get("cote") and f["league"] in TOURNAMENTS]
+    sans = [f for f in cands if not f.get("cote") and f["league"] in TOURNAMENTS and not _est_tirs(f)]
     if not sans or not _key() or not quota_ok():
         return 0
     manque = {}
@@ -328,7 +347,7 @@ def ajouter_cotes(all_res: list, books=None) -> dict:
             if lu:
                 n += 1
                 if lu[0] > (f["cote"] or 0):
-                    f["cote"], f["marge_cote"], f["bookmaker"] = *lu, BOOKS.get(book, book)
+                    f["cote"], f["marge_cote"], f["bookmaker"] = *lu, BOOKS.get(book) or NOMS.get(book, book)
         trouvees[BOOKS.get(book, book)] = n
         print(f"  {BOOKS.get(book, book)} : {sum(len(v) for v in by_t.values())} matchs reçus, "
               f"{sum(1 for v in assoc.values() if v)}/{len(assoc)} matchs reconnus, {n} cotes")

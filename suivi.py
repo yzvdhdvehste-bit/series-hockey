@@ -25,6 +25,8 @@ import uuid
 from collections import defaultdict
 from pathlib import Path
 
+import tirs_joueurs
+
 HERE = Path(__file__).resolve().parent
 DIR = HERE / "suivi"
 PARIS = DIR / "paris"
@@ -94,7 +96,7 @@ def enregistrer_paris(day: dt.date, all_res: list, cfg: dict | None = None, info
                       "value": f.get("value"), "fun": bool(f.get("fun")), "bookmaker": f.get("bookmaker"), "fiche": f.get("fiche"), "mise": f.get("mise"),
                       "real_modele": f.get("real_modele"), "suite": f.get("suite"), "suite_ext": f.get("suite_ext"),
                       "statut_conseil": f.get("statut_conseil"), "partie": f.get("partie") or "large", "cote_mini": f.get("cote_mini"),
-                      "cote_repere": f.get("cote_repere"), "repere": f.get("repere")})
+                      "cote_repere": f.get("cote_repere"), "repere": f.get("repere"), **({"etiquette": f["etiquette"]} if f.get("etiquette") else {})})
     PARIS.mkdir(parents=True, exist_ok=True)
     out = PARIS / f"{day.isoformat()}.json"
     out.write_text(json.dumps({"date": day.isoformat(), "min_real": c["min_real"], **(infos or {}), "paris": picks},
@@ -269,6 +271,10 @@ class Resultats:
 
     def __call__(self, p: dict):
         """(True / False / "void" / None si inconnu, match trouvé ou None)."""
+        if (p.get("check") or {}).get("type") == "combo":   # perdu dès qu'une jambe rate ; joueur absent : on annule tout
+            R = [self(j) for j in p["check"]["jambes"]]
+            r = [x[0] for x in R]
+            return (False if False in r else None if None in r else "void" if "void" in r else True), R[0][1]
         if self.ads is None:
             self.ads = adapters_by_label()
         lg = p["league"]
@@ -702,6 +708,10 @@ def ligne_pari(p: dict) -> str:
         L.append(f"repère {p.get('repere')} {fr(p['cote_repere'])}")
     else:
         L.append(f"cote estimée {fr(1 / (p['real'] * 1.15))}")
+    if p.get("etiquette"):
+        L[0] = "• " + tirs_joueurs.TITRES[p["etiquette"]] + " : " + L[0][2:]
+        if st == "avis" and p.get("cote_mini") and p["cote_winamax"] < p["cote_mini"]:
+            L.append(f"rentable à partir de {fr(p['cote_mini'])}")
     if st in ("conseil", "si_cote") and p.get("cote_mini"):
         L.append(f"joue à {fr(p['cote_mini'])} ou plus")
     if p.get("mise") and p.get("partie") == "safe":
@@ -718,15 +728,16 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: 
     G = defaultdict(list)
     for p in picks:
         st = p.get("statut_conseil") or "conseil"
-        G["safe" if p.get("partie") == "safe" else st if st == "info" else "fun" if p.get("fun") else "large"].append(p)
+        G["safe" if p.get("partie") == "safe" else "tirs" if p.get("etiquette") else st if st == "info" else "fun" if p.get("fun") else "large"].append(p)
     vus = f" (sur {infos['matchs']} matchs étudiés)" if infos.get("matchs") else ""
     n = len(G["safe"])
-    L = [f"📊 Paris du {today.strftime('%d/%m')} : " + (f"{n} safe" if n else "aucun safe") + f", {len(G['large']) + len(G['fun'])} idées{vus}"]
+    L = [f"📊 Paris du {today.strftime('%d/%m')} : " + (f"{n} safe" if n else "aucun safe") + f", {len(G['large']) + len(G['fun']) + len(G['tirs'])} idées{vus}"]
     if not n:
         L.append("Safe : rien d'assez bon aujourd'hui, aucune cote connue ne paie plus que ce que les chances justifient.")
     if montante:
         L += ["", "📈 MONTANTE", *montante_lignes(montante)]
     for st, titre in (("safe", "🛡 SAFE : la cote paie plus que les chances ne le justifient"),
+                      ("tirs", "🎯 TIRS CADRÉS NHL, cotes bet365 : chances justes au test, avantage sur la cote pas encore prouvé"),
                       ("large", "📋 TOUS LES PARIS : ma meilleure idée par match. Avantage non prouvé, ce n'est pas un conseil"),
                       ("fun", "🎲 FUN : buteurs et gros matchs de joueurs. Pour le plaisir"),
                       ("info", "👀 POUR INFO, NON CONSEILLÉS : ces marchés ont perdu sur les saisons passées")):
@@ -739,6 +750,8 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: 
             if complet:
                 ps = sorted(ps, key=lambda p: (p.get("time_utc", ""), str(p["fixture_id"]), -p["real"]))
             match = None
+            if st == "tirs":
+                complet, ps = False, sorted(ps, key=lambda p: list(tirs_joueurs.TITRES).index(p["etiquette"]))
             for p in ps:
                 if complet and p["fixture_id"] != match:
                     match = p["fixture_id"]

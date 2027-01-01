@@ -24,6 +24,7 @@ from collections import defaultdict
 import joueurs_plus
 import marches
 import modele
+import tirs_joueurs
 from sports_espn import jour_us
 
 SEL = {"cote_min": 1.30, "cote_max": 2.00, "par_sport": 3, "proba_min": 0.50, "par_marche": 2,
@@ -422,6 +423,28 @@ def candidats(adapter, day: dt.date):
                         pour, contre, team=ab[team], player_id=pid, kind="player", final=final,
                         suite=marches.suite10([g for g in brut if g.get("players")], team, lambda g, pid=pid, stats=stats: next(
                             (sum(q[x] for x in stats) for q in g["players"] if q["id"] == pid), None), lambda v, mini=mini: v >= mini))
+                mu = JP.tirs(pid, team, opp, fac, team == kh, b2b[team], b2b[opp]) if label == "NHL" else None
+                for mini in tirs_joueurs.LIGNES if mu else ():   # tirs cadrés (Hugo, 1/1/2027)
+                    p = joueurs_plus.au_moins(mu, mini)
+                    if not tirs_joueurs.CHANCES_CANDIDAT[0] <= p <= tirs_joueurs.CHANCES_CANDIDAT[1]:
+                        continue
+                    v = [x.get("sog") or 0 for x in seq]
+                    suite = [int(x >= mini) for x in v]
+                    contre = []
+                    if sum(suite[-5:]) <= 2:
+                        contre.append(f"Seulement {sum(suite[-5:])} réussis sur ses 5 derniers matchs")
+                    if JP.tirs_serres(opp):
+                        contre.append(f"{ab[opp]} laisse peu de tirs")
+                    if b2b[team]:
+                        contre.append(f"{ab[team]} joue son 2e match en 2 soirs")
+                    if st:
+                        contre.append(f"Statut blessure : {st}")
+                    add(f"{tirs_joueurs.MARCHE} ({mini} ou plus)", name, f"{name} ({ab[team]}) fait au moins {mini} tirs cadrés", p,
+                        {"type": "player", "player_id": pid, "name": name, "team": ab[team], "stats": ["sog"], "min": mini},
+                        [marches.texte(suite), *JP.texte_tirs(pid, ab[opp], opp, mu), "5 derniers matchs : " + ", ".join(map(str, v[-5:])) + " tirs cadrés"],
+                        contre, team=ab[team], player_id=pid, kind="player", final=True,
+                        suite=marches.suite10([g for g in brut if g.get("players")], team, lambda g, pid=pid: next(
+                            (q.get("sog") or 0 for q in g["players"] if q["id"] == pid), None), lambda x, mini=mini: x >= mini))
     return out, {"games": len(fixtures), "patterns_tested": len(out), "history": len(games)}
 
 
@@ -492,7 +515,8 @@ def selection(cands: list, sel: dict | None = None) -> list:
                         key=lambda f: (f["statut_conseil"] != "conseil", -f["score"])):
             key, fam = (f["league"], f["fixture"]["id"]), f["market"].split(" (")[0]
             if n >= s["par_sport"] or not (s["cote_min"] <= cote_ref(f) <= s["cote_max"]) or f["real"] < s["proba_min"] or key in pris \
-                    or familles[fam] >= s["par_marche"] or f["market"] in FUN:
+                    or familles[fam] >= s["par_marche"] or f["market"] in FUN \
+                    or tirs_joueurs.est_tirs(f) and not f.get("cote"):
                 continue
             pris.add(key)
             familles[fam] += 1
@@ -515,7 +539,7 @@ def large(cands: list, safe: list, s: dict) -> list:
     out = []
     ligues = defaultdict(list)
     for f in cands:
-        if f["statut_conseil"] != "exclu":
+        if f["statut_conseil"] != "exclu" and not tirs_joueurs.est_tirs(f):   # tirs cadrés : choisis à part
             ligues[f["league"]].append(f)
     deja = {(f["league"], f["fixture"]["id"]) for f in safe}
     prix = lambda f: cote_ref(f) or f.get("cote_est") or 0
@@ -565,7 +589,7 @@ def large(cands: list, safe: list, s: dict) -> list:
                     and f["real"] >= s["proba_min"]:
                 vus[f["market"]] += 1
                 prendre(f, False)
-    return out
+    return out + tirs_joueurs.choisir(cands, safe, s)
 
 
 def carte_du_jour(cands: list) -> list:

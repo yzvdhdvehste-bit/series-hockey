@@ -723,6 +723,7 @@ def main():
     try:  # cotes Winamax (OddsPapi) : f["cote"]. Une requête par groupe de 5 compétitions, quel que soit le nombre de paris
         import cotes_winamax
         cotes_winamax.ajouter_cotes(cands)
+        cotes_winamax.ajouter_tirs(cands)
         cotes_winamax.ajouter_reperes(cands)
     except Exception as ex:
         print(f"Cotes Winamax : erreur {ex}")

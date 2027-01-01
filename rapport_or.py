@@ -14,6 +14,7 @@ Envoi de test sur Telegram :   python rapport_or.py --telegram   (ne modifie pas
 """
 from __future__ import annotations
 
+import tirs_joueurs
 import argparse
 import datetime as dt
 import html
@@ -162,6 +163,8 @@ def puces(p: dict) -> str:
     h = f'<span class="puce c num">{"@ " + vir(c) if c else "cote ?"}</span>'
     if p.get("retire"):
         h += '<span class="puce n">❌ retiré avant le match</span>'
+    if p.get("etiquette"):
+        h += f'<span class="puce">{e(tirs_joueurs.TITRES[p["etiquette"]])}</span>'
     if statut(p) == "si_cote":
         h += '<span class="puce">' + ("repère Unibet" if p.get("cote_repere") else "cote inconnue") + "</span>"
     if statut(p) in ("conseil", "si_cote") and p.get("cote_mini"):
@@ -244,7 +247,7 @@ def carte_pari(p: dict, ancre: str, i: int) -> str:
 
 def v_accueil(jour: str, paris: list, hist: list, ancres: dict, genere: str, montante: list | None = None) -> str:
     h = tete(jour)
-    G = grp(paris, lambda p: "safe" if p.get("partie", "safe") == "safe" else "info" if statut(p) == "info" else "fun" if p.get("fun") else "large")
+    G = grp(paris, lambda p: "safe" if p.get("partie", "safe") == "safe" else "tirs" if p.get("etiquette") else "info" if statut(p) == "info" else "fun" if p.get("fun") else "large")
     n = len(G.get("safe", []))
     h += (f'<h1 class="titre rev" style="--i:1">Les paris <span class="or">du jour</span></h1><p class="sous rev" style="--i:2">'
           + (f"{n} pari{'s' if n > 1 else ''} safe, matchs de 8 h à 8 h le lendemain. Touche un match pour sa fiche complète."
@@ -264,6 +267,7 @@ def v_accueil(jour: str, paris: list, hist: list, ancres: dict, genere: str, mon
               f'{e(top["away"])}</div><div class="pari">{e(top["detail"])}</div>{jauges(top)}<div class="puces">{puces(top)}</div></a>')
         i += 2
     for st, titre, sous in (("safe", "Safe", "Ce qu'on joue vraiment."),
+                            ("tirs", 'Tirs <span class="or">cadrés</span>', "Joueurs NHL, cotes bet365. Chances justes au test, avantage sur la cote pas encore prouvé."),
                             ("large", 'Tous les <span class="or">paris</span>', "La meilleure idée de chaque match. L'avantage n'est pas prouvé : ce n'est pas un conseil."),
                             ("fun", 'Paris <span class="or">fun</span>', "Buteurs et gros matchs de joueurs, pour le plaisir."),
                             ("info", 'Pour info, <span class="or">non conseillés</span>', "Ces marchés ont perdu sur les saisons passées, aux vraies cotes.")):

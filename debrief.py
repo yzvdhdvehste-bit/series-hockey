@@ -67,6 +67,12 @@ def expliquer(p: dict, g: dict | None, games: list | None = None) -> tuple[str, 
         e = abs(v - ck["line"])
         return (court if e <= SERRE["quart" if len(ck["quarts"]) == 1 else "mi-temps"] else dur,
                 f"{_n(v)} points pour une ligne à {_n(ck['line'])} : {_n(e)} points d'écart.")
+    if t == "player" and ck.get("stats") == ["sog"]:
+        j = _joueur(g, ck)
+        if not j:
+            return dur, "Le joueur n'apparaît pas sur la feuille de match."
+        v = j.get("sog") or 0
+        return (court if (v <= ck["min"] if ok else v == ck["min"] - 1) else dur), f"{v} tir{'s' if v > 1 else ''} cadré{'s' if v > 1 else ''}, il en fallait {ck['min']}."
     if t == "player" and ck.get("stats") == ["pts"]:
         j = _joueur(g, ck)
         if not j:
@@ -126,6 +132,19 @@ def expliquer(p: dict, g: dict | None, games: list | None = None) -> tuple[str, 
     return (court if e <= seuil else dur), score + "."
 
 
+def combo(h: dict, resultats) -> tuple[str, str]:
+    """Combiné : chaque jambe expliquée. Une seule jambe ratée, et de peu : malchance."""
+    V, T = [], []
+    for j in h["check"]["jambes"]:
+        r, g = resultats(j)
+        v, txt = expliquer({**j, "statut": "gagné" if r is True else "perdu"}, g)
+        V.append((r, v))
+        T.append(f"{j['subject']} : {txt}")
+    rates = [v for r, v in V if r is not True]
+    return ("mauvaise analyse" if len(rates) > 1 or "mauvaise analyse" in rates else "malchance") if rates \
+        else ("de justesse" if any(v == "de justesse" for _, v in V) else "solide"), " ".join(T)
+
+
 def ecrire(today: dt.date, hist: list, resultats) -> dict | None:
     """Débrief des paris réglés aujourd'hui (ceux du dernier jour réglé). resultats : suivi.Resultats, déjà chargé."""
     R = [h for h in hist if h.get("regle_le") == today.isoformat() and not h.get("live")]
@@ -138,6 +157,10 @@ def ecrire(today: dt.date, hist: list, resultats) -> dict | None:
                                    "statut", "fun", "montante", "statut_conseil")}
         if h["statut"] in ("gagné", "perdu"):
             try:
+                if (h.get("check") or {}).get("type") == "combo":
+                    x["verdict"], x["explication"] = combo(h, resultats)
+                    lignes.append(x)
+                    continue
                 _, g = resultats(h)
                 x["verdict"], x["explication"] = expliquer(h, g, resultats.par_ligue.get(h["league"]))
                 ck = h.get("check") or {}

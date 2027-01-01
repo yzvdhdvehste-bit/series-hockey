@@ -111,6 +111,13 @@ class Lecteur:
 def controler(p: dict, L: Lecteur) -> tuple[str, str]:
     """(verdict, texte). verdict : "retire", "ok", "attente" (compo pas publiée), "alerte" (à revoir), "inconnu"."""
     lg, ck = p["league"], p.get("check") or {}
+    if ck.get("type") == "combo":   # un joueur absent suffit à retirer le combiné
+        V = [(controler(j, L), j["subject"]) for j in ck["jambes"]]
+        for v in ("retire", "alerte", "attente", "inconnu"):
+            for (w, txt), nom in V:
+                if w == v:
+                    return v, f"{nom} : {txt}"
+        return "ok", "aucun des deux joueurs n'est sur la liste des blessés"
     joueur = ck.get("type") == "player"
     if lg in SLUG:
         r = L.resume(p)
@@ -195,8 +202,8 @@ class Verif:
         """Une requête Winamax pour les paris donnés, si le quota le permet. Pose "cote_relue"."""
         import carnet
         import cotes_winamax as C
-        P = [p for p in paris if p.get("cote_winamax") and not p.get("cote_relue") and p["league"] in C.TOURNAMENTS]
-        nuit = any(q.get("cote_winamax") and q not in paris and _t(q).astimezone(TZ).date() > day for q in self.suivis(data))
+        P = [p for p in paris if p.get("cote_winamax") and p.get("bookmaker") != "bet365" and not p.get("cote_relue") and p["league"] in C.TOURNAMENTS]
+        nuit = any(q.get("cote_winamax") and q.get("bookmaker") != "bet365" and q not in paris and _t(q).astimezone(TZ).date() > day for q in self.suivis(data))
         permis = REQUETES_JOUR - (1 if nuit and not data.get("controle_soir") else 0)   # une relecture gardée pour le soir
         if not P or not C._key() or int(data.get("requetes_controle") or 0) >= permis or not C.quota_ok(day):
             return
