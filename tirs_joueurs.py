@@ -1,7 +1,7 @@
 """Tirs cadrés par joueur en NHL (Hugo, 1/1/2027) : paris et petit combiné de deux.
 
 Cotes : bet365.fr (OddsPapi), seul bookmaker français du flux qui a ce marché. Réglage et contrôle : backtest/tirs_test.py.
-Étiquettes : « cible » (cote 1,30 à 1,45), « moins safe » (1,46 à 1,70), « value du jour » (une seule : le meilleur pari dont la
+Étiquettes : « cible » (cote bet365 jusqu'à 1,45, à jouer à 1,30 ou plus), « moins safe » (1,46 à 1,70), « value du jour » (une seule : le meilleur pari dont la
 cote dépasse la cote mini, aucune certains jours). Un pari sans cote lue n'est jamais proposé.
 Le matin, series_hockey.py met les paris étudiés de côté (garder) ; live.py lit les cotes à 10 h 40 (lecture).
 Combiné : deux joueurs de deux matchs différents. La marge du bookmaker y compte deux fois, donc il reste dans « tous les paris ».
@@ -18,11 +18,14 @@ HEURES = ((10, 40), (12, 30), (15, 0))   # Paris. bet365 a ouvert ce marché ent
 
 MARCHE = "Tirs cadrés d'un joueur"
 COMBI = "Petit combiné de tirs cadrés"
-CIBLE, MOINS_SAFE = (1.30, 1.45), (1.45, 1.70)
+# bornes lues chez bet365, qui sert de repère : d'autres sites paient plus (relevé du 1/1/2027 : 1,36 et 1,39 pour 1,23 et 1,21).
+# Sous 1,17, la cote sera trop basse partout. Hugo ne joue qu'à partir de 1,30 sur son site.
+CIBLE, MOINS_SAFE = (1.17, 1.45), (1.45, 1.70)
+COTE_HUGO = 1.30
 CIBLE_MAX, MOINS_MAX, PAR_MATCH = 4, 2, 2
 CHANCES_MIN = {"cible": 0.58, "moins_safe": 0.52}
 LIGNES, CHANCES_CANDIDAT = (2, 3, 4), (0.45, 0.90)
-TITRES = {"value": "💎 Value du jour", "cible": "🎯 Cible 1,30 à 1,45", "moins_safe": "⚠️ Un peu moins safe", "combine": "🔗 Petit combiné"}
+TITRES = {"value": "💎 Value du jour", "cible": "🎯 Cible", "moins_safe": "⚠️ Un peu moins safe", "combine": "🔗 Petit combiné"}
 
 
 def est_tirs(f: dict) -> bool:
@@ -144,9 +147,9 @@ def lecture(data: dict, now: dt.datetime, tz, essai: bool = False) -> str | None
         return None
     bons = [p for p in neufs if p["cote_winamax"] >= p["cote_mini"]]
     ordre = list(TITRES)
-    return "\n".join([f"🎯 TIRS CADRÉS NHL du {day:%d/%m}, cotes bet365",
+    return "\n".join([f"🎯 TIRS CADRÉS NHL du {day:%d/%m}, bet365 en repère",
                       f"{len(bons)} pari{'s' if len(bons) > 1 else ''} au-dessus de la cote mini." if bons else
-                      "Aucun n'atteint sa cote mini : bet365 paie trop peu aujourd'hui. Les voici pour info, sans conseil de jouer.", "",
+                      "Chez bet365, aucun n'atteint sa cote mini.", "Compare avec ton site : joue seulement à 1,30 ou plus, et à partir de la cote d'équilibre.", "",
                       *(suivi.ligne_pari(p) + ("\n" + resume_telegram(p["resume"]) + "\n" if p.get("resume") else "") for p in sorted(neufs, key=lambda p: ordre.index(p["etiquette"])))])
 
 
@@ -183,12 +186,21 @@ def choisir(cands: list, safe: list, s: dict) -> list:
     for f in out:
         f["fun"], f["partie"], f["statut_conseil"] = False, "large", "avis"
         if not bon(f):
-            f["contre"] = [*f["contre"], f"Cote un peu courte : il faudrait {fr(f['cote_mini'])} ou plus"]
+            f["contre"] = [*f["contre"], courte(f)]
     # deux jambes dans la cible, deux matchs différents : le produit est juste (testé), sans lien entre les joueurs
     J = [f for f in safe + out if est_tirs(f) and CIBLE[0] <= f["cote"] <= CIBLE[1]]
     J.sort(key=ordre, reverse=True)
     b = next((g for g in J[1:] if g["fixture"]["id"] != J[0]["fixture"]["id"]), None) if J else None
     return out + ([combine(J[0], b, s)] if b else [])
+
+
+def equilibre(p: float) -> float:
+    """Plus petite cote à laquelle le pari ne perd pas d'argent à long terme."""
+    return math.ceil(100 / p - 1e-6) / 100
+
+
+def courte(f: dict) -> str:
+    return f"La cote bet365 est trop courte. Équilibre à partir de {fr(equilibre(f['real']))}, bon pari à partir de {fr(f['cote_mini'])}"
 
 
 def combine(a: dict, b: dict, s: dict) -> dict:
@@ -198,7 +210,7 @@ def combine(a: dict, b: dict, s: dict) -> dict:
     jambe = lambda f: {"league": f["league"], "fixture_id": f["fixture"]["id"], "fixture_date": f["fixture"].get("date", ""),
                        "home": f["fixture"]["home"], "away": f["fixture"]["away"], "time_utc": f["fixture"].get("time_utc", ""),
                        "subject": f["subject"], "team": f["team"], "cote": f["cote"], "real": round(f["real"], 4), "check": f["check"], "resume": f.get("resume")}
-    juste = [] if c >= mini else [f"Cote un peu courte : il faudrait {fr(mini)} ou plus"]
+    juste = [] if c >= mini else [courte({"real": p, "cote_mini": mini})]
     return {**{k: a.get(k) for k in ("league", "fixture", "lambda", "fiche")}, "market": COMBI, "subject": f"{a['subject']} + {b['subject']}",
             "detail": f"{a['detail']} + {b['detail']}", "real": p, "real_modele": a["real_modele"] * b["real_modele"],
             "check": {"type": "combo", "jambes": [jambe(a), jambe(b)]}, "team": None, "player_id": None, "kind": "combo",

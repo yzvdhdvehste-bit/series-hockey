@@ -711,8 +711,8 @@ def ligne_pari(p: dict) -> str:
         L.append(f"cote estimée {fr(1 / (p['real'] * 1.15))}")
     if p.get("etiquette"):
         L[0] = "• " + tirs_joueurs.TITRES[p["etiquette"]] + " : " + L[0][2:]
-        if st == "avis" and p.get("cote_mini") and p["cote_winamax"] < p["cote_mini"]:
-            L.append(f"cote mini {fr(p['cote_mini'])}")
+        if st == "avis":
+            L.append(f"équilibre à partir de {fr(tirs_joueurs.equilibre(p['real']))}")
     if st in ("conseil", "si_cote") and p.get("cote_mini"):
         L.append(f"joue à {fr(p['cote_mini'])} ou plus")
     if p.get("mise") and p.get("partie") == "safe":
