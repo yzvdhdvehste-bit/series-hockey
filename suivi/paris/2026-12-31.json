@@ -5646,7 +5646,8 @@
    "cote_mini": 1.74,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-31T21:30Z"
+   "verifie": "2027-01-01T01:06Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NHL|2026020649|Point|8476468",
@@ -5889,7 +5890,8 @@
    "cote_mini": 1.74,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-31T21:30Z"
+   "verifie": "2027-01-01T01:06Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|AHL|1029588|Point|9720",
@@ -9067,7 +9069,8 @@
    "cote_mini": 3.19,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-31T21:30Z"
+   "verifie": "2027-01-01T01:06Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|AHL|1029586|Buteur|10908",
@@ -10769,7 +10772,8 @@
    "cote_mini": 1.95,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-31T21:30Z"
+   "verifie": "2027-01-01T01:06Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NBA|401910229|Vainqueur|IND",
@@ -12400,7 +12404,8 @@
    "cote_mini": 2.48,
    "cote_repere": 1.94,
    "repere": "Unibet",
-   "verifie": "2026-12-31T21:30Z"
+   "verifie": "2027-01-01T01:06Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NHL|2026020648|Buteur|8478398",
