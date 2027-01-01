@@ -4654,7 +4654,8 @@
    "cote_mini": 1.71,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-31T21:30Z"
+   "verifie": "2027-01-01T00:06Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NBA|401910226|Points d'un joueur|4433287",
@@ -5151,7 +5152,8 @@
    "cote_mini": 1.73,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-31T21:30Z"
+   "verifie": "2027-01-01T00:06Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NBA|401910228|Points d'un joueur|4576087",
@@ -10524,7 +10526,8 @@
    "cote_mini": 1.88,
    "cote_repere": null,
    "repere": null,
-   "verifie": "2026-12-31T21:30Z"
+   "verifie": "2027-01-01T00:06Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NBA|401910234|Vainqueur|NY",
@@ -11986,7 +11989,8 @@
    "cote_mini": 2.05,
    "cote_repere": 1.61,
    "repere": "Unibet",
-   "verifie": "2026-12-31T21:30Z"
+   "verifie": "2027-01-01T00:06Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NHL|2026020645|Les deux équipes marquent au 1er tiers (oui)|CBJ–WSH",
@@ -12630,7 +12634,8 @@
    "cote_mini": 2.59,
    "cote_repere": 2.15,
    "repere": "Unibet",
-   "verifie": "2026-12-31T21:30Z"
+   "verifie": "2027-01-01T00:06Z",
+   "controle": "final"
   },
   {
    "uid": "2026-12-31|NHL|2026020647|Buteur|8477492",
