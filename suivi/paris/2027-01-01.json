@@ -2353,7 +2353,9 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2027-01-01T23:22Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-01|NBA|401910240|Points d'un joueur|4433627",
@@ -2862,7 +2864,9 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2027-01-01T23:22Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-01|NBA|401910239|Points d'un joueur|4871144",
@@ -8642,7 +8646,13 @@
    "partie": "large",
    "cote_mini": 3.17,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 2.5,
+   "cote_cloture": 2.5,
+   "clv": 0.0,
+   "cote_tombee": true,
+   "verifie": "2027-01-01T23:22Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-01|NHL|2026020653|Buteur|8484801",
@@ -11948,5 +11958,6 @@
  "tirs": {
   "essais": 1,
   "fait": "2027-01-01T17:14Z"
- }
+ },
+ "requetes_controle": 1
 }
