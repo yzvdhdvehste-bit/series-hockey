@@ -49,6 +49,13 @@ Les séries ont été remplacées par un modèle (`modele.py`, `analyse_modele.p
 - KHL et AHL gardent l'ancien calcul (pas de temps de jeu ni de saison passée dans nos données).
 - À refaire en début de saison : `feuilles NHL`, `feuilles NBA` (dans Actions), puis `regle`.
 
+## Tirs cadrés par joueur NHL (1/1/2027)
+
+- `joueurs_plus.NHL.tirs` : tirs attendus ce soir (tirs et temps de jeu du joueur, tirs laissés par l'adversaire, domicile, fatigue…), puis chances d'en faire 2, 3 ou 4 et plus (loi binomiale négative). Réglage et contrôle : `python backtest/tirs_test.py dossier`. Contrôle sur 2026-27 : chances justes à 1 ou 2 points près entre 60 et 85 %. Deux joueurs de deux matchs différents : le produit des chances est juste aussi.
+- Cotes : bet365.fr (une requête par lecture). Le marché ouvre entre 7 h 45 et 10 h : le matin, les paris étudiés sont gardés dans `suivi/tirs.json` ; `live.py` lit les cotes à 10 h 40 (puis 12 h 30 et 15 h si elles manquent), choisit et envoie un message Telegram.
+- Étiquettes (`tirs_joueurs.py`) : cible (1,30 à 1,45), un peu moins safe (jusqu'à 1,70), value du jour (seulement si la cote dépasse la cote mini), petit combiné de deux matchs différents. Joueur absent : combiné annulé dans le suivi.
+- Aucune cote passée sur ce marché : la rentabilité n'est pas connue, le carnet de cotes la dira.
+
 ## Carnet de cotes
 
 `carnet.py` garde chaque matin toutes les vraies cotes lues (`suivi/cotes/<jour>.json`), les règle le lendemain et tient le rendement de chaque marché (`suivi/cotes/bilan.json`). Il faut au moins 100 paris réglés et un rendement positif pour dire qu'un marché rapporte.
