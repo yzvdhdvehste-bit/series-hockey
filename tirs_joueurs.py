@@ -20,7 +20,7 @@ MARCHE = "Tirs cadrés d'un joueur"
 COMBI = "Petit combiné de tirs cadrés"
 CIBLE, MOINS_SAFE = (1.30, 1.45), (1.45, 1.70)
 CIBLE_MAX, MOINS_MAX, PAR_MATCH = 4, 2, 2
-CHANCES_MIN = {"cible": 0.62, "moins_safe": 0.52}
+CHANCES_MIN = {"cible": 0.58, "moins_safe": 0.52}
 LIGNES, CHANCES_CANDIDAT = (2, 3, 4), (0.45, 0.90)
 TITRES = {"value": "💎 Value du jour", "cible": "🎯 Cible 1,30 à 1,45", "moins_safe": "⚠️ Un peu moins safe", "combine": "🔗 Petit combiné"}
 
@@ -46,6 +46,7 @@ _H2H = None
 
 def resume(games: list, pid, adv: str, nom_adv: str, dom: bool, mini: int) -> list:
     """Petit résumé affiché à côté du pari (Hugo, 1/1/2027) : [{"t": titre, "v": valeur}]. Une donnée absente n'a pas de ligne."""
+    tous = [sum(q.get("sog") or 0 for q in g["players"]) / 2 for g in games if g.get("players")]
     V, contre = [], []   # (à domicile ?, adversaire, tirs cadrés) du plus ancien au plus récent ; tirs concédés par l'adversaire
     for g in games:
         J = g.get("players") or []
@@ -59,7 +60,12 @@ def resume(games: list, pid, adv: str, nom_adv: str, dom: bool, mini: int) -> li
     v, lieu, c = [x[2] for x in V], [x[2] for x in V if x[0] == dom][-5:], contre[-10:]
     face = (_h2h().get(str(pid), {}).get(adv, []) + [x[2] for x in V if x[1] == adv])[-5:]
     L = []
+    # ses cinq critères : moyenne et réussite sur 10 matchs, même lieu, adversaire qui concède plus que la moyenne, confrontations
+    n = [bool(v) and sum(v[-10:]) / len(v[-10:]) >= mini + 0.5, bool(v) and sum(x >= mini for x in v[-10:]) >= 0.7 * len(v[-10:]),
+         bool(lieu) and sum(x >= mini for x in lieu) >= 0.8 * len(lieu), bool(c) and sum(c) / len(c) >= sum(tous) / len(tous),
+         bool(face) and sum(face) / len(face) >= mini]
     if v:
+        L.append({"t": "Tes critères", "v": f"{sum(n)} sur 5", "n": sum(n)})
         L.append({"t": f"{len(v[-10:])} derniers matchs", "v": f"{ok(v[-10:])}, {moy(v[-10:])} tirs cadrés en moyenne (saison : {moy(v)})"})
     if lieu:
         L.append({"t": f"{len(lieu)} derniers à {'domicile' if dom else chr(39).join(('l', 'extérieur'))}", "v": f"{ok(lieu)}, {moy(lieu)} en moyenne"})
@@ -68,6 +74,11 @@ def resume(games: list, pid, adv: str, nom_adv: str, dom: bool, mini: int) -> li
     if face:
         L.append({"t": f"Contre {nom_adv}", "v": f"{moy(face)} en moyenne ({', '.join(map(str, face))})" if len(face) > 1 else f"{face[0]} la seule fois depuis 2024"})
     return L
+
+
+def criteres(f: dict) -> int:
+    """Nombre de critères de Hugo remplis, 0 à 5."""
+    return next((x["n"] for x in f.get("resume") or [] if "n" in x), 0)
 
 
 def resume_telegram(L: list) -> str:
@@ -144,6 +155,7 @@ def choisir(cands: list, safe: list, s: dict) -> list:
     T = [f for f in cands if est_tirs(f) and f.get("cote") and f["real_modele"] - 1 / f["cote"] <= s["ecart_max"]
          and not any(x.startswith("Statut blessure") for x in f["contre"])]
     note = lambda f: f["real"] * f["cote"] - 0.01 * len(f["contre"])
+    ordre = lambda f: (criteres(f), note(f))   # ses critères d'abord, puis la cote : les chances, elles, restent celles du calcul testé
     T.sort(key=note, reverse=True)
     out, joueurs, matchs = [], {f["player_id"] for f in safe if est_tirs(f)}, {}
 
@@ -164,6 +176,7 @@ def choisir(cands: list, safe: list, s: dict) -> list:
         f["etiquette"] = "value" if not i else "cible" if f["cote"] <= CIBLE[1] else "moins_safe"
     if not surs:
         prendre([f for f in T if bon(f) and s["cote_min"] <= f["cote"] <= s["cote_max"] and f["real"] >= s["proba_min"]], 1, "value")
+    T.sort(key=ordre, reverse=True)
     cible = [f for f in T if CIBLE[0] <= f["cote"] <= CIBLE[1] and f["real"] >= CHANCES_MIN["cible"]]
     prendre(cible, CIBLE_MAX, "cible")
     prendre([f for f in T if MOINS_SAFE[0] < f["cote"] <= MOINS_SAFE[1] and f["real"] >= CHANCES_MIN["moins_safe"]], MOINS_MAX, "moins_safe")
@@ -173,7 +186,7 @@ def choisir(cands: list, safe: list, s: dict) -> list:
             f["contre"] = [*f["contre"], f"Cote un peu courte : il faudrait {fr(f['cote_mini'])} ou plus"]
     # deux jambes dans la cible, deux matchs différents : le produit est juste (testé), sans lien entre les joueurs
     J = [f for f in safe + out if est_tirs(f) and CIBLE[0] <= f["cote"] <= CIBLE[1]]
-    J.sort(key=note, reverse=True)
+    J.sort(key=ordre, reverse=True)
     b = next((g for g in J[1:] if g["fixture"]["id"] != J[0]["fixture"]["id"]), None) if J else None
     return out + ([combine(J[0], b, s)] if b else [])
 
