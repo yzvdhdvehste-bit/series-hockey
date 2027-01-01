@@ -28,20 +28,19 @@ def _famille(market: str) -> str:
     return market.split(" (")[0]
 
 
-def enregistrer(day: dt.date, cands: list, requetes: int) -> Path:
+def ligne(day: dt.date, f: dict) -> dict:
     from suivi import _check_for, sport_of
-    L = []
-    for f in cands:
-        cote = f.get("cote") or f.get("cote_repere")
-        if not cote:
-            continue
-        fx = f["fixture"]
-        L.append({"league": f["league"], "sport": sport_of(f["league"]), "fixture_id": fx["id"], "fixture_date": fx.get("date", day.isoformat()),
-                  "home": fx["home"], "away": fx["away"], "time_utc": fx.get("time_utc", ""), "market": f["market"],
-                  "subject": f["subject"], "detail": f["detail"].replace("🎲 ", ""), "check": _check_for(f), "cote": cote,
-                  "book": f.get("bookmaker") if f.get("cote") else f.get("repere"), "marge": f.get("marge_cote"),
-                  "p_modele": round(f.get("real_modele", f["real"]), 4), "p": round(f["real"], 4),
-                  "regle": f.get("statut_conseil") in ("conseil", "si_cote"), "res": None})
+    fx = f["fixture"]
+    return {"league": f["league"], "sport": sport_of(f["league"]), "fixture_id": fx["id"], "fixture_date": fx.get("date", day.isoformat()),
+            "home": fx["home"], "away": fx["away"], "time_utc": fx.get("time_utc", ""), "market": f["market"],
+            "subject": f["subject"], "detail": f["detail"].replace("🎲 ", ""), "check": _check_for(f), "cote": f.get("cote") or f.get("cote_repere"),
+            "book": f.get("bookmaker") if f.get("cote") else f.get("repere"), "marge": f.get("marge_cote"),
+            "p_modele": round(f.get("real_modele", f["real"]), 4), "p": round(f["real"], 4),
+            "regle": f.get("statut_conseil") in ("conseil", "si_cote"), "res": None}
+
+
+def enregistrer(day: dt.date, cands: list, requetes: int) -> Path:
+    L = [ligne(day, f) for f in cands if f.get("cote") or f.get("cote_repere")]
     DIR.mkdir(parents=True, exist_ok=True)
     out = DIR / f"{day.isoformat()}.json"
     ancien = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
@@ -65,6 +64,17 @@ def ajouter(day: dt.date, lignes: list, requetes: int):
     data = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"date": day.isoformat(), "requetes": 0, "cotes": []}
     neufs = {c["sport"] for c in lignes}
     data["cotes"] = [c for c in data["cotes"] if c["sport"] not in neufs] + lignes
+    data["requetes"] = int(data.get("requetes") or 0) + requetes
+    DIR.mkdir(parents=True, exist_ok=True)
+    _ecrire(f, data)
+
+
+def completer(day: dt.date, lignes: list, requetes: int):
+    """Ajoute les cotes lues plus tard dans la journée (tirs cadrés NHL), sans toucher à celles du matin."""
+    f = DIR / f"{day.isoformat()}.json"
+    data = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"date": day.isoformat(), "requetes": 0, "cotes": []}
+    neufs = {c["market"] for c in lignes}
+    data["cotes"] = [c for c in data["cotes"] if c["market"] not in neufs] + lignes
     data["requetes"] = int(data.get("requetes") or 0) + requetes
     DIR.mkdir(parents=True, exist_ok=True)
     _ecrire(f, data)

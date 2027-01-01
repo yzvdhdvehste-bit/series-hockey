@@ -23,6 +23,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import analyse_modele as AM
+import tirs_joueurs
 from series_hockey import get_json
 
 HERE = Path(__file__).resolve().parent
@@ -196,6 +197,8 @@ class Verif:
         if not data:
             return None
         T = [max(now, _t(p) - dt.timedelta(minutes=AVANT_MIN)) for p in self.suivis(data) if _t(p) > now and p.get("controle") != "final"]
+        h = tirs_joueurs.heure_suivante(data, TZ)
+        T += [max(now, h)] if h else []
         return min(T) if T else None
 
     def relire_cotes(self, paris: list, data: dict, day: dt.date):
@@ -234,6 +237,10 @@ class Verif:
         f, data = self.charger(now)
         if not data:
             return None
+        try:
+            self.tirs(f, data, now)
+        except Exception as ex:  # noqa: BLE001
+            print(f"Tirs cadrés : lecture ratée {ex!r}")
         P, soir = self.a_controler(data, now)
         if not P:
             return None
@@ -274,6 +281,20 @@ class Verif:
             from live import git_push
             git_push()
         return msg
+
+    def tirs(self, f: Path, data: dict, now: dt.datetime):
+        """Tirs cadrés NHL : cotes lues vers 10 h 40, quand bet365 a ouvert le marché."""
+        h = tirs_joueurs.heure_suivante(data, TZ)
+        if not h or now < h:
+            return
+        msg = tirs_joueurs.lecture(data, now, TZ, self.essai)
+        if not self.essai:
+            f.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        if msg:
+            self.envoyer(msg, False)
+        if self.git:
+            from live import git_push
+            git_push()
 
     @staticmethod
     def message(R: dict, now: dt.datetime, soir: bool) -> str | None:

@@ -3,11 +3,18 @@
 Cotes : bet365.fr (OddsPapi), seul bookmaker français du flux qui a ce marché. Réglage et contrôle : backtest/tirs_test.py.
 Étiquettes : « cible » (cote 1,30 à 1,45), « moins safe » (1,46 à 1,70), « value du jour » (une seule : le meilleur pari dont la
 cote dépasse la cote mini, aucune certains jours). Un pari sans cote lue n'est jamais proposé.
+Le matin, series_hockey.py met les paris étudiés de côté (garder) ; live.py lit les cotes à 10 h 40 (lecture).
 Combiné : deux joueurs de deux matchs différents. La marge du bookmaker y compte deux fois, donc il reste dans « tous les paris ».
 """
 from __future__ import annotations
 
+import datetime as dt
+import json
 import math
+from pathlib import Path
+
+FICHIER = Path(__file__).resolve().parent / "suivi" / "tirs.json"   # paris étudiés le matin, en attente de leur cote
+HEURES = ((10, 40), (12, 30), (15, 0))   # Paris. bet365 a ouvert ce marché entre 7 h 45 et 10 h 05 sur les 5 matchs relevés
 
 MARCHE = "Tirs cadrés d'un joueur"
 COMBI = "Petit combiné de tirs cadrés"
@@ -24,6 +31,71 @@ def est_tirs(f: dict) -> bool:
 
 def fr(x: float, n: int = 2) -> str:
     return f"{x:.{n}f}".replace(".", ",")
+
+
+def garder(day: dt.date, T: list):
+    """Le matin : met de côté les paris étudiés, le marché n'est pas encore ouvert."""
+    FICHIER.parent.mkdir(parents=True, exist_ok=True)
+    sans = ("fiche", "suite_ext", "lambda")
+    FICHIER.write_text(json.dumps({"date": day.isoformat(), "paris": [{k: v for k, v in f.items() if k not in sans} for f in T]},
+                                  ensure_ascii=False, separators=(",", ":"), default=str), encoding="utf-8")
+    print(f"Tirs cadrés : {len(T)} paris étudiés gardés pour la lecture des cotes de 10 h 40")
+
+
+def lire(jour: str) -> list:
+    d = json.loads(FICHIER.read_text(encoding="utf-8")) if FICHIER.exists() else {}
+    return d.get("paris") or [] if d.get("date") == jour else []
+
+
+def heure_suivante(data: dict, tz) -> dt.datetime | None:
+    """Prochaine lecture à faire pour le rapport « data », ou None si c'est fait ou s'il n'y a pas de match NHL."""
+    etat = data.get("tirs") or {}
+    if etat.get("fait") or etat.get("essais", 0) >= len(HEURES) or not lire(data["date"]):
+        return None
+    return dt.datetime.combine(dt.date.fromisoformat(data["date"]), dt.time(*HEURES[etat.get("essais", 0)]), tz)
+
+
+def lecture(data: dict, now: dt.datetime, tz, essai: bool = False) -> str | None:
+    """Lit les cotes, choisit, ajoute les paris à data. Rend le message Telegram, ou None (trop tôt, pas de cote, rien à dire)."""
+    h = heure_suivante(data, tz)
+    if not h or now < h:
+        return None
+    import analyse_modele as AM
+    import carnet
+    import cotes_winamax as C
+    import suivi
+    day, etat = dt.date.fromisoformat(data["date"]), data.setdefault("tirs", {})
+    etat["essais"] = etat.get("essais", 0) + 1
+    T = [f for f in lire(data["date"]) if dt.datetime.fromisoformat(f["fixture"]["time_utc"].replace("Z", "+00:00")) > now]
+    n0 = C.STATS["requests"]
+    C.ajouter_tirs(T)
+    n, C.STATS["requests"] = C.STATS["requests"] - n0, n0
+    ids = lambda L: {f["fixture"]["id"] for f in L}
+    L = [f for f in T if f.get("cote")]
+    attendre = T and len(ids(L)) < 0.75 * len(ids(T)) and etat["essais"] < len(HEURES)
+    if not L or attendre:
+        if n and not essai:
+            carnet.compter_requetes(day, n)
+        print(f"Tirs cadrés : cotes de {len(ids(L))} matchs sur {len(ids(T))}, " + ("nouvelle lecture plus tard" if attendre else "fin des lectures"))
+        return None
+    etat["fait"] = now.strftime("%Y-%m-%dT%H:%MZ")
+    place = max(0, AM.SEL["par_jour"] - sum(p.get("partie") == "safe" for p in data["paris"]))
+    fiches = {str(m["fixture_id"]): m.get("fiche") for m in data.get("carte") or []}
+    picks = AM.selection(L, {"par_jour": place})
+    for f in picks:
+        f["fiche"] = fiches.get(str(f["fixture"]["id"]))
+    neufs = [suivi.ligne_du_jour(day, f) for f in picks]
+    data["paris"] += neufs
+    if not essai:
+        carnet.completer(day, [carnet.ligne(day, f) for f in L], n)
+    if not neufs:
+        return None
+    bons = [p for p in neufs if p["cote_winamax"] >= p["cote_mini"]]
+    ordre = list(TITRES)
+    return "\n".join([f"🎯 TIRS CADRÉS NHL du {day:%d/%m}, cotes bet365",
+                      f"{len(bons)} pari{'s' if len(bons) > 1 else ''} au-dessus de la cote mini." if bons else
+                      "Aucun n'atteint sa cote mini : bet365 paie trop peu aujourd'hui. Les voici pour info, sans conseil de jouer.", "",
+                      *(suivi.ligne_pari(p) for p in sorted(neufs, key=lambda p: ordre.index(p["etiquette"])))])
 
 
 def choisir(cands: list, safe: list, s: dict) -> list:
@@ -46,10 +118,10 @@ def choisir(cands: list, safe: list, s: dict) -> list:
             n -= 1
 
     bon = lambda f: f["cote"] >= f["cote_mini"]
-    for f in safe:
-        if est_tirs(f):
-            f["etiquette"] = "value"
-    if not any(est_tirs(f) for f in safe):
+    surs = sorted((f for f in safe if est_tirs(f)), key=note, reverse=True)
+    for i, f in enumerate(surs):
+        f["etiquette"] = "value" if not i else "cible" if f["cote"] <= CIBLE[1] else "moins_safe"
+    if not surs:
         prendre([f for f in T if bon(f) and s["cote_min"] <= f["cote"] <= s["cote_max"] and f["real"] >= s["proba_min"]], 1, "value")
     cible = [f for f in T if CIBLE[0] <= f["cote"] <= CIBLE[1] and f["real"] >= CHANCES_MIN["cible"]]
     prendre(cible, CIBLE_MAX, "cible")
@@ -57,7 +129,7 @@ def choisir(cands: list, safe: list, s: dict) -> list:
     for f in out:
         f["fun"], f["partie"], f["statut_conseil"] = False, "large", "avis"
         if not bon(f):
-            f["contre"] = [*f["contre"], f"Cote un peu courte : pour être rentable il faudrait {fr(f['cote_mini'])} ou plus"]
+            f["contre"] = [*f["contre"], f"Cote un peu courte : il faudrait {fr(f['cote_mini'])} ou plus"]
     # deux jambes dans la cible, deux matchs différents : le produit est juste (testé), sans lien entre les joueurs
     J = [f for f in safe + out if est_tirs(f) and CIBLE[0] <= f["cote"] <= CIBLE[1]]
     J.sort(key=note, reverse=True)
@@ -72,7 +144,7 @@ def combine(a: dict, b: dict, s: dict) -> dict:
     jambe = lambda f: {"league": f["league"], "fixture_id": f["fixture"]["id"], "fixture_date": f["fixture"].get("date", ""),
                        "home": f["fixture"]["home"], "away": f["fixture"]["away"], "time_utc": f["fixture"].get("time_utc", ""),
                        "subject": f["subject"], "team": f["team"], "cote": f["cote"], "real": round(f["real"], 4), "check": f["check"]}
-    juste = [] if c >= mini else [f"Cote un peu courte : pour être rentable il faudrait {fr(mini)} ou plus"]
+    juste = [] if c >= mini else [f"Cote un peu courte : il faudrait {fr(mini)} ou plus"]
     return {**{k: a.get(k) for k in ("league", "fixture", "lambda", "fiche")}, "market": COMBI, "subject": f"{a['subject']} + {b['subject']}",
             "detail": f"{a['detail']} + {b['detail']}", "real": p, "real_modele": a["real_modele"] * b["real_modele"],
             "check": {"type": "combo", "jambes": [jambe(a), jambe(b)]}, "team": None, "player_id": None, "kind": "combo",

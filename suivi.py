@@ -76,27 +76,28 @@ def _check_for(f: dict):
     return None
 
 
+def ligne_du_jour(day: dt.date, f: dict) -> dict:
+    """Un pari tel qu'il est gardé dans suivi/paris/<jour>.json."""
+    fx = f["fixture"]
+    uid = f"{day.isoformat()}|{f['league']}|{fx['id']}|{f['market']}|{f.get('player_id') or f['subject']}"
+    return {"uid": uid, "date": day.isoformat(), "league": f["league"], "sport": sport_of(f["league"]),
+            "fixture_id": fx["id"], "fixture_date": fx.get("date", day.isoformat()),
+            "home_name": fx.get("home_name"), "away_name": fx.get("away_name"),
+            "time_utc": fx.get("time_utc", ""), "home": fx["home"], "away": fx["away"],
+            "market": f["market"], "subject": f["subject"], "team": f.get("team"),
+            "player_id": f.get("player_id"), "detail": f["detail"], "real": round(f["real"], 4),
+            "serie": f.get("serie") or f"{f['k']}/{f['n']} ({f['window']})", "check": _check_for(f),
+            "cote_winamax": f.get("cote"), "pour": f.get("pour", []), "contre": f.get("contre", []),
+            "value": f.get("value"), "fun": bool(f.get("fun")), "bookmaker": f.get("bookmaker"), "fiche": f.get("fiche"), "mise": f.get("mise"),
+            "real_modele": f.get("real_modele"), "suite": f.get("suite"), "suite_ext": f.get("suite_ext"),
+            "statut_conseil": f.get("statut_conseil"), "partie": f.get("partie") or "large", "cote_mini": f.get("cote_mini"),
+            "cote_repere": f.get("cote_repere"), "repere": f.get("repere"), **({"etiquette": f["etiquette"]} if f.get("etiquette") else {})}
+
+
 def enregistrer_paris(day: dt.date, all_res: list, cfg: dict | None = None, infos: dict | None = None) -> Path:
     """infos : clés de plus en tête du fichier (matchs étudiés…)."""
     c = cfg_suivi(cfg)
-    picks = []
-    for f in all_res:
-        if f.get("real", 0) < c["min_real"]:
-            continue
-        fx = f["fixture"]
-        uid = f"{day.isoformat()}|{f['league']}|{fx['id']}|{f['market']}|{f.get('player_id') or f['subject']}"
-        picks.append({"uid": uid, "date": day.isoformat(), "league": f["league"], "sport": sport_of(f["league"]),
-                      "fixture_id": fx["id"], "fixture_date": fx.get("date", day.isoformat()),
-                      "home_name": fx.get("home_name"), "away_name": fx.get("away_name"),
-                      "time_utc": fx.get("time_utc", ""), "home": fx["home"], "away": fx["away"],
-                      "market": f["market"], "subject": f["subject"], "team": f.get("team"),
-                      "player_id": f.get("player_id"), "detail": f["detail"], "real": round(f["real"], 4),
-                      "serie": f.get("serie") or f"{f['k']}/{f['n']} ({f['window']})", "check": _check_for(f),
-                      "cote_winamax": f.get("cote"), "pour": f.get("pour", []), "contre": f.get("contre", []),
-                      "value": f.get("value"), "fun": bool(f.get("fun")), "bookmaker": f.get("bookmaker"), "fiche": f.get("fiche"), "mise": f.get("mise"),
-                      "real_modele": f.get("real_modele"), "suite": f.get("suite"), "suite_ext": f.get("suite_ext"),
-                      "statut_conseil": f.get("statut_conseil"), "partie": f.get("partie") or "large", "cote_mini": f.get("cote_mini"),
-                      "cote_repere": f.get("cote_repere"), "repere": f.get("repere"), **({"etiquette": f["etiquette"]} if f.get("etiquette") else {})})
+    picks = [ligne_du_jour(day, f) for f in all_res if f.get("real", 0) >= c["min_real"]]
     PARIS.mkdir(parents=True, exist_ok=True)
     out = PARIS / f"{day.isoformat()}.json"
     out.write_text(json.dumps({"date": day.isoformat(), "min_real": c["min_real"], **(infos or {}), "paris": picks},
@@ -711,7 +712,7 @@ def ligne_pari(p: dict) -> str:
     if p.get("etiquette"):
         L[0] = "• " + tirs_joueurs.TITRES[p["etiquette"]] + " : " + L[0][2:]
         if st == "avis" and p.get("cote_mini") and p["cote_winamax"] < p["cote_mini"]:
-            L.append(f"rentable à partir de {fr(p['cote_mini'])}")
+            L.append(f"cote mini {fr(p['cote_mini'])}")
     if st in ("conseil", "si_cote") and p.get("cote_mini"):
         L.append(f"joue à {fr(p['cote_mini'])} ou plus")
     if p.get("mise") and p.get("partie") == "safe":
@@ -757,6 +758,8 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: 
                     match = p["fixture_id"]
                     L.append(f"\n{p['home']}–{p['away']} · {paris_hour(p)}")
                 L.append(ligne_pari(p))
+    if not G["tirs"] and tirs_joueurs.lire(today.isoformat()):
+        L += ["", "🎯 Tirs cadrés NHL : bet365 n'ouvre ce marché qu'en cours de matinée. Je t'envoie les joueurs et les cotes vers 10 h 40."]
     if G["safe"] or G["large"]:
         L += ["", "🔎 Second contrôle avant les matchs : je te préviens ici si un joueur est absent ou si la cote est tombée trop bas."]
         if any(p["league"] in ("AHL", "KHL") for p in G["safe"] + G["large"]):

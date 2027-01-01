@@ -720,10 +720,15 @@ def main():
             res, st = [], {"games": 0, "patterns_tested": 0, "error": str(ex)}
         cands += res
         stats[ad.label] = st
+    try:  # tirs cadrés NHL : bet365 ouvre ce marché entre 7 h 45 et 10 h, live.py lit les cotes à 10 h 40 et choisit
+        import tirs_joueurs
+        tirs_joueurs.garder(day, [f for f in cands if tirs_joueurs.est_tirs(f)])
+        cands = [f for f in cands if not tirs_joueurs.est_tirs(f)]
+    except Exception as ex:
+        print(f"Tirs cadrés : erreur {ex!r}")
     try:  # cotes Winamax (OddsPapi) : f["cote"]. Une requête par groupe de 5 compétitions, quel que soit le nombre de paris
         import cotes_winamax
         cotes_winamax.ajouter_cotes(cands)
-        cotes_winamax.ajouter_tirs(cands)
         cotes_winamax.ajouter_reperes(cands)
     except Exception as ex:
         print(f"Cotes Winamax : erreur {ex}")
