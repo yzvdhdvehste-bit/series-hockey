@@ -93176,5 +93176,10114 @@
   "cote_source": "estimée",
   "profit": -0.5,
   "regle_le": "2027-01-01"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020652|Tirs cadrés d'un joueur (2 ou plus)|8484153",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020652,
+  "fixture_date": "2027-01-01",
+  "home_name": "Ducks",
+  "away_name": "Devils",
+  "time_utc": "2027-01-01T21:00:00Z",
+  "home": "ANA",
+  "away": "NJD",
+  "market": "Tirs cadrés d'un joueur (2 ou plus)",
+  "subject": "L. Carlsson",
+  "team": "ANA",
+  "player_id": 8484153,
+  "detail": "L. Carlsson (ANA) fait au moins 2 tirs cadrés",
+  "real": 0.6507,
+  "serie": "modèle · 1 contre",
+  "check": {
+   "type": "player",
+   "player_id": 8484153,
+   "name": "L. Carlsson",
+   "team": "ANA",
+   "stats": [
+    "sog"
+   ],
+   "min": 2
+  },
+  "cote_winamax": 1.35,
+  "pour": [
+   "Série : 8/10 récents, 22/36 saison, 7 de suite",
+   "2,3 tirs cadrés attendus ce soir, 2,1 d'habitude",
+   "Temps de jeu : 20,7 min sur ses 5 derniers matchs, 19,7 d'habitude",
+   "NJD laisse 4 % de tirs de moins que la moyenne",
+   "5 derniers matchs : 2, 5, 2, 2, 2 tirs cadrés"
+  ],
+  "contre": [
+   "Cote un peu courte : il faudrait 1,62 ou plus"
+  ],
+  "value": 0.878,
+  "fun": false,
+  "bookmaker": "bet365",
+  "fiche": {
+   "attendu": [
+    3.32,
+    3.99
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "D",
+     "D",
+     "V",
+     "V",
+     "D"
+    ],
+    "away": [
+     "D",
+     "D",
+     "D",
+     "D",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "10V 10D",
+    "away": "11V 8D"
+   },
+   "h2h": [
+    {
+     "date": "2026-10-22",
+     "home": "NJD",
+     "away": "ANA",
+     "score": "4-1"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ville Husso (Out)",
+     "Troy Terry (Injured Reserve)",
+     "Jeff Malott (Injured Reserve)",
+     "Tim Washe (Injured Reserve)"
+    ],
+    "away": [
+     "Anton Silaev (Injured Reserve)",
+     "Luke Hughes (Day-To-Day)",
+     "Brett Pesce (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "L. Carlsson",
+      "g5": 3,
+      "a5": 3,
+      "matchs": 36,
+      "g": 12,
+      "a": 29
+     },
+     {
+      "nom": "C. Gauthier",
+      "g5": 3,
+      "a5": 2,
+      "matchs": 40,
+      "g": 32,
+      "a": 15
+     },
+     {
+      "nom": "B. Sennecke",
+      "g5": 0,
+      "a5": 3,
+      "matchs": 37,
+      "g": 18,
+      "a": 23
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Hughes",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 41,
+      "g": 18,
+      "a": 34
+     },
+     {
+      "nom": "A. Gritsyuk",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 41,
+      "g": 16,
+      "a": 22
+     },
+     {
+      "nom": "L. Evangelista",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 38,
+      "g": 9,
+      "a": 20
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Laurent Brossoit",
+    "away": "Connor Hellebuyck"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "L. Carlsson"
+     },
+     {
+      "nom": "C. Gauthier"
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Hughes"
+     },
+     {
+      "nom": "A. Gritsyuk"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6571818587477389,
+  "suite": [
+   {
+    "d": "2026-12-08",
+    "adv": "OTT",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-10",
+    "adv": "MTL",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "BUF",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-13",
+    "adv": "TOR",
+    "v": 8,
+    "ok": true
+   },
+   {
+    "d": "2026-12-16",
+    "adv": "VAN",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "MIN",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-20",
+    "adv": "EDM",
+    "v": 5,
+    "ok": true
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "VGK",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "COL",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "TOR",
+    "v": 2,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 1.62,
+  "cote_repere": null,
+  "repere": null,
+  "etiquette": "cible",
+  "resume": [
+   {
+    "t": "Tes critères",
+    "v": "3 sur 5",
+    "n": 3
+   },
+   {
+    "t": "10 derniers matchs",
+    "v": "8 sur 10, 2,5 tirs cadrés en moyenne (saison : 1,9)"
+   },
+   {
+    "t": "5 derniers à domicile",
+    "v": "5 sur 5, 2,4 en moyenne"
+   },
+   {
+    "t": "Tirs concédés par Devils",
+    "v": "25,1 cadrés par match sur 10 matchs"
+   },
+   {
+    "t": "Contre Devils",
+    "v": "1,0 en moyenne (1, 1, 0, 2, 1)"
+   }
+  ],
+  "score": "3-1",
+  "statut": "gagné",
+  "cote": 1.35,
+  "cote_source": "bet365",
+  "profit": 0.175,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020651|Tirs cadrés d'un joueur (2 ou plus)|8485391",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020651,
+  "fixture_date": "2027-01-01",
+  "home_name": "Blackhawks",
+  "away_name": "Bruins",
+  "time_utc": "2027-01-01T20:00:00Z",
+  "home": "CHI",
+  "away": "BOS",
+  "market": "Tirs cadrés d'un joueur (2 ou plus)",
+  "subject": "A. Frondell",
+  "team": "CHI",
+  "player_id": 8485391,
+  "detail": "A. Frondell (CHI) fait au moins 2 tirs cadrés",
+  "real": 0.6368,
+  "serie": "modèle · 1 contre",
+  "check": {
+   "type": "player",
+   "player_id": 8485391,
+   "name": "A. Frondell",
+   "team": "CHI",
+   "stats": [
+    "sog"
+   ],
+   "min": 2
+  },
+  "cote_winamax": 1.35,
+  "pour": [
+   "Série : 6/10 récents, 17/36 saison",
+   "2,2 tirs cadrés attendus ce soir, 2,0 d'habitude",
+   "Temps de jeu : 17,5 min sur ses 5 derniers matchs, 16,6 d'habitude",
+   "BOS laisse 4 % de tirs de plus que la moyenne",
+   "5 derniers matchs : 1, 3, 4, 1, 4 tirs cadrés"
+  ],
+  "contre": [
+   "Cote un peu courte : il faudrait 1,65 ou plus"
+  ],
+  "value": 0.86,
+  "fun": false,
+  "bookmaker": "bet365",
+  "fiche": {
+   "attendu": [
+    2.83,
+    3.66
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "D",
+     "V",
+     "D",
+     "V",
+     "D"
+    ],
+    "away": [
+     "D",
+     "D",
+     "V",
+     "V",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "9V 11D",
+    "away": "8V 8D"
+   },
+   "h2h": [
+    {
+     "date": "2026-10-31",
+     "home": "BOS",
+     "away": "CHI",
+     "score": "5-4"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Patrick Kane (Day-To-Day)",
+     "Bowen Byram (Injured Reserve)",
+     "Connor Bedard (Injured Reserve)"
+    ],
+    "away": [
+     "Will Borgen (Injured Reserve)",
+     "Hampus Lindholm (Injured Reserve)",
+     "Nikita Zadorov (Injured Reserve)",
+     "Elias Lindholm (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "F. Nazar",
+      "g5": 2,
+      "a5": 4,
+      "matchs": 35,
+      "g": 15,
+      "a": 9
+     },
+     {
+      "nom": "O. Moore",
+      "g5": 3,
+      "a5": 2,
+      "matchs": 35,
+      "g": 6,
+      "a": 7
+     },
+     {
+      "nom": "T. Teravainen",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 34,
+      "g": 6,
+      "a": 10
+     }
+    ],
+    "away": [
+     {
+      "nom": "D. Pastrnak",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 33,
+      "g": 12,
+      "a": 27
+     },
+     {
+      "nom": "P. Zacha",
+      "g5": 3,
+      "a5": 1,
+      "matchs": 38,
+      "g": 10,
+      "a": 19
+     },
+     {
+      "nom": "C. McAvoy",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 34,
+      "g": 4,
+      "a": 20
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Spencer Knight",
+    "away": "Michael DiPietro"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "F. Nazar"
+     },
+     {
+      "nom": "O. Moore"
+     }
+    ],
+    "away": [
+     {
+      "nom": "D. Pastrnak"
+     },
+     {
+      "nom": "P. Zacha"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6295121037268882,
+  "suite": [
+   {
+    "d": "2026-12-03",
+    "adv": "NSH",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-04",
+    "adv": "STL",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-06",
+    "adv": "EDM",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-08",
+    "adv": "PIT",
+    "v": 4,
+    "ok": true
+   },
+   {
+    "d": "2026-12-10",
+    "adv": "WPG",
+    "v": 5,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "UTA",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "OTT",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-20",
+    "adv": "OTT",
+    "v": 4,
+    "ok": true
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "PHI",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "VGK",
+    "v": 4,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 1.65,
+  "cote_repere": null,
+  "repere": null,
+  "etiquette": "cible",
+  "resume": [
+   {
+    "t": "Tes critères",
+    "v": "3 sur 5",
+    "n": 3
+   },
+   {
+    "t": "10 derniers matchs",
+    "v": "6 sur 10, 2,5 tirs cadrés en moyenne (saison : 2,0)"
+   },
+   {
+    "t": "5 derniers à domicile",
+    "v": "3 sur 5, 2,4 en moyenne"
+   },
+   {
+    "t": "Tirs concédés par Bruins",
+    "v": "29,9 cadrés par match sur 10 matchs"
+   },
+   {
+    "t": "Contre Bruins",
+    "v": "9 la seule fois depuis 2024"
+   }
+  ],
+  "score": "3-2",
+  "statut": "gagné",
+  "cote": 1.35,
+  "cote_source": "bet365",
+  "profit": 0.175,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020654|Tirs cadrés d'un joueur (2 ou plus)|8482122",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020654,
+  "fixture_date": "2027-01-01",
+  "home_name": "Penguins",
+  "away_name": "Wild",
+  "time_utc": "2027-01-01T23:00:00Z",
+  "home": "PIT",
+  "away": "MIN",
+  "market": "Tirs cadrés d'un joueur (2 ou plus)",
+  "subject": "B. Faber",
+  "team": "MIN",
+  "player_id": 8482122,
+  "detail": "B. Faber (MIN) fait au moins 2 tirs cadrés",
+  "real": 0.6258,
+  "serie": "modèle · 1 contre",
+  "check": {
+   "type": "player",
+   "player_id": 8482122,
+   "name": "B. Faber",
+   "team": "MIN",
+   "stats": [
+    "sog"
+   ],
+   "min": 2
+  },
+  "cote_winamax": 1.47,
+  "pour": [
+   "Série : 8/10 récents, 15/20 saison",
+   "2,3 tirs cadrés attendus ce soir, 2,6 d'habitude",
+   "Temps de jeu : 25,3 min sur ses 5 derniers matchs, 26,2 d'habitude",
+   "5 derniers matchs : 1, 7, 2, 1, 2 tirs cadrés"
+  ],
+  "contre": [
+   "Cote un peu courte : il faudrait 1,68 ou plus"
+  ],
+  "value": 0.92,
+  "fun": false,
+  "bookmaker": "bet365",
+  "fiche": {
+   "attendu": [
+    2.73,
+    4.0
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "D",
+     "D",
+     "D"
+    ],
+    "away": [
+     "V",
+     "D",
+     "D",
+     "D",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "9V 12D",
+    "away": "14V 8D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [
+     "Rickard Rakell (Injured Reserve)",
+     "Blake Lizotte (Injured Reserve)",
+     "Owen Pickering (Out)",
+     "Egor Chinakhov (Injured Reserve)"
+    ],
+    "away": [
+     "Zach Bogosian (Injured Reserve)",
+     "Yakov Trenin (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": true,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "V. Koivunen",
+      "g5": 1,
+      "a5": 5,
+      "matchs": 35,
+      "g": 3,
+      "a": 13
+     },
+     {
+      "nom": "R. McGroarty",
+      "g5": 3,
+      "a5": 3,
+      "matchs": 24,
+      "g": 6,
+      "a": 7
+     },
+     {
+      "nom": "E. Malkin",
+      "g5": 0,
+      "a5": 4,
+      "matchs": 32,
+      "g": 10,
+      "a": 22
+     }
+    ],
+    "away": [
+     {
+      "nom": "K. Kaprizov",
+      "g5": 3,
+      "a5": 4,
+      "matchs": 38,
+      "g": 23,
+      "a": 35
+     },
+     {
+      "nom": "M. Boldy",
+      "g5": 3,
+      "a5": 4,
+      "matchs": 41,
+      "g": 19,
+      "a": 27
+     },
+     {
+      "nom": "Q. Hughes",
+      "g5": 2,
+      "a5": 4,
+      "matchs": 35,
+      "g": 10,
+      "a": 34
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Arturs Silovs",
+    "away": "Jesper Wallstedt"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "V. Koivunen"
+     },
+     {
+      "nom": "R. McGroarty"
+     }
+    ],
+    "away": [
+     {
+      "nom": "K. Kaprizov"
+     },
+     {
+      "nom": "M. Boldy"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6587885509701801,
+  "suite": [
+   {
+    "d": "2026-12-05",
+    "adv": "PHI",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-08",
+    "adv": "EDM",
+    "v": 5,
+    "ok": true
+   },
+   {
+    "d": "2026-12-10",
+    "adv": "CBJ",
+    "v": 5,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "WPG",
+    "v": 6,
+    "ok": true
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "TOR",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "ANA",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "MTL",
+    "v": 7,
+    "ok": true
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "LAK",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "WPG",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "VGK",
+    "v": 2,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 1.68,
+  "cote_repere": null,
+  "repere": null,
+  "etiquette": "moins_safe",
+  "resume": [
+   {
+    "t": "Tes critères",
+    "v": "3 sur 5",
+    "n": 3
+   },
+   {
+    "t": "10 derniers matchs",
+    "v": "8 sur 10, 3,4 tirs cadrés en moyenne (saison : 2,5)"
+   },
+   {
+    "t": "5 derniers à l'extérieur",
+    "v": "3 sur 5, 2,0 en moyenne"
+   },
+   {
+    "t": "Tirs concédés par Penguins",
+    "v": "28,1 cadrés par match sur 10 matchs"
+   },
+   {
+    "t": "Contre Penguins",
+    "v": "1,8 en moyenne (1, 3, 2, 1)"
+   }
+  ],
+  "score": "2-5",
+  "statut": "perdu",
+  "cote": 1.47,
+  "cote_source": "bet365",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020652|Tirs cadrés d'un joueur (2 ou plus)|8480002",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020652,
+  "fixture_date": "2027-01-01",
+  "home_name": "Ducks",
+  "away_name": "Devils",
+  "time_utc": "2027-01-01T21:00:00Z",
+  "home": "ANA",
+  "away": "NJD",
+  "market": "Tirs cadrés d'un joueur (2 ou plus)",
+  "subject": "N. Hischier",
+  "team": "NJD",
+  "player_id": 8480002,
+  "detail": "N. Hischier (NJD) fait au moins 2 tirs cadrés",
+  "real": 0.6235,
+  "serie": "modèle · 1 contre",
+  "check": {
+   "type": "player",
+   "player_id": 8480002,
+   "name": "N. Hischier",
+   "team": "NJD",
+   "stats": [
+    "sog"
+   ],
+   "min": 2
+  },
+  "cote_winamax": 1.37,
+  "pour": [
+   "Série : 6/10 récents, 27/41 saison, 2 de suite",
+   "2,1 tirs cadrés attendus ce soir, 2,2 d'habitude",
+   "Temps de jeu : 18,5 min sur ses 5 derniers matchs, 18,6 d'habitude",
+   "ANA laisse 5 % de tirs de moins que la moyenne",
+   "5 derniers matchs : 1, 4, 0, 3, 3 tirs cadrés"
+  ],
+  "contre": [
+   "Cote un peu courte : il faudrait 1,69 ou plus"
+  ],
+  "value": 0.854,
+  "fun": false,
+  "bookmaker": "bet365",
+  "fiche": {
+   "attendu": [
+    3.32,
+    3.99
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "D",
+     "D",
+     "V",
+     "V",
+     "D"
+    ],
+    "away": [
+     "D",
+     "D",
+     "D",
+     "D",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "10V 10D",
+    "away": "11V 8D"
+   },
+   "h2h": [
+    {
+     "date": "2026-10-22",
+     "home": "NJD",
+     "away": "ANA",
+     "score": "4-1"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ville Husso (Out)",
+     "Troy Terry (Injured Reserve)",
+     "Jeff Malott (Injured Reserve)",
+     "Tim Washe (Injured Reserve)"
+    ],
+    "away": [
+     "Anton Silaev (Injured Reserve)",
+     "Luke Hughes (Day-To-Day)",
+     "Brett Pesce (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "L. Carlsson",
+      "g5": 3,
+      "a5": 3,
+      "matchs": 36,
+      "g": 12,
+      "a": 29
+     },
+     {
+      "nom": "C. Gauthier",
+      "g5": 3,
+      "a5": 2,
+      "matchs": 40,
+      "g": 32,
+      "a": 15
+     },
+     {
+      "nom": "B. Sennecke",
+      "g5": 0,
+      "a5": 3,
+      "matchs": 37,
+      "g": 18,
+      "a": 23
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Hughes",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 41,
+      "g": 18,
+      "a": 34
+     },
+     {
+      "nom": "A. Gritsyuk",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 41,
+      "g": 16,
+      "a": 22
+     },
+     {
+      "nom": "L. Evangelista",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 38,
+      "g": 9,
+      "a": 20
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Laurent Brossoit",
+    "away": "Connor Hellebuyck"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "L. Carlsson"
+     },
+     {
+      "nom": "C. Gauthier"
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Hughes"
+     },
+     {
+      "nom": "A. Gritsyuk"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6121128926754619,
+  "suite": [
+   {
+    "d": "2026-12-09",
+    "adv": "DET",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "BOS",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "NYR",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-17",
+    "adv": "TOR",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "BOS",
+    "v": 4,
+    "ok": true
+   },
+   {
+    "d": "2026-12-20",
+    "adv": "NSH",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "NYR",
+    "v": 4,
+    "ok": true
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "BUF",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "BOS",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "UTA",
+    "v": 3,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 1.69,
+  "cote_repere": null,
+  "repere": null,
+  "etiquette": "cible",
+  "resume": [
+   {
+    "t": "Tes critères",
+    "v": "1 sur 5",
+    "n": 1
+   },
+   {
+    "t": "10 derniers matchs",
+    "v": "6 sur 10, 2,3 tirs cadrés en moyenne (saison : 2,2)"
+   },
+   {
+    "t": "5 derniers à l'extérieur",
+    "v": "3 sur 5, 2,0 en moyenne"
+   },
+   {
+    "t": "Tirs concédés par Ducks",
+    "v": "26,5 cadrés par match sur 10 matchs"
+   },
+   {
+    "t": "Contre Ducks",
+    "v": "2,2 en moyenne (3, 3, 1, 2, 2)"
+   }
+  ],
+  "score": "3-1",
+  "statut": "gagné",
+  "cote": 1.37,
+  "cote_source": "bet365",
+  "profit": 0.185,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020650|Tirs cadrés d'un joueur (3 ou plus)|8480801",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020650,
+  "fixture_date": "2027-01-01",
+  "home_name": "Predators",
+  "away_name": "Panthers",
+  "time_utc": "2027-01-01T19:00:00Z",
+  "home": "NSH",
+  "away": "FLA",
+  "market": "Tirs cadrés d'un joueur (3 ou plus)",
+  "subject": "B. Tkachuk",
+  "team": "FLA",
+  "player_id": 8480801,
+  "detail": "B. Tkachuk (FLA) fait au moins 3 tirs cadrés",
+  "real": 0.6231,
+  "serie": "modèle · 1 contre",
+  "check": {
+   "type": "player",
+   "player_id": 8480801,
+   "name": "B. Tkachuk",
+   "team": "FLA",
+   "stats": [
+    "sog"
+   ],
+   "min": 3
+  },
+  "cote_winamax": 1.35,
+  "pour": [
+   "Série : 7/10 récents, 26/39 saison",
+   "3,2 tirs cadrés attendus ce soir, 3,4 d'habitude",
+   "Temps de jeu : 16,8 min sur ses 5 derniers matchs, 16,7 d'habitude",
+   "NSH laisse 3 % de tirs de plus que la moyenne",
+   "5 derniers matchs : 3, 2, 7, 6, 1 tirs cadrés"
+  ],
+  "contre": [
+   "Cote un peu courte : il faudrait 1,69 ou plus"
+  ],
+  "value": 0.841,
+  "fun": false,
+  "bookmaker": "bet365",
+  "fiche": {
+   "attendu": [
+    3.14,
+    3.13
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "V",
+     "D",
+     "V"
+    ],
+    "away": [
+     "V",
+     "D",
+     "V",
+     "V",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "9V 10D",
+    "away": "10V 11D"
+   },
+   "h2h": [
+    {
+     "date": "2026-12-28",
+     "home": "FLA",
+     "away": "NSH",
+     "score": "3-2"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ross Colton (Day-To-Day)"
+    ],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "F. Forsberg",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 40,
+      "g": 15,
+      "a": 29
+     },
+     {
+      "nom": "A. Kerfoot",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 40,
+      "g": 5,
+      "a": 12
+     },
+     {
+      "nom": "S. Stamkos",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 40,
+      "g": 20,
+      "a": 22
+     }
+    ],
+    "away": [
+     {
+      "nom": "M. Tkachuk",
+      "g5": 3,
+      "a5": 5,
+      "matchs": 37,
+      "g": 11,
+      "a": 37
+     },
+     {
+      "nom": "S. Reinhart",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 39,
+      "g": 19,
+      "a": 19
+     },
+     {
+      "nom": "S. Jones",
+      "g5": 1,
+      "a5": 4,
+      "matchs": 39,
+      "g": 7,
+      "a": 31
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Juuse Saros",
+    "away": "Jacob Markstrom"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "F. Forsberg"
+     },
+     {
+      "nom": "A. Kerfoot"
+     }
+    ],
+    "away": [
+     {
+      "nom": "M. Tkachuk"
+     },
+     {
+      "nom": "S. Reinhart"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6016341320269474,
+  "suite": [
+   {
+    "d": "2026-12-08",
+    "adv": "BOS",
+    "v": 4,
+    "ok": true
+   },
+   {
+    "d": "2026-12-10",
+    "adv": "PIT",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "DET",
+    "v": 4,
+    "ok": true
+   },
+   {
+    "d": "2026-12-14",
+    "adv": "PHI",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "BOS",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "CGY",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-21",
+    "adv": "STL",
+    "v": 2,
+    "ok": false
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "TBL",
+    "v": 7,
+    "ok": true
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "NSH",
+    "v": 6,
+    "ok": true
+   },
+   {
+    "d": "2026-12-30",
+    "adv": "BUF",
+    "v": 1,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 1.69,
+  "cote_repere": null,
+  "repere": null,
+  "etiquette": "cible",
+  "score": "4-3",
+  "statut": "gagné",
+  "cote": 1.35,
+  "cote_source": "bet365",
+  "profit": 0.175,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NBA|401910236|Points d'un joueur|4684742",
+  "date": "2027-01-01",
+  "league": "NBA",
+  "sport": "Basket",
+  "fixture_id": "401910236",
+  "fixture_date": "2027-01-01",
+  "home_name": "Detroit Pistons",
+  "away_name": "Orlando Magic",
+  "time_utc": "2027-01-02T00:30Z",
+  "home": "DET",
+  "away": "ORL",
+  "market": "Points d'un joueur",
+  "subject": "Ausar Thompson",
+  "team": "DET",
+  "player_id": "4684742",
+  "detail": "Ausar Thompson (DET) : plus de 9,5 points",
+  "real": 0.6213,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": "4684742",
+   "name": "Ausar Thompson",
+   "team": "DET",
+   "stats": [
+    "pts"
+   ],
+   "min": 10,
+   "line": 9.5
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Moyenne 11,2 points, 10,2 sur les 5 derniers",
+   "Série : 8/10 récents, 25/32 saison, 3 de suite",
+   "11,3 points attendus ce soir",
+   "29,6 minutes et 8,9 tirs par match",
+   "Coéquipiers absents : 12,5 points par match à compenser"
+  ],
+  "contre": [],
+  "value": 0.87,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    108.01,
+    104.51
+   ],
+   "unite": "pts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "V",
+     "V",
+     "V"
+    ],
+    "away": [
+     "D",
+     "V",
+     "V",
+     "D",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "9V 7D",
+    "away": "13V 6D"
+   },
+   "h2h": [
+    {
+     "date": "2026-11-24",
+     "home": "ORL",
+     "away": "DET",
+     "score": "86-104"
+    },
+    {
+     "date": "2026-11-29",
+     "home": "DET",
+     "away": "ORL",
+     "score": "101-108"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ugonna Onyenso (Day-To-Day)",
+     "John Collins (Out)",
+     "Taurean Prince (Out)",
+     "Cade Cunningham (Out)"
+    ],
+    "away": [
+     "Franz Wagner (Out)",
+     "Noah Penda (Out)",
+     "Jonathan Isaac (Out)",
+     "Paolo Banchero (Out)",
+     "Goga Bitadze (Out)",
+     "Izaiyah Nelson (Out)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": true
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "Duncan Robinson",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 26,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Jalen Duren",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 4,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Isaiah Joe",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 22,
+      "g": 0,
+      "a": 0
+     }
+    ],
+    "away": [
+     {
+      "nom": "Tristan da Silva",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 31,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Nikola Vucevic",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 30,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Wendell Carter Jr.",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 32,
+      "g": 0,
+      "a": 0
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "Daniss Jenkins",
+      "pts": 16.0
+     },
+     {
+      "nom": "Isaiah Joe",
+      "pts": 14.6
+     },
+     {
+      "nom": "Duncan Robinson",
+      "pts": 14.0
+     }
+    ],
+    "away": [
+     {
+      "nom": "Desmond Bane",
+      "pts": 20.5
+     },
+     {
+      "nom": "Jalen Suggs",
+      "pts": 17.5
+     },
+     {
+      "nom": "Anthony Black",
+      "pts": 13.6
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6213476410885062,
+  "suite": [
+   {
+    "d": "2026-12-13",
+    "adv": "IND",
+    "v": 9,
+    "ok": false
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "BKN",
+    "v": 12,
+    "ok": true
+   },
+   {
+    "d": "2026-12-17",
+    "adv": "PHX",
+    "v": 12,
+    "ok": true
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "CLE",
+    "v": 18,
+    "ok": true
+   },
+   {
+    "d": "2026-12-21",
+    "adv": "BOS",
+    "v": 12,
+    "ok": true
+   },
+   {
+    "d": "2026-12-23",
+    "adv": "OKC",
+    "v": 12,
+    "ok": true
+   },
+   {
+    "d": "2026-12-24",
+    "adv": "ATL",
+    "v": 7,
+    "ok": false
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "CHI",
+    "v": 12,
+    "ok": true
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "POR",
+    "v": 10,
+    "ok": true
+   },
+   {
+    "d": "2026-12-31",
+    "adv": "NO",
+    "v": 10,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.7,
+  "cote_repere": null,
+  "repere": null,
+  "verifie": "2027-01-01T23:22Z",
+  "controle": "final",
+  "score": "119-104",
+  "statut": "gagné",
+  "cote": 1.4,
+  "cote_source": "estimée",
+  "profit": 0.2,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020650|Point|8480801",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020650,
+  "fixture_date": "2027-01-01",
+  "home_name": "Predators",
+  "away_name": "Panthers",
+  "time_utc": "2027-01-01T19:00:00Z",
+  "home": "NSH",
+  "away": "FLA",
+  "market": "Point",
+  "subject": "B. Tkachuk",
+  "team": "FLA",
+  "player_id": 8480801,
+  "detail": "B. Tkachuk (FLA) fait au moins 1 point",
+  "real": 0.6212,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 8480801,
+   "name": "B. Tkachuk",
+   "team": "FLA",
+   "stats": [
+    "g",
+    "a"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 7/10 récents, 23/39 saison",
+   "Saison : 18 buts, 20 passes en 39 matchs",
+   "5 derniers : 1 buts, 3 passes",
+   "FLA attendu à 3.1 buts (défense adverse et lieu compris)",
+   "Temps de jeu : 16,8 min sur ses 5 derniers matchs, 16,7 d'habitude",
+   "3,4 tirs par match",
+   "0,46 point par match en avantage numérique, NSH prend 6,5 min de pénalité par match",
+   "Saison passée : 0,99 point par match"
+  ],
+  "contre": [],
+  "value": 0.87,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    3.14,
+    3.13
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "V",
+     "D",
+     "V"
+    ],
+    "away": [
+     "V",
+     "D",
+     "V",
+     "V",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "9V 10D",
+    "away": "10V 11D"
+   },
+   "h2h": [
+    {
+     "date": "2026-12-28",
+     "home": "FLA",
+     "away": "NSH",
+     "score": "3-2"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ross Colton (Day-To-Day)"
+    ],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "F. Forsberg",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 40,
+      "g": 15,
+      "a": 29
+     },
+     {
+      "nom": "A. Kerfoot",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 40,
+      "g": 5,
+      "a": 12
+     },
+     {
+      "nom": "S. Stamkos",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 40,
+      "g": 20,
+      "a": 22
+     }
+    ],
+    "away": [
+     {
+      "nom": "M. Tkachuk",
+      "g5": 3,
+      "a5": 5,
+      "matchs": 37,
+      "g": 11,
+      "a": 37
+     },
+     {
+      "nom": "S. Reinhart",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 39,
+      "g": 19,
+      "a": 19
+     },
+     {
+      "nom": "S. Jones",
+      "g5": 1,
+      "a5": 4,
+      "matchs": 39,
+      "g": 7,
+      "a": 31
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Juuse Saros",
+    "away": "Jacob Markstrom"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "F. Forsberg"
+     },
+     {
+      "nom": "A. Kerfoot"
+     }
+    ],
+    "away": [
+     {
+      "nom": "M. Tkachuk"
+     },
+     {
+      "nom": "S. Reinhart"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6211777261254032,
+  "suite": [
+   {
+    "d": "2026-12-08",
+    "adv": "BOS",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-10",
+    "adv": "PIT",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "DET",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-14",
+    "adv": "PHI",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "BOS",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "CGY",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-21",
+    "adv": "STL",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "TBL",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "NSH",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-30",
+    "adv": "BUF",
+    "v": 1,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.7,
+  "cote_repere": null,
+  "repere": null,
+  "score": "4-3",
+  "statut": "perdu",
+  "cote": 1.4,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NBA|401910240|Points d'un joueur|4433627",
+  "date": "2027-01-01",
+  "league": "NBA",
+  "sport": "Basket",
+  "fixture_id": "401910240",
+  "fixture_date": "2027-01-01",
+  "home_name": "Utah Jazz",
+  "away_name": "Boston Celtics",
+  "time_utc": "2027-01-02T02:30Z",
+  "home": "UTAH",
+  "away": "BOS",
+  "market": "Points d'un joueur",
+  "subject": "Keyonte George",
+  "team": "UTAH",
+  "player_id": "4433627",
+  "detail": "Keyonte George (UTAH) : plus de 17,5 points",
+  "real": 0.6211,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": "4433627",
+   "name": "Keyonte George",
+   "team": "UTAH",
+   "stats": [
+    "pts"
+   ],
+   "min": 18,
+   "line": 17.5
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Moyenne 20,2 points, 19,0 sur les 5 derniers",
+   "Série : 5/10 récents, 20/33 saison, 2 de suite",
+   "19,8 points attendus ce soir",
+   "34,7 minutes et 15,2 tirs par match",
+   "Coéquipiers absents : 32,7 points par match à compenser"
+  ],
+  "contre": [],
+  "value": 0.87,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    106.71,
+    117.14
+   ],
+   "unite": "pts",
+   "forme": {
+    "home": [
+     "D",
+     "V",
+     "D",
+     "V",
+     "D"
+    ],
+    "away": [
+     "V",
+     "V",
+     "V",
+     "V",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "3V 14D",
+    "away": "11V 6D"
+   },
+   "h2h": [
+    {
+     "date": "2026-12-18",
+     "home": "BOS",
+     "away": "UTAH",
+     "score": "144-129"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Josh Green (Out)",
+     "Ace Bailey (Out)",
+     "Jaxson Hayes (Out)",
+     "Jusuf Nurkic (Out)",
+     "Chucky Hepburn (Day-To-Day)",
+     "Harrison Ingram (Day-To-Day)",
+     "Darryn Peterson (Out)"
+    ],
+    "away": [
+     "Mitchell Robinson (Day-To-Day)",
+     "Devin Carter (Day-To-Day)",
+     "Jayson Tatum (Day-To-Day)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "Lauri Markkanen",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 18,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Jaren Jackson Jr.",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 12,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Svi Mykhailiuk",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 29,
+      "g": 0,
+      "a": 0
+     }
+    ],
+    "away": [
+     {
+      "nom": "Paul George",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 28,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Jayson Tatum",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 31,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Neemias Queta",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 31,
+      "g": 0,
+      "a": 0
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "Lauri Markkanen",
+      "pts": 19.4
+     },
+     {
+      "nom": "Keyonte George",
+      "pts": 18.4
+     },
+     {
+      "nom": "Ace Bailey",
+      "pts": 16.1
+     }
+    ],
+    "away": [
+     {
+      "nom": "Jayson Tatum",
+      "pts": 28.7
+     },
+     {
+      "nom": "Paul George",
+      "pts": 19.6
+     },
+     {
+      "nom": "Payton Pritchard",
+      "pts": 17.1
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6211290887128406,
+  "suite": [
+   {
+    "d": "2026-12-11",
+    "adv": "LAL",
+    "v": 26,
+    "ok": true
+   },
+   {
+    "d": "2026-12-13",
+    "adv": "DEN",
+    "v": 12,
+    "ok": false
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "MIN",
+    "v": 25,
+    "ok": true
+   },
+   {
+    "d": "2026-12-17",
+    "adv": "CHI",
+    "v": 17,
+    "ok": false
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "BOS",
+    "v": 9,
+    "ok": false
+   },
+   {
+    "d": "2026-12-20",
+    "adv": "CLE",
+    "v": 21,
+    "ok": true
+   },
+   {
+    "d": "2026-12-24",
+    "adv": "NY",
+    "v": 17,
+    "ok": false
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "IND",
+    "v": 17,
+    "ok": false
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "SAC",
+    "v": 21,
+    "ok": true
+   },
+   {
+    "d": "2026-12-31",
+    "adv": "NY",
+    "v": 19,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.7,
+  "cote_repere": null,
+  "repere": null,
+  "score": "107-121",
+  "statut": "perdu",
+  "cote": 1.4,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NBA|401910237|Points d'un joueur|3448",
+  "date": "2027-01-01",
+  "league": "NBA",
+  "sport": "Basket",
+  "fixture_id": "401910237",
+  "fixture_date": "2027-01-01",
+  "home_name": "Toronto Raptors",
+  "away_name": "LA Clippers",
+  "time_utc": "2027-01-02T00:30Z",
+  "home": "TOR",
+  "away": "LAC",
+  "market": "Points d'un joueur",
+  "subject": "Brook Lopez",
+  "team": "LAC",
+  "player_id": "3448",
+  "detail": "Brook Lopez (LAC) : plus de 8,5 points",
+  "real": 0.621,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": "3448",
+   "name": "Brook Lopez",
+   "team": "LAC",
+   "stats": [
+    "pts"
+   ],
+   "min": 9,
+   "line": 8.5
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Moyenne 13,0 points, 13,0 sur les 5 derniers",
+   "Série : 7/10 récents, 21/33 saison",
+   "10,5 points attendus ce soir",
+   "23,9 minutes et 8,9 tirs par match"
+  ],
+  "contre": [],
+  "value": 0.869,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    115.3,
+    106.4
+   ],
+   "unite": "pts",
+   "forme": {
+    "home": [
+     "D",
+     "D",
+     "D",
+     "V",
+     "V"
+    ],
+    "away": [
+     "V",
+     "D",
+     "D",
+     "D",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "9V 8D",
+    "away": "1V 16D"
+   },
+   "h2h": [
+    {
+     "date": "2026-11-02",
+     "home": "LAC",
+     "away": "TOR",
+     "score": "118-125"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Jakob Poeltl (Day-To-Day)",
+     "Immanuel Quickley (Day-To-Day)",
+     "Scottie Barnes (Out)",
+     "Trayce Jackson-Davis (Out)",
+     "Kawhi Leonard (Out)"
+    ],
+    "away": [
+     "Baba Miller (Day-To-Day)",
+     "Bradley Beal (Out)",
+     "Jordan Miller (Out)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": true
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "RJ Barrett",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 24,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Collin Murray-Boyles",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 27,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Jakob Poeltl",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 28,
+      "g": 0,
+      "a": 0
+     }
+    ],
+    "away": [
+     {
+      "nom": "Aaron Gordon",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 6,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Brandon Ingram",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 16,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Brook Lopez",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 33,
+      "g": 0,
+      "a": 0
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "Scottie Barnes",
+      "pts": 22.7
+     },
+     {
+      "nom": "RJ Barrett",
+      "pts": 20.7
+     },
+     {
+      "nom": "Immanuel Quickley",
+      "pts": 19.8
+     }
+    ],
+    "away": [
+     {
+      "nom": "Darius Garland",
+      "pts": 16.2
+     },
+     {
+      "nom": "Brandon Ingram",
+      "pts": 13.9
+     },
+     {
+      "nom": "Aaron Gordon",
+      "pts": 13.8
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.621044642465727,
+  "suite": [
+   {
+    "d": "2026-12-14",
+    "adv": "SA",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-17",
+    "adv": "CHA",
+    "v": 7,
+    "ok": false
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "MIA",
+    "v": 9,
+    "ok": true
+   },
+   {
+    "d": "2026-12-21",
+    "adv": "IND",
+    "v": 21,
+    "ok": true
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "DEN",
+    "v": 12,
+    "ok": true
+   },
+   {
+    "d": "2026-12-24",
+    "adv": "GS",
+    "v": 18,
+    "ok": true
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "MEM",
+    "v": 14,
+    "ok": true
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "PHI",
+    "v": 21,
+    "ok": true
+   },
+   {
+    "d": "2026-12-30",
+    "adv": "IND",
+    "v": 3,
+    "ok": false
+   },
+   {
+    "d": "2026-12-31",
+    "adv": "CLE",
+    "v": 9,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.7,
+  "cote_repere": null,
+  "repere": null,
+  "verifie": "2027-01-01T23:22Z",
+  "controle": "final",
+  "score": "130-95",
+  "statut": "perdu",
+  "cote": 1.4,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NBA|401910239|Points d'un joueur|4871144",
+  "date": "2027-01-01",
+  "league": "NBA",
+  "sport": "Basket",
+  "fixture_id": "401910239",
+  "fixture_date": "2027-01-01",
+  "home_name": "Houston Rockets",
+  "away_name": "Dallas Mavericks",
+  "time_utc": "2027-01-02T01:30Z",
+  "home": "HOU",
+  "away": "DAL",
+  "market": "Points d'un joueur",
+  "subject": "Alperen Sengun",
+  "team": "HOU",
+  "player_id": "4871144",
+  "detail": "Alperen Sengun (HOU) : plus de 19,5 points",
+  "real": 0.62,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": "4871144",
+   "name": "Alperen Sengun",
+   "team": "HOU",
+   "stats": [
+    "pts"
+   ],
+   "min": 20,
+   "line": 19.5
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Moyenne 23,0 points, 26,8 sur les 5 derniers",
+   "Série : 7/10 récents, 19/30 saison",
+   "21,8 points attendus ce soir",
+   "33,7 minutes et 16,0 tirs par match"
+  ],
+  "contre": [],
+  "value": 0.868,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    115.14,
+    111.76
+   ],
+   "unite": "pts",
+   "forme": {
+    "home": [
+     "D",
+     "V",
+     "D",
+     "D",
+     "D"
+    ],
+    "away": [
+     "V",
+     "V",
+     "V",
+     "V",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "14V 3D",
+    "away": "8V 6D"
+   },
+   "h2h": [
+    {
+     "date": "2026-10-21",
+     "home": "HOU",
+     "away": "DAL",
+     "score": "128-110"
+    },
+    {
+     "date": "2026-10-30",
+     "home": "DAL",
+     "away": "HOU",
+     "score": "116-111"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Tari Eason (Day-To-Day)",
+     "Julian Phillips (Day-To-Day)"
+    ],
+    "away": [
+     "Tobi Lawal (Out)",
+     "Cooper Flagg (Day-To-Day)",
+     "Caleb Martin (Day-To-Day)",
+     "Daniel Gafford (Day-To-Day)",
+     "Kyrie Irving (Out)",
+     "Dereck Lively II (Out)",
+     "P.J. Washington (Out)",
+     "Jett Howard (Out)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "Jabari Smith Jr.",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 32,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Alperen Sengun",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 30,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Marcus Smart",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 27,
+      "g": 0,
+      "a": 0
+     }
+    ],
+    "away": [
+     {
+      "nom": "Caleb Martin",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 24,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Daniel Gafford",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 31,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Morez Johnson Jr.",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 30,
+      "g": 0,
+      "a": 0
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "Alperen Sengun",
+      "pts": 23.7
+     },
+     {
+      "nom": "Kevin Durant",
+      "pts": 22.7
+     },
+     {
+      "nom": "Amen Thompson",
+      "pts": 16.0
+     }
+    ],
+    "away": [
+     {
+      "nom": "Cooper Flagg",
+      "pts": 34.8
+     },
+     {
+      "nom": "P.J. Washington",
+      "pts": 15.7
+     },
+     {
+      "nom": "Daniel Gafford",
+      "pts": 14.4
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6199573609030447,
+  "suite": [
+   {
+    "d": "2026-12-06",
+    "adv": "PHX",
+    "v": 35,
+    "ok": true
+   },
+   {
+    "d": "2026-12-11",
+    "adv": "LAC",
+    "v": 21,
+    "ok": true
+   },
+   {
+    "d": "2026-12-13",
+    "adv": "CHI",
+    "v": 18,
+    "ok": false
+   },
+   {
+    "d": "2026-12-17",
+    "adv": "MIL",
+    "v": 15,
+    "ok": false
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "MEM",
+    "v": 25,
+    "ok": true
+   },
+   {
+    "d": "2026-12-20",
+    "adv": "TOR",
+    "v": 26,
+    "ok": true
+   },
+   {
+    "d": "2026-12-24",
+    "adv": "PHI",
+    "v": 27,
+    "ok": true
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "OKC",
+    "v": 36,
+    "ok": true
+   },
+   {
+    "d": "2026-12-30",
+    "adv": "LAL",
+    "v": 28,
+    "ok": true
+   },
+   {
+    "d": "2026-12-31",
+    "adv": "GS",
+    "v": 17,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.7,
+  "cote_repere": null,
+  "repere": null,
+  "score": "104-114",
+  "statut": "gagné",
+  "cote": 1.4,
+  "cote_source": "estimée",
+  "profit": 0.2,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NBA|401910238|Points d'un joueur|3917376",
+  "date": "2027-01-01",
+  "league": "NBA",
+  "sport": "Basket",
+  "fixture_id": "401910238",
+  "fixture_date": "2027-01-01",
+  "home_name": "Milwaukee Bucks",
+  "away_name": "Philadelphia 76ers",
+  "time_utc": "2027-01-02T01:00Z",
+  "home": "MIL",
+  "away": "PHI",
+  "market": "Points d'un joueur",
+  "subject": "Jaylen Brown",
+  "team": "PHI",
+  "player_id": "3917376",
+  "detail": "Jaylen Brown (PHI) : plus de 18,5 points",
+  "real": 0.6199,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": "3917376",
+   "name": "Jaylen Brown",
+   "team": "PHI",
+   "stats": [
+    "pts"
+   ],
+   "min": 19,
+   "line": 18.5
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Moyenne 20,6 points, 21,0 sur les 5 derniers",
+   "Série : 6/10 récents, 14/22 saison",
+   "20,9 points attendus ce soir",
+   "31,7 minutes et 15,7 tirs par match"
+  ],
+  "contre": [],
+  "value": 0.868,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    109.31,
+    117.89
+   ],
+   "unite": "pts",
+   "forme": {
+    "home": [
+     "D",
+     "D",
+     "D",
+     "D",
+     "D"
+    ],
+    "away": [
+     "D",
+     "V",
+     "V",
+     "V",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "4V 13D",
+    "away": "11V 6D"
+   },
+   "h2h": [
+    {
+     "date": "2026-10-24",
+     "home": "PHI",
+     "away": "MIL",
+     "score": "127-116"
+    },
+    {
+     "date": "2026-11-21",
+     "home": "PHI",
+     "away": "MIL",
+     "score": "132-129"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ryan Rollins (Day-To-Day)",
+     "Kyle Kuzma (Out)",
+     "Jaime Jaquez Jr. (Out)",
+     "Myles Turner (Out)"
+    ],
+    "away": [
+     "Kentavious Caldwell-Pope (Day-To-Day)",
+     "VJ Edgecombe (Day-To-Day)",
+     "Ariel Hukporti (Out)"
+    ]
+   },
+   "fatigue": {
+    "home": true,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "Pete Nance",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 18,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Kel'el Ware",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 35,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Tyler Herro",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 29,
+      "g": 0,
+      "a": 0
+     }
+    ],
+    "away": [
+     {
+      "nom": "Dominick Barlow",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 16,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Adem Bona",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 26,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Jaylen Brown",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 22,
+      "g": 0,
+      "a": 0
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "Kel'el Ware",
+      "pts": 17.2
+     },
+     {
+      "nom": "Brayden Burries",
+      "pts": 17.2
+     },
+     {
+      "nom": "Ryan Rollins",
+      "pts": 16.9
+     }
+    ],
+    "away": [
+     {
+      "nom": "Tyrese Maxey",
+      "pts": 24.9
+     },
+     {
+      "nom": "Joel Embiid",
+      "pts": 19.7
+     },
+     {
+      "nom": "Jaylen Brown",
+      "pts": 18.5
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6198999269381034,
+  "suite": [
+   {
+    "d": "2026-11-15",
+    "adv": "IND",
+    "v": 31,
+    "ok": true
+   },
+   {
+    "d": "2026-11-17",
+    "adv": "BKN",
+    "v": 31,
+    "ok": true
+   },
+   {
+    "d": "2026-11-24",
+    "adv": "POR",
+    "v": 20,
+    "ok": true
+   },
+   {
+    "d": "2026-11-25",
+    "adv": "MIA",
+    "v": 6,
+    "ok": false
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "DAL",
+    "v": 6,
+    "ok": false
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "CHA",
+    "v": 25,
+    "ok": true
+   },
+   {
+    "d": "2026-12-24",
+    "adv": "HOU",
+    "v": 20,
+    "ok": true
+   },
+   {
+    "d": "2026-12-25",
+    "adv": "LAL",
+    "v": 12,
+    "ok": false
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "LAC",
+    "v": 12,
+    "ok": false
+   },
+   {
+    "d": "2026-12-31",
+    "adv": "PHX",
+    "v": 36,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.7,
+  "cote_repere": null,
+  "repere": null,
+  "verifie": "2027-01-02T00:07Z",
+  "controle": "final",
+  "score": "101-113",
+  "statut": "gagné",
+  "cote": 1.4,
+  "cote_source": "estimée",
+  "profit": 0.2,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|AHL|1029591|Point|10119",
+  "date": "2027-01-01",
+  "league": "AHL",
+  "sport": "Hockey",
+  "fixture_id": "1029591",
+  "fixture_date": "2027-01-01",
+  "home_name": null,
+  "away_name": null,
+  "time_utc": "2027-01-01T14:00:00-05:00",
+  "home": "Toronto Marlies",
+  "away": "Charlotte Checkers",
+  "market": "Point",
+  "subject": "N. Chadwick",
+  "team": "Toronto Marlies",
+  "player_id": 10119,
+  "detail": "N. Chadwick (Toronto Marlies) fait au moins 1 point",
+  "real": 0.6185,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 10119,
+   "name": "N. Chadwick",
+   "team": "Toronto Marlies",
+   "stats": [
+    "g",
+    "a"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 6/10 récents, 16/28 saison",
+   "Saison : 6 buts, 20 passes en 28 matchs",
+   "5 derniers : 1 buts, 3 passes",
+   "Toronto Marlies attendu à 3.2 buts (défense adverse et lieu compris)"
+  ],
+  "contre": [],
+  "value": 0.872,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    3.25,
+    2.87
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "D",
+     "D",
+     "D",
+     "D",
+     "V"
+    ],
+    "away": [
+     "D",
+     "V",
+     "D",
+     "V",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "7V 9D",
+    "away": "9V 9D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "N. Chadwick",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 28,
+      "g": 6,
+      "a": 20
+     },
+     {
+      "nom": "R. Tverberg",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 27,
+      "g": 9,
+      "a": 14
+     },
+     {
+      "nom": "V. Lettieri",
+      "g5": 2,
+      "a5": 1,
+      "matchs": 22,
+      "g": 17,
+      "a": 12
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Devine",
+      "g5": 3,
+      "a5": 4,
+      "matchs": 31,
+      "g": 15,
+      "a": 14
+     },
+     {
+      "nom": "B. Pinho",
+      "g5": 2,
+      "a5": 5,
+      "matchs": 21,
+      "g": 4,
+      "a": 9
+     },
+     {
+      "nom": "N. Bastian",
+      "g5": 1,
+      "a5": 5,
+      "matchs": 19,
+      "g": 4,
+      "a": 10
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "N. Chadwick"
+     },
+     {
+      "nom": "R. Tverberg"
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Devine"
+     },
+     {
+      "nom": "B. Pinho"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6185217715590636,
+  "suite": [
+   {
+    "d": "2026-11-29",
+    "adv": "Rochester Americans",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-02",
+    "adv": "Laval Rocket",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-04",
+    "adv": "Syracuse Crunch",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "Hamilton Hammers",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-13",
+    "adv": "Syracuse Crunch",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "Laval Rocket",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "Rochester Americans",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "Laval Rocket",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "Belleville Senators",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "Syracuse Crunch",
+    "v": 0,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.7,
+  "cote_repere": null,
+  "repere": null,
+  "score": "0-4",
+  "statut": "perdu",
+  "cote": 1.41,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|AHL|1029590|Point|6489",
+  "date": "2027-01-01",
+  "league": "AHL",
+  "sport": "Hockey",
+  "fixture_id": "1029590",
+  "fixture_date": "2027-01-01",
+  "home_name": null,
+  "away_name": null,
+  "time_utc": "2027-01-01T19:00:00-05:00",
+  "home": "Manitoba Moose",
+  "away": "Calgary Wranglers",
+  "market": "Point",
+  "subject": "A. Nylander",
+  "team": "Calgary Wranglers",
+  "player_id": 6489,
+  "detail": "A. Nylander (Calgary Wranglers) fait au moins 1 point",
+  "real": 0.6176,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 6489,
+   "name": "A. Nylander",
+   "team": "Calgary Wranglers",
+   "stats": [
+    "g",
+    "a"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 7/10 récents, 18/28 saison",
+   "Saison : 13 buts, 13 passes en 28 matchs",
+   "5 derniers : 3 buts, 4 passes",
+   "Calgary Wranglers attendu à 3.3 buts (défense adverse et lieu compris)"
+  ],
+  "contre": [],
+  "value": 0.871,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    2.51,
+    3.33
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "D",
+     "V",
+     "D"
+    ],
+    "away": [
+     "V",
+     "V",
+     "D",
+     "V",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "12V 6D",
+    "away": "11V 7D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [],
+    "away": []
+   },
+   "fatigue": {
+    "home": true,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "P. Ford",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 36,
+      "g": 10,
+      "a": 15
+     },
+     {
+      "nom": "C. Yoder",
+      "g5": 3,
+      "a5": 0,
+      "matchs": 36,
+      "g": 12,
+      "a": 6
+     },
+     {
+      "nom": "B. Yager",
+      "g5": 2,
+      "a5": 1,
+      "matchs": 12,
+      "g": 8,
+      "a": 6
+     }
+    ],
+    "away": [
+     {
+      "nom": "A. Nylander",
+      "g5": 3,
+      "a5": 4,
+      "matchs": 28,
+      "g": 13,
+      "a": 13
+     },
+     {
+      "nom": "M. Benning",
+      "g5": 2,
+      "a5": 5,
+      "matchs": 34,
+      "g": 4,
+      "a": 17
+     },
+     {
+      "nom": "B. Jones",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 28,
+      "g": 17,
+      "a": 11
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "P. Ford"
+     },
+     {
+      "nom": "C. Yoder"
+     }
+    ],
+    "away": [
+     {
+      "nom": "A. Nylander"
+     },
+     {
+      "nom": "M. Benning"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6175977233924743,
+  "suite": [
+   {
+    "d": "2026-11-18",
+    "adv": "Coachella Valley Firebirds",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-11-21",
+    "adv": "Laval Rocket",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-11-22",
+    "adv": "Laval Rocket",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-11-28",
+    "adv": "Ontario Reign",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-11-29",
+    "adv": "Ontario Reign",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-02",
+    "adv": "Ontario Reign",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "Abbotsford Canucks",
+    "v": 4,
+    "ok": true
+   },
+   {
+    "d": "2026-12-20",
+    "adv": "Abbotsford Canucks",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "Henderson Silver Knights",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-30",
+    "adv": "Henderson Silver Knights",
+    "v": 0,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.71,
+  "cote_repere": null,
+  "repere": null,
+  "score": "5-2",
+  "statut": "gagné",
+  "cote": 1.41,
+  "cote_source": "estimée",
+  "profit": 0.205,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NBA|401910235|Points d'un joueur|5104157",
+  "date": "2027-01-01",
+  "league": "NBA",
+  "sport": "Basket",
+  "fixture_id": "401910235",
+  "fixture_date": "2027-01-01",
+  "home_name": "Washington Wizards",
+  "away_name": "San Antonio Spurs",
+  "time_utc": "2027-01-01T22:00Z",
+  "home": "WSH",
+  "away": "SA",
+  "market": "Points d'un joueur",
+  "subject": "Victor Wembanyama",
+  "team": "SA",
+  "player_id": "5104157",
+  "detail": "Victor Wembanyama (SA) : plus de 27,5 points",
+  "real": 0.6173,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": "5104157",
+   "name": "Victor Wembanyama",
+   "team": "SA",
+   "stats": [
+    "pts"
+   ],
+   "min": 28,
+   "line": 27.5
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Moyenne 31,6 points, 29,8 sur les 5 derniers",
+   "Série : 6/10 récents, 21/33 saison",
+   "30,2 points attendus ce soir",
+   "32,2 minutes et 21,8 tirs par match"
+  ],
+  "contre": [],
+  "value": 0.87,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    105.05,
+    113.64
+   ],
+   "unite": "pts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "V",
+     "D",
+     "D"
+    ],
+    "away": [
+     "V",
+     "V",
+     "V",
+     "V",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "7V 9D",
+    "away": "17V 3D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [
+     "Draymond Green (Out)",
+     "Tristan Vukcevic (Out)",
+     "Kristaps Porzingis (Out)",
+     "Will Riley (Day-To-Day)",
+     "Alex Sarr (Day-To-Day)",
+     "Kyshawn George (Out)",
+     "Moses Moody (Out)",
+     "Justin Champagnie (Out)",
+     "Jamir Watkins (Out)"
+    ],
+    "away": [
+     "Jayden Quaintance (Out)",
+     "Keldon Johnson (Out)",
+     "Maliq Brown (Day-To-Day)",
+     "De'Aaron Fox (Out)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": true
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "AJ Dybantsa",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 30,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Alex Sarr",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 33,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Trae Young",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 34,
+      "g": 0,
+      "a": 0
+     }
+    ],
+    "away": [
+     {
+      "nom": "Julian Champagnie",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 37,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Victor Wembanyama",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 33,
+      "g": 0,
+      "a": 0
+     },
+     {
+      "nom": "Devin Vassell",
+      "g5": 0,
+      "a5": 0,
+      "matchs": 34,
+      "g": 0,
+      "a": 0
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "Anthony Davis",
+      "pts": 21.3
+     },
+     {
+      "nom": "AJ Dybantsa",
+      "pts": 17.1
+     },
+     {
+      "nom": "Trae Young",
+      "pts": 16.9
+     }
+    ],
+    "away": [
+     {
+      "nom": "Victor Wembanyama",
+      "pts": 30.2
+     },
+     {
+      "nom": "Stephon Castle",
+      "pts": 18.9
+     },
+     {
+      "nom": "Dylan Harper",
+      "pts": 18.0
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6172828713195515,
+  "suite": [
+   {
+    "d": "2026-12-12",
+    "adv": "BOS",
+    "v": 30,
+    "ok": true
+   },
+   {
+    "d": "2026-12-14",
+    "adv": "LAC",
+    "v": 46,
+    "ok": true
+   },
+   {
+    "d": "2026-12-16",
+    "adv": "CLE",
+    "v": 39,
+    "ok": true
+   },
+   {
+    "d": "2026-12-17",
+    "adv": "TOR",
+    "v": 26,
+    "ok": false
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "CHI",
+    "v": 28,
+    "ok": true
+   },
+   {
+    "d": "2026-12-21",
+    "adv": "NO",
+    "v": 27,
+    "ok": false
+   },
+   {
+    "d": "2026-12-24",
+    "adv": "BKN",
+    "v": 25,
+    "ok": false
+   },
+   {
+    "d": "2026-12-25",
+    "adv": "NY",
+    "v": 41,
+    "ok": true
+   },
+   {
+    "d": "2026-12-30",
+    "adv": "MEM",
+    "v": 25,
+    "ok": false
+   },
+   {
+    "d": "2026-12-31",
+    "adv": "CHA",
+    "v": 31,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.71,
+  "cote_repere": null,
+  "repere": null,
+  "score": "101-120",
+  "statut": "perdu",
+  "cote": 1.41,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020652|Point|8480002",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020652,
+  "fixture_date": "2027-01-01",
+  "home_name": "Ducks",
+  "away_name": "Devils",
+  "time_utc": "2027-01-01T21:00:00Z",
+  "home": "ANA",
+  "away": "NJD",
+  "market": "Point",
+  "subject": "N. Hischier",
+  "team": "NJD",
+  "player_id": 8480002,
+  "detail": "N. Hischier (NJD) fait au moins 1 point",
+  "real": 0.6067,
+  "serie": "modèle · 1 contre",
+  "check": {
+   "type": "player",
+   "player_id": 8480002,
+   "name": "N. Hischier",
+   "team": "NJD",
+   "stats": [
+    "g",
+    "a"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 5/10 récents, 24/41 saison",
+   "Saison : 20 buts, 16 passes en 41 matchs",
+   "5 derniers : 1 buts, 0 passes",
+   "NJD attendu à 4.0 buts (défense adverse et lieu compris)",
+   "Temps de jeu : 18,5 min sur ses 5 derniers matchs, 18,6 d'habitude",
+   "2,2 tirs par match",
+   "0,33 point par match en avantage numérique, ANA prend 9,9 min de pénalité par match",
+   "Saison passée : 0,84 point par match",
+   "Gardien adverse fragile : Laurent Brossoit (confirmed, arrêts ,870, 8 décisions)"
+  ],
+  "contre": [
+   "Seulement 1 match réussi sur ses 5 derniers"
+  ],
+  "value": 0.868,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    3.32,
+    3.99
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "D",
+     "D",
+     "V",
+     "V",
+     "D"
+    ],
+    "away": [
+     "D",
+     "D",
+     "D",
+     "D",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "10V 10D",
+    "away": "11V 8D"
+   },
+   "h2h": [
+    {
+     "date": "2026-10-22",
+     "home": "NJD",
+     "away": "ANA",
+     "score": "4-1"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ville Husso (Out)",
+     "Troy Terry (Injured Reserve)",
+     "Jeff Malott (Injured Reserve)",
+     "Tim Washe (Injured Reserve)"
+    ],
+    "away": [
+     "Anton Silaev (Injured Reserve)",
+     "Luke Hughes (Day-To-Day)",
+     "Brett Pesce (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "L. Carlsson",
+      "g5": 3,
+      "a5": 3,
+      "matchs": 36,
+      "g": 12,
+      "a": 29
+     },
+     {
+      "nom": "C. Gauthier",
+      "g5": 3,
+      "a5": 2,
+      "matchs": 40,
+      "g": 32,
+      "a": 15
+     },
+     {
+      "nom": "B. Sennecke",
+      "g5": 0,
+      "a5": 3,
+      "matchs": 37,
+      "g": 18,
+      "a": 23
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Hughes",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 41,
+      "g": 18,
+      "a": 34
+     },
+     {
+      "nom": "A. Gritsyuk",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 41,
+      "g": 16,
+      "a": 22
+     },
+     {
+      "nom": "L. Evangelista",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 38,
+      "g": 9,
+      "a": 20
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Laurent Brossoit",
+    "away": "Connor Hellebuyck"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "L. Carlsson"
+     },
+     {
+      "nom": "C. Gauthier"
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Hughes"
+     },
+     {
+      "nom": "A. Gritsyuk"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6066857901837805,
+  "suite": [
+   {
+    "d": "2026-12-09",
+    "adv": "DET",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "BOS",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "NYR",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-17",
+    "adv": "TOR",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "BOS",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-20",
+    "adv": "NSH",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "NYR",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "BUF",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "BOS",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "UTA",
+    "v": 1,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.74,
+  "cote_repere": null,
+  "repere": null,
+  "score": "3-1",
+  "statut": "perdu",
+  "cote": 1.43,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020650|Tirs cadrés d'un joueur (2 ou plus)|8475158",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020650,
+  "fixture_date": "2027-01-01",
+  "home_name": "Predators",
+  "away_name": "Panthers",
+  "time_utc": "2027-01-01T19:00:00Z",
+  "home": "NSH",
+  "away": "FLA",
+  "market": "Tirs cadrés d'un joueur (2 ou plus)",
+  "subject": "R. O'Reilly",
+  "team": "NSH",
+  "player_id": 8475158,
+  "detail": "R. O'Reilly (NSH) fait au moins 2 tirs cadrés",
+  "real": 0.6015,
+  "serie": "modèle · 1 contre",
+  "check": {
+   "type": "player",
+   "player_id": 8475158,
+   "name": "R. O'Reilly",
+   "team": "NSH",
+   "stats": [
+    "sog"
+   ],
+   "min": 2
+  },
+  "cote_winamax": 1.44,
+  "pour": [
+   "Série : 7/10 récents, 20/40 saison",
+   "2,1 tirs cadrés attendus ce soir, 1,8 d'habitude",
+   "Temps de jeu : 22,5 min sur ses 5 derniers matchs, 20,3 d'habitude",
+   "5 derniers matchs : 3, 3, 3, 3, 1 tirs cadrés"
+  ],
+  "contre": [
+   "Cote un peu courte : il faudrait 1,75 ou plus"
+  ],
+  "value": 0.866,
+  "fun": false,
+  "bookmaker": "bet365",
+  "fiche": {
+   "attendu": [
+    3.14,
+    3.13
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "V",
+     "D",
+     "V"
+    ],
+    "away": [
+     "V",
+     "D",
+     "V",
+     "V",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "9V 10D",
+    "away": "10V 11D"
+   },
+   "h2h": [
+    {
+     "date": "2026-12-28",
+     "home": "FLA",
+     "away": "NSH",
+     "score": "3-2"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ross Colton (Day-To-Day)"
+    ],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "F. Forsberg",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 40,
+      "g": 15,
+      "a": 29
+     },
+     {
+      "nom": "A. Kerfoot",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 40,
+      "g": 5,
+      "a": 12
+     },
+     {
+      "nom": "S. Stamkos",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 40,
+      "g": 20,
+      "a": 22
+     }
+    ],
+    "away": [
+     {
+      "nom": "M. Tkachuk",
+      "g5": 3,
+      "a5": 5,
+      "matchs": 37,
+      "g": 11,
+      "a": 37
+     },
+     {
+      "nom": "S. Reinhart",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 39,
+      "g": 19,
+      "a": 19
+     },
+     {
+      "nom": "S. Jones",
+      "g5": 1,
+      "a5": 4,
+      "matchs": 39,
+      "g": 7,
+      "a": 31
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Juuse Saros",
+    "away": "Jacob Markstrom"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "F. Forsberg"
+     },
+     {
+      "nom": "A. Kerfoot"
+     }
+    ],
+    "away": [
+     {
+      "nom": "M. Tkachuk"
+     },
+     {
+      "nom": "S. Reinhart"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.5991850056798753,
+  "suite": [
+   {
+    "d": "2026-12-08",
+    "adv": "CGY",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-10",
+    "adv": "VAN",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "SEA",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "SEA",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "NYR",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-20",
+    "adv": "NJD",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "WPG",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "DET",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "FLA",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "TBL",
+    "v": 1,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 1.75,
+  "cote_repere": null,
+  "repere": null,
+  "etiquette": "cible",
+  "resume": [
+   {
+    "t": "Tes critères",
+    "v": "4 sur 5",
+    "n": 4
+   },
+   {
+    "t": "10 derniers matchs",
+    "v": "7 sur 10, 2,2 tirs cadrés en moyenne (saison : 1,8)"
+   },
+   {
+    "t": "5 derniers à domicile",
+    "v": "4 sur 5, 2,6 en moyenne"
+   },
+   {
+    "t": "Tirs concédés par Panthers",
+    "v": "28,2 cadrés par match sur 10 matchs"
+   },
+   {
+    "t": "Contre Panthers",
+    "v": "2,6 en moyenne (3, 2, 1, 4, 3)"
+   }
+  ],
+  "score": "4-3",
+  "statut": "annulé",
+  "cote": 1.44,
+  "cote_source": "bet365",
+  "profit": 0.0,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020654|Point|8478493",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020654,
+  "fixture_date": "2027-01-01",
+  "home_name": "Penguins",
+  "away_name": "Wild",
+  "time_utc": "2027-01-01T23:00:00Z",
+  "home": "PIT",
+  "away": "MIN",
+  "market": "Point",
+  "subject": "J. Eriksson Ek",
+  "team": "MIN",
+  "player_id": 8478493,
+  "detail": "J. Eriksson Ek (MIN) fait au moins 1 point",
+  "real": 0.6012,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 8478493,
+   "name": "J. Eriksson Ek",
+   "team": "MIN",
+   "stats": [
+    "g",
+    "a"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 4/10 récents, 22/41 saison",
+   "Saison : 14 buts, 18 passes en 41 matchs",
+   "5 derniers : 1 buts, 1 passes",
+   "MIN attendu à 4.0 buts (défense adverse et lieu compris)",
+   "Temps de jeu : 19,4 min sur ses 5 derniers matchs, 19,4 d'habitude",
+   "3,0 tirs par match",
+   "0,22 point par match en avantage numérique, PIT prend 6,3 min de pénalité par match",
+   "Saison passée : 0,74 point par match",
+   "Gardien adverse fragile : Arturs Silovs (non confirmé, arrêts ,869, 23 décisions)"
+  ],
+  "contre": [],
+  "value": 0.872,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    2.73,
+    4.0
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "D",
+     "D",
+     "D"
+    ],
+    "away": [
+     "V",
+     "D",
+     "D",
+     "D",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "9V 12D",
+    "away": "14V 8D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [
+     "Rickard Rakell (Injured Reserve)",
+     "Blake Lizotte (Injured Reserve)",
+     "Owen Pickering (Out)",
+     "Egor Chinakhov (Injured Reserve)"
+    ],
+    "away": [
+     "Zach Bogosian (Injured Reserve)",
+     "Yakov Trenin (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": true,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "V. Koivunen",
+      "g5": 1,
+      "a5": 5,
+      "matchs": 35,
+      "g": 3,
+      "a": 13
+     },
+     {
+      "nom": "R. McGroarty",
+      "g5": 3,
+      "a5": 3,
+      "matchs": 24,
+      "g": 6,
+      "a": 7
+     },
+     {
+      "nom": "E. Malkin",
+      "g5": 0,
+      "a5": 4,
+      "matchs": 32,
+      "g": 10,
+      "a": 22
+     }
+    ],
+    "away": [
+     {
+      "nom": "K. Kaprizov",
+      "g5": 3,
+      "a5": 4,
+      "matchs": 38,
+      "g": 23,
+      "a": 35
+     },
+     {
+      "nom": "M. Boldy",
+      "g5": 3,
+      "a5": 4,
+      "matchs": 41,
+      "g": 19,
+      "a": 27
+     },
+     {
+      "nom": "Q. Hughes",
+      "g5": 2,
+      "a5": 4,
+      "matchs": 35,
+      "g": 10,
+      "a": 34
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Arturs Silovs",
+    "away": "Jesper Wallstedt"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "V. Koivunen"
+     },
+     {
+      "nom": "R. McGroarty"
+     }
+    ],
+    "away": [
+     {
+      "nom": "K. Kaprizov"
+     },
+     {
+      "nom": "M. Boldy"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6012238984113532,
+  "suite": [
+   {
+    "d": "2026-12-05",
+    "adv": "PHI",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-08",
+    "adv": "EDM",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-10",
+    "adv": "CBJ",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "WPG",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "TOR",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "ANA",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "MTL",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "LAK",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "WPG",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "VGK",
+    "v": 0,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.76,
+  "cote_repere": null,
+  "repere": null,
+  "score": "2-5",
+  "statut": "perdu",
+  "cote": 1.45,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020651|Tirs cadrés d'un joueur (2 ou plus)|8477479",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020651,
+  "fixture_date": "2027-01-01",
+  "home_name": "Blackhawks",
+  "away_name": "Bruins",
+  "time_utc": "2027-01-01T20:00:00Z",
+  "home": "CHI",
+  "away": "BOS",
+  "market": "Tirs cadrés d'un joueur (2 ou plus)",
+  "subject": "T. Bertuzzi",
+  "team": "CHI",
+  "player_id": 8477479,
+  "detail": "T. Bertuzzi (CHI) fait au moins 2 tirs cadrés",
+  "real": 0.6006,
+  "serie": "modèle · 1 contre",
+  "check": {
+   "type": "player",
+   "player_id": 8477479,
+   "name": "T. Bertuzzi",
+   "team": "CHI",
+   "stats": [
+    "sog"
+   ],
+   "min": 2
+  },
+  "cote_winamax": 1.45,
+  "pour": [
+   "Série : 8/10 récents, 16/33 saison, 3 de suite",
+   "2,1 tirs cadrés attendus ce soir, 2,0 d'habitude",
+   "Temps de jeu : 18,2 min sur ses 5 derniers matchs, 17,1 d'habitude",
+   "BOS laisse 4 % de tirs de plus que la moyenne",
+   "5 derniers matchs : 4, 1, 3, 3, 4 tirs cadrés"
+  ],
+  "contre": [
+   "Cote un peu courte : il faudrait 1,76 ou plus"
+  ],
+  "value": 0.871,
+  "fun": false,
+  "bookmaker": "bet365",
+  "fiche": {
+   "attendu": [
+    2.83,
+    3.66
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "D",
+     "V",
+     "D",
+     "V",
+     "D"
+    ],
+    "away": [
+     "D",
+     "D",
+     "V",
+     "V",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "9V 11D",
+    "away": "8V 8D"
+   },
+   "h2h": [
+    {
+     "date": "2026-10-31",
+     "home": "BOS",
+     "away": "CHI",
+     "score": "5-4"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Patrick Kane (Day-To-Day)",
+     "Bowen Byram (Injured Reserve)",
+     "Connor Bedard (Injured Reserve)"
+    ],
+    "away": [
+     "Will Borgen (Injured Reserve)",
+     "Hampus Lindholm (Injured Reserve)",
+     "Nikita Zadorov (Injured Reserve)",
+     "Elias Lindholm (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "F. Nazar",
+      "g5": 2,
+      "a5": 4,
+      "matchs": 35,
+      "g": 15,
+      "a": 9
+     },
+     {
+      "nom": "O. Moore",
+      "g5": 3,
+      "a5": 2,
+      "matchs": 35,
+      "g": 6,
+      "a": 7
+     },
+     {
+      "nom": "T. Teravainen",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 34,
+      "g": 6,
+      "a": 10
+     }
+    ],
+    "away": [
+     {
+      "nom": "D. Pastrnak",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 33,
+      "g": 12,
+      "a": 27
+     },
+     {
+      "nom": "P. Zacha",
+      "g5": 3,
+      "a5": 1,
+      "matchs": 38,
+      "g": 10,
+      "a": 19
+     },
+     {
+      "nom": "C. McAvoy",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 34,
+      "g": 4,
+      "a": 20
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Spencer Knight",
+    "away": "Michael DiPietro"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "F. Nazar"
+     },
+     {
+      "nom": "O. Moore"
+     }
+    ],
+    "away": [
+     {
+      "nom": "D. Pastrnak"
+     },
+     {
+      "nom": "P. Zacha"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6015195006796668,
+  "suite": [
+   {
+    "d": "2026-12-03",
+    "adv": "NSH",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-04",
+    "adv": "STL",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-06",
+    "adv": "EDM",
+    "v": 4,
+    "ok": true
+   },
+   {
+    "d": "2026-12-08",
+    "adv": "PIT",
+    "v": 5,
+    "ok": true
+   },
+   {
+    "d": "2026-12-10",
+    "adv": "WPG",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "UTA",
+    "v": 4,
+    "ok": true
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "OTT",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-20",
+    "adv": "OTT",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "PHI",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "VGK",
+    "v": 4,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 1.76,
+  "cote_repere": null,
+  "repere": null,
+  "etiquette": "cible",
+  "resume": [
+   {
+    "t": "Tes critères",
+    "v": "4 sur 5",
+    "n": 4
+   },
+   {
+    "t": "10 derniers matchs",
+    "v": "8 sur 10, 2,8 tirs cadrés en moyenne (saison : 1,8)"
+   },
+   {
+    "t": "5 derniers à domicile",
+    "v": "5 sur 5, 3,6 en moyenne"
+   },
+   {
+    "t": "Tirs concédés par Bruins",
+    "v": "29,9 cadrés par match sur 10 matchs"
+   },
+   {
+    "t": "Contre Bruins",
+    "v": "1,6 en moyenne (2, 2, 2, 1, 1)"
+   }
+  ],
+  "score": "3-2",
+  "statut": "perdu",
+  "cote": 1.45,
+  "cote_source": "bet365",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020650|Tirs cadrés d'un joueur (2 ou plus)|8477495",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020650,
+  "fixture_date": "2027-01-01",
+  "home_name": "Predators",
+  "away_name": "Panthers",
+  "time_utc": "2027-01-01T19:00:00Z",
+  "home": "NSH",
+  "away": "FLA",
+  "market": "Tirs cadrés d'un joueur (2 ou plus)",
+  "subject": "S. Jones",
+  "team": "FLA",
+  "player_id": 8477495,
+  "detail": "S. Jones (FLA) fait au moins 2 tirs cadrés",
+  "real": 0.6006,
+  "serie": "modèle · 1 contre",
+  "check": {
+   "type": "player",
+   "player_id": 8477495,
+   "name": "S. Jones",
+   "team": "FLA",
+   "stats": [
+    "sog"
+   ],
+   "min": 2
+  },
+  "cote_winamax": 1.45,
+  "pour": [
+   "Série : 9/10 récents, 26/39 saison",
+   "2,1 tirs cadrés attendus ce soir, 2,3 d'habitude",
+   "Temps de jeu : 23,8 min sur ses 5 derniers matchs, 24,3 d'habitude",
+   "NSH laisse 3 % de tirs de plus que la moyenne",
+   "5 derniers matchs : 2, 3, 5, 1, 2 tirs cadrés"
+  ],
+  "contre": [
+   "Cote un peu courte : il faudrait 1,76 ou plus"
+  ],
+  "value": 0.871,
+  "fun": false,
+  "bookmaker": "bet365",
+  "fiche": {
+   "attendu": [
+    3.14,
+    3.13
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "V",
+     "D",
+     "V"
+    ],
+    "away": [
+     "V",
+     "D",
+     "V",
+     "V",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "9V 10D",
+    "away": "10V 11D"
+   },
+   "h2h": [
+    {
+     "date": "2026-12-28",
+     "home": "FLA",
+     "away": "NSH",
+     "score": "3-2"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ross Colton (Day-To-Day)"
+    ],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "F. Forsberg",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 40,
+      "g": 15,
+      "a": 29
+     },
+     {
+      "nom": "A. Kerfoot",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 40,
+      "g": 5,
+      "a": 12
+     },
+     {
+      "nom": "S. Stamkos",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 40,
+      "g": 20,
+      "a": 22
+     }
+    ],
+    "away": [
+     {
+      "nom": "M. Tkachuk",
+      "g5": 3,
+      "a5": 5,
+      "matchs": 37,
+      "g": 11,
+      "a": 37
+     },
+     {
+      "nom": "S. Reinhart",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 39,
+      "g": 19,
+      "a": 19
+     },
+     {
+      "nom": "S. Jones",
+      "g5": 1,
+      "a5": 4,
+      "matchs": 39,
+      "g": 7,
+      "a": 31
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Juuse Saros",
+    "away": "Jacob Markstrom"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "F. Forsberg"
+     },
+     {
+      "nom": "A. Kerfoot"
+     }
+    ],
+    "away": [
+     {
+      "nom": "M. Tkachuk"
+     },
+     {
+      "nom": "S. Reinhart"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.6014147976034685,
+  "suite": [
+   {
+    "d": "2026-12-08",
+    "adv": "BOS",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-10",
+    "adv": "PIT",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "DET",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-14",
+    "adv": "PHI",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "BOS",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "CGY",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-21",
+    "adv": "STL",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "TBL",
+    "v": 5,
+    "ok": true
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "NSH",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-30",
+    "adv": "BUF",
+    "v": 2,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 1.76,
+  "cote_repere": null,
+  "repere": null,
+  "etiquette": "cible",
+  "resume": [
+   {
+    "t": "Tes critères",
+    "v": "5 sur 5",
+    "n": 5
+   },
+   {
+    "t": "10 derniers matchs",
+    "v": "9 sur 10, 2,6 tirs cadrés en moyenne (saison : 2,3)"
+   },
+   {
+    "t": "5 derniers à l'extérieur",
+    "v": "4 sur 5, 2,4 en moyenne"
+   },
+   {
+    "t": "Tirs concédés par Predators",
+    "v": "28,8 cadrés par match sur 10 matchs"
+   },
+   {
+    "t": "Contre Predators",
+    "v": "2,0 en moyenne (2, 3, 1, 3, 1)"
+   }
+  ],
+  "score": "4-3",
+  "statut": "perdu",
+  "cote": 1.45,
+  "cote_source": "bet365",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020651|Point|8478401",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020651,
+  "fixture_date": "2027-01-01",
+  "home_name": "Blackhawks",
+  "away_name": "Bruins",
+  "time_utc": "2027-01-01T20:00:00Z",
+  "home": "CHI",
+  "away": "BOS",
+  "market": "Point",
+  "subject": "P. Zacha",
+  "team": "BOS",
+  "player_id": 8478401,
+  "detail": "P. Zacha (BOS) fait au moins 1 point",
+  "real": 0.5782,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 8478401,
+   "name": "P. Zacha",
+   "team": "BOS",
+   "stats": [
+    "g",
+    "a"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 6/10 récents, 22/38 saison",
+   "Saison : 10 buts, 19 passes en 38 matchs",
+   "5 derniers : 3 buts, 1 passes",
+   "BOS attendu à 3.7 buts (défense adverse et lieu compris)",
+   "Temps de jeu : 19,4 min sur ses 5 derniers matchs, 19,4 d'habitude",
+   "1,5 tirs par match",
+   "0,40 point par match en avantage numérique, CHI prend 9,5 min de pénalité par match",
+   "Saison passée : 0,92 point par match",
+   "Gardien adverse fragile : Spencer Knight (non confirmé, arrêts ,883, 27 décisions)"
+  ],
+  "contre": [],
+  "value": 0.867,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    2.83,
+    3.66
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "D",
+     "V",
+     "D",
+     "V",
+     "D"
+    ],
+    "away": [
+     "D",
+     "D",
+     "V",
+     "V",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "9V 11D",
+    "away": "8V 8D"
+   },
+   "h2h": [
+    {
+     "date": "2026-10-31",
+     "home": "BOS",
+     "away": "CHI",
+     "score": "5-4"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Patrick Kane (Day-To-Day)",
+     "Bowen Byram (Injured Reserve)",
+     "Connor Bedard (Injured Reserve)"
+    ],
+    "away": [
+     "Will Borgen (Injured Reserve)",
+     "Hampus Lindholm (Injured Reserve)",
+     "Nikita Zadorov (Injured Reserve)",
+     "Elias Lindholm (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "F. Nazar",
+      "g5": 2,
+      "a5": 4,
+      "matchs": 35,
+      "g": 15,
+      "a": 9
+     },
+     {
+      "nom": "O. Moore",
+      "g5": 3,
+      "a5": 2,
+      "matchs": 35,
+      "g": 6,
+      "a": 7
+     },
+     {
+      "nom": "T. Teravainen",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 34,
+      "g": 6,
+      "a": 10
+     }
+    ],
+    "away": [
+     {
+      "nom": "D. Pastrnak",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 33,
+      "g": 12,
+      "a": 27
+     },
+     {
+      "nom": "P. Zacha",
+      "g5": 3,
+      "a5": 1,
+      "matchs": 38,
+      "g": 10,
+      "a": 19
+     },
+     {
+      "nom": "C. McAvoy",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 34,
+      "g": 4,
+      "a": 20
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Spencer Knight",
+    "away": "Michael DiPietro"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "F. Nazar"
+     },
+     {
+      "nom": "O. Moore"
+     }
+    ],
+    "away": [
+     {
+      "nom": "D. Pastrnak"
+     },
+     {
+      "nom": "P. Zacha"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.5782161576660578,
+  "suite": [
+   {
+    "d": "2026-12-12",
+    "adv": "NJD",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-13",
+    "adv": "CAR",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "FLA",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-17",
+    "adv": "STL",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "NJD",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-20",
+    "adv": "PHI",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "NYI",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "NYI",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "NJD",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-30",
+    "adv": "EDM",
+    "v": 0,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.83,
+  "cote_repere": null,
+  "repere": null,
+  "score": "3-2",
+  "statut": "perdu",
+  "cote": 1.5,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020650|Tirs cadrés d'un joueur (2 ou plus)|8482113",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020650,
+  "fixture_date": "2027-01-01",
+  "home_name": "Predators",
+  "away_name": "Panthers",
+  "time_utc": "2027-01-01T19:00:00Z",
+  "home": "NSH",
+  "away": "FLA",
+  "market": "Tirs cadrés d'un joueur (2 ou plus)",
+  "subject": "A. Lundell",
+  "team": "FLA",
+  "player_id": 8482113,
+  "detail": "A. Lundell (FLA) fait au moins 2 tirs cadrés",
+  "real": 0.5627,
+  "serie": "modèle · 1 contre",
+  "check": {
+   "type": "player",
+   "player_id": 8482113,
+   "name": "A. Lundell",
+   "team": "FLA",
+   "stats": [
+    "sog"
+   ],
+   "min": 2
+  },
+  "cote_winamax": 1.58,
+  "pour": [
+   "Série : 8/10 récents, 23/38 saison",
+   "2,0 tirs cadrés attendus ce soir, 2,3 d'habitude",
+   "Temps de jeu : 15,2 min sur ses 5 derniers matchs, 16,9 d'habitude",
+   "NSH laisse 3 % de tirs de plus que la moyenne",
+   "5 derniers matchs : 2, 2, 3, 3, 0 tirs cadrés"
+  ],
+  "contre": [
+   "Cote un peu courte : il faudrait 1,88 ou plus"
+  ],
+  "value": 0.889,
+  "fun": false,
+  "bookmaker": "bet365",
+  "fiche": {
+   "attendu": [
+    3.14,
+    3.13
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "V",
+     "D",
+     "V"
+    ],
+    "away": [
+     "V",
+     "D",
+     "V",
+     "V",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "9V 10D",
+    "away": "10V 11D"
+   },
+   "h2h": [
+    {
+     "date": "2026-12-28",
+     "home": "FLA",
+     "away": "NSH",
+     "score": "3-2"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ross Colton (Day-To-Day)"
+    ],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "F. Forsberg",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 40,
+      "g": 15,
+      "a": 29
+     },
+     {
+      "nom": "A. Kerfoot",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 40,
+      "g": 5,
+      "a": 12
+     },
+     {
+      "nom": "S. Stamkos",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 40,
+      "g": 20,
+      "a": 22
+     }
+    ],
+    "away": [
+     {
+      "nom": "M. Tkachuk",
+      "g5": 3,
+      "a5": 5,
+      "matchs": 37,
+      "g": 11,
+      "a": 37
+     },
+     {
+      "nom": "S. Reinhart",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 39,
+      "g": 19,
+      "a": 19
+     },
+     {
+      "nom": "S. Jones",
+      "g5": 1,
+      "a5": 4,
+      "matchs": 39,
+      "g": 7,
+      "a": 31
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Juuse Saros",
+    "away": "Jacob Markstrom"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "F. Forsberg"
+     },
+     {
+      "nom": "A. Kerfoot"
+     }
+    ],
+    "away": [
+     {
+      "nom": "M. Tkachuk"
+     },
+     {
+      "nom": "S. Reinhart"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.5749739761779324,
+  "suite": [
+   {
+    "d": "2026-12-08",
+    "adv": "BOS",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-10",
+    "adv": "PIT",
+    "v": 4,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "DET",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-14",
+    "adv": "PHI",
+    "v": 5,
+    "ok": true
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "BOS",
+    "v": 5,
+    "ok": true
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "CGY",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-21",
+    "adv": "STL",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "TBL",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "NSH",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-30",
+    "adv": "BUF",
+    "v": 0,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 1.88,
+  "cote_repere": null,
+  "repere": null,
+  "etiquette": "moins_safe",
+  "resume": [
+   {
+    "t": "Tes critères",
+    "v": "4 sur 5",
+    "n": 4
+   },
+   {
+    "t": "10 derniers matchs",
+    "v": "8 sur 10, 2,8 tirs cadrés en moyenne (saison : 2,3)"
+   },
+   {
+    "t": "5 derniers à l'extérieur",
+    "v": "3 sur 5, 2,8 en moyenne"
+   },
+   {
+    "t": "Tirs concédés par Predators",
+    "v": "28,8 cadrés par match sur 10 matchs"
+   },
+   {
+    "t": "Contre Predators",
+    "v": "2,0 en moyenne (4, 0, 1, 2, 3)"
+   }
+  ],
+  "score": "4-3",
+  "statut": "gagné",
+  "cote": 1.58,
+  "cote_source": "bet365",
+  "profit": 0.29,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020653|Tirs cadrés d'un joueur (2 ou plus)|8480748",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020653,
+  "fixture_date": "2027-01-01",
+  "home_name": "Sharks",
+  "away_name": "Flyers",
+  "time_utc": "2027-01-01T21:00:00Z",
+  "home": "SJS",
+  "away": "PHI",
+  "market": "Tirs cadrés d'un joueur (2 ou plus)",
+  "subject": "K. Sherwood",
+  "team": "SJS",
+  "player_id": 8480748,
+  "detail": "K. Sherwood (SJS) fait au moins 2 tirs cadrés",
+  "real": 0.5547,
+  "serie": "modèle · 1 contre",
+  "check": {
+   "type": "player",
+   "player_id": 8480748,
+   "name": "K. Sherwood",
+   "team": "SJS",
+   "stats": [
+    "sog"
+   ],
+   "min": 2
+  },
+  "cote_winamax": 1.63,
+  "pour": [
+   "Série : 7/10 récents, 20/35 saison",
+   "2,0 tirs cadrés attendus ce soir, 1,9 d'habitude",
+   "Temps de jeu : 16,6 min sur ses 5 derniers matchs, 16,1 d'habitude",
+   "5 derniers matchs : 2, 3, 2, 0, 3 tirs cadrés"
+  ],
+  "contre": [
+   "Cote un peu courte : il faudrait 1,91 ou plus"
+  ],
+  "value": 0.904,
+  "fun": false,
+  "bookmaker": "bet365",
+  "fiche": {
+   "attendu": [
+    2.96,
+    3.17
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "V",
+     "V",
+     "V",
+     "D"
+    ],
+    "away": [
+     "V",
+     "V",
+     "D",
+     "D",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "11V 8D",
+    "away": "6V 15D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [
+     "Yaroslav Askarov (Injured Reserve)",
+     "Michael Misa (Day-To-Day)",
+     "Zack Ostapchuk (Injured Reserve)"
+    ],
+    "away": [
+     "Owen Tippett (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "M. Celebrini",
+      "g5": 2,
+      "a5": 5,
+      "matchs": 41,
+      "g": 17,
+      "a": 41
+     },
+     {
+      "nom": "W. Smith",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 43,
+      "g": 19,
+      "a": 17
+     },
+     {
+      "nom": "I. Stenberg",
+      "g5": 1,
+      "a5": 4,
+      "matchs": 42,
+      "g": 15,
+      "a": 19
+     }
+    ],
+    "away": [
+     {
+      "nom": "C. Dvorak",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 40,
+      "g": 10,
+      "a": 15
+     },
+     {
+      "nom": "D. Barkey",
+      "g5": 3,
+      "a5": 2,
+      "matchs": 37,
+      "g": 9,
+      "a": 17
+     },
+     {
+      "nom": "C. Knuble",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 26,
+      "g": 7,
+      "a": 6
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Alex Nedeljkovic",
+    "away": "Joseph Woll"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "M. Celebrini"
+     },
+     {
+      "nom": "W. Smith"
+     }
+    ],
+    "away": [
+     {
+      "nom": "C. Dvorak"
+     },
+     {
+      "nom": "D. Barkey"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.5756504610355365,
+  "suite": [
+   {
+    "d": "2026-12-08",
+    "adv": "SEA",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-09",
+    "adv": "LAK",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-11",
+    "adv": "LAK",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-14",
+    "adv": "VAN",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-16",
+    "adv": "VGK",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "VAN",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "SEA",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "VGK",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "WPG",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "CGY",
+    "v": 3,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 1.91,
+  "cote_repere": null,
+  "repere": null,
+  "etiquette": "moins_safe",
+  "resume": [
+   {
+    "t": "Tes critères",
+    "v": "3 sur 5",
+    "n": 3
+   },
+   {
+    "t": "10 derniers matchs",
+    "v": "7 sur 10, 2,0 tirs cadrés en moyenne (saison : 1,9)"
+   },
+   {
+    "t": "5 derniers à domicile",
+    "v": "3 sur 5, 1,8 en moyenne"
+   },
+   {
+    "t": "Tirs concédés par Flyers",
+    "v": "27,9 cadrés par match sur 10 matchs"
+   },
+   {
+    "t": "Contre Flyers",
+    "v": "3,4 en moyenne (3, 5, 3, 5, 1)"
+   }
+  ],
+  "score": "1-2",
+  "statut": "perdu",
+  "cote": 1.63,
+  "cote_source": "bet365",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|Premier League|401879182|Tirs de l'équipe|tirs LEE",
+  "date": "2027-01-01",
+  "league": "Premier League",
+  "sport": "Foot",
+  "fixture_id": "401879182",
+  "fixture_date": "2027-01-01",
+  "home_name": "Leeds United",
+  "away_name": "Everton",
+  "time_utc": "2027-01-01T20:00Z",
+  "home": "LEE",
+  "away": "EVE",
+  "market": "Tirs de l'équipe",
+  "subject": "tirs LEE",
+  "team": null,
+  "player_id": null,
+  "detail": "LEE : plus de 14,5 tirs",
+  "real": 0.5523,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "team_stat",
+   "team": "LEE",
+   "stat": "shots",
+   "op": "over",
+   "line": 14.5
+  },
+  "cote_winamax": null,
+  "pour": [
+   "15,5 tirs attendus",
+   "Série : 5/10 récents, 6/18 saison",
+   "Forme LEE (5 derniers) : 3V 1N 1D · EVE : 0V 2N 3D",
+   "LEE à domicile cette saison : 5V 3N 0D"
+  ],
+  "contre": [],
+  "value": 0.867,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    1.69,
+    0.67
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "N",
+     "V",
+     "D",
+     "V"
+    ],
+    "away": [
+     "N",
+     "D",
+     "D",
+     "D",
+     "N"
+    ]
+   },
+   "lieu": {
+    "home": "5V 3N 0D",
+    "away": "1V 3N 5D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "Dominic Calvert-Lewin",
+      "g5": 5,
+      "a5": 0,
+      "matchs": 18,
+      "g": 10,
+      "a": 2
+     },
+     {
+      "nom": "Sean Longstaff",
+      "g5": 0,
+      "a5": 2,
+      "matchs": 14,
+      "g": 2,
+      "a": 3
+     },
+     {
+      "nom": "Harry Wilson",
+      "g5": 0,
+      "a5": 2,
+      "matchs": 16,
+      "g": 0,
+      "a": 3
+     }
+    ],
+    "away": [
+     {
+      "nom": "Thierno Barry",
+      "g5": 1,
+      "a5": 0,
+      "matchs": 18,
+      "g": 7,
+      "a": 2
+     },
+     {
+      "nom": "Kiernan Dewsbury-Hall",
+      "g5": 1,
+      "a5": 0,
+      "matchs": 18,
+      "g": 4,
+      "a": 1
+     },
+     {
+      "nom": "Harrison Armstrong",
+      "g5": 1,
+      "a5": 0,
+      "matchs": 18,
+      "g": 1,
+      "a": 1
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.5523266564768563,
+  "suite": [
+   {
+    "d": "2026-10-31",
+    "adv": "BOU",
+    "v": 10.0,
+    "ok": false
+   },
+   {
+    "d": "2026-11-07",
+    "adv": "TOT",
+    "v": 16.0,
+    "ok": true
+   },
+   {
+    "d": "2026-11-21",
+    "adv": "CHE",
+    "v": 21.0,
+    "ok": true
+   },
+   {
+    "d": "2026-11-28",
+    "adv": "COV",
+    "v": 22.0,
+    "ok": true
+   },
+   {
+    "d": "2026-12-02",
+    "adv": "MNC",
+    "v": 9.0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-05",
+    "adv": "IPS",
+    "v": 10.0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "LIV",
+    "v": 12.0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "FUL",
+    "v": 15.0,
+    "ok": true
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "AVL",
+    "v": 9.0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "HUL",
+    "v": 15.0,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.92,
+  "cote_repere": null,
+  "repere": null,
+  "score": "3-1",
+  "statut": "perdu",
+  "cote": 1.57,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020653|Point|8484227",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020653,
+  "fixture_date": "2027-01-01",
+  "home_name": "Sharks",
+  "away_name": "Flyers",
+  "time_utc": "2027-01-01T21:00:00Z",
+  "home": "SJS",
+  "away": "PHI",
+  "market": "Point",
+  "subject": "W. Smith",
+  "team": "SJS",
+  "player_id": 8484227,
+  "detail": "W. Smith (SJS) fait au moins 1 point",
+  "real": 0.5487,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 8484227,
+   "name": "W. Smith",
+   "team": "SJS",
+   "stats": [
+    "g",
+    "a"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 10/10 récents, 26/43 saison, 11 de suite",
+   "Saison : 19 buts, 17 passes en 43 matchs",
+   "5 derniers : 4 buts, 2 passes",
+   "SJS attendu à 3.0 buts (défense adverse et lieu compris)",
+   "Temps de jeu : 18,3 min sur ses 5 derniers matchs, 18,2 d'habitude",
+   "2,3 tirs par match",
+   "0,26 point par match en avantage numérique, PHI prend 7,8 min de pénalité par match",
+   "Saison passée : 0,83 point par match"
+  ],
+  "contre": [],
+  "value": 0.867,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    2.96,
+    3.17
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "V",
+     "V",
+     "V",
+     "D"
+    ],
+    "away": [
+     "V",
+     "V",
+     "D",
+     "D",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "11V 8D",
+    "away": "6V 15D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [
+     "Yaroslav Askarov (Injured Reserve)",
+     "Michael Misa (Day-To-Day)",
+     "Zack Ostapchuk (Injured Reserve)"
+    ],
+    "away": [
+     "Owen Tippett (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "M. Celebrini",
+      "g5": 2,
+      "a5": 5,
+      "matchs": 41,
+      "g": 17,
+      "a": 41
+     },
+     {
+      "nom": "W. Smith",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 43,
+      "g": 19,
+      "a": 17
+     },
+     {
+      "nom": "I. Stenberg",
+      "g5": 1,
+      "a5": 4,
+      "matchs": 42,
+      "g": 15,
+      "a": 19
+     }
+    ],
+    "away": [
+     {
+      "nom": "C. Dvorak",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 40,
+      "g": 10,
+      "a": 15
+     },
+     {
+      "nom": "D. Barkey",
+      "g5": 3,
+      "a5": 2,
+      "matchs": 37,
+      "g": 9,
+      "a": 17
+     },
+     {
+      "nom": "C. Knuble",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 26,
+      "g": 7,
+      "a": 6
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Alex Nedeljkovic",
+    "away": "Joseph Woll"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "M. Celebrini"
+     },
+     {
+      "nom": "W. Smith"
+     }
+    ],
+    "away": [
+     {
+      "nom": "C. Dvorak"
+     },
+     {
+      "nom": "D. Barkey"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.5487432143704626,
+  "suite": [
+   {
+    "d": "2026-12-08",
+    "adv": "SEA",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-09",
+    "adv": "LAK",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-11",
+    "adv": "LAK",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-14",
+    "adv": "VAN",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-16",
+    "adv": "VGK",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "VAN",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "SEA",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "VGK",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "WPG",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "CGY",
+    "v": 1,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.93,
+  "cote_repere": null,
+  "repere": null,
+  "score": "1-2",
+  "statut": "perdu",
+  "cote": 1.58,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|AHL|1029592|Point|9816",
+  "date": "2027-01-01",
+  "league": "AHL",
+  "sport": "Hockey",
+  "fixture_id": "1029592",
+  "fixture_date": "2027-01-01",
+  "home_name": null,
+  "away_name": null,
+  "time_utc": "2027-01-01T19:05:00-05:00",
+  "home": "Wilkes-Barre/Scranton Penguins",
+  "away": "Lehigh Valley Phantoms",
+  "market": "Point",
+  "subject": "A. Hayes",
+  "team": "Wilkes-Barre/Scranton Penguins",
+  "player_id": 9816,
+  "detail": "A. Hayes (Wilkes-Barre/Scranton Penguins) fait au moins 1 point",
+  "real": 0.538,
+  "serie": "modèle · 1 contre",
+  "check": {
+   "type": "player",
+   "player_id": 9816,
+   "name": "A. Hayes",
+   "team": "Wilkes-Barre/Scranton Penguins",
+   "stats": [
+    "g",
+    "a"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 4/10 récents, 12/20 saison",
+   "Saison : 9 buts, 8 passes en 20 matchs",
+   "5 derniers : 0 buts, 1 passes",
+   "Wilkes-Barre/Scranton Penguins attendu à 3.6 buts (défense adverse et lieu compris)"
+  ],
+  "contre": [
+   "Seulement 1 match réussi sur ses 5 derniers"
+  ],
+  "value": 0.872,
+  "fun": false,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    3.61,
+    2.75
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "V",
+     "V",
+     "V",
+     "V"
+    ],
+    "away": [
+     "D",
+     "V",
+     "D",
+     "V",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "8V 9D",
+    "away": "5V 8D"
+   },
+   "h2h": [
+    {
+     "date": "2026-11-15",
+     "home": "Wilkes-Barre/Scranton Penguins",
+     "away": "Lehigh Valley Phantoms",
+     "score": "5-2"
+    },
+    {
+     "date": "2026-11-20",
+     "home": "Lehigh Valley Phantoms",
+     "away": "Wilkes-Barre/Scranton Penguins",
+     "score": "2-4"
+    },
+    {
+     "date": "2026-11-29",
+     "home": "Wilkes-Barre/Scranton Penguins",
+     "away": "Lehigh Valley Phantoms",
+     "score": "2-1"
+    },
+    {
+     "date": "2026-12-13",
+     "home": "Wilkes-Barre/Scranton Penguins",
+     "away": "Lehigh Valley Phantoms",
+     "score": "4-2"
+    }
+   ],
+   "absents": {
+    "home": [],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "H. McGing",
+      "g5": 5,
+      "a5": 5,
+      "matchs": 30,
+      "g": 10,
+      "a": 20
+     },
+     {
+      "nom": "D. Gustafsson",
+      "g5": 3,
+      "a5": 5,
+      "matchs": 14,
+      "g": 3,
+      "a": 5
+     },
+     {
+      "nom": "O. Okuliar",
+      "g5": 4,
+      "a5": 3,
+      "matchs": 33,
+      "g": 7,
+      "a": 12
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Studnicka",
+      "g5": 3,
+      "a5": 1,
+      "matchs": 28,
+      "g": 8,
+      "a": 8
+     },
+     {
+      "nom": "C. Dineen",
+      "g5": 0,
+      "a5": 4,
+      "matchs": 16,
+      "g": 2,
+      "a": 8
+     },
+     {
+      "nom": "C. Bantle",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 15,
+      "g": 2,
+      "a": 2
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "H. McGing"
+     },
+     {
+      "nom": "D. Gustafsson"
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Studnicka"
+     },
+     {
+      "nom": "C. Dineen"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.5380338785184726,
+  "suite": [
+   {
+    "d": "2026-11-10",
+    "adv": "Utica Comets",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-11-13",
+    "adv": "Hershey Bears",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-11-14",
+    "adv": "Hamilton Hammers",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-11-15",
+    "adv": "Lehigh Valley Phantoms",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-11-18",
+    "adv": "Milwaukee Admirals",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-02",
+    "adv": "Belleville Senators",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-09",
+    "adv": "Charlotte Checkers",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "Hershey Bears",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "Hershey Bears",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-30",
+    "adv": "Providence Bruins",
+    "v": 0,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 1.97,
+  "cote_repere": null,
+  "repere": null,
+  "score": "2-1",
+  "statut": "perdu",
+  "cote": 1.62,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020652|Buteur|8483445",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020652,
+  "fixture_date": "2027-01-01",
+  "home_name": "Ducks",
+  "away_name": "Devils",
+  "time_utc": "2027-01-01T21:00:00Z",
+  "home": "ANA",
+  "away": "NJD",
+  "market": "Buteur",
+  "subject": "C. Gauthier",
+  "team": "ANA",
+  "player_id": 8483445,
+  "detail": "🎲 C. Gauthier (ANA) marque",
+  "real": 0.4579,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 8483445,
+   "name": "C. Gauthier",
+   "team": "ANA",
+   "stats": [
+    "g"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 6/10 récents, 21/40 saison",
+   "Saison : 32 buts, 15 passes en 40 matchs",
+   "5 derniers : 3 buts, 2 passes",
+   "ANA attendu à 3.3 buts (défense adverse et lieu compris)",
+   "Temps de jeu : 20,7 min sur ses 5 derniers matchs, 19,3 d'habitude",
+   "4,2 tirs par match",
+   "0,47 point par match en avantage numérique, NJD prend 7,3 min de pénalité par match",
+   "Saison passée : 0,89 point par match"
+  ],
+  "contre": [],
+  "value": 0.902,
+  "fun": true,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    3.32,
+    3.99
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "D",
+     "D",
+     "V",
+     "V",
+     "D"
+    ],
+    "away": [
+     "D",
+     "D",
+     "D",
+     "D",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "10V 10D",
+    "away": "11V 8D"
+   },
+   "h2h": [
+    {
+     "date": "2026-10-22",
+     "home": "NJD",
+     "away": "ANA",
+     "score": "4-1"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ville Husso (Out)",
+     "Troy Terry (Injured Reserve)",
+     "Jeff Malott (Injured Reserve)",
+     "Tim Washe (Injured Reserve)"
+    ],
+    "away": [
+     "Anton Silaev (Injured Reserve)",
+     "Luke Hughes (Day-To-Day)",
+     "Brett Pesce (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "L. Carlsson",
+      "g5": 3,
+      "a5": 3,
+      "matchs": 36,
+      "g": 12,
+      "a": 29
+     },
+     {
+      "nom": "C. Gauthier",
+      "g5": 3,
+      "a5": 2,
+      "matchs": 40,
+      "g": 32,
+      "a": 15
+     },
+     {
+      "nom": "B. Sennecke",
+      "g5": 0,
+      "a5": 3,
+      "matchs": 37,
+      "g": 18,
+      "a": 23
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Hughes",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 41,
+      "g": 18,
+      "a": 34
+     },
+     {
+      "nom": "A. Gritsyuk",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 41,
+      "g": 16,
+      "a": 22
+     },
+     {
+      "nom": "L. Evangelista",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 38,
+      "g": 9,
+      "a": 20
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Laurent Brossoit",
+    "away": "Connor Hellebuyck"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "L. Carlsson"
+     },
+     {
+      "nom": "C. Gauthier"
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Hughes"
+     },
+     {
+      "nom": "A. Gritsyuk"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.47453130520488945,
+  "suite": [
+   {
+    "d": "2026-12-08",
+    "adv": "OTT",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-10",
+    "adv": "MTL",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "BUF",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-13",
+    "adv": "TOR",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-16",
+    "adv": "VAN",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "MIN",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-20",
+    "adv": "EDM",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "VGK",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "COL",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "TOR",
+    "v": 0,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 2.34,
+  "cote_repere": 1.97,
+  "repere": "Unibet",
+  "score": "3-1",
+  "statut": "perdu",
+  "cote": 1.97,
+  "cote_source": "Unibet (repère)",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020654|Buteur|8478864",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020654,
+  "fixture_date": "2027-01-01",
+  "home_name": "Penguins",
+  "away_name": "Wild",
+  "time_utc": "2027-01-01T23:00:00Z",
+  "home": "PIT",
+  "away": "MIN",
+  "market": "Buteur",
+  "subject": "K. Kaprizov",
+  "team": "MIN",
+  "player_id": 8478864,
+  "detail": "🎲 K. Kaprizov (MIN) marque",
+  "real": 0.4218,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 8478864,
+   "name": "K. Kaprizov",
+   "team": "MIN",
+   "stats": [
+    "g"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 3/10 récents, 18/38 saison",
+   "Saison : 23 buts, 35 passes en 38 matchs",
+   "5 derniers : 3 buts, 4 passes",
+   "MIN attendu à 4.0 buts (défense adverse et lieu compris)",
+   "Temps de jeu : 20,8 min sur ses 5 derniers matchs, 21,4 d'habitude",
+   "2,4 tirs par match",
+   "0,46 point par match en avantage numérique, PIT prend 6,3 min de pénalité par match",
+   "Saison passée : 1,11 point par match",
+   "Gardien adverse fragile : Arturs Silovs (non confirmé, arrêts ,869, 23 décisions)"
+  ],
+  "contre": [],
+  "value": 0.831,
+  "fun": true,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    2.73,
+    4.0
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "D",
+     "D",
+     "D"
+    ],
+    "away": [
+     "V",
+     "D",
+     "D",
+     "D",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "9V 12D",
+    "away": "14V 8D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [
+     "Rickard Rakell (Injured Reserve)",
+     "Blake Lizotte (Injured Reserve)",
+     "Owen Pickering (Out)",
+     "Egor Chinakhov (Injured Reserve)"
+    ],
+    "away": [
+     "Zach Bogosian (Injured Reserve)",
+     "Yakov Trenin (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": true,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "V. Koivunen",
+      "g5": 1,
+      "a5": 5,
+      "matchs": 35,
+      "g": 3,
+      "a": 13
+     },
+     {
+      "nom": "R. McGroarty",
+      "g5": 3,
+      "a5": 3,
+      "matchs": 24,
+      "g": 6,
+      "a": 7
+     },
+     {
+      "nom": "E. Malkin",
+      "g5": 0,
+      "a5": 4,
+      "matchs": 32,
+      "g": 10,
+      "a": 22
+     }
+    ],
+    "away": [
+     {
+      "nom": "K. Kaprizov",
+      "g5": 3,
+      "a5": 4,
+      "matchs": 38,
+      "g": 23,
+      "a": 35
+     },
+     {
+      "nom": "M. Boldy",
+      "g5": 3,
+      "a5": 4,
+      "matchs": 41,
+      "g": 19,
+      "a": 27
+     },
+     {
+      "nom": "Q. Hughes",
+      "g5": 2,
+      "a5": 4,
+      "matchs": 35,
+      "g": 10,
+      "a": 34
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Arturs Silovs",
+    "away": "Jesper Wallstedt"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "V. Koivunen"
+     },
+     {
+      "nom": "R. McGroarty"
+     }
+    ],
+    "away": [
+     {
+      "nom": "K. Kaprizov"
+     },
+     {
+      "nom": "M. Boldy"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.40239269787784865,
+  "suite": [
+   {
+    "d": "2026-11-29",
+    "adv": "CHI",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-01",
+    "adv": "ANA",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-03",
+    "adv": "LAK",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-05",
+    "adv": "PHI",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-08",
+    "adv": "EDM",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-10",
+    "adv": "CBJ",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "MTL",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "LAK",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "WPG",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "VGK",
+    "v": 0,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 2.56,
+  "cote_repere": 1.97,
+  "repere": "Unibet",
+  "score": "2-5",
+  "statut": "perdu",
+  "cote": 1.97,
+  "cote_source": "Unibet (repère)",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020652|Les deux équipes marquent au 1er tiers (oui)|ANA–NJD",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020652,
+  "fixture_date": "2027-01-01",
+  "home_name": "Ducks",
+  "away_name": "Devils",
+  "time_utc": "2027-01-01T21:00:00Z",
+  "home": "ANA",
+  "away": "NJD",
+  "market": "Les deux équipes marquent au 1er tiers (oui)",
+  "subject": "ANA–NJD",
+  "team": null,
+  "player_id": null,
+  "detail": "🎲 ANA–NJD, les deux équipes marquent au 1er tiers-temps : oui",
+  "real": 0.4206,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "btts_t1",
+   "oui": true
+  },
+  "cote_winamax": 2.15,
+  "pour": [
+   "7.3 buts attendus dans le match",
+   "ANA : les deux ont marqué au 1er tiers : 7/10 récents, 21/41 saison",
+   "NJD : les deux ont marqué au 1er tiers : 5/10 récents, 19/41 saison, 2 de suite"
+  ],
+  "contre": [],
+  "value": 0.904,
+  "fun": true,
+  "bookmaker": "Winamax",
+  "fiche": {
+   "attendu": [
+    3.32,
+    3.99
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "D",
+     "D",
+     "V",
+     "V",
+     "D"
+    ],
+    "away": [
+     "D",
+     "D",
+     "D",
+     "D",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "10V 10D",
+    "away": "11V 8D"
+   },
+   "h2h": [
+    {
+     "date": "2026-10-22",
+     "home": "NJD",
+     "away": "ANA",
+     "score": "4-1"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ville Husso (Out)",
+     "Troy Terry (Injured Reserve)",
+     "Jeff Malott (Injured Reserve)",
+     "Tim Washe (Injured Reserve)"
+    ],
+    "away": [
+     "Anton Silaev (Injured Reserve)",
+     "Luke Hughes (Day-To-Day)",
+     "Brett Pesce (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "L. Carlsson",
+      "g5": 3,
+      "a5": 3,
+      "matchs": 36,
+      "g": 12,
+      "a": 29
+     },
+     {
+      "nom": "C. Gauthier",
+      "g5": 3,
+      "a5": 2,
+      "matchs": 40,
+      "g": 32,
+      "a": 15
+     },
+     {
+      "nom": "B. Sennecke",
+      "g5": 0,
+      "a5": 3,
+      "matchs": 37,
+      "g": 18,
+      "a": 23
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Hughes",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 41,
+      "g": 18,
+      "a": 34
+     },
+     {
+      "nom": "A. Gritsyuk",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 41,
+      "g": 16,
+      "a": 22
+     },
+     {
+      "nom": "L. Evangelista",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 38,
+      "g": 9,
+      "a": 20
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Laurent Brossoit",
+    "away": "Connor Hellebuyck"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "L. Carlsson"
+     },
+     {
+      "nom": "C. Gauthier"
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Hughes"
+     },
+     {
+      "nom": "A. Gritsyuk"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.4368761243625508,
+  "suite": null,
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 2.57,
+  "cote_repere": null,
+  "repere": null,
+  "score": "3-1",
+  "statut": "perdu",
+  "cote": 2.15,
+  "cote_source": "Winamax",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020651|Petit combiné de tirs cadrés|A. Frondell + L. Carlsson",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020651,
+  "fixture_date": "2027-01-01",
+  "home_name": "Blackhawks",
+  "away_name": "Bruins",
+  "time_utc": "2027-01-01T20:00:00Z",
+  "home": "CHI",
+  "away": "BOS",
+  "market": "Petit combiné de tirs cadrés",
+  "subject": "A. Frondell + L. Carlsson",
+  "team": null,
+  "player_id": null,
+  "detail": "A. Frondell (CHI) fait au moins 2 tirs cadrés + L. Carlsson (ANA) fait au moins 2 tirs cadrés",
+  "real": 0.4144,
+  "serie": "modèle · 2 contre",
+  "check": {
+   "type": "combo",
+   "jambes": [
+    {
+     "league": "NHL",
+     "fixture_id": 2026020651,
+     "fixture_date": "2027-01-01",
+     "home": "CHI",
+     "away": "BOS",
+     "time_utc": "2027-01-01T20:00:00Z",
+     "subject": "A. Frondell",
+     "team": "CHI",
+     "cote": 1.35,
+     "real": 0.6368,
+     "check": {
+      "type": "player",
+      "player_id": 8485391,
+      "name": "A. Frondell",
+      "team": "CHI",
+      "stats": [
+       "sog"
+      ],
+      "min": 2
+     }
+    },
+    {
+     "league": "NHL",
+     "fixture_id": 2026020652,
+     "fixture_date": "2027-01-01",
+     "home": "ANA",
+     "away": "NJD",
+     "time_utc": "2027-01-01T21:00:00Z",
+     "subject": "L. Carlsson",
+     "team": "ANA",
+     "cote": 1.35,
+     "real": 0.6507,
+     "check": {
+      "type": "player",
+      "player_id": 8484153,
+      "name": "L. Carlsson",
+      "team": "ANA",
+      "stats": [
+       "sog"
+      ],
+      "min": 2
+     }
+    }
+   ]
+  },
+  "cote_winamax": 1.82,
+  "pour": [
+   "A. Frondell (CHI) fait au moins 2 tirs cadrés : 64 % de chances, cote 1,35",
+   "L. Carlsson (ANA) fait au moins 2 tirs cadrés : 65 % de chances, cote 1,35",
+   "Deux matchs différents : les deux paris ne dépendent pas l'un de l'autre"
+  ],
+  "contre": [
+   "Si un seul des deux rate, tout est perdu, et la marge du bookmaker compte deux fois",
+   "Cote un peu courte : il faudrait 2,61 ou plus"
+  ],
+  "value": 0.754,
+  "fun": false,
+  "bookmaker": "bet365",
+  "fiche": {
+   "attendu": [
+    2.83,
+    3.66
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "D",
+     "V",
+     "D",
+     "V",
+     "D"
+    ],
+    "away": [
+     "D",
+     "D",
+     "V",
+     "V",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "9V 11D",
+    "away": "8V 8D"
+   },
+   "h2h": [
+    {
+     "date": "2026-10-31",
+     "home": "BOS",
+     "away": "CHI",
+     "score": "5-4"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Patrick Kane (Day-To-Day)",
+     "Bowen Byram (Injured Reserve)",
+     "Connor Bedard (Injured Reserve)"
+    ],
+    "away": [
+     "Will Borgen (Injured Reserve)",
+     "Hampus Lindholm (Injured Reserve)",
+     "Nikita Zadorov (Injured Reserve)",
+     "Elias Lindholm (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "F. Nazar",
+      "g5": 2,
+      "a5": 4,
+      "matchs": 35,
+      "g": 15,
+      "a": 9
+     },
+     {
+      "nom": "O. Moore",
+      "g5": 3,
+      "a5": 2,
+      "matchs": 35,
+      "g": 6,
+      "a": 7
+     },
+     {
+      "nom": "T. Teravainen",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 34,
+      "g": 6,
+      "a": 10
+     }
+    ],
+    "away": [
+     {
+      "nom": "D. Pastrnak",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 33,
+      "g": 12,
+      "a": 27
+     },
+     {
+      "nom": "P. Zacha",
+      "g5": 3,
+      "a5": 1,
+      "matchs": 38,
+      "g": 10,
+      "a": 19
+     },
+     {
+      "nom": "C. McAvoy",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 34,
+      "g": 4,
+      "a": 20
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Spencer Knight",
+    "away": "Michael DiPietro"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "F. Nazar"
+     },
+     {
+      "nom": "O. Moore"
+     }
+    ],
+    "away": [
+     {
+      "nom": "D. Pastrnak"
+     },
+     {
+      "nom": "P. Zacha"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.41370393443143577,
+  "suite": null,
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 2.61,
+  "cote_repere": null,
+  "repere": null,
+  "etiquette": "combine",
+  "score": "3-2",
+  "statut": "gagné",
+  "cote": 1.82,
+  "cote_source": "bet365",
+  "profit": 0.41,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|AHL|1029591|Buteur|6681",
+  "date": "2027-01-01",
+  "league": "AHL",
+  "sport": "Hockey",
+  "fixture_id": "1029591",
+  "fixture_date": "2027-01-01",
+  "home_name": null,
+  "away_name": null,
+  "time_utc": "2027-01-01T14:00:00-05:00",
+  "home": "Toronto Marlies",
+  "away": "Charlotte Checkers",
+  "market": "Buteur",
+  "subject": "V. Lettieri",
+  "team": "Toronto Marlies",
+  "player_id": 6681,
+  "detail": "🎲 V. Lettieri (Toronto Marlies) marque",
+  "real": 0.4124,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 6681,
+   "name": "V. Lettieri",
+   "team": "Toronto Marlies",
+   "stats": [
+    "g"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 5/10 récents, 11/22 saison",
+   "Saison : 17 buts, 12 passes en 22 matchs",
+   "5 derniers : 2 buts, 1 passes",
+   "Toronto Marlies attendu à 3.2 buts (défense adverse et lieu compris)"
+  ],
+  "contre": [],
+  "value": 0.87,
+  "fun": true,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    3.25,
+    2.87
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "D",
+     "D",
+     "D",
+     "D",
+     "V"
+    ],
+    "away": [
+     "D",
+     "V",
+     "D",
+     "V",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "7V 9D",
+    "away": "9V 9D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "N. Chadwick",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 28,
+      "g": 6,
+      "a": 20
+     },
+     {
+      "nom": "R. Tverberg",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 27,
+      "g": 9,
+      "a": 14
+     },
+     {
+      "nom": "V. Lettieri",
+      "g5": 2,
+      "a5": 1,
+      "matchs": 22,
+      "g": 17,
+      "a": 12
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Devine",
+      "g5": 3,
+      "a5": 4,
+      "matchs": 31,
+      "g": 15,
+      "a": 14
+     },
+     {
+      "nom": "B. Pinho",
+      "g5": 2,
+      "a5": 5,
+      "matchs": 21,
+      "g": 4,
+      "a": 9
+     },
+     {
+      "nom": "N. Bastian",
+      "g5": 1,
+      "a5": 5,
+      "matchs": 19,
+      "g": 4,
+      "a": 10
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "N. Chadwick"
+     },
+     {
+      "nom": "R. Tverberg"
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Devine"
+     },
+     {
+      "nom": "B. Pinho"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.41242877021609475,
+  "suite": [
+   {
+    "d": "2026-12-02",
+    "adv": "Laval Rocket",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-04",
+    "adv": "Syracuse Crunch",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-09",
+    "adv": "Cleveland Monsters",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "Hamilton Hammers",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-13",
+    "adv": "Syracuse Crunch",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "Laval Rocket",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "Rochester Americans",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "Laval Rocket",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "Belleville Senators",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "Syracuse Crunch",
+    "v": 0,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 2.62,
+  "cote_repere": null,
+  "repere": null,
+  "score": "0-4",
+  "statut": "perdu",
+  "cote": 2.11,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020650|Buteur|8476887",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020650,
+  "fixture_date": "2027-01-01",
+  "home_name": "Predators",
+  "away_name": "Panthers",
+  "time_utc": "2027-01-01T19:00:00Z",
+  "home": "NSH",
+  "away": "FLA",
+  "market": "Buteur",
+  "subject": "F. Forsberg",
+  "team": "NSH",
+  "player_id": 8476887,
+  "detail": "🎲 F. Forsberg (NSH) marque",
+  "real": 0.4061,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 8476887,
+   "name": "F. Forsberg",
+   "team": "NSH",
+   "stats": [
+    "g"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 3/10 récents, 13/40 saison",
+   "Saison : 15 buts, 29 passes en 40 matchs",
+   "5 derniers : 2 buts, 2 passes",
+   "NSH attendu à 3.1 buts (défense adverse et lieu compris)",
+   "Temps de jeu : 23,0 min sur ses 5 derniers matchs, 20,5 d'habitude",
+   "3,1 tirs par match",
+   "0,41 point par match en avantage numérique, FLA prend 13,7 min de pénalité par match",
+   "Saison passée : 1,00 point par match"
+  ],
+  "contre": [],
+  "value": 0.873,
+  "fun": true,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    3.14,
+    3.13
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "V",
+     "D",
+     "V"
+    ],
+    "away": [
+     "V",
+     "D",
+     "V",
+     "V",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "9V 10D",
+    "away": "10V 11D"
+   },
+   "h2h": [
+    {
+     "date": "2026-12-28",
+     "home": "FLA",
+     "away": "NSH",
+     "score": "3-2"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ross Colton (Day-To-Day)"
+    ],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "F. Forsberg",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 40,
+      "g": 15,
+      "a": 29
+     },
+     {
+      "nom": "A. Kerfoot",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 40,
+      "g": 5,
+      "a": 12
+     },
+     {
+      "nom": "S. Stamkos",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 40,
+      "g": 20,
+      "a": 22
+     }
+    ],
+    "away": [
+     {
+      "nom": "M. Tkachuk",
+      "g5": 3,
+      "a5": 5,
+      "matchs": 37,
+      "g": 11,
+      "a": 37
+     },
+     {
+      "nom": "S. Reinhart",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 39,
+      "g": 19,
+      "a": 19
+     },
+     {
+      "nom": "S. Jones",
+      "g5": 1,
+      "a5": 4,
+      "matchs": 39,
+      "g": 7,
+      "a": 31
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Juuse Saros",
+    "away": "Jacob Markstrom"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "F. Forsberg"
+     },
+     {
+      "nom": "A. Kerfoot"
+     }
+    ],
+    "away": [
+     {
+      "nom": "M. Tkachuk"
+     },
+     {
+      "nom": "S. Reinhart"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.4077634248040001,
+  "suite": [
+   {
+    "d": "2026-12-08",
+    "adv": "CGY",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-10",
+    "adv": "VAN",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "SEA",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "SEA",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "NYR",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-20",
+    "adv": "NJD",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "WPG",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "DET",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "FLA",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "TBL",
+    "v": 1,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 2.66,
+  "cote_repere": 2.15,
+  "repere": "Unibet",
+  "score": "4-3",
+  "statut": "perdu",
+  "cote": 2.15,
+  "cote_source": "Unibet (repère)",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020653|2 points ou plus|8484801",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020653,
+  "fixture_date": "2027-01-01",
+  "home_name": "Sharks",
+  "away_name": "Flyers",
+  "time_utc": "2027-01-01T21:00:00Z",
+  "home": "SJS",
+  "away": "PHI",
+  "market": "2 points ou plus",
+  "subject": "M. Celebrini",
+  "team": "SJS",
+  "player_id": 8484801,
+  "detail": "🎲 M. Celebrini (SJS) fait au moins 2 points",
+  "real": 0.3948,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 8484801,
+   "name": "M. Celebrini",
+   "team": "SJS",
+   "stats": [
+    "g",
+    "a"
+   ],
+   "min": 2
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 5/10 récents, 19/41 saison",
+   "Saison : 17 buts, 41 passes en 41 matchs",
+   "5 derniers : 2 buts, 5 passes",
+   "SJS attendu à 3.0 buts (défense adverse et lieu compris)",
+   "Temps de jeu : 21,0 min sur ses 5 derniers matchs, 21,8 d'habitude",
+   "3,5 tirs par match",
+   "0,50 point par match en avantage numérique, PHI prend 7,8 min de pénalité par match",
+   "Saison passée : 1,36 point par match"
+  ],
+  "contre": [],
+  "value": 0.869,
+  "fun": true,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    2.96,
+    3.17
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "V",
+     "V",
+     "V",
+     "D"
+    ],
+    "away": [
+     "V",
+     "V",
+     "D",
+     "D",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "11V 8D",
+    "away": "6V 15D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [
+     "Yaroslav Askarov (Injured Reserve)",
+     "Michael Misa (Day-To-Day)",
+     "Zack Ostapchuk (Injured Reserve)"
+    ],
+    "away": [
+     "Owen Tippett (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "M. Celebrini",
+      "g5": 2,
+      "a5": 5,
+      "matchs": 41,
+      "g": 17,
+      "a": 41
+     },
+     {
+      "nom": "W. Smith",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 43,
+      "g": 19,
+      "a": 17
+     },
+     {
+      "nom": "I. Stenberg",
+      "g5": 1,
+      "a5": 4,
+      "matchs": 42,
+      "g": 15,
+      "a": 19
+     }
+    ],
+    "away": [
+     {
+      "nom": "C. Dvorak",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 40,
+      "g": 10,
+      "a": 15
+     },
+     {
+      "nom": "D. Barkey",
+      "g5": 3,
+      "a5": 2,
+      "matchs": 37,
+      "g": 9,
+      "a": 17
+     },
+     {
+      "nom": "C. Knuble",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 26,
+      "g": 7,
+      "a": 6
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Alex Nedeljkovic",
+    "away": "Joseph Woll"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "M. Celebrini"
+     },
+     {
+      "nom": "W. Smith"
+     }
+    ],
+    "away": [
+     {
+      "nom": "C. Dvorak"
+     },
+     {
+      "nom": "D. Barkey"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.3948488558970672,
+  "suite": [
+   {
+    "d": "2026-12-08",
+    "adv": "SEA",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-09",
+    "adv": "LAK",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-11",
+    "adv": "LAK",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-14",
+    "adv": "VAN",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-16",
+    "adv": "VGK",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "VAN",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "SEA",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "VGK",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "WPG",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "CGY",
+    "v": 1,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 2.75,
+  "cote_repere": null,
+  "repere": null,
+  "score": "1-2",
+  "statut": "perdu",
+  "cote": 2.2,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020652|2 points ou plus|8481559",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020652,
+  "fixture_date": "2027-01-01",
+  "home_name": "Ducks",
+  "away_name": "Devils",
+  "time_utc": "2027-01-01T21:00:00Z",
+  "home": "ANA",
+  "away": "NJD",
+  "market": "2 points ou plus",
+  "subject": "J. Hughes",
+  "team": "NJD",
+  "player_id": 8481559,
+  "detail": "🎲 J. Hughes (NJD) fait au moins 2 points",
+  "real": 0.3915,
+  "serie": "modèle · 1 contre",
+  "check": {
+   "type": "player",
+   "player_id": 8481559,
+   "name": "J. Hughes",
+   "team": "NJD",
+   "stats": [
+    "g",
+    "a"
+   ],
+   "min": 2
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 2/10 récents, 16/41 saison",
+   "Saison : 18 buts, 34 passes en 41 matchs",
+   "5 derniers : 1 buts, 2 passes",
+   "NJD attendu à 4.0 buts (défense adverse et lieu compris)",
+   "Temps de jeu : 21,2 min sur ses 5 derniers matchs, 20,7 d'habitude",
+   "3,4 tirs par match",
+   "0,32 point par match en avantage numérique, ANA prend 9,9 min de pénalité par match",
+   "Saison passée : 1,36 point par match",
+   "Gardien adverse fragile : Laurent Brossoit (confirmed, arrêts ,870, 8 décisions)"
+  ],
+  "contre": [
+   "Seulement 0 match réussi sur ses 5 derniers"
+  ],
+  "value": 0.869,
+  "fun": true,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    3.32,
+    3.99
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "D",
+     "D",
+     "V",
+     "V",
+     "D"
+    ],
+    "away": [
+     "D",
+     "D",
+     "D",
+     "D",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "10V 10D",
+    "away": "11V 8D"
+   },
+   "h2h": [
+    {
+     "date": "2026-10-22",
+     "home": "NJD",
+     "away": "ANA",
+     "score": "4-1"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ville Husso (Out)",
+     "Troy Terry (Injured Reserve)",
+     "Jeff Malott (Injured Reserve)",
+     "Tim Washe (Injured Reserve)"
+    ],
+    "away": [
+     "Anton Silaev (Injured Reserve)",
+     "Luke Hughes (Day-To-Day)",
+     "Brett Pesce (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "L. Carlsson",
+      "g5": 3,
+      "a5": 3,
+      "matchs": 36,
+      "g": 12,
+      "a": 29
+     },
+     {
+      "nom": "C. Gauthier",
+      "g5": 3,
+      "a5": 2,
+      "matchs": 40,
+      "g": 32,
+      "a": 15
+     },
+     {
+      "nom": "B. Sennecke",
+      "g5": 0,
+      "a5": 3,
+      "matchs": 37,
+      "g": 18,
+      "a": 23
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Hughes",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 41,
+      "g": 18,
+      "a": 34
+     },
+     {
+      "nom": "A. Gritsyuk",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 41,
+      "g": 16,
+      "a": 22
+     },
+     {
+      "nom": "L. Evangelista",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 38,
+      "g": 9,
+      "a": 20
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Laurent Brossoit",
+    "away": "Connor Hellebuyck"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "L. Carlsson"
+     },
+     {
+      "nom": "C. Gauthier"
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Hughes"
+     },
+     {
+      "nom": "A. Gritsyuk"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.3914962552950796,
+  "suite": [
+   {
+    "d": "2026-12-09",
+    "adv": "DET",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "BOS",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "NYR",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-17",
+    "adv": "TOR",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "BOS",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-20",
+    "adv": "NSH",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "NYR",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "BUF",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "BOS",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "UTA",
+    "v": 1,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 2.77,
+  "cote_repere": null,
+  "repere": null,
+  "score": "3-1",
+  "statut": "perdu",
+  "cote": 2.22,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020653|Buteur|8484801",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020653,
+  "fixture_date": "2027-01-01",
+  "home_name": "Sharks",
+  "away_name": "Flyers",
+  "time_utc": "2027-01-01T21:00:00Z",
+  "home": "SJS",
+  "away": "PHI",
+  "market": "Buteur",
+  "subject": "M. Celebrini",
+  "team": "SJS",
+  "player_id": 8484801,
+  "detail": "🎲 M. Celebrini (SJS) marque",
+  "real": 0.3832,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 8484801,
+   "name": "M. Celebrini",
+   "team": "SJS",
+   "stats": [
+    "g"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 2/10 récents, 16/41 saison",
+   "Saison : 17 buts, 41 passes en 41 matchs",
+   "5 derniers : 2 buts, 5 passes",
+   "SJS attendu à 3.0 buts (défense adverse et lieu compris)",
+   "Temps de jeu : 21,0 min sur ses 5 derniers matchs, 21,8 d'habitude",
+   "3,5 tirs par match",
+   "0,50 point par match en avantage numérique, PHI prend 7,8 min de pénalité par match",
+   "Saison passée : 1,36 point par match"
+  ],
+  "contre": [],
+  "value": 0.901,
+  "fun": true,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    2.96,
+    3.17
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "V",
+     "V",
+     "V",
+     "D"
+    ],
+    "away": [
+     "V",
+     "V",
+     "D",
+     "D",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "11V 8D",
+    "away": "6V 15D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [
+     "Yaroslav Askarov (Injured Reserve)",
+     "Michael Misa (Day-To-Day)",
+     "Zack Ostapchuk (Injured Reserve)"
+    ],
+    "away": [
+     "Owen Tippett (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "M. Celebrini",
+      "g5": 2,
+      "a5": 5,
+      "matchs": 41,
+      "g": 17,
+      "a": 41
+     },
+     {
+      "nom": "W. Smith",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 43,
+      "g": 19,
+      "a": 17
+     },
+     {
+      "nom": "I. Stenberg",
+      "g5": 1,
+      "a5": 4,
+      "matchs": 42,
+      "g": 15,
+      "a": 19
+     }
+    ],
+    "away": [
+     {
+      "nom": "C. Dvorak",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 40,
+      "g": 10,
+      "a": 15
+     },
+     {
+      "nom": "D. Barkey",
+      "g5": 3,
+      "a5": 2,
+      "matchs": 37,
+      "g": 9,
+      "a": 17
+     },
+     {
+      "nom": "C. Knuble",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 26,
+      "g": 7,
+      "a": 6
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Alex Nedeljkovic",
+    "away": "Joseph Woll"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "M. Celebrini"
+     },
+     {
+      "nom": "W. Smith"
+     }
+    ],
+    "away": [
+     {
+      "nom": "C. Dvorak"
+     },
+     {
+      "nom": "D. Barkey"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.3965922705831071,
+  "suite": [
+   {
+    "d": "2026-12-08",
+    "adv": "SEA",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-09",
+    "adv": "LAK",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-11",
+    "adv": "LAK",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-14",
+    "adv": "VAN",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-16",
+    "adv": "VGK",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "VAN",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "SEA",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "VGK",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "WPG",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "CGY",
+    "v": 0,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 2.84,
+  "cote_repere": 2.35,
+  "repere": "Unibet",
+  "score": "1-2",
+  "statut": "perdu",
+  "cote": 2.35,
+  "cote_source": "Unibet (repère)",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|Premier League|401879182|Buteur|197717",
+  "date": "2027-01-01",
+  "league": "Premier League",
+  "sport": "Foot",
+  "fixture_id": "401879182",
+  "fixture_date": "2027-01-01",
+  "home_name": "Leeds United",
+  "away_name": "Everton",
+  "time_utc": "2027-01-01T20:00Z",
+  "home": "LEE",
+  "away": "EVE",
+  "market": "Buteur",
+  "subject": "Dominic Calvert-Lewin",
+  "team": "LEE",
+  "player_id": "197717",
+  "detail": "🎲 Dominic Calvert-Lewin (LEE) marque",
+  "real": 0.3735,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": "197717",
+   "name": "Dominic Calvert-Lewin",
+   "team": "LEE",
+   "stats": [
+    "g"
+   ],
+   "min": 1
+  },
+  "cote_winamax": 2.0,
+  "pour": [
+   "Série : 5/10 récents, 8/18 saison",
+   "Saison : 10 buts, 2 passes en 18 matchs",
+   "5 derniers : 5 buts, 0 passes",
+   "LEE attendu à 1.7 buts (défense adverse et lieu compris)"
+  ],
+  "contre": [],
+  "value": 0.747,
+  "fun": true,
+  "bookmaker": "Winamax",
+  "fiche": {
+   "attendu": [
+    1.69,
+    0.67
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "N",
+     "V",
+     "D",
+     "V"
+    ],
+    "away": [
+     "N",
+     "D",
+     "D",
+     "D",
+     "N"
+    ]
+   },
+   "lieu": {
+    "home": "5V 3N 0D",
+    "away": "1V 3N 5D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "Dominic Calvert-Lewin",
+      "g5": 5,
+      "a5": 0,
+      "matchs": 18,
+      "g": 10,
+      "a": 2
+     },
+     {
+      "nom": "Sean Longstaff",
+      "g5": 0,
+      "a5": 2,
+      "matchs": 14,
+      "g": 2,
+      "a": 3
+     },
+     {
+      "nom": "Harry Wilson",
+      "g5": 0,
+      "a5": 2,
+      "matchs": 16,
+      "g": 0,
+      "a": 3
+     }
+    ],
+    "away": [
+     {
+      "nom": "Thierno Barry",
+      "g5": 1,
+      "a5": 0,
+      "matchs": 18,
+      "g": 7,
+      "a": 2
+     },
+     {
+      "nom": "Kiernan Dewsbury-Hall",
+      "g5": 1,
+      "a5": 0,
+      "matchs": 18,
+      "g": 4,
+      "a": 1
+     },
+     {
+      "nom": "Harrison Armstrong",
+      "g5": 1,
+      "a5": 0,
+      "matchs": 18,
+      "g": 1,
+      "a": 1
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.31604042464136595,
+  "suite": [
+   {
+    "d": "2026-10-31",
+    "adv": "BOU",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-11-07",
+    "adv": "TOT",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-11-21",
+    "adv": "CHE",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-11-28",
+    "adv": "COV",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-02",
+    "adv": "MNC",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-05",
+    "adv": "IPS",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "LIV",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "FUL",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "AVL",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "HUL",
+    "v": 1,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 2.92,
+  "cote_repere": null,
+  "repere": null,
+  "score": "3-1",
+  "statut": "gagné",
+  "cote": 2.0,
+  "cote_source": "Winamax",
+  "profit": 0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020650|Petit combiné de tirs cadrés|S. Jones + T. Bertuzzi",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020650,
+  "fixture_date": "2027-01-01",
+  "home_name": "Predators",
+  "away_name": "Panthers",
+  "time_utc": "2027-01-01T19:00:00Z",
+  "home": "NSH",
+  "away": "FLA",
+  "market": "Petit combiné de tirs cadrés",
+  "subject": "S. Jones + T. Bertuzzi",
+  "team": null,
+  "player_id": null,
+  "detail": "S. Jones (FLA) fait au moins 2 tirs cadrés + T. Bertuzzi (CHI) fait au moins 2 tirs cadrés",
+  "real": 0.3607,
+  "serie": "modèle · 2 contre",
+  "check": {
+   "type": "combo",
+   "jambes": [
+    {
+     "league": "NHL",
+     "fixture_id": 2026020650,
+     "fixture_date": "2027-01-01",
+     "home": "NSH",
+     "away": "FLA",
+     "time_utc": "2027-01-01T19:00:00Z",
+     "subject": "S. Jones",
+     "team": "FLA",
+     "cote": 1.45,
+     "real": 0.6006,
+     "check": {
+      "type": "player",
+      "player_id": 8477495,
+      "name": "S. Jones",
+      "team": "FLA",
+      "stats": [
+       "sog"
+      ],
+      "min": 2
+     },
+     "resume": [
+      {
+       "t": "Tes critères",
+       "v": "5 sur 5",
+       "n": 5
+      },
+      {
+       "t": "10 derniers matchs",
+       "v": "9 sur 10, 2,6 tirs cadrés en moyenne (saison : 2,3)"
+      },
+      {
+       "t": "5 derniers à l'extérieur",
+       "v": "4 sur 5, 2,4 en moyenne"
+      },
+      {
+       "t": "Tirs concédés par Predators",
+       "v": "28,8 cadrés par match sur 10 matchs"
+      },
+      {
+       "t": "Contre Predators",
+       "v": "2,0 en moyenne (2, 3, 1, 3, 1)"
+      }
+     ]
+    },
+    {
+     "league": "NHL",
+     "fixture_id": 2026020651,
+     "fixture_date": "2027-01-01",
+     "home": "CHI",
+     "away": "BOS",
+     "time_utc": "2027-01-01T20:00:00Z",
+     "subject": "T. Bertuzzi",
+     "team": "CHI",
+     "cote": 1.45,
+     "real": 0.6006,
+     "check": {
+      "type": "player",
+      "player_id": 8477479,
+      "name": "T. Bertuzzi",
+      "team": "CHI",
+      "stats": [
+       "sog"
+      ],
+      "min": 2
+     },
+     "resume": [
+      {
+       "t": "Tes critères",
+       "v": "4 sur 5",
+       "n": 4
+      },
+      {
+       "t": "10 derniers matchs",
+       "v": "8 sur 10, 2,8 tirs cadrés en moyenne (saison : 1,8)"
+      },
+      {
+       "t": "5 derniers à domicile",
+       "v": "5 sur 5, 3,6 en moyenne"
+      },
+      {
+       "t": "Tirs concédés par Bruins",
+       "v": "29,9 cadrés par match sur 10 matchs"
+      },
+      {
+       "t": "Contre Bruins",
+       "v": "1,6 en moyenne (2, 2, 2, 1, 1)"
+      }
+     ]
+    }
+   ]
+  },
+  "cote_winamax": 2.1,
+  "pour": [
+   "S. Jones (FLA) fait au moins 2 tirs cadrés : 60 % de chances, cote 1,45",
+   "T. Bertuzzi (CHI) fait au moins 2 tirs cadrés : 60 % de chances, cote 1,45",
+   "Deux matchs différents : les deux paris ne dépendent pas l'un de l'autre"
+  ],
+  "contre": [
+   "Si un seul des deux rate, tout est perdu, et la marge du bookmaker compte deux fois",
+   "Cote un peu courte : il faudrait 3,03 ou plus"
+  ],
+  "value": 0.757,
+  "fun": false,
+  "bookmaker": "bet365",
+  "fiche": {
+   "attendu": [
+    3.14,
+    3.13
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "V",
+     "D",
+     "V"
+    ],
+    "away": [
+     "V",
+     "D",
+     "V",
+     "V",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "9V 10D",
+    "away": "10V 11D"
+   },
+   "h2h": [
+    {
+     "date": "2026-12-28",
+     "home": "FLA",
+     "away": "NSH",
+     "score": "3-2"
+    }
+   ],
+   "absents": {
+    "home": [
+     "Ross Colton (Day-To-Day)"
+    ],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "F. Forsberg",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 40,
+      "g": 15,
+      "a": 29
+     },
+     {
+      "nom": "A. Kerfoot",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 40,
+      "g": 5,
+      "a": 12
+     },
+     {
+      "nom": "S. Stamkos",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 40,
+      "g": 20,
+      "a": 22
+     }
+    ],
+    "away": [
+     {
+      "nom": "M. Tkachuk",
+      "g5": 3,
+      "a5": 5,
+      "matchs": 37,
+      "g": 11,
+      "a": 37
+     },
+     {
+      "nom": "S. Reinhart",
+      "g5": 4,
+      "a5": 2,
+      "matchs": 39,
+      "g": 19,
+      "a": 19
+     },
+     {
+      "nom": "S. Jones",
+      "g5": 1,
+      "a5": 4,
+      "matchs": 39,
+      "g": 7,
+      "a": 31
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Juuse Saros",
+    "away": "Jacob Markstrom"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "F. Forsberg"
+     },
+     {
+      "nom": "A. Kerfoot"
+     }
+    ],
+    "away": [
+     {
+      "nom": "M. Tkachuk"
+     },
+     {
+      "nom": "S. Reinhart"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.36176272875580123,
+  "suite": null,
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 3.03,
+  "cote_repere": null,
+  "repere": null,
+  "etiquette": "combine",
+  "score": "4-3",
+  "statut": "perdu",
+  "cote": 2.1,
+  "cote_source": "bet365",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|NHL|2026020654|2 points ou plus|8478864",
+  "date": "2027-01-01",
+  "league": "NHL",
+  "sport": "Hockey",
+  "fixture_id": 2026020654,
+  "fixture_date": "2027-01-01",
+  "home_name": "Penguins",
+  "away_name": "Wild",
+  "time_utc": "2027-01-01T23:00:00Z",
+  "home": "PIT",
+  "away": "MIN",
+  "market": "2 points ou plus",
+  "subject": "K. Kaprizov",
+  "team": "MIN",
+  "player_id": 8478864,
+  "detail": "🎲 K. Kaprizov (MIN) fait au moins 2 points",
+  "real": 0.3571,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 8478864,
+   "name": "K. Kaprizov",
+   "team": "MIN",
+   "stats": [
+    "g",
+    "a"
+   ],
+   "min": 2
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 2/10 récents, 17/38 saison",
+   "Saison : 23 buts, 35 passes en 38 matchs",
+   "5 derniers : 3 buts, 4 passes",
+   "MIN attendu à 4.0 buts (défense adverse et lieu compris)",
+   "Temps de jeu : 20,8 min sur ses 5 derniers matchs, 21,4 d'habitude",
+   "2,4 tirs par match",
+   "0,46 point par match en avantage numérique, PIT prend 6,3 min de pénalité par match",
+   "Saison passée : 1,11 point par match",
+   "Gardien adverse fragile : Arturs Silovs (non confirmé, arrêts ,869, 23 décisions)"
+  ],
+  "contre": [],
+  "value": 0.871,
+  "fun": true,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    2.73,
+    4.0
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "D",
+     "D",
+     "D"
+    ],
+    "away": [
+     "V",
+     "D",
+     "D",
+     "D",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "9V 12D",
+    "away": "14V 8D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [
+     "Rickard Rakell (Injured Reserve)",
+     "Blake Lizotte (Injured Reserve)",
+     "Owen Pickering (Out)",
+     "Egor Chinakhov (Injured Reserve)"
+    ],
+    "away": [
+     "Zach Bogosian (Injured Reserve)",
+     "Yakov Trenin (Injured Reserve)"
+    ]
+   },
+   "fatigue": {
+    "home": true,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "V. Koivunen",
+      "g5": 1,
+      "a5": 5,
+      "matchs": 35,
+      "g": 3,
+      "a": 13
+     },
+     {
+      "nom": "R. McGroarty",
+      "g5": 3,
+      "a5": 3,
+      "matchs": 24,
+      "g": 6,
+      "a": 7
+     },
+     {
+      "nom": "E. Malkin",
+      "g5": 0,
+      "a5": 4,
+      "matchs": 32,
+      "g": 10,
+      "a": 22
+     }
+    ],
+    "away": [
+     {
+      "nom": "K. Kaprizov",
+      "g5": 3,
+      "a5": 4,
+      "matchs": 38,
+      "g": 23,
+      "a": 35
+     },
+     {
+      "nom": "M. Boldy",
+      "g5": 3,
+      "a5": 4,
+      "matchs": 41,
+      "g": 19,
+      "a": 27
+     },
+     {
+      "nom": "Q. Hughes",
+      "g5": 2,
+      "a5": 4,
+      "matchs": 35,
+      "g": 10,
+      "a": 34
+     }
+    ]
+   },
+   "gardiens": {
+    "home": "Arturs Silovs",
+    "away": "Jesper Wallstedt"
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "V. Koivunen"
+     },
+     {
+      "nom": "R. McGroarty"
+     }
+    ],
+    "away": [
+     {
+      "nom": "K. Kaprizov"
+     },
+     {
+      "nom": "M. Boldy"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.3570601270908174,
+  "suite": [
+   {
+    "d": "2026-11-29",
+    "adv": "CHI",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-01",
+    "adv": "ANA",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-03",
+    "adv": "LAK",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-05",
+    "adv": "PHI",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-08",
+    "adv": "EDM",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-10",
+    "adv": "CBJ",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "MTL",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-22",
+    "adv": "LAK",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-26",
+    "adv": "WPG",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "VGK",
+    "v": 2,
+    "ok": true
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 3.06,
+  "cote_repere": null,
+  "repere": null,
+  "score": "2-5",
+  "statut": "gagné",
+  "cote": 2.44,
+  "cote_source": "estimée",
+  "profit": 0.72,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|AHL|1029592|Les deux équipes marquent au 1er tiers (oui)|Wilkes-Barre/Scranton Penguins–Lehigh Valley Phantoms",
+  "date": "2027-01-01",
+  "league": "AHL",
+  "sport": "Hockey",
+  "fixture_id": "1029592",
+  "fixture_date": "2027-01-01",
+  "home_name": null,
+  "away_name": null,
+  "time_utc": "2027-01-01T19:05:00-05:00",
+  "home": "Wilkes-Barre/Scranton Penguins",
+  "away": "Lehigh Valley Phantoms",
+  "market": "Les deux équipes marquent au 1er tiers (oui)",
+  "subject": "Wilkes-Barre/Scranton Penguins–Lehigh Valley Phantoms",
+  "team": null,
+  "player_id": null,
+  "detail": "🎲 Wilkes-Barre/Scranton Penguins–Lehigh Valley Phantoms, les deux équipes marquent au 1er tiers-temps : oui",
+  "real": 0.3455,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "btts_t1",
+   "oui": true
+  },
+  "cote_winamax": 2.5,
+  "pour": [
+   "6.4 buts attendus dans le match",
+   "Wilkes-Barre/Scranton Penguins : les deux ont marqué au 1er tiers : 3/10 récents, 8/33 saison",
+   "Lehigh Valley Phantoms : les deux ont marqué au 1er tiers : 8/10 récents, 16/31 saison, 3 de suite"
+  ],
+  "contre": [],
+  "value": 0.864,
+  "fun": true,
+  "bookmaker": "Winamax",
+  "fiche": {
+   "attendu": [
+    3.61,
+    2.75
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "V",
+     "V",
+     "V",
+     "V"
+    ],
+    "away": [
+     "D",
+     "V",
+     "D",
+     "V",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "8V 9D",
+    "away": "5V 8D"
+   },
+   "h2h": [
+    {
+     "date": "2026-11-15",
+     "home": "Wilkes-Barre/Scranton Penguins",
+     "away": "Lehigh Valley Phantoms",
+     "score": "5-2"
+    },
+    {
+     "date": "2026-11-20",
+     "home": "Lehigh Valley Phantoms",
+     "away": "Wilkes-Barre/Scranton Penguins",
+     "score": "2-4"
+    },
+    {
+     "date": "2026-11-29",
+     "home": "Wilkes-Barre/Scranton Penguins",
+     "away": "Lehigh Valley Phantoms",
+     "score": "2-1"
+    },
+    {
+     "date": "2026-12-13",
+     "home": "Wilkes-Barre/Scranton Penguins",
+     "away": "Lehigh Valley Phantoms",
+     "score": "4-2"
+    }
+   ],
+   "absents": {
+    "home": [],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "H. McGing",
+      "g5": 5,
+      "a5": 5,
+      "matchs": 30,
+      "g": 10,
+      "a": 20
+     },
+     {
+      "nom": "D. Gustafsson",
+      "g5": 3,
+      "a5": 5,
+      "matchs": 14,
+      "g": 3,
+      "a": 5
+     },
+     {
+      "nom": "O. Okuliar",
+      "g5": 4,
+      "a5": 3,
+      "matchs": 33,
+      "g": 7,
+      "a": 12
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Studnicka",
+      "g5": 3,
+      "a5": 1,
+      "matchs": 28,
+      "g": 8,
+      "a": 8
+     },
+     {
+      "nom": "C. Dineen",
+      "g5": 0,
+      "a5": 4,
+      "matchs": 16,
+      "g": 2,
+      "a": 8
+     },
+     {
+      "nom": "C. Bantle",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 15,
+      "g": 2,
+      "a": 2
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "H. McGing"
+     },
+     {
+      "nom": "D. Gustafsson"
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Studnicka"
+     },
+     {
+      "nom": "C. Dineen"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.34194260830732204,
+  "suite": null,
+  "suite_ext": null,
+  "statut_conseil": "avis",
+  "partie": "large",
+  "cote_mini": 3.17,
+  "cote_repere": null,
+  "repere": null,
+  "cote_relue": 2.5,
+  "cote_cloture": 2.5,
+  "clv": 0.0,
+  "cote_tombee": true,
+  "verifie": "2027-01-01T23:22Z",
+  "controle": "final",
+  "score": "2-1",
+  "statut": "perdu",
+  "cote": 2.5,
+  "cote_source": "Winamax",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|AHL|1029590|Buteur|6489",
+  "date": "2027-01-01",
+  "league": "AHL",
+  "sport": "Hockey",
+  "fixture_id": "1029590",
+  "fixture_date": "2027-01-01",
+  "home_name": null,
+  "away_name": null,
+  "time_utc": "2027-01-01T19:00:00-05:00",
+  "home": "Manitoba Moose",
+  "away": "Calgary Wranglers",
+  "market": "Buteur",
+  "subject": "A. Nylander",
+  "team": "Calgary Wranglers",
+  "player_id": 6489,
+  "detail": "🎲 A. Nylander (Calgary Wranglers) marque",
+  "real": 0.3401,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 6489,
+   "name": "A. Nylander",
+   "team": "Calgary Wranglers",
+   "stats": [
+    "g"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 5/10 récents, 10/28 saison",
+   "Saison : 13 buts, 13 passes en 28 matchs",
+   "5 derniers : 3 buts, 4 passes",
+   "Calgary Wranglers attendu à 3.3 buts (défense adverse et lieu compris)"
+  ],
+  "contre": [],
+  "value": 0.871,
+  "fun": true,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    2.51,
+    3.33
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "D",
+     "D",
+     "V",
+     "D"
+    ],
+    "away": [
+     "V",
+     "V",
+     "D",
+     "V",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "12V 6D",
+    "away": "11V 7D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [],
+    "away": []
+   },
+   "fatigue": {
+    "home": true,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "P. Ford",
+      "g5": 1,
+      "a5": 2,
+      "matchs": 36,
+      "g": 10,
+      "a": 15
+     },
+     {
+      "nom": "C. Yoder",
+      "g5": 3,
+      "a5": 0,
+      "matchs": 36,
+      "g": 12,
+      "a": 6
+     },
+     {
+      "nom": "B. Yager",
+      "g5": 2,
+      "a5": 1,
+      "matchs": 12,
+      "g": 8,
+      "a": 6
+     }
+    ],
+    "away": [
+     {
+      "nom": "A. Nylander",
+      "g5": 3,
+      "a5": 4,
+      "matchs": 28,
+      "g": 13,
+      "a": 13
+     },
+     {
+      "nom": "M. Benning",
+      "g5": 2,
+      "a5": 5,
+      "matchs": 34,
+      "g": 4,
+      "a": 17
+     },
+     {
+      "nom": "B. Jones",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 28,
+      "g": 17,
+      "a": 11
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "P. Ford"
+     },
+     {
+      "nom": "C. Yoder"
+     }
+    ],
+    "away": [
+     {
+      "nom": "A. Nylander"
+     },
+     {
+      "nom": "M. Benning"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.34013975947080893,
+  "suite": [
+   {
+    "d": "2026-11-18",
+    "adv": "Coachella Valley Firebirds",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-11-21",
+    "adv": "Laval Rocket",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-11-22",
+    "adv": "Laval Rocket",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-11-28",
+    "adv": "Ontario Reign",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-11-29",
+    "adv": "Ontario Reign",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-02",
+    "adv": "Ontario Reign",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "Abbotsford Canucks",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-20",
+    "adv": "Abbotsford Canucks",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-28",
+    "adv": "Henderson Silver Knights",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-30",
+    "adv": "Henderson Silver Knights",
+    "v": 0,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 3.23,
+  "cote_repere": null,
+  "repere": null,
+  "score": "5-2",
+  "statut": "perdu",
+  "cote": 2.56,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|AHL|1029592|Buteur|8461",
+  "date": "2027-01-01",
+  "league": "AHL",
+  "sport": "Hockey",
+  "fixture_id": "1029592",
+  "fixture_date": "2027-01-01",
+  "home_name": null,
+  "away_name": null,
+  "time_utc": "2027-01-01T19:05:00-05:00",
+  "home": "Wilkes-Barre/Scranton Penguins",
+  "away": "Lehigh Valley Phantoms",
+  "market": "Buteur",
+  "subject": "H. McGing",
+  "team": "Wilkes-Barre/Scranton Penguins",
+  "player_id": 8461,
+  "detail": "🎲 H. McGing (Wilkes-Barre/Scranton Penguins) marque",
+  "real": 0.2805,
+  "serie": "modèle · rien contre",
+  "check": {
+   "type": "player",
+   "player_id": 8461,
+   "name": "H. McGing",
+   "team": "Wilkes-Barre/Scranton Penguins",
+   "stats": [
+    "g"
+   ],
+   "min": 1
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 4/10 récents, 7/30 saison",
+   "Saison : 10 buts, 20 passes en 30 matchs",
+   "5 derniers : 5 buts, 5 passes",
+   "Wilkes-Barre/Scranton Penguins attendu à 3.6 buts (défense adverse et lieu compris)"
+  ],
+  "contre": [],
+  "value": 0.869,
+  "fun": true,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    3.61,
+    2.75
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "V",
+     "V",
+     "V",
+     "V",
+     "V"
+    ],
+    "away": [
+     "D",
+     "V",
+     "D",
+     "V",
+     "D"
+    ]
+   },
+   "lieu": {
+    "home": "8V 9D",
+    "away": "5V 8D"
+   },
+   "h2h": [
+    {
+     "date": "2026-11-15",
+     "home": "Wilkes-Barre/Scranton Penguins",
+     "away": "Lehigh Valley Phantoms",
+     "score": "5-2"
+    },
+    {
+     "date": "2026-11-20",
+     "home": "Lehigh Valley Phantoms",
+     "away": "Wilkes-Barre/Scranton Penguins",
+     "score": "2-4"
+    },
+    {
+     "date": "2026-11-29",
+     "home": "Wilkes-Barre/Scranton Penguins",
+     "away": "Lehigh Valley Phantoms",
+     "score": "2-1"
+    },
+    {
+     "date": "2026-12-13",
+     "home": "Wilkes-Barre/Scranton Penguins",
+     "away": "Lehigh Valley Phantoms",
+     "score": "4-2"
+    }
+   ],
+   "absents": {
+    "home": [],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "H. McGing",
+      "g5": 5,
+      "a5": 5,
+      "matchs": 30,
+      "g": 10,
+      "a": 20
+     },
+     {
+      "nom": "D. Gustafsson",
+      "g5": 3,
+      "a5": 5,
+      "matchs": 14,
+      "g": 3,
+      "a": 5
+     },
+     {
+      "nom": "O. Okuliar",
+      "g5": 4,
+      "a5": 3,
+      "matchs": 33,
+      "g": 7,
+      "a": 12
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Studnicka",
+      "g5": 3,
+      "a5": 1,
+      "matchs": 28,
+      "g": 8,
+      "a": 8
+     },
+     {
+      "nom": "C. Dineen",
+      "g5": 0,
+      "a5": 4,
+      "matchs": 16,
+      "g": 2,
+      "a": 8
+     },
+     {
+      "nom": "C. Bantle",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 15,
+      "g": 2,
+      "a": 2
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "H. McGing"
+     },
+     {
+      "nom": "D. Gustafsson"
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Studnicka"
+     },
+     {
+      "nom": "C. Dineen"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.28046745598073486,
+  "suite": [
+   {
+    "d": "2026-11-29",
+    "adv": "Lehigh Valley Phantoms",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-04",
+    "adv": "Laval Rocket",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-08",
+    "adv": "Charlotte Checkers",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-09",
+    "adv": "Charlotte Checkers",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-13",
+    "adv": "Lehigh Valley Phantoms",
+    "v": 1,
+    "ok": true
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "Charlotte Checkers",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "Hershey Bears",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "Hershey Bears",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "Hershey Bears",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-30",
+    "adv": "Providence Bruins",
+    "v": 0,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 4.0,
+  "cote_repere": null,
+  "repere": null,
+  "score": "2-1",
+  "statut": "perdu",
+  "cote": 3.1,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
+ },
+ {
+  "uid": "2027-01-01|AHL|1029591|2 points ou plus|6681",
+  "date": "2027-01-01",
+  "league": "AHL",
+  "sport": "Hockey",
+  "fixture_id": "1029591",
+  "fixture_date": "2027-01-01",
+  "home_name": null,
+  "away_name": null,
+  "time_utc": "2027-01-01T14:00:00-05:00",
+  "home": "Toronto Marlies",
+  "away": "Charlotte Checkers",
+  "market": "2 points ou plus",
+  "subject": "V. Lettieri",
+  "team": "Toronto Marlies",
+  "player_id": 6681,
+  "detail": "🎲 V. Lettieri (Toronto Marlies) fait au moins 2 points",
+  "real": 0.2764,
+  "serie": "modèle · 1 contre",
+  "check": {
+   "type": "player",
+   "player_id": 6681,
+   "name": "V. Lettieri",
+   "team": "Toronto Marlies",
+   "stats": [
+    "g",
+    "a"
+   ],
+   "min": 2
+  },
+  "cote_winamax": null,
+  "pour": [
+   "Série : 2/10 récents, 8/22 saison",
+   "Saison : 17 buts, 12 passes en 22 matchs",
+   "5 derniers : 2 buts, 1 passes",
+   "Toronto Marlies attendu à 3.2 buts (défense adverse et lieu compris)"
+  ],
+  "contre": [
+   "Seulement 0 match réussi sur ses 5 derniers"
+  ],
+  "value": 0.871,
+  "fun": true,
+  "bookmaker": null,
+  "fiche": {
+   "attendu": [
+    3.25,
+    2.87
+   ],
+   "unite": "buts",
+   "forme": {
+    "home": [
+     "D",
+     "D",
+     "D",
+     "D",
+     "V"
+    ],
+    "away": [
+     "D",
+     "V",
+     "D",
+     "V",
+     "V"
+    ]
+   },
+   "lieu": {
+    "home": "7V 9D",
+    "away": "9V 9D"
+   },
+   "h2h": [],
+   "absents": {
+    "home": [],
+    "away": []
+   },
+   "fatigue": {
+    "home": false,
+    "away": false
+   },
+   "joueurs": {
+    "home": [
+     {
+      "nom": "N. Chadwick",
+      "g5": 1,
+      "a5": 3,
+      "matchs": 28,
+      "g": 6,
+      "a": 20
+     },
+     {
+      "nom": "R. Tverberg",
+      "g5": 2,
+      "a5": 2,
+      "matchs": 27,
+      "g": 9,
+      "a": 14
+     },
+     {
+      "nom": "V. Lettieri",
+      "g5": 2,
+      "a5": 1,
+      "matchs": 22,
+      "g": 17,
+      "a": 12
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Devine",
+      "g5": 3,
+      "a5": 4,
+      "matchs": 31,
+      "g": 15,
+      "a": 14
+     },
+     {
+      "nom": "B. Pinho",
+      "g5": 2,
+      "a5": 5,
+      "matchs": 21,
+      "g": 4,
+      "a": 9
+     },
+     {
+      "nom": "N. Bastian",
+      "g5": 1,
+      "a5": 5,
+      "matchs": 19,
+      "g": 4,
+      "a": 10
+     }
+    ]
+   },
+   "gardiens": {
+    "home": null,
+    "away": null
+   },
+   "cles": {
+    "home": [
+     {
+      "nom": "N. Chadwick"
+     },
+     {
+      "nom": "R. Tverberg"
+     }
+    ],
+    "away": [
+     {
+      "nom": "J. Devine"
+     },
+     {
+      "nom": "B. Pinho"
+     }
+    ]
+   }
+  },
+  "mise": 0.5,
+  "real_modele": 0.2763971116410867,
+  "suite": [
+   {
+    "d": "2026-12-02",
+    "adv": "Laval Rocket",
+    "v": 2,
+    "ok": true
+   },
+   {
+    "d": "2026-12-04",
+    "adv": "Syracuse Crunch",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-09",
+    "adv": "Cleveland Monsters",
+    "v": 3,
+    "ok": true
+   },
+   {
+    "d": "2026-12-12",
+    "adv": "Hamilton Hammers",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-13",
+    "adv": "Syracuse Crunch",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-15",
+    "adv": "Laval Rocket",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-18",
+    "adv": "Rochester Americans",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-19",
+    "adv": "Laval Rocket",
+    "v": 0,
+    "ok": false
+   },
+   {
+    "d": "2026-12-27",
+    "adv": "Belleville Senators",
+    "v": 1,
+    "ok": false
+   },
+   {
+    "d": "2026-12-29",
+    "adv": "Syracuse Crunch",
+    "v": 0,
+    "ok": false
+   }
+  ],
+  "suite_ext": null,
+  "statut_conseil": "si_cote",
+  "partie": "large",
+  "cote_mini": 4.06,
+  "cote_repere": null,
+  "repere": null,
+  "score": "0-4",
+  "statut": "perdu",
+  "cote": 3.15,
+  "cote_source": "estimée",
+  "profit": -0.5,
+  "regle_le": "2027-01-02"
  }
 ]
