@@ -1657,5 +1657,38 @@
   "joue": null,
   "cote_hugo": null,
   "message_id": 284
+ },
+ {
+  "uid": "live-foot:401879184-mt-t",
+  "live": true,
+  "key": "foot:401879184",
+  "fixture_id": "401879184",
+  "date": "2027-01-02",
+  "heure": "16:14",
+  "sport": "Foot",
+  "league": "Premier League",
+  "home": "Brentford",
+  "away": "Crystal Palace",
+  "side": "t",
+  "team": "",
+  "market": "mt",
+  "market_label": "Live · +1,5 but en 1re mi-temps",
+  "ligne": 1.5,
+  "detail": "Plus de 1,5 but en 1re mi-temps",
+  "pourquoi": "Match très ouvert, il manque 1 but avant la pause",
+  "raisons": [
+   "📊 Tirs 1-4 · cadrés 0-2"
+  ],
+  "score_alerte": "0-1",
+  "buts_alerte": 1,
+  "el": 14.0,
+  "minute": "14'",
+  "proba": 0.737,
+  "real": 0.737,
+  "cote_mini": 1.36,
+  "statut": "en cours",
+  "joue": null,
+  "cote_hugo": null,
+  "message_id": 285
  }
 ]
