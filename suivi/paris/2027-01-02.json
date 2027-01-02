@@ -9220,7 +9220,9 @@
    "partie": "large",
    "cote_mini": 1.78,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2027-01-02T14:09Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-02|Serie A|401875057|Tirs de l'équipe|tirs CAG",
@@ -10034,7 +10036,9 @@
    "partie": "large",
    "cote_mini": 1.76,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2027-01-02T14:09Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-02|AHL|1029598|Point|5927",
@@ -21789,7 +21793,9 @@
    "partie": "large",
    "cote_mini": 1.9,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2027-01-02T14:09Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-02|Premier League|401878728|Les deux équipes marquent|LDEM BHA–MAN",
@@ -22571,7 +22577,9 @@
    "partie": "large",
    "cote_mini": 1.94,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2027-01-02T14:09Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-02|Liga|401882754|Les deux équipes marquent|LDEM ESP–BAR",
@@ -23087,7 +23095,8 @@
    "partie": "large",
    "cote_mini": 1.97,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2027-01-02T14:09Z"
   },
   {
    "uid": "2027-01-02|Ligue 1|401876361|Les deux équipes marquent|LDEM TOU–ANG",
@@ -24123,7 +24132,9 @@
    "partie": "large",
    "cote_mini": 2.07,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2027-01-02T14:09Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-02|Ligue 1|401876360|Buteur|323850",
@@ -24533,7 +24544,10 @@
    "partie": "large",
    "cote_mini": 2.98,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2027-01-02T14:09Z",
+   "retire": "remplaçant",
+   "controle": "final"
   },
   {
    "uid": "2027-01-02|Ligue 1|401876363|Buteur|282643",
@@ -25361,7 +25375,9 @@
    "partie": "large",
    "cote_mini": 3.3,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2027-01-02T14:09Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-02|Serie A|401874986|Buteur|384482",
@@ -25980,7 +25996,9 @@
    "partie": "large",
    "cote_mini": 3.43,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2027-01-02T14:09Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-02|Ligue 1|401876367|Buteur|259743",
