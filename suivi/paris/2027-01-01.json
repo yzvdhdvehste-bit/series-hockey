@@ -3385,7 +3385,9 @@
    "partie": "large",
    "cote_mini": 1.7,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2027-01-02T00:07Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-01|NBA|401910235|Points d'un joueur|5104157",
