@@ -30438,6 +30438,1835 @@
      "v": "1 à 0"
     }
    ]
+  },
+  {
+   "uid": "2027-01-02|NHL|2026020659|Tirs cadrés d'un joueur (2 ou plus)|8482093",
+   "date": "2027-01-02",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020659,
+   "fixture_date": "2027-01-02",
+   "home_name": "Hurricanes",
+   "away_name": "Predators",
+   "time_utc": "2027-01-03T00:00:00Z",
+   "home": "CAR",
+   "away": "NSH",
+   "market": "Tirs cadrés d'un joueur (2 ou plus)",
+   "subject": "S. Jarvis",
+   "team": "CAR",
+   "player_id": 8482093,
+   "detail": "S. Jarvis (CAR) fait au moins 2 tirs cadrés",
+   "real": 0.745,
+   "serie": "modèle · 1 contre",
+   "check": {
+    "type": "player",
+    "player_id": 8482093,
+    "name": "S. Jarvis",
+    "team": "CAR",
+    "stats": [
+     "sog"
+    ],
+    "min": 2
+   },
+   "cote_winamax": 1.17,
+   "pour": [
+    "Série : 8/10 récents, 22/29 saison, 5 de suite",
+    "2,8 tirs cadrés attendus ce soir, 2,5 d'habitude",
+    "Temps de jeu : 16,8 min sur ses 5 derniers matchs, 16,8 d'habitude",
+    "NSH laisse 4 % de tirs de plus que la moyenne",
+    "5 derniers matchs : 3, 5, 3, 3, 2 tirs cadrés"
+   ],
+   "contre": [
+    "La cote bet365 est trop courte. Équilibre à partir de 1,35, bon pari à partir de 1,40"
+   ],
+   "value": 0.872,
+   "fun": false,
+   "bookmaker": "bet365",
+   "fiche": {
+    "attendu": [
+     4.17,
+     2.34
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "V",
+      "V",
+      "V",
+      "V"
+     ],
+     "away": [
+      "D",
+      "V",
+      "D",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "15V 3D",
+     "away": "12V 9D"
+    },
+    "h2h": [
+     {
+      "date": "2026-11-03",
+      "home": "NSH",
+      "away": "CAR",
+      "score": "4-1"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": []
+    },
+    "fatigue": {
+     "home": false,
+     "away": true
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "S. Jarvis",
+       "g5": 5,
+       "a5": 2,
+       "matchs": 29,
+       "g": 10,
+       "a": 18
+      },
+      {
+       "nom": "S. Aho",
+       "g5": 2,
+       "a5": 4,
+       "matchs": 39,
+       "g": 21,
+       "a": 32
+      },
+      {
+       "nom": "J. Blake",
+       "g5": 1,
+       "a5": 4,
+       "matchs": 39,
+       "g": 15,
+       "a": 26
+      }
+     ],
+     "away": [
+      {
+       "nom": "A. Kerfoot",
+       "g5": 2,
+       "a5": 3,
+       "matchs": 41,
+       "g": 6,
+       "a": 12
+      },
+      {
+       "nom": "F. Forsberg",
+       "g5": 2,
+       "a5": 2,
+       "matchs": 41,
+       "g": 15,
+       "a": 30
+      },
+      {
+       "nom": "B. Skjei",
+       "g5": 0,
+       "a5": 3,
+       "matchs": 41,
+       "g": 1,
+       "a": 16
+      }
+     ]
+    },
+    "gardiens": {
+     "home": "Pyotr Kochetkov",
+     "away": "Justus Annunen"
+    },
+    "cles": {
+     "home": [
+      {
+       "nom": "S. Jarvis"
+      },
+      {
+       "nom": "S. Aho"
+      }
+     ],
+     "away": [
+      {
+       "nom": "A. Kerfoot"
+      },
+      {
+       "nom": "F. Forsberg"
+      }
+     ]
+    }
+   },
+   "mise": 0.5,
+   "real_modele": 0.7468202466053787,
+   "suite": [
+    {
+     "d": "2026-12-11",
+     "adv": "NYI",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-13",
+     "adv": "BOS",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-15",
+     "adv": "CBJ",
+     "v": 2,
+     "ok": true
+    },
+    {
+     "d": "2026-12-17",
+     "adv": "UTA",
+     "v": 0,
+     "ok": false
+    },
+    {
+     "d": "2026-12-18",
+     "adv": "COL",
+     "v": 1,
+     "ok": false
+    },
+    {
+     "d": "2026-12-21",
+     "adv": "VGK",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-26",
+     "adv": "PIT",
+     "v": 5,
+     "ok": true
+    },
+    {
+     "d": "2026-12-28",
+     "adv": "TBL",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-29",
+     "adv": "PIT",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-31",
+     "adv": "DET",
+     "v": 2,
+     "ok": true
+    }
+   ],
+   "suite_ext": null,
+   "statut_conseil": "avis",
+   "partie": "large",
+   "cote_mini": 1.4,
+   "cote_repere": null,
+   "repere": null,
+   "etiquette": "cible",
+   "resume": [
+    {
+     "t": "Tes critères",
+     "v": "5 sur 5",
+     "n": 5
+    },
+    {
+     "t": "10 derniers matchs",
+     "v": "8 sur 10, 2,5 tirs cadrés en moyenne (saison : 2,5)"
+    },
+    {
+     "t": "5 derniers à domicile",
+     "v": "5 sur 5, 3,8 en moyenne"
+    },
+    {
+     "t": "Tirs concédés par Predators",
+     "v": "29,3 cadrés par match sur 10 matchs"
+    },
+    {
+     "t": "Contre Predators",
+     "v": "3,2 en moyenne (2, 4, 5, 4, 1)"
+    }
+   ]
+  },
+  {
+   "uid": "2027-01-02|NHL|2026020656|Tirs cadrés d'un joueur (2 ou plus)|8477933",
+   "date": "2027-01-02",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020656,
+   "fixture_date": "2027-01-02",
+   "home_name": "Panthers",
+   "away_name": "Canadiens",
+   "time_utc": "2027-01-02T18:00:00Z",
+   "home": "FLA",
+   "away": "MTL",
+   "market": "Tirs cadrés d'un joueur (2 ou plus)",
+   "subject": "S. Reinhart",
+   "team": "FLA",
+   "player_id": 8477933,
+   "detail": "S. Reinhart (FLA) fait au moins 2 tirs cadrés",
+   "real": 0.7417,
+   "serie": "modèle · 2 contre",
+   "check": {
+    "type": "player",
+    "player_id": 8477933,
+    "name": "S. Reinhart",
+    "team": "FLA",
+    "stats": [
+     "sog"
+    ],
+    "min": 2
+   },
+   "cote_winamax": 1.19,
+   "pour": [
+    "Série : 7/10 récents, 31/40 saison",
+    "2,8 tirs cadrés attendus ce soir, 2,9 d'habitude",
+    "Temps de jeu : 21,7 min sur ses 5 derniers matchs, 20,5 d'habitude",
+    "5 derniers matchs : 1, 4, 3, 7, 1 tirs cadrés"
+   ],
+   "contre": [
+    "FLA joue son 2e match en 2 soirs",
+    "La cote bet365 est trop courte. Équilibre à partir de 1,35, bon pari à partir de 1,41"
+   ],
+   "value": 0.883,
+   "fun": false,
+   "bookmaker": "bet365",
+   "fiche": {
+    "attendu": [
+     2.97,
+     3.02
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "V",
+      "V",
+      "V",
+      "D"
+     ],
+     "away": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "13V 5D",
+     "away": "11V 8D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-05",
+      "home": "MTL",
+      "away": "FLA",
+      "score": "4-2"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": [
+      "Ivan Demidov (Injured Reserve)",
+      "Dylan Larkin (Injured Reserve)",
+      "Juraj Slafkovsky (Out)",
+      "Kaiden Guhle (Injured Reserve)"
+     ]
+    },
+    "fatigue": {
+     "home": true,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "M. Tkachuk",
+       "g5": 3,
+       "a5": 5,
+       "matchs": 38,
+       "g": 12,
+       "a": 38
+      },
+      {
+       "nom": "C. Verhaeghe",
+       "g5": 3,
+       "a5": 3,
+       "matchs": 40,
+       "g": 17,
+       "a": 17
+      },
+      {
+       "nom": "S. Reinhart",
+       "g5": 3,
+       "a5": 1,
+       "matchs": 40,
+       "g": 19,
+       "a": 19
+      }
+     ],
+     "away": [
+      {
+       "nom": "L. Hutson",
+       "g5": 2,
+       "a5": 6,
+       "matchs": 41,
+       "g": 8,
+       "a": 34
+      },
+      {
+       "nom": "C. Caufield",
+       "g5": 2,
+       "a5": 4,
+       "matchs": 41,
+       "g": 17,
+       "a": 16
+      },
+      {
+       "nom": "Z. Bolduc",
+       "g5": 3,
+       "a5": 2,
+       "matchs": 34,
+       "g": 10,
+       "a": 5
+      }
+     ]
+    },
+    "gardiens": {
+     "home": "Jacob Markstrom",
+     "away": "Jacob Fowler"
+    },
+    "cles": {
+     "home": [
+      {
+       "nom": "M. Tkachuk"
+      },
+      {
+       "nom": "C. Verhaeghe"
+      }
+     ],
+     "away": [
+      {
+       "nom": "L. Hutson"
+      },
+      {
+       "nom": "C. Caufield"
+      }
+     ]
+    }
+   },
+   "mise": 0.5,
+   "real_modele": 0.7523229582627933,
+   "suite": [
+    {
+     "d": "2026-12-10",
+     "adv": "PIT",
+     "v": 2,
+     "ok": true
+    },
+    {
+     "d": "2026-12-12",
+     "adv": "DET",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-14",
+     "adv": "PHI",
+     "v": 1,
+     "ok": false
+    },
+    {
+     "d": "2026-12-15",
+     "adv": "BOS",
+     "v": 4,
+     "ok": true
+    },
+    {
+     "d": "2026-12-19",
+     "adv": "CGY",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-21",
+     "adv": "STL",
+     "v": 1,
+     "ok": false
+    },
+    {
+     "d": "2026-12-26",
+     "adv": "TBL",
+     "v": 4,
+     "ok": true
+    },
+    {
+     "d": "2026-12-28",
+     "adv": "NSH",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-30",
+     "adv": "BUF",
+     "v": 7,
+     "ok": true
+    },
+    {
+     "d": "2027-01-01",
+     "adv": "NSH",
+     "v": 1,
+     "ok": false
+    }
+   ],
+   "suite_ext": null,
+   "statut_conseil": "avis",
+   "partie": "large",
+   "cote_mini": 1.41,
+   "cote_repere": null,
+   "repere": null,
+   "etiquette": "cible",
+   "resume": [
+    {
+     "t": "Tes critères",
+     "v": "5 sur 5",
+     "n": 5
+    },
+    {
+     "t": "10 derniers matchs",
+     "v": "7 sur 10, 2,9 tirs cadrés en moyenne (saison : 2,9)"
+    },
+    {
+     "t": "5 derniers à domicile",
+     "v": "4 sur 5, 3,6 en moyenne"
+    },
+    {
+     "t": "Tirs concédés par Canadiens",
+     "v": "28,3 cadrés par match sur 10 matchs"
+    },
+    {
+     "t": "Contre Canadiens",
+     "v": "2,8 en moyenne (4, 2, 5, 2, 1)"
+    }
+   ]
+  },
+  {
+   "uid": "2027-01-02|NHL|2026020656|Tirs cadrés d'un joueur (2 ou plus)|8479314",
+   "date": "2027-01-02",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020656,
+   "fixture_date": "2027-01-02",
+   "home_name": "Panthers",
+   "away_name": "Canadiens",
+   "time_utc": "2027-01-02T18:00:00Z",
+   "home": "FLA",
+   "away": "MTL",
+   "market": "Tirs cadrés d'un joueur (2 ou plus)",
+   "subject": "M. Tkachuk",
+   "team": "FLA",
+   "player_id": 8479314,
+   "detail": "M. Tkachuk (FLA) fait au moins 2 tirs cadrés",
+   "real": 0.7114,
+   "serie": "modèle · 2 contre",
+   "check": {
+    "type": "player",
+    "player_id": 8479314,
+    "name": "M. Tkachuk",
+    "team": "FLA",
+    "stats": [
+     "sog"
+    ],
+    "min": 2
+   },
+   "cote_winamax": 1.23,
+   "pour": [
+    "Série : 9/10 récents, 28/38 saison, 6 de suite",
+    "2,6 tirs cadrés attendus ce soir, 2,5 d'habitude",
+    "Temps de jeu : 20,1 min sur ses 5 derniers matchs, 17,9 d'habitude",
+    "5 derniers matchs : 5, 4, 3, 2, 2 tirs cadrés"
+   ],
+   "contre": [
+    "FLA joue son 2e match en 2 soirs",
+    "La cote bet365 est trop courte. Équilibre à partir de 1,41, bon pari à partir de 1,47"
+   ],
+   "value": 0.875,
+   "fun": false,
+   "bookmaker": "bet365",
+   "fiche": {
+    "attendu": [
+     2.97,
+     3.02
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "V",
+      "V",
+      "V",
+      "D"
+     ],
+     "away": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "13V 5D",
+     "away": "11V 8D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-05",
+      "home": "MTL",
+      "away": "FLA",
+      "score": "4-2"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": [
+      "Ivan Demidov (Injured Reserve)",
+      "Dylan Larkin (Injured Reserve)",
+      "Juraj Slafkovsky (Out)",
+      "Kaiden Guhle (Injured Reserve)"
+     ]
+    },
+    "fatigue": {
+     "home": true,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "M. Tkachuk",
+       "g5": 3,
+       "a5": 5,
+       "matchs": 38,
+       "g": 12,
+       "a": 38
+      },
+      {
+       "nom": "C. Verhaeghe",
+       "g5": 3,
+       "a5": 3,
+       "matchs": 40,
+       "g": 17,
+       "a": 17
+      },
+      {
+       "nom": "S. Reinhart",
+       "g5": 3,
+       "a5": 1,
+       "matchs": 40,
+       "g": 19,
+       "a": 19
+      }
+     ],
+     "away": [
+      {
+       "nom": "L. Hutson",
+       "g5": 2,
+       "a5": 6,
+       "matchs": 41,
+       "g": 8,
+       "a": 34
+      },
+      {
+       "nom": "C. Caufield",
+       "g5": 2,
+       "a5": 4,
+       "matchs": 41,
+       "g": 17,
+       "a": 16
+      },
+      {
+       "nom": "Z. Bolduc",
+       "g5": 3,
+       "a5": 2,
+       "matchs": 34,
+       "g": 10,
+       "a": 5
+      }
+     ]
+    },
+    "gardiens": {
+     "home": "Jacob Markstrom",
+     "away": "Jacob Fowler"
+    },
+    "cles": {
+     "home": [
+      {
+       "nom": "M. Tkachuk"
+      },
+      {
+       "nom": "C. Verhaeghe"
+      }
+     ],
+     "away": [
+      {
+       "nom": "L. Hutson"
+      },
+      {
+       "nom": "C. Caufield"
+      }
+     ]
+    }
+   },
+   "mise": 0.5,
+   "real_modele": 0.7157993069514208,
+   "suite": [
+    {
+     "d": "2026-12-05",
+     "adv": "MTL",
+     "v": 2,
+     "ok": true
+    },
+    {
+     "d": "2026-12-08",
+     "adv": "BOS",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-10",
+     "adv": "PIT",
+     "v": 4,
+     "ok": true
+    },
+    {
+     "d": "2026-12-12",
+     "adv": "DET",
+     "v": 0,
+     "ok": false
+    },
+    {
+     "d": "2026-12-19",
+     "adv": "CGY",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-21",
+     "adv": "STL",
+     "v": 5,
+     "ok": true
+    },
+    {
+     "d": "2026-12-26",
+     "adv": "TBL",
+     "v": 4,
+     "ok": true
+    },
+    {
+     "d": "2026-12-28",
+     "adv": "NSH",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-30",
+     "adv": "BUF",
+     "v": 2,
+     "ok": true
+    },
+    {
+     "d": "2027-01-01",
+     "adv": "NSH",
+     "v": 2,
+     "ok": true
+    }
+   ],
+   "suite_ext": null,
+   "statut_conseil": "avis",
+   "partie": "large",
+   "cote_mini": 1.47,
+   "cote_repere": null,
+   "repere": null,
+   "etiquette": "cible",
+   "resume": [
+    {
+     "t": "Tes critères",
+     "v": "5 sur 5",
+     "n": 5
+    },
+    {
+     "t": "10 derniers matchs",
+     "v": "9 sur 10, 2,8 tirs cadrés en moyenne (saison : 2,4)"
+    },
+    {
+     "t": "5 derniers à domicile",
+     "v": "5 sur 5, 3,4 en moyenne"
+    },
+    {
+     "t": "Tirs concédés par Canadiens",
+     "v": "28,3 cadrés par match sur 10 matchs"
+    },
+    {
+     "t": "Contre Canadiens",
+     "v": "2,5 en moyenne (3, 2)"
+    }
+   ]
+  },
+  {
+   "uid": "2027-01-02|NHL|2026020662|Tirs cadrés d'un joueur (2 ou plus)|8482679",
+   "date": "2027-01-02",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020662,
+   "fixture_date": "2027-01-02",
+   "home_name": "Jets",
+   "away_name": "Flames",
+   "time_utc": "2027-01-03T00:00:00Z",
+   "home": "WPG",
+   "away": "CGY",
+   "market": "Tirs cadrés d'un joueur (2 ou plus)",
+   "subject": "M. Coronato",
+   "team": "CGY",
+   "player_id": 8482679,
+   "detail": "M. Coronato (CGY) fait au moins 2 tirs cadrés",
+   "real": 0.6744,
+   "serie": "modèle · 1 contre",
+   "check": {
+    "type": "player",
+    "player_id": 8482679,
+    "name": "M. Coronato",
+    "team": "CGY",
+    "stats": [
+     "sog"
+    ],
+    "min": 2
+   },
+   "cote_winamax": 1.28,
+   "pour": [
+    "Série : 9/10 récents, 30/41 saison, 5 de suite",
+    "2,4 tirs cadrés attendus ce soir, 2,6 d'habitude",
+    "Temps de jeu : 16,1 min sur ses 5 derniers matchs, 17,5 d'habitude",
+    "WPG laisse 5 % de tirs de plus que la moyenne",
+    "5 derniers matchs : 2, 4, 3, 5, 3 tirs cadrés"
+   ],
+   "contre": [
+    "La cote bet365 est trop courte. Équilibre à partir de 1,49, bon pari à partir de 1,56"
+   ],
+   "value": 0.863,
+   "fun": false,
+   "bookmaker": "bet365",
+   "fiche": {
+    "attendu": [
+     3.3,
+     2.69
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "D"
+     ],
+     "away": [
+      "D",
+      "D",
+      "V",
+      "V",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "10V 10D",
+     "away": "7V 15D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-31",
+      "home": "CGY",
+      "away": "WPG",
+      "score": "5-2"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Gabriel Vilardi (Injured Reserve)"
+     ],
+     "away": [
+      "Adam Klapka (Injured Reserve)",
+      "Devin Cooley (Day-To-Day)",
+      "Kevin Bahl (Injured Reserve)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "K. Connor",
+       "g5": 1,
+       "a5": 3,
+       "matchs": 42,
+       "g": 27,
+       "a": 22
+      },
+      {
+       "nom": "C. Perfetti",
+       "g5": 1,
+       "a5": 3,
+       "matchs": 42,
+       "g": 12,
+       "a": 19
+      },
+      {
+       "nom": "M. Barron",
+       "g5": 3,
+       "a5": 1,
+       "matchs": 42,
+       "g": 13,
+       "a": 9
+      }
+     ],
+     "away": [
+      {
+       "nom": "M. Gridin",
+       "g5": 3,
+       "a5": 3,
+       "matchs": 41,
+       "g": 9,
+       "a": 16
+      },
+      {
+       "nom": "M. Coronato",
+       "g5": 2,
+       "a5": 3,
+       "matchs": 41,
+       "g": 10,
+       "a": 17
+      },
+      {
+       "nom": "S. Nemec",
+       "g5": 2,
+       "a5": 3,
+       "matchs": 41,
+       "g": 5,
+       "a": 17
+      }
+     ]
+    },
+    "gardiens": {
+     "home": "Stuart Skinner",
+     "away": "Dustin Wolf"
+    },
+    "cles": {
+     "home": [
+      {
+       "nom": "K. Connor"
+      },
+      {
+       "nom": "C. Perfetti"
+      }
+     ],
+     "away": [
+      {
+       "nom": "M. Gridin"
+      },
+      {
+       "nom": "M. Coronato"
+      }
+     ]
+    }
+   },
+   "mise": 0.5,
+   "real_modele": 0.669506275772139,
+   "suite": [
+    {
+     "d": "2026-12-08",
+     "adv": "NSH",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-10",
+     "adv": "NYI",
+     "v": 2,
+     "ok": true
+    },
+    {
+     "d": "2026-12-11",
+     "adv": "PHI",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-15",
+     "adv": "BUF",
+     "v": 2,
+     "ok": true
+    },
+    {
+     "d": "2026-12-17",
+     "adv": "TBL",
+     "v": 1,
+     "ok": false
+    },
+    {
+     "d": "2026-12-19",
+     "adv": "FLA",
+     "v": 2,
+     "ok": true
+    },
+    {
+     "d": "2026-12-22",
+     "adv": "DAL",
+     "v": 4,
+     "ok": true
+    },
+    {
+     "d": "2026-12-26",
+     "adv": "VAN",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-29",
+     "adv": "SJS",
+     "v": 5,
+     "ok": true
+    },
+    {
+     "d": "2026-12-31",
+     "adv": "WPG",
+     "v": 3,
+     "ok": true
+    }
+   ],
+   "suite_ext": null,
+   "statut_conseil": "avis",
+   "partie": "large",
+   "cote_mini": 1.56,
+   "cote_repere": null,
+   "repere": null,
+   "etiquette": "cible",
+   "resume": [
+    {
+     "t": "Tes critères",
+     "v": "5 sur 5",
+     "n": 5
+    },
+    {
+     "t": "10 derniers matchs",
+     "v": "9 sur 10, 2,8 tirs cadrés en moyenne (saison : 2,5)"
+    },
+    {
+     "t": "5 derniers à l'extérieur",
+     "v": "4 sur 5, 2,4 en moyenne"
+    },
+    {
+     "t": "Tirs concédés par Jets",
+     "v": "31,9 cadrés par match sur 10 matchs"
+    },
+    {
+     "t": "Contre Jets",
+     "v": "2,6 en moyenne (0, 2, 4, 4, 3)"
+    }
+   ]
+  },
+  {
+   "uid": "2027-01-02|NHL|2026020667|Tirs cadrés d'un joueur (2 ou plus)|8475754",
+   "date": "2027-01-02",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020667,
+   "fixture_date": "2027-01-02",
+   "home_name": "Golden Knights",
+   "away_name": "Avalanche",
+   "time_utc": "2027-01-03T03:00:00Z",
+   "home": "VGK",
+   "away": "COL",
+   "market": "Tirs cadrés d'un joueur (2 ou plus)",
+   "subject": "B. Nelson",
+   "team": "COL",
+   "player_id": 8475754,
+   "detail": "B. Nelson (COL) fait au moins 2 tirs cadrés",
+   "real": 0.6216,
+   "serie": "modèle · 1 contre",
+   "check": {
+    "type": "player",
+    "player_id": 8475754,
+    "name": "B. Nelson",
+    "team": "COL",
+    "stats": [
+     "sog"
+    ],
+    "min": 2
+   },
+   "cote_winamax": 1.49,
+   "pour": [
+    "Série : 10/10 récents, 25/38 saison, 10 de suite",
+    "2,3 tirs cadrés attendus ce soir, 2,4 d'habitude",
+    "Temps de jeu : 20,7 min sur ses 5 derniers matchs, 19,2 d'habitude",
+    "5 derniers matchs : 2, 2, 2, 4, 4 tirs cadrés"
+   ],
+   "contre": [
+    "La cote bet365 est trop courte. Équilibre à partir de 1,61, bon pari à partir de 1,70"
+   ],
+   "value": 0.926,
+   "fun": false,
+   "bookmaker": "bet365",
+   "fiche": {
+    "attendu": [
+     3.04,
+     3.43
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "V",
+      "D"
+     ],
+     "away": [
+      "D",
+      "V",
+      "D",
+      "V",
+      "D"
+     ]
+    },
+    "lieu": {
+     "home": "10V 10D",
+     "away": "10V 10D"
+    },
+    "h2h": [],
+    "absents": {
+     "home": [
+      "Rasmus Andersson (Day-To-Day)",
+      "Victor Olofsson (Day-To-Day)",
+      "Brett Howden (Injured Reserve)"
+     ],
+     "away": [
+      "Mackenzie Blackwood (Injured Reserve)",
+      "Trent Miner (Out)"
+     ]
+    },
+    "fatigue": {
+     "home": false,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "M. Marner",
+       "g5": 1,
+       "a5": 4,
+       "matchs": 39,
+       "g": 10,
+       "a": 38
+      },
+      {
+       "nom": "J. Eichel",
+       "g5": 1,
+       "a5": 3,
+       "matchs": 41,
+       "g": 13,
+       "a": 32
+      },
+      {
+       "nom": "W. Karlsson",
+       "g5": 3,
+       "a5": 1,
+       "matchs": 41,
+       "g": 15,
+       "a": 9
+      }
+     ],
+     "away": [
+      {
+       "nom": "N. MacKinnon",
+       "g5": 5,
+       "a5": 2,
+       "matchs": 23,
+       "g": 13,
+       "a": 22
+      },
+      {
+       "nom": "C. Makar",
+       "g5": 2,
+       "a5": 4,
+       "matchs": 34,
+       "g": 9,
+       "a": 30
+      },
+      {
+       "nom": "T. Hughes",
+       "g5": 1,
+       "a5": 4,
+       "matchs": 38,
+       "g": 6,
+       "a": 19
+      }
+     ]
+    },
+    "gardiens": {
+     "home": "Carter Hart",
+     "away": "Scott Wedgewood"
+    },
+    "cles": {
+     "home": [
+      {
+       "nom": "M. Marner"
+      },
+      {
+       "nom": "J. Eichel"
+      }
+     ],
+     "away": [
+      {
+       "nom": "N. MacKinnon"
+      },
+      {
+       "nom": "C. Makar"
+      }
+     ]
+    }
+   },
+   "mise": 0.5,
+   "real_modele": 0.6582153480474886,
+   "suite": [
+    {
+     "d": "2026-12-07",
+     "adv": "NYI",
+     "v": 2,
+     "ok": true
+    },
+    {
+     "d": "2026-12-08",
+     "adv": "STL",
+     "v": 6,
+     "ok": true
+    },
+    {
+     "d": "2026-12-12",
+     "adv": "WSH",
+     "v": 2,
+     "ok": true
+    },
+    {
+     "d": "2026-12-14",
+     "adv": "UTA",
+     "v": 4,
+     "ok": true
+    },
+    {
+     "d": "2026-12-16",
+     "adv": "NYI",
+     "v": 2,
+     "ok": true
+    },
+    {
+     "d": "2026-12-18",
+     "adv": "CAR",
+     "v": 2,
+     "ok": true
+    },
+    {
+     "d": "2026-12-20",
+     "adv": "SEA",
+     "v": 2,
+     "ok": true
+    },
+    {
+     "d": "2026-12-27",
+     "adv": "ANA",
+     "v": 2,
+     "ok": true
+    },
+    {
+     "d": "2026-12-29",
+     "adv": "STL",
+     "v": 4,
+     "ok": true
+    },
+    {
+     "d": "2026-12-31",
+     "adv": "UTA",
+     "v": 4,
+     "ok": true
+    }
+   ],
+   "suite_ext": null,
+   "statut_conseil": "avis",
+   "partie": "large",
+   "cote_mini": 1.7,
+   "cote_repere": null,
+   "repere": null,
+   "etiquette": "moins_safe",
+   "resume": [
+    {
+     "t": "Tes critères",
+     "v": "4 sur 5",
+     "n": 4
+    },
+    {
+     "t": "10 derniers matchs",
+     "v": "10 sur 10, 3,0 tirs cadrés en moyenne (saison : 2,3)"
+    },
+    {
+     "t": "5 derniers à l'extérieur",
+     "v": "4 sur 5, 2,8 en moyenne"
+    },
+    {
+     "t": "Tirs concédés par Golden Knights",
+     "v": "26,4 cadrés par match sur 10 matchs"
+    },
+    {
+     "t": "Contre Golden Knights",
+     "v": "2,8 en moyenne (2, 5, 2, 3, 2)"
+    }
+   ]
+  },
+  {
+   "uid": "2027-01-02|NHL|2026020656|Petit combiné de tirs cadrés|S. Reinhart + S. Jarvis",
+   "date": "2027-01-02",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020656,
+   "fixture_date": "2027-01-02",
+   "home_name": "Panthers",
+   "away_name": "Canadiens",
+   "time_utc": "2027-01-02T18:00:00Z",
+   "home": "FLA",
+   "away": "MTL",
+   "market": "Petit combiné de tirs cadrés",
+   "subject": "S. Reinhart + S. Jarvis",
+   "team": null,
+   "player_id": null,
+   "detail": "S. Reinhart (FLA) fait au moins 2 tirs cadrés + S. Jarvis (CAR) fait au moins 2 tirs cadrés",
+   "real": 0.5526,
+   "serie": "modèle · 2 contre",
+   "check": {
+    "type": "combo",
+    "jambes": [
+     {
+      "league": "NHL",
+      "fixture_id": 2026020656,
+      "fixture_date": "2027-01-02",
+      "home": "FLA",
+      "away": "MTL",
+      "time_utc": "2027-01-02T18:00:00Z",
+      "subject": "S. Reinhart",
+      "team": "FLA",
+      "cote": 1.19,
+      "real": 0.7417,
+      "check": {
+       "type": "player",
+       "player_id": 8477933,
+       "name": "S. Reinhart",
+       "team": "FLA",
+       "stats": [
+        "sog"
+       ],
+       "min": 2
+      },
+      "resume": [
+       {
+        "t": "Tes critères",
+        "v": "5 sur 5",
+        "n": 5
+       },
+       {
+        "t": "10 derniers matchs",
+        "v": "7 sur 10, 2,9 tirs cadrés en moyenne (saison : 2,9)"
+       },
+       {
+        "t": "5 derniers à domicile",
+        "v": "4 sur 5, 3,6 en moyenne"
+       },
+       {
+        "t": "Tirs concédés par Canadiens",
+        "v": "28,3 cadrés par match sur 10 matchs"
+       },
+       {
+        "t": "Contre Canadiens",
+        "v": "2,8 en moyenne (4, 2, 5, 2, 1)"
+       }
+      ]
+     },
+     {
+      "league": "NHL",
+      "fixture_id": 2026020659,
+      "fixture_date": "2027-01-02",
+      "home": "CAR",
+      "away": "NSH",
+      "time_utc": "2027-01-03T00:00:00Z",
+      "subject": "S. Jarvis",
+      "team": "CAR",
+      "cote": 1.17,
+      "real": 0.745,
+      "check": {
+       "type": "player",
+       "player_id": 8482093,
+       "name": "S. Jarvis",
+       "team": "CAR",
+       "stats": [
+        "sog"
+       ],
+       "min": 2
+      },
+      "resume": [
+       {
+        "t": "Tes critères",
+        "v": "5 sur 5",
+        "n": 5
+       },
+       {
+        "t": "10 derniers matchs",
+        "v": "8 sur 10, 2,5 tirs cadrés en moyenne (saison : 2,5)"
+       },
+       {
+        "t": "5 derniers à domicile",
+        "v": "5 sur 5, 3,8 en moyenne"
+       },
+       {
+        "t": "Tirs concédés par Predators",
+        "v": "29,3 cadrés par match sur 10 matchs"
+       },
+       {
+        "t": "Contre Predators",
+        "v": "3,2 en moyenne (2, 4, 5, 4, 1)"
+       }
+      ]
+     }
+    ]
+   },
+   "cote_winamax": 1.39,
+   "pour": [
+    "S. Reinhart (FLA) fait au moins 2 tirs cadrés : 74 % de chances, cote 1,19",
+    "S. Jarvis (CAR) fait au moins 2 tirs cadrés : 75 % de chances, cote 1,17",
+    "Deux matchs différents : les deux paris ne dépendent pas l'un de l'autre"
+   ],
+   "contre": [
+    "Si un seul des deux rate, tout est perdu, et la marge du bookmaker compte deux fois",
+    "La cote bet365 est trop courte. Équilibre à partir de 1,81, bon pari à partir de 1,92"
+   ],
+   "value": 0.768,
+   "fun": false,
+   "bookmaker": "bet365",
+   "fiche": {
+    "attendu": [
+     2.97,
+     3.02
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "V",
+      "V",
+      "V",
+      "D"
+     ],
+     "away": [
+      "D",
+      "V",
+      "V",
+      "D",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "13V 5D",
+     "away": "11V 8D"
+    },
+    "h2h": [
+     {
+      "date": "2026-12-05",
+      "home": "MTL",
+      "away": "FLA",
+      "score": "4-2"
+     }
+    ],
+    "absents": {
+     "home": [],
+     "away": [
+      "Ivan Demidov (Injured Reserve)",
+      "Dylan Larkin (Injured Reserve)",
+      "Juraj Slafkovsky (Out)",
+      "Kaiden Guhle (Injured Reserve)"
+     ]
+    },
+    "fatigue": {
+     "home": true,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "M. Tkachuk",
+       "g5": 3,
+       "a5": 5,
+       "matchs": 38,
+       "g": 12,
+       "a": 38
+      },
+      {
+       "nom": "C. Verhaeghe",
+       "g5": 3,
+       "a5": 3,
+       "matchs": 40,
+       "g": 17,
+       "a": 17
+      },
+      {
+       "nom": "S. Reinhart",
+       "g5": 3,
+       "a5": 1,
+       "matchs": 40,
+       "g": 19,
+       "a": 19
+      }
+     ],
+     "away": [
+      {
+       "nom": "L. Hutson",
+       "g5": 2,
+       "a5": 6,
+       "matchs": 41,
+       "g": 8,
+       "a": 34
+      },
+      {
+       "nom": "C. Caufield",
+       "g5": 2,
+       "a5": 4,
+       "matchs": 41,
+       "g": 17,
+       "a": 16
+      },
+      {
+       "nom": "Z. Bolduc",
+       "g5": 3,
+       "a5": 2,
+       "matchs": 34,
+       "g": 10,
+       "a": 5
+      }
+     ]
+    },
+    "gardiens": {
+     "home": "Jacob Markstrom",
+     "away": "Jacob Fowler"
+    },
+    "cles": {
+     "home": [
+      {
+       "nom": "M. Tkachuk"
+      },
+      {
+       "nom": "C. Verhaeghe"
+      }
+     ],
+     "away": [
+      {
+       "nom": "L. Hutson"
+      },
+      {
+       "nom": "C. Caufield"
+      }
+     ]
+    }
+   },
+   "mise": 0.5,
+   "real_modele": 0.5618500172167074,
+   "suite": null,
+   "suite_ext": null,
+   "statut_conseil": "avis",
+   "partie": "large",
+   "cote_mini": 1.92,
+   "cote_repere": null,
+   "repere": null,
+   "etiquette": "combine"
+  },
+  {
+   "uid": "2027-01-02|NHL|2026020661|Tirs cadrés d'un joueur (3 ou plus)|8480800",
+   "date": "2027-01-02",
+   "league": "NHL",
+   "sport": "Hockey",
+   "fixture_id": 2026020661,
+   "fixture_date": "2027-01-02",
+   "home_name": "Wild",
+   "away_name": "Blues",
+   "time_utc": "2027-01-03T00:00:00Z",
+   "home": "MIN",
+   "away": "STL",
+   "market": "Tirs cadrés d'un joueur (3 ou plus)",
+   "subject": "Q. Hughes",
+   "team": "MIN",
+   "player_id": 8480800,
+   "detail": "Q. Hughes (MIN) fait au moins 3 tirs cadrés",
+   "real": 0.5309,
+   "serie": "modèle · 2 contre",
+   "check": {
+    "type": "player",
+    "player_id": 8480800,
+    "name": "Q. Hughes",
+    "team": "MIN",
+    "stats": [
+     "sog"
+    ],
+    "min": 3
+   },
+   "cote_winamax": 1.63,
+   "pour": [
+    "Série : 7/10 récents, 21/36 saison, 5 de suite",
+    "2,9 tirs cadrés attendus ce soir, 2,9 d'habitude",
+    "Temps de jeu : 27,4 min sur ses 5 derniers matchs, 28,0 d'habitude",
+    "STL laisse 7 % de tirs de plus que la moyenne",
+    "5 derniers matchs : 3, 3, 6, 3, 5 tirs cadrés"
+   ],
+   "contre": [
+    "MIN joue son 2e match en 2 soirs",
+    "La cote bet365 est trop courte. Équilibre à partir de 1,89, bon pari à partir de 2,00"
+   ],
+   "value": 0.865,
+   "fun": false,
+   "bookmaker": "bet365",
+   "fiche": {
+    "attendu": [
+     3.25,
+     3.29
+    ],
+    "unite": "buts",
+    "forme": {
+     "home": [
+      "D",
+      "D",
+      "D",
+      "V",
+      "V"
+     ],
+     "away": [
+      "V",
+      "V",
+      "D",
+      "D",
+      "V"
+     ]
+    },
+    "lieu": {
+     "home": "11V 8D",
+     "away": "10V 11D"
+    },
+    "h2h": [
+     {
+      "date": "2026-10-15",
+      "home": "MIN",
+      "away": "STL",
+      "score": "5-4"
+     }
+    ],
+    "absents": {
+     "home": [
+      "Zach Bogosian (Injured Reserve)",
+      "Yakov Trenin (Injured Reserve)"
+     ],
+     "away": [
+      "Dillon Dube (Injured Reserve)"
+     ]
+    },
+    "fatigue": {
+     "home": true,
+     "away": false
+    },
+    "joueurs": {
+     "home": [
+      {
+       "nom": "K. Kaprizov",
+       "g5": 2,
+       "a5": 6,
+       "matchs": 39,
+       "g": 23,
+       "a": 37
+      },
+      {
+       "nom": "Q. Hughes",
+       "g5": 4,
+       "a5": 4,
+       "matchs": 36,
+       "g": 12,
+       "a": 35
+      },
+      {
+       "nom": "M. Boldy",
+       "g5": 2,
+       "a5": 3,
+       "matchs": 42,
+       "g": 19,
+       "a": 27
+      }
+     ],
+     "away": [
+      {
+       "nom": "D. Holloway",
+       "g5": 2,
+       "a5": 4,
+       "matchs": 42,
+       "g": 14,
+       "a": 18
+      },
+      {
+       "nom": "J. Snuggerud",
+       "g5": 1,
+       "a5": 4,
+       "matchs": 39,
+       "g": 21,
+       "a": 14
+      },
+      {
+       "nom": "P. Buchnevich",
+       "g5": 1,
+       "a5": 4,
+       "matchs": 37,
+       "g": 8,
+       "a": 14
+      }
+     ]
+    },
+    "gardiens": {
+     "home": "Filip Gustavsson",
+     "away": "Joel Hofer"
+    },
+    "cles": {
+     "home": [
+      {
+       "nom": "K. Kaprizov"
+      },
+      {
+       "nom": "Q. Hughes"
+      }
+     ],
+     "away": [
+      {
+       "nom": "D. Holloway"
+      },
+      {
+       "nom": "J. Snuggerud"
+      }
+     ]
+    }
+   },
+   "mise": 0.5,
+   "real_modele": 0.5283833337625374,
+   "suite": [
+    {
+     "d": "2026-12-08",
+     "adv": "EDM",
+     "v": 4,
+     "ok": true
+    },
+    {
+     "d": "2026-12-10",
+     "adv": "CBJ",
+     "v": 1,
+     "ok": false
+    },
+    {
+     "d": "2026-12-12",
+     "adv": "WPG",
+     "v": 2,
+     "ok": false
+    },
+    {
+     "d": "2026-12-15",
+     "adv": "TOR",
+     "v": 8,
+     "ok": true
+    },
+    {
+     "d": "2026-12-18",
+     "adv": "ANA",
+     "v": 1,
+     "ok": false
+    },
+    {
+     "d": "2026-12-19",
+     "adv": "MTL",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-22",
+     "adv": "LAK",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2026-12-26",
+     "adv": "WPG",
+     "v": 6,
+     "ok": true
+    },
+    {
+     "d": "2026-12-28",
+     "adv": "VGK",
+     "v": 3,
+     "ok": true
+    },
+    {
+     "d": "2027-01-01",
+     "adv": "PIT",
+     "v": 5,
+     "ok": true
+    }
+   ],
+   "suite_ext": null,
+   "statut_conseil": "avis",
+   "partie": "large",
+   "cote_mini": 2.0,
+   "cote_repere": null,
+   "repere": null,
+   "etiquette": "moins_safe",
+   "resume": [
+    {
+     "t": "Tes critères",
+     "v": "5 sur 5",
+     "n": 5
+    },
+    {
+     "t": "10 derniers matchs",
+     "v": "7 sur 10, 3,6 tirs cadrés en moyenne (saison : 2,8)"
+    },
+    {
+     "t": "5 derniers à domicile",
+     "v": "4 sur 5, 3,2 en moyenne"
+    },
+    {
+     "t": "Tirs concédés par Blues",
+     "v": "30,0 cadrés par match sur 10 matchs"
+    },
+    {
+     "t": "Contre Blues",
+     "v": "3,2 en moyenne (3, 1, 5, 2, 5)"
+    }
+   ]
   }
- ]
+ ],
+ "tirs": {
+  "essais": 1,
+  "fait": "2027-01-02T09:57Z"
+ }
 }
