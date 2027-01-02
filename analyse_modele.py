@@ -36,7 +36,7 @@ SEL = {"cote_min": 1.30, "cote_max": 2.00, "par_sport": 3, "proba_min": 0.50, "p
        "large_cote_min": 1.40,   # Hugo, 25/12/2026 : ne pas gratter des cotes à 1,30
        "info_marche": 1, "mise_max": 1.0, "mise_max_prouve": 3.0,
        "penalite_contre": 0.03, "marge_estimee": marches.MARGE_COTE}
-SPORT_OF = {"NHL": "Hockey", "AHL": "Hockey", "Liiga": "Hockey", "DEL": "Hockey", "KHL": "Hockey", "NBA": "Basket"}
+SPORT_OF = {"NHL": "Hockey", "AHL": "Hockey", "Liiga": "Hockey", "DEL": "Hockey", "KHL": "Hockey", "NBA": "Basket", "ATP": "Tennis", "WTA": "Tennis"}
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 # abréviations NHL (api-web.nhle.com) -> ESPN
 NHL_TO_ESPN = {"TBL": "TB", "NJD": "NJ", "LAK": "LA", "SJS": "SJ", "UTA": "UTAH", "WSH": "WSH", "VGK": "VGK",

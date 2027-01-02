@@ -747,6 +747,8 @@ def main():
     try:  # tennis : cotes du vainqueur gardées dans le carnet, sans pari conseillé
         import tennis
         lignes, req = tennis.relever(day)
+        all_res += tennis.choisir(lignes, AM.SEL)
+        lignes = [{k: v for k, v in c.items() if k != "resume"} for c in lignes]
         if lignes or req:
             carnet.ajouter(day, lignes, req)
     except Exception as ex:
