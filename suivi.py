@@ -45,7 +45,7 @@ CFG_SUIVI = {
 }
 
 SPORT_OF = {"NHL": "Hockey", "AHL": "Hockey", "Liiga": "Hockey", "DEL": "Hockey", "KHL": "Hockey",
-            "National League": "Hockey", "NBA": "Basket"}
+            "National League": "Hockey", "NBA": "Basket", "ATP": "Tennis", "WTA": "Tennis"}
 HOCKEY_MARKETS = {"Buteur": ["g"], "Passeur": ["a"], "Point": ["g", "a"]}
 
 
@@ -268,10 +268,15 @@ class Resultats:
     """Résultats des matchs finis, une seule lecture par compétition : sert au suivi des paris et au carnet de cotes."""
 
     def __init__(self, today: dt.date):
-        self.today, self.ads, self.par_ligue, self.relus = today, None, {}, {}
+        self.today, self.ads, self.par_ligue, self.relus, self.tennis = today, None, {}, {}, None
 
     def __call__(self, p: dict):
         """(True / False / "void" / None si inconnu, match trouvé ou None)."""
+        if (p.get("check") or {}).get("type") == "tennis":
+            if self.tennis is None:
+                import tennis
+                self.tennis = tennis.Resultats(self.today)
+            return self.tennis.match(p)
         if (p.get("check") or {}).get("type") == "combo":   # perdu dès qu'une jambe rate ; joueur absent : on annule tout
             R = [self(j) for j in p["check"]["jambes"]]
             r = [x[0] for x in R]
@@ -713,6 +718,8 @@ def ligne_pari(p: dict) -> str:
         L[0] = "• " + tirs_joueurs.TITRES[p["etiquette"]] + " : " + L[0][2:]
         if st == "avis":
             L.append(f"équilibre à partir de {fr(tirs_joueurs.equilibre(p['real']))}")
+    if p.get("sport") == "Tennis":
+        L.append(f"équilibre à partir de {fr(tirs_joueurs.equilibre(p['real']))}")
     if st in ("conseil", "si_cote") and p.get("cote_mini"):
         L.append(f"joue à {fr(p['cote_mini'])} ou plus")
     if p.get("mise") and p.get("partie") == "safe":
@@ -758,6 +765,8 @@ def telegram_recap(hist: list, today: dt.date, c: dict, top: int = 8, montante: 
                     match = p["fixture_id"]
                     L.append(f"\n{p['home']}–{p['away']} · {paris_hour(p)}")
                 L.append(ligne_pari(p))
+                if p.get("sport") == "Tennis" and p.get("resume"):
+                    L.append(tirs_joueurs.resume_telegram(p["resume"]))
     if not G["tirs"] and tirs_joueurs.lire(today.isoformat()):
         L += ["", "🎯 Tirs cadrés NHL : bet365 n'ouvre ce marché qu'en cours de matinée. Je t'envoie les joueurs et les cotes vers 10 h 40."]
     if G["safe"] or G["large"]:

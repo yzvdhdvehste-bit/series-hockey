@@ -61,6 +61,9 @@ def expliquer(p: dict, g: dict | None, games: list | None = None) -> tuple[str, 
     court = "de justesse" if ok else "malchance"
     if not g:
         return dur, "Détail du match indisponible."
+    if t == "tennis":
+        serre = abs(g["hs"] - g["as"]) <= 1
+        return (court if serre else dur), f"{g['gagnant']} gagne {g['sets']}."
     score = f"{g['home']} {g.get('hs')}-{g.get('as')} {g['away']}"
     if t == "periode_total":
         v = sum(c[i - 1] for c in g["q"] for i in ck["quarts"])
