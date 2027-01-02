@@ -1614,10 +1614,16 @@
   "proba": 0.758,
   "real": 0.758,
   "cote_mini": 1.32,
-  "statut": "en cours",
+  "statut": "perdu",
   "joue": null,
   "cote_hugo": null,
-  "message_id": 282
+  "message_id": 282,
+  "score": "4-2",
+  "cote": 1.32,
+  "cote_source": "estimée",
+  "mise": 1.0,
+  "profit": -1.0,
+  "regle_le": "2027-01-02"
  },
  {
   "uid": "live-foot:401875042-mt-t",
