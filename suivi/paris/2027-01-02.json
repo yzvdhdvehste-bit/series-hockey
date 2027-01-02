@@ -22045,7 +22045,13 @@
    "partie": "large",
    "cote_mini": 1.87,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 1.42,
+   "cote_cloture": 1.42,
+   "clv": 0.0,
+   "cote_tombee": true,
+   "verifie": "2027-01-02T11:39Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-02|Liga|401882750|Les deux équipes marquent|LDEM RAY–ATM",
@@ -25138,7 +25144,13 @@
    "partie": "large",
    "cote_mini": 3.29,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "cote_relue": 2.5,
+   "cote_cloture": 2.5,
+   "clv": 0.0,
+   "cote_tombee": true,
+   "verifie": "2027-01-02T11:39Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-02|Premier League|401879184|Buteur|301894",
@@ -32270,5 +32282,6 @@
  "tirs": {
   "essais": 1,
   "fait": "2027-01-02T09:57Z"
- }
+ },
+ "requetes_controle": 1
 }
