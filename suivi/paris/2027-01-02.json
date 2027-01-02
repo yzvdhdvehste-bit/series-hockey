@@ -21535,7 +21535,9 @@
    "partie": "large",
    "cote_mini": 1.83,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2027-01-02T15:09Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-02|Premier League|401879184|Les deux équipes marquent|LDEM BRE–CRY",
@@ -26206,7 +26208,9 @@
    "partie": "large",
    "cote_mini": 3.18,
    "cote_repere": null,
-   "repere": null
+   "repere": null,
+   "verifie": "2027-01-02T15:09Z",
+   "controle": "final"
   },
   {
    "uid": "2027-01-02|Liga|401882748|Buteur|207288",
