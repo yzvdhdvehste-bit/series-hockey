@@ -29,6 +29,7 @@ MATCHS_MIN = 20   # moins de 20 matchs connus : niveau trop incertain, joueur ig
 # premiers encore une fois en 5 sets
 POIDS = {"ATP": [0.53, 1.13, 0.09, 0.22, 0.13, -0.4, 0.65, 0.21], "WTA": [1.3, 1.0, -0.81, 0.05, 0.29, -0.2, 0.0, 0.0]}
 URL = "https://site.api.espn.com/apis/site/v2/sports/tennis/{}/scoreboard?dates={:%Y%m%d}"
+BANDEAU = "https://site.web.api.espn.com/apis/v2/scoreboard/header?sport=tennis&dates={:%Y%m%d}"
 GAZON = ("wimbledon", "halle", "hertogenbosch", "rosmalen", "eastbourne", "mallorca", "nottingham", "birmingham", "bad homburg", "newport", "queen")
 TERRE = ("buenos aires", "rio de janeiro", "santiago", "cordoba", "houston", "marrakech", "charleston", "bogota", "monte", "barcelona", "madrid",
          "rome", "geneva", "hamburg", "bastad", "gstaad", "umag", "kitzbuhel", "estoril", "bucharest", "munich", "belgrade", "rabat", "strasbourg",
@@ -98,11 +99,50 @@ def collecter(debut: dt.date, fin: dt.date) -> dict:
     return M
 
 
+def united_cup(d: dt.date) -> list:
+    """Simples terminés de la United Cup : absents des tableaux ESPN ci-dessus, présents dans le bandeau des scores du jour."""
+    try:
+        with urllib.request.urlopen(BANDEAU.format(d), timeout=60) as r:
+            s = json.loads(r.read())
+    except Exception as ex:  # noqa: BLE001
+        print("United Cup illisible", d, ex)
+        return []
+    L = []
+    for e in (e for sp in s.get("sports") or [] for l in sp.get("leagues") or [] for e in l.get("events") or []):
+        J = e.get("competitors") or []
+        if e.get("name") != "United Cup" or len(J) != 2 or not ((e.get("fullStatus") or {}).get("type") or {}).get("completed") \
+                or any("/" in (j.get("displayName") or "/") for j in J) or not any(j.get("winner") for j in J):
+            continue
+        w, l = (J if J[0].get("winner") else J[::-1])
+        L.append({"id": f"uc{e['competitionId']}", "d": e["date"][:16], "nom": "United Cup", "lieu": "Australia", "gc": False, "tour": "",
+                  "w": w["id"], "l": l["id"], "wn": w["displayName"], "ln": l["displayName"],
+                  "sw": [int(x["value"]) for x in w.get("linescores") or []], "sl": [int(x["value"]) for x in l.get("linescores") or []],
+                  "note": ((e.get("notes") or [{}])[0].get("text") or "")})
+    return L
+
+
+def coupes(M: dict, today: dt.date) -> dict:
+    """United Cup (fin décembre à mi-janvier) : toutes les éditions à la première lecture, puis les derniers jours."""
+    neuf = not any(m["nom"] == "United Cup" for m in M.values())
+    J = [dt.date(a - 1, 12, 27) + dt.timedelta(days=i) for a in range(2023, today.year + 2) for i in range(18)]
+    J = [d for d in J if d <= today and (neuf or (today - d).days <= 4)]
+    circuit = {i: m["t"] for m in M.values() for i in (m["w"], m["l"])}
+    out = {}
+    with cf.ThreadPoolExecutor(8) as ex:
+        for L in ex.map(united_cup, J):
+            for m in L:
+                t = circuit.get(m["w"]) or circuit.get(m["l"])
+                if t:
+                    out[m["id"]] = {**m, "t": t}
+    return out
+
+
 def matchs(today: dt.date) -> list:
     """Tous les matchs terminés depuis 2022, du plus ancien au plus récent (cache complété jusqu'à aujourd'hui)."""
     M = {m["id"]: m for m in json.loads(BRUT.read_text())} if BRUT.exists() else {}
     debut = dt.date.fromisoformat(max(m["d"] for m in M.values())[:10]) - dt.timedelta(days=8) if M else dt.date(2022, 1, 3)
     M.update(collecter(min(debut, today), today))
+    M.update(coupes(M, today))
     L = sorted(M.values(), key=lambda m: m["d"])
     BRUT.parent.mkdir(exist_ok=True)
     BRUT.write_text(json.dumps(L))
@@ -195,9 +235,12 @@ def choisir(L: list, s: dict) -> list:
         par[c["fixture_id"]].append(c)
     bons, fun = [], []
     for M in par.values():
+        outsider = [c for c in M if c["regle"] and s["cote_max"] < c["cote"] <= s["fun_max"] and c["p"] >= s["fun_proba"]]
+        fun += outsider
+        if outsider:   # pas deux paris opposés sur le même match
+            continue
         ok = [c for c in M if s["cote_min"] <= c["cote"] <= s["cote_max"] and c["p"] >= s["proba_min"]]
         bons += sorted(ok, key=lambda c: -c["p"])[:1]
-        fun += [c for c in M if c["regle"] and s["cote_max"] < c["cote"] <= s["fun_max"] and c["p"] >= s["fun_proba"]]
     val = lambda c: -c["p"] * c["cote"]
     return [_pari(c, s, False) for c in sorted(bons, key=val)[:PARIS_MAX]] + [_pari(c, s, True) for c in sorted(fun, key=val)[:FUN_MAX]]
 

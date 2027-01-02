@@ -77,7 +77,7 @@ Quota OddsPapi (250 requêtes par mois) : 2 requêtes Winamax et 1 repère Unibe
 
 Test de `backtest/tennis_test.py` (24/12/2026, 48 852 matchs ATP et WTA de 2022 à 2026, ESPN) : modèle Elo général + surface, face-à-face, fatigue, absence. Sur 2026, les chances annoncées pour le vainqueur se réalisent (64,2 % annoncés, 64,5 % réels chez les hommes ; 64,8 % et 65,2 % chez les femmes). La forme sur 10 matchs n'apporte rien de plus. Les marchés en sets sont trop optimistes : 36 % des matchs vont au 3e set, le calcul en attendait 47 %. Pas de cotes passées dans ce test : aucun pari tennis conseillé tant que la rentabilité n'est pas connue.
 
-`tennis.py` : dès la United Cup (1er janvier 2027), les cotes Winamax des matchs des 24 prochaines heures entrent chaque matin dans le carnet avec nos chances, puis sont réglées. Suivi seulement, 1 requête OddsPapi par jour. Le niveau des joueurs est recalculé à partir de `cache/tennis.json`, complété chaque jour.
+`tennis.py` : depuis le 2 janvier 2027 (demande de Hugo), les matchs des 24 prochaines heures donnent des paris dans « tous les paris » : le joueur le plus probable à une cote Winamax de 1,30 à 2 (6 au plus), et en fun un outsider au-dessus de sa cote mini (2 au plus). Jamais dans le « safe » : rentabilité inconnue. Chaque pari a un résumé (niveau, 10 derniers matchs, surface, face-à-face, fatigue) et sa cote d'équilibre. Toutes les cotes vont aussi dans le carnet. 1 requête OddsPapi par jour. Résultats : tableaux ESPN, et bandeau des scores ESPN pour la United Cup. Niveaux recalculés à partir de `cache/tennis.json`.
 
 ## Petits marchés
 
