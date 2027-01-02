@@ -1134,18 +1134,21 @@ def demander_relais():
 
 
 def git_push():
-    cmds = [["git", "add", "suivi/live", "suivi/paris", "suivi/cotes"],
-            ["git", "-c", "user.name=live-bot", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-             "commit", "-q", "-m", f"Alertes live et second contrôle : {dt.datetime.now(TZ):%Y-%m-%d %H:%M}"]]
+    # l'identité sert aussi au « pull --rebase » : sans elle il échoue dès que main a avancé (2/1/2027, tirs cadrés non enregistrés)
+    moi = ["git", "-c", "user.name=live-bot", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
+    lance = lambda *c: subprocess.run([*moi, *c], cwd=HERE, check=False, capture_output=True, text=True, timeout=120)
     try:
-        for c in cmds:
-            subprocess.run(c, cwd=HERE, check=False, capture_output=True, timeout=60)
+        lance("add", "suivi/live", "suivi/paris", "suivi/cotes")
+        lance("commit", "-q", "-m", f"Alertes live et second contrôle : {dt.datetime.now(TZ):%Y-%m-%d %H:%M}")
         for _ in range(3):
-            subprocess.run(["git", "pull", "--rebase", "-q"], cwd=HERE, check=False, capture_output=True, timeout=120)
-            if subprocess.run(["git", "push", "-q"], cwd=HERE, capture_output=True, timeout=120).returncode == 0:
+            tire = lance("pull", "--rebase", "--autostash", "-q")
+            if tire.returncode:
+                lance("rebase", "--abort")   # ne pas rester bloqué au milieu, sinon plus rien ne part de la journée
+            pousse = lance("push", "-q")
+            if pousse.returncode == 0:
                 return
             time.sleep(5)
-        print("git : sauvegarde impossible pour l'instant (nouvel essai plus tard)")
+        print("git : sauvegarde impossible pour l'instant (nouvel essai plus tard) " + (tire.stderr or pousse.stderr).strip()[-200:])
     except Exception as ex:  # noqa: BLE001
         print(f"git : {ex}")
 
